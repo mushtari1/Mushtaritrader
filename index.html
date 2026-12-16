@@ -159,6 +159,19 @@
     @media (min-width: 640px) {
       .planet-stage { width: 136px; height: 136px; }
     }
+
+    /* top row: App Install + Telegram, half and half, pulsing glow */
+    #social-row { width: 100%; flex: 1 1 100% !important; flex-wrap: nowrap !important; gap: 10px !important; }
+    #social-row > * { flex: 1 1 0; min-width: 0; justify-content: center; padding: 10px 12px !important; border-radius: 14px !important; }
+    #social-row img[alt^="Telegram QR"] { width: 52px !important; height: 52px !important; }
+    #social-row .tg-text > span:first-child { font-size: 14px !important; }
+    #social-row .tg-text > span:nth-child(2) { font-size: 11px !important; }
+    #social-row .tg-text > span:nth-child(3) { font-size: 10px !important; }
+    @keyframes mtGlowGreen { 0%,100% { box-shadow: 0 0 10px rgba(16,185,129,.45); transform: scale(1); } 50% { box-shadow: 0 0 30px rgba(16,185,129,.95); transform: scale(1.025); } }
+    @keyframes mtGlowBlue  { 0%,100% { box-shadow: 0 0 10px rgba(56,189,248,.45); transform: scale(1); } 50% { box-shadow: 0 0 30px rgba(56,189,248,.95); transform: scale(1.025); } }
+    #app-install-btn { animation: mtGlowGreen 1.8s ease-in-out infinite; }
+    #tg-card { animation: mtGlowBlue 1.8s ease-in-out infinite .9s; }
+    @media (max-width: 380px) { #social-row { flex-wrap: wrap !important; } #social-row > * { flex-basis: 100%; } }
     /* bigger centre photo, planets pushed out to both sides */
     .planet-side-wing { flex: 0 0 auto; min-width: 0; width: 118px; }
     @media (min-width: 640px) { .planet-side-wing { width: 150px; } }
@@ -557,22 +570,22 @@
             <!-- 0. INSTALL AS APP (PWA) -->
             <button type="button" id="app-install-btn" onclick="window.installMushtariApp()"
               style="display:flex;align-items:center;gap:8px;background:linear-gradient(to right,#063321,#0b1a14);border:2px solid rgba(16,185,129,.85);border-radius:12px;padding:6px 10px;box-shadow:0 0 18px rgba(16,185,129,.45);cursor:pointer;text-align:left">
-              <img src="/icon-192.png" alt="Mushtari Trader App" style="width:40px;height:40px;border-radius:10px;border:2px solid rgba(16,185,129,.85)">
+              <img src="/icon-192.png" alt="Mushtari Trader App" style="width:52px;height:52px;border-radius:10px;border:2px solid rgba(16,185,129,.85)">
               <span style="display:flex;flex-direction:column">
-                <span class="font-hud" style="font-weight:900;font-size:12px;color:#6ee7b7;text-transform:uppercase">📲 App Install Karein</span>
-                <span class="font-mono" style="font-size:9px;color:#fff;font-weight:700">Mushtari Trader App</span>
-                <span class="font-mono" style="font-size:8px;color:rgba(167,243,208,.85)">Free • Mobile par 1 tap</span>
+                <span class="font-hud" style="font-weight:900;font-size:14px;color:#6ee7b7;text-transform:uppercase">📲 App Install Karein</span>
+                <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Mushtari Trader App</span>
+                <span class="font-mono" style="font-size:10px;color:rgba(167,243,208,.85)">Free • Mobile par 1 tap</span>
               </span>
             </button>
 
             <!-- 2. TELEGRAM (@MUSHTARITRADERR) -->
-            <div class="flex items-center gap-1.5 bg-gradient-to-r from-[#082032] to-[#0f172a] border-2 border-sky-400/80 hover:border-cyan-300 rounded-xl p-1.5 shadow-[0_0_16px_rgba(56,189,248,0.3)] transition">
+            <div id="tg-card" class="flex items-center gap-1.5 bg-gradient-to-r from-[#082032] to-[#0f172a] border-2 border-sky-400/80 hover:border-cyan-300 rounded-xl p-1.5 shadow-[0_0_16px_rgba(56,189,248,0.3)] transition">
               <a
                 href="https://t.me/mushtaritraderr"
                 target="_blank"
                 rel="noopener noreferrer"
                 onclick="window.openExternalSocial('https://t.me/mushtaritraderr', event)"
-                class="flex flex-col px-1.5 py-0.5 cursor-pointer text-left"
+                class="tg-text flex flex-col px-1.5 py-0.5 cursor-pointer text-left"
               >
                 <span class="font-hud font-black text-[11px] text-sky-300 flex items-center gap-1 uppercase">✈️ Telegram ↗</span>
                 <span class="font-mono text-[9px] text-white font-bold">@mushtaritraderr</span>
@@ -3573,6 +3586,29 @@
         document.getElementById('app-install-steps').innerHTML=steps;
         document.getElementById('app-install-help').style.display='flex';
       };
+    })();
+  </script>
+  <!-- VISIT TRACKING (Google Analytics events, no personal data) -->
+  <script>
+    (function(){
+      function ev(n,p){ try{ if(window.gtag) gtag('event',n,p||{}); }catch(e){} }
+      var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+      if(standalone) ev('app_open',{source:'installed_app'});
+      window.addEventListener('appinstalled',function(){ ev('app_installed'); });
+      document.addEventListener('click',function(e){
+        var b=e.target.closest('#app-install-btn'); if(b){ ev('app_install_click'); return; }
+        var a=e.target.closest('a[href]');
+        if(a && /^https?:/.test(a.href) && a.host!==location.host){
+          var name=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
+          ev('family_link_click',{link_name:name,link_url:a.href.slice(0,100),from_app:standalone?'yes':'no'});
+        }
+      },true);
+      window.addEventListener('load',function(){
+        var sv=window.switchView;
+        if(typeof sv==='function'){ window.switchView=function(t){ ev('tab_view',{tab_name:String(t),from_app:standalone?'yes':'no'}); return sv.apply(this,arguments); }; }
+        var qr=window.openSocialQRModal;
+        if(typeof qr==='function'){ window.openSocialQRModal=function(k){ ev('qr_open',{qr_name:String(k)}); return qr.apply(this,arguments); }; }
+      });
     })();
   </script>
 </body>
