@@ -651,39 +651,63 @@
 
           </div>
 
-          <!-- MUSHTARI FAMILY: all other Instagram + YouTube channels, same glowing cards in the same row (tap QR to enlarge) -->
+          <!-- MERCHANT FAMILY / MUSHTARI FAMILY: 3 boxes (Instagram, YouTube, Websites) with picture + QR (tap QR to enlarge) -->
           <script>
           (function(){
             var Q='https://api.qrserver.com/v1/create-qr-code/?margin=2&size=';
-            var L=[
-              ['NEKI_IG','ig','@mushtarieneki','Mushtari Neki','https://www.instagram.com/mushtarieneki','dp-neki.jpg'],
-              ['NEKI_YT','yt','Islamic Videos','Mushtari Neki','https://www.youtube.com/channel/UCXHZ6Q3zA88bMjgmHXUodGg?sub_confirmation=1','dp-neki.jpg'],
-              ['WAFA_IG','ig','@mushtariewafa','Mushtari-e-Wafa','https://www.instagram.com/mushtariewafa','dp-wafa.jpg'],
-              ['WAFA_YT','yt','Shayari','Mushtari-e-Wafa','https://www.youtube.com/channel/UCH2iJkWOwQypq7I3YA3aG0Q?sub_confirmation=1','dp-wafa.jpg'],
-              ['GEMS_IG','ig','@mushtarigems','Mushtari Gems','https://www.instagram.com/mushtarigems','dp-gems.jpg'],
-              ['LIGHTS_IG','ig','@mushtarifancylights','Mushtari Lights','https://www.instagram.com/mushtarifancylights','lights-logo.jpg'],
-              ['AFROZ_IG','ig','@afrozmerchant','Afroz Merchant','https://www.instagram.com/afrozmerchant','dp-afroz.jpg'],
-              ['AFROZ_YT','yt','@AFROZMERCHANT','Afroz Merchant','https://www.youtube.com/@AFROZMERCHANT?sub_confirmation=1','dp-afroz.jpg']
+            var BOXES=[
+              ['📸 Instagram IDs','ig',[
+                ['NEKI_IG','@mushtarieneki','Mushtari Neki','https://www.instagram.com/mushtarieneki','dp-neki.jpg'],
+                ['WAFA_IG','@mushtariewafa','Mushtari-e-Wafa','https://www.instagram.com/mushtariewafa','dp-wafa.jpg'],
+                ['GEMS_IG','@mushtarigems','Mushtari Gems','https://www.instagram.com/mushtarigems','dp-gems.jpg'],
+                ['LIGHTS_IG','@mushtarifancylights','Mushtari Lights','https://www.instagram.com/mushtarifancylights','lights-logo.jpg'],
+                ['TRADER_IG2','@mushtaritrader','Mushtari Trader','https://www.instagram.com/mushtaritrader','dp-trader.jpg'],
+                ['AFROZ_IG','@afrozmerchant','Afroz Merchant','https://www.instagram.com/afrozmerchant','dp-afroz.jpg']]],
+              ['▶️ YouTube IDs','yt',[
+                ['NEKI_YT','Islamic Videos','Mushtari Neki','https://www.youtube.com/channel/UCXHZ6Q3zA88bMjgmHXUodGg?sub_confirmation=1','dp-neki.jpg'],
+                ['WAFA_YT','Shayari','Mushtari-e-Wafa','https://www.youtube.com/channel/UCH2iJkWOwQypq7I3YA3aG0Q?sub_confirmation=1','dp-wafa.jpg'],
+                ['TRADER_YT2','@MUSHTARI287','Mushtari Trader','https://www.youtube.com/@MUSHTARI287?sub_confirmation=1','dp-trader.jpg'],
+                ['AFROZ_YT','@AFROZMERCHANT','Afroz Merchant','https://www.youtube.com/@AFROZMERCHANT?sub_confirmation=1','dp-afroz.jpg']]],
+              ['🌐 Websites','web',[
+                ['WEB_TRADER','mushtaritrader.com','Mushtari Trader','https://mushtaritrader.com/','dp-trader.jpg'],
+                ['WEB_PERFUME','mushtariperfume.com','Mushtari Perfume','https://mushtariperfume.com/','perfume-logo.jpg'],
+                ['WEB_GEMS','mushtarigemjewller.com','Mushtari Gemstone','https://mushtarigemjewller.com/','dp-gems.jpg'],
+                ['WEB_LIGHTS','mushtarifancylight.com','Mushtari Fancy Lights','https://mushtarifancylight.com/','lights-logo.jpg']]]
             ];
+            var ST={
+              ig:{bg:'linear-gradient(to right,#2b0b1e,#121a2b)',bd:'rgba(236,72,153,.75)',gl:'rgba(236,72,153,.3)',tc:'#f9a8d4',sc:'rgba(251,207,232,.8)',t:'📸 Instagram'},
+              yt:{bg:'linear-gradient(to right,#31080c,#140d1a)',bd:'rgba(239,68,68,.8)',gl:'rgba(239,68,68,.35)',tc:'#f87171',sc:'rgba(254,202,202,.8)',t:'▶️ YouTube'},
+              web:{bg:'linear-gradient(to right,#2a1d05,#120d05)',bd:'rgba(245,190,70,.8)',gl:'rgba(245,190,70,.35)',tc:'#fcd34d',sc:'rgba(253,230,138,.8)',t:'🌐 Website'}};
             var row=document.getElementById('social-row'); if(!row) return;
-            row.style.display='flex'; row.style.flexWrap='wrap'; row.style.alignItems='center'; row.style.gap='8px';
             window.FAMILY_SOCIAL={};
-            L.forEach(function(c){
-              var k=c[0],yt=c[1]==='yt',url=c[4],e=encodeURIComponent(url);
-              var st=yt?{bg:'linear-gradient(to right,#31080c,#140d1a)',bd:'rgba(239,68,68,.8)',gl:'rgba(239,68,68,.35)',tc:'#f87171',sc:'rgba(254,202,202,.8)',t:'▶️ YouTube',a:'Tap to Subscribe'}
-                       :{bg:'linear-gradient(to right,#2b0b1e,#121a2b)',bd:'rgba(236,72,153,.7)',gl:'rgba(236,72,153,.3)',tc:'#f9a8d4',sc:'rgba(251,207,232,.8)',t:'📸 Instagram',a:'Tap to Follow'};
-              window.FAMILY_SOCIAL[k]={title:(st.t.slice(3)+' • '+c[3]).toUpperCase(),handle:c[2],url:url,qr:Q+'320x320&data='+e};
-              var d=document.createElement('div');
-              d.style.cssText='display:flex;align-items:center;gap:6px;background:'+st.bg+';border:2px solid '+st.bd+';border-radius:12px;padding:6px;box-shadow:0 0 16px '+st.gl;
-              d.innerHTML='<img src="'+c[5]+'" alt="'+c[3]+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid '+st.bd+';flex-shrink:0">'+
-                '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;padding:2px 4px;text-decoration:none;text-align:left">'+
-                '<span class="font-hud" style="font-weight:900;font-size:11px;color:'+st.tc+';text-transform:uppercase">'+st.t+' ↗</span>'+
-                '<span class="font-mono" style="font-size:9px;color:#fff;font-weight:700">'+c[2]+'</span>'+
-                '<span class="font-mono" style="font-size:8px;color:'+st.sc+'">'+c[3]+'</span></a>'+
-                '<button type="button" title="Scan or Enlarge QR" style="background:#fff;padding:4px;border-radius:8px;border:0;cursor:pointer;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,.4)" onclick="window.openSocialQRModal(\''+k+'\')">'+
-                '<img loading="lazy" src="'+Q+'160x160&data='+e+'" alt="QR '+c[3]+'" style="width:42px;height:42px;display:block;border-radius:2px"></button>';
-              row.appendChild(d);
+            var wrap=document.createElement('div');
+            wrap.style.cssText='width:100%;align-self:stretch;margin-top:10px;position:relative;z-index:30;background:rgba(9,13,22,.85);border:2px solid rgba(245,190,70,.6);border-radius:14px;padding:10px;box-shadow:0 0 22px rgba(245,190,70,.25)';
+            wrap.innerHTML='<div class="font-cinzel" style="text-align:center;font-weight:900;font-size:17px;color:#fcd34d;letter-spacing:.06em;text-shadow:0 0 12px rgba(245,190,70,.6)">👑 MERCHANT FAMILY • MUSHTARI FAMILY 👑</div>'+
+              '<div class="font-mono" style="text-align:center;font-size:9px;color:#cbd5e1;margin:2px 0 8px">Tap karein ya QR scan karein • Follow • Subscribe • Visit</div>';
+            var grid=document.createElement('div');
+            grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px';
+            BOXES.forEach(function(B){
+              var st=ST[B[1]], box=document.createElement('div');
+              box.style.cssText='background:#0b1220;border:2px solid '+st.bd+';border-radius:12px;padding:8px;box-shadow:0 0 14px '+st.gl;
+              box.innerHTML='<div class="font-hud" style="font-weight:900;font-size:13px;color:'+st.tc+';text-transform:uppercase;margin-bottom:6px;text-align:center">'+B[0]+'</div>';
+              var list=document.createElement('div'); list.style.cssText='display:flex;flex-wrap:wrap;gap:6px;justify-content:center';
+              B[2].forEach(function(c){
+                var k=c[0],url=c[3],e=encodeURIComponent(url);
+                window.FAMILY_SOCIAL[k]={title:(st.t.slice(3)+' • '+c[2]).toUpperCase(),handle:c[1],url:url,qr:Q+'320x320&data='+e};
+                var d=document.createElement('div');
+                d.style.cssText='display:flex;align-items:center;gap:5px;background:'+st.bg+';border:2px solid '+st.bd+';border-radius:12px;padding:5px;box-shadow:0 0 12px '+st.gl;
+                d.innerHTML='<img src="'+c[4]+'" alt="'+c[2]+'" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid '+st.bd+';flex-shrink:0">'+
+                  '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;padding:0 3px;text-decoration:none;text-align:left">'+
+                  '<span class="font-hud" style="font-weight:900;font-size:10px;color:'+st.tc+';text-transform:uppercase">'+c[2]+' ↗</span>'+
+                  '<span class="font-mono" style="font-size:9px;color:#fff;font-weight:700">'+c[1]+'</span></a>'+
+                  '<button type="button" title="Scan or Enlarge QR" style="background:#fff;padding:3px;border-radius:7px;border:0;cursor:pointer;flex-shrink:0" onclick="window.openSocialQRModal(\''+k+'\')">'+
+                  '<img loading="lazy" src="'+Q+'160x160&data='+e+'" alt="QR" style="width:40px;height:40px;display:block"></button>';
+                list.appendChild(d);
+              });
+              box.appendChild(list); grid.appendChild(box);
             });
+            wrap.appendChild(grid);
+            row.parentNode.insertBefore(wrap,row.nextSibling);
           })();
           </script>
         </div>
