@@ -656,14 +656,14 @@
           (function(){
             var Q='https://api.qrserver.com/v1/create-qr-code/?margin=2&size=';
             var L=[
-              ['NEKI_IG','ig','@mushtarieneki','Mushtari Neki','https://www.instagram.com/mushtarieneki'],
-              ['NEKI_YT','yt','Islamic Videos','Mushtari Neki','https://www.youtube.com/channel/UCXHZ6Q3zA88bMjgmHXUodGg?sub_confirmation=1'],
-              ['WAFA_IG','ig','@mushtariewafa','Mushtari-e-Wafa','https://www.instagram.com/mushtariewafa'],
-              ['WAFA_YT','yt','Shayari','Mushtari-e-Wafa','https://www.youtube.com/channel/UCH2iJkWOwQypq7I3YA3aG0Q?sub_confirmation=1'],
-              ['GEMS_IG','ig','@mushtarigems','Mushtari Gems','https://www.instagram.com/mushtarigems'],
-              ['LIGHTS_IG','ig','@mushtarifancylights','Mushtari Lights','https://www.instagram.com/mushtarifancylights'],
-              ['AFROZ_IG','ig','@afrozmerchant','Afroz Merchant','https://www.instagram.com/afrozmerchant'],
-              ['AFROZ_YT','yt','@AFROZMERCHANT','Afroz Merchant','https://www.youtube.com/@AFROZMERCHANT?sub_confirmation=1']
+              ['NEKI_IG','ig','@mushtarieneki','Mushtari Neki','https://www.instagram.com/mushtarieneki','dp-neki.jpg'],
+              ['NEKI_YT','yt','Islamic Videos','Mushtari Neki','https://www.youtube.com/channel/UCXHZ6Q3zA88bMjgmHXUodGg?sub_confirmation=1','dp-neki.jpg'],
+              ['WAFA_IG','ig','@mushtariewafa','Mushtari-e-Wafa','https://www.instagram.com/mushtariewafa','dp-wafa.jpg'],
+              ['WAFA_YT','yt','Shayari','Mushtari-e-Wafa','https://www.youtube.com/channel/UCH2iJkWOwQypq7I3YA3aG0Q?sub_confirmation=1','dp-wafa.jpg'],
+              ['GEMS_IG','ig','@mushtarigems','Mushtari Gems','https://www.instagram.com/mushtarigems','dp-gems.jpg'],
+              ['LIGHTS_IG','ig','@mushtarifancylights','Mushtari Lights','https://www.instagram.com/mushtarifancylights','lights-logo.jpg'],
+              ['AFROZ_IG','ig','@afrozmerchant','Afroz Merchant','https://www.instagram.com/afrozmerchant','dp-afroz.jpg'],
+              ['AFROZ_YT','yt','@AFROZMERCHANT','Afroz Merchant','https://www.youtube.com/@AFROZMERCHANT?sub_confirmation=1','dp-afroz.jpg']
             ];
             var row=document.getElementById('social-row'); if(!row) return;
             row.style.display='flex'; row.style.flexWrap='wrap'; row.style.alignItems='center'; row.style.gap='8px';
@@ -675,7 +675,8 @@
               window.FAMILY_SOCIAL[k]={title:(st.t.slice(3)+' • '+c[3]).toUpperCase(),handle:c[2],url:url,qr:Q+'320x320&data='+e};
               var d=document.createElement('div');
               d.style.cssText='display:flex;align-items:center;gap:6px;background:'+st.bg+';border:2px solid '+st.bd+';border-radius:12px;padding:6px;box-shadow:0 0 16px '+st.gl;
-              d.innerHTML='<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;padding:2px 6px;text-decoration:none;text-align:left">'+
+              d.innerHTML='<img src="'+c[5]+'" alt="'+c[3]+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid '+st.bd+';flex-shrink:0">'+
+                '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="display:flex;flex-direction:column;padding:2px 4px;text-decoration:none;text-align:left">'+
                 '<span class="font-hud" style="font-weight:900;font-size:11px;color:'+st.tc+';text-transform:uppercase">'+st.t+' ↗</span>'+
                 '<span class="font-mono" style="font-size:9px;color:#fff;font-weight:700">'+c[2]+'</span>'+
                 '<span class="font-mono" style="font-size:8px;color:'+st.sc+'">'+c[3]+'</span></a>'+
