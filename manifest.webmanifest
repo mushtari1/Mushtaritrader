@@ -1,0 +1,29 @@
+{
+ "name": "Mushtari Trader",
+ "short_name": "Mushtari Trader",
+ "description": "Mushtari Trader: Urdu/Hindi trading education, live Gold, Silver, Oil and Bitcoin charts.",
+ "start_url": "/?source=app",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#090d16",
+ "theme_color": "#f59e0b",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
