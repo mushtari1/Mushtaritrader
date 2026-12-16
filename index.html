@@ -159,6 +159,10 @@
     @media (min-width: 640px) {
       .planet-stage { width: 136px; height: 136px; }
     }
+    /* bigger centre photo, planets pushed out to both sides */
+    .planet-side-wing { flex: 0 0 auto; min-width: 0; width: 118px; }
+    @media (min-width: 640px) { .planet-side-wing { width: 150px; } }
+    @media (max-width: 480px) { .planet-side-wing { width: 82px; } .planet-stage { transform: scale(.72); margin: -16px; } }
 
     .jupiter-sphere {
       width: 68px;
@@ -494,7 +498,7 @@
   <div class="w-full bg-gradient-to-r from-[#130b06] via-[#0b1322] to-[#070c17] border-b-2 border-amber-500/70 py-3 px-2 sm:px-6 shadow-2xl relative overflow-hidden">
     <div class="max-w-[1740px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
 
-      <div class="lg:col-span-5 flex items-center justify-center w-full bg-black/65 py-3 px-2 rounded-2xl border border-amber-500/40 shadow-[0_0_32px_rgba(245,158,11,0.22)]">
+      <div class="lg:col-span-5 flex items-center justify-between w-full bg-black/65 py-3 px-2 rounded-2xl border border-amber-500/40 shadow-[0_0_32px_rgba(245,158,11,0.22)]">
         <div class="planet-side-wing">
           <div class="planet-stage">
             <div class="orbit-ring-gold"></div>
@@ -505,12 +509,13 @@
           <span class="font-mono text-[9px] text-yellow-200 bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 rounded mt-0.5">ABJAD 287</span>
         </div>
 
-        <div class="relative w-[44%] max-w-[265px] shrink-0 rounded-xl overflow-hidden border-2 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.45)] bg-[#120b07]">
+        <div class="relative w-[52%] sm:w-[58%] max-w-[640px] shrink-0 rounded-xl overflow-hidden border-2 border-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.45)] bg-[#120b07]">
           <img
             id="hero-mentor-photo"
-            src="Mustari.jpg"
+            src="hero-banner.jpg"
             alt="Muhammad Afroz • Mushtari Trader • Al-Irtiqaa Capital Institutional Desk"
-            class="w-full h-[165px] sm:h-[192px] object-cover object-center block brightness-110 contrast-125 saturate-110"
+            style="aspect-ratio:932/540;height:auto"
+            class="w-full object-cover object-center block brightness-110 contrast-125 saturate-110"
             onerror="window.handleMentorImgError(this)"
           />
           <div id="hero-mentor-fallback" class="hidden w-full h-[180px] bg-gradient-to-br from-[#2a0f14] via-[#121826] to-[#090d16] p-3 flex flex-col items-center justify-between text-center">
