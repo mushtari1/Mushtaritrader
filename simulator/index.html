@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mushtari Demo Trading</title>
+<meta name="claude:search" content="A demo trading simulator for practice: choose your own starting capital and leverage up to 1:300, trade Gold, EURUSD, GBPUSD and Bitcoin on a simulated live candlestick chart, with stop loss, take profit, margin, free margin, margin level, margin call and liquidation (stop-out), trade history, stats and Urdu lessons on leverage and risk. Like a paper trading or forex demo account app.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G9FX4MCWSB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-G9FX4MCWSB');</script>
+<link rel="icon" href="/icon-192.png">
+<meta name="theme-color" content="#090d16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090d16;--pan:#101726;--pan2:#162034;--line:#233050;--ink:#e8edf5;--mute:#93a3bd;--up:#16c784;--dn:#ea3943;--gold:#f59e0b;--blue:#4f8cff;--warn:#fbbf24}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+body{overflow-x:clip}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.app{max-width:1200px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 8px) max(12px,env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.logo{display:flex;align-items:center;gap:10px}.logo i{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#fcd34d,#b45309);display:grid;place-items:center;font:800 18px Inter;color:#1b1203;font-style:normal}
+.logo b{display:block;font-weight:800;font-size:17px;line-height:1.1}.logo small{color:var(--mute);font-size:12px}
+.demo{font-size:11px;font-weight:800;letter-spacing:.08em;color:#1b1203;background:var(--warn);border-radius:6px;padding:2px 7px}
+a.home{color:var(--gold);font-size:13px;font-weight:700;text-decoration:none}
+.acct{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.acct div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:6px 9px}
+.acct small{display:block;color:var(--mute);font-size:11px;font-weight:600}
+.acct b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ml{position:relative;height:6px;border-radius:6px;background:#1e293b;margin-top:4px;overflow:hidden}.ml span{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.banner{border-radius:10px;padding:8px 12px;margin-bottom:8px;font-weight:700;font-size:14px}
+.banner.call{background:#3a2a06;border:1px solid #a16207;color:#fde68a}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:10px}
+.syms{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:8px}
+.syms button{flex:none;background:var(--pan2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 10px;font:700 13px Inter;cursor:pointer;text-align:left;min-height:44px}
+.syms button small{display:block;font:500 12px "JetBrains Mono",monospace;color:var(--mute)}
+.syms button[aria-pressed=true]{border-color:var(--gold);background:#22190a}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ctop .px{font:700 20px "JetBrains Mono",monospace}
+.seg{display:flex;background:var(--pan2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.seg button{background:none;border:0;color:var(--mute);font:700 12px Inter;padding:6px 9px;border-radius:8px;cursor:pointer;min-height:34px}
+.seg button[aria-pressed=true]{background:#2a3a5c;color:#fff}
+#chart{display:block;width:100%;height:clamp(260px,46vh,460px);border-radius:10px;background:#0b111d}
+label{display:block;font-size:12px;color:var(--mute);font-weight:600;margin:8px 0 3px}
+input,select{font:inherit;font-size:16px;width:100%;min-height:44px;background:#0b111d;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.lotrow{display:flex;gap:6px}.lotrow input{text-align:center;font-family:"JetBrains Mono",monospace}
+.lotrow button,.mini{flex:none;width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font:800 18px Inter;cursor:pointer}
+.quick{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.quick button{flex:1;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font:700 12px Inter;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.bs button{border:0;border-radius:12px;min-height:58px;font:800 16px Inter;color:#fff;cursor:pointer;line-height:1.15}
+.bs button small{display:block;font:600 13px "JetBrains Mono",monospace;opacity:.92}
+.sell{background:linear-gradient(180deg,#f0545d,#c42530)}.buy{background:linear-gradient(180deg,#22d391,#0f9d64)}
+.bs button:active{transform:scale(.98)}
+.prev{margin-top:10px;font-size:13px;background:#0b111d;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.prev div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.prev span{color:var(--mute)}
+.bad{color:#ff8a8a}.good{color:#5ee0a8}.wrn{color:var(--warn)}
+.tabs{display:flex;gap:4px;margin:12px 0 8px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:700 14px Inter;padding:10px 12px;cursor:pointer;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th,.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.tbl th{color:var(--mute);font-weight:600;font-size:12px}
+.scroll{overflow-x:auto}
+.x{border:1px solid var(--line);background:var(--pan2);color:var(--ink);border-radius:8px;min-height:34px;padding:4px 10px;font:700 12px Inter;cursor:pointer}
+.empty{color:var(--mute);padding:14px 4px;font-size:14px}
+.btn{border:0;border-radius:12px;min-height:46px;padding:10px 16px;font:800 15px Inter;background:var(--gold);color:#1b1203;cursor:pointer}
+.btn.sec{background:var(--pan2);color:var(--ink);border:1px solid var(--line)}
+.learn{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.learn article{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px}
+.learn h3{margin:0 0 6px;font-size:16px}.learn p{margin:4px 0;font-size:14px;color:#cbd5e1}
+.learn .ex{background:#0b111d;border-radius:8px;padding:8px;font-size:13px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.stats div{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.stats small{display:block;color:var(--mute);font-size:12px}.stats b{font-size:18px}
+.ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}
+.box{width:min(480px,100%);background:#0e1524;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 20px 60px #000c}
+.box h2{margin:0 0 4px;font-size:22px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chips button{flex:1 1 60px;min-height:40px;border-radius:9px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font:700 13px Inter;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:#22190a;color:#fcd34d}
+input[type=range]{padding:0;min-height:30px;accent-color:var(--gold);border:0;background:none}
+.levbig{font:800 28px "JetBrains Mono",monospace;color:var(--gold)}
+.liq h2{color:#ff6b6b}
+.disc{font-size:12px;color:var(--mute);margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1e293b;border:1px solid var(--line);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.acct{grid-template-columns:repeat(3,minmax(0,1fr))}.acct div:nth-child(4),.acct div:nth-child(5){grid-column:span 1}}
+@media(max-width:420px){.acct{grid-template-columns:repeat(2,minmax(0,1fr))}.acct div:last-child{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="logo"><i>M</i><div><b>Mushtari Demo Trading <span class="demo">DEMO</span></b><small>Practice account · asli paisa nahi</small></div></div>
+  <a class="home" href="/" id="home">← Mushtari Trader</a>
+</header>
+
+<div class="acct" id="acct">
+  <div><small>Balance</small><b class="mono" id="a-bal">-</b></div>
+  <div><small>Equity</small><b class="mono" id="a-eq">-</b></div>
+  <div><small>Used margin</small><b class="mono" id="a-mar">-</b></div>
+  <div><small>Free margin</small><b class="mono" id="a-free">-</b></div>
+  <div><small>Margin level · 1:<span id="a-lev">-</span></small><b class="mono" id="a-lvl">-</b><div class="ml" title="100% margin call, 50% liquidation"><span id="a-lvlbar"></span></div></div>
+</div>
+<div class="banner call" id="mcall" hidden></div>
+
+<div class="grid">
+  <div>
+    <div class="syms" id="syms"></div>
+    <div class="card">
+      <div class="ctop">
+        <div><b id="c-name">-</b> <span class="px" id="c-px">-</span></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <div class="seg" id="tf"><button data-tf="1" aria-pressed="true">M1</button><button data-tf="5" aria-pressed="false">M5</button><button data-tf="15" aria-pressed="false">M15</button></div>
+          <div class="seg" id="spd" aria-label="Market speed"><button data-s="0" aria-pressed="false" aria-label="Pause">II</button><button data-s="1" aria-pressed="false">1x</button><button data-s="5" aria-pressed="true">5x</button><button data-s="20" aria-pressed="false">20x</button><button data-s="60" aria-pressed="false">60x</button></div>
+        </div>
+      </div>
+      <canvas id="chart" aria-label="Price chart"></canvas>
+      <p class="mute" style="font-size:12px;color:var(--mute);margin:6px 2px 0">Practice market: qeemat asli live rate se shuru hoti hai, phir simulator chalata hai. Speed badha kar jaldi practice karein.</p>
+    </div>
+  </div>
+
+  <div class="card" id="order">
+    <b>Naya order · <span id="o-sym">-</span></b>
+    <label for="o-lot">Lot size</label>
+    <div class="lotrow"><button aria-label="Lot kam" data-lot="-1">−</button><input id="o-lot" type="number" inputmode="decimal" step="0.01" min="0.01" value="0.10"><button aria-label="Lot zyada" data-lot="1">+</button></div>
+    <div class="quick"><button data-q="0.01">0.01</button><button data-q="0.1">0.10</button><button data-q="0.5">0.50</button><button data-q="1">1.00</button></div>
+    <div class="two">
+      <div><label for="o-sl" id="o-sl-l">Stop loss faasla</label><input id="o-sl" type="number" inputmode="decimal" min="0" placeholder="Khaali = SL nahi"></div>
+      <div><label for="o-tp" id="o-tp-l">Take profit faasla</label><input id="o-tp" type="number" inputmode="decimal" min="0" placeholder="Khaali = TP nahi"></div>
+    </div>
+    <div class="quick"><button id="o-1r">SL = 1% risk, TP = 1:2</button><button id="o-clr">SL/TP hatayein</button></div>
+    <div class="bs"><button class="sell" id="o-sell">SELL<small id="o-bid">-</small></button><button class="buy" id="o-buy">BUY<small id="o-ask">-</small></button></div>
+    <div class="prev" id="o-prev"></div>
+  </div>
+</div>
+
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-t="pos">Open trades <span id="n-pos"></span></button>
+  <button role="tab" aria-selected="false" data-t="hist">History</button>
+  <button role="tab" aria-selected="false" data-t="learn">Seekhein</button>
+  <button role="tab" aria-selected="false" data-t="acc">Account</button>
+</div>
+<section id="t-pos"></section>
+<section id="t-hist" hidden></section>
+<section id="t-learn" hidden></section>
+<section id="t-acc" hidden></section>
+<p class="disc">Ye sirf practice/taleem ke liye demo hai. Koi asli paisa, broker ya signal nahi. Asli market mein leverage se nuqsaan bohat tez hota hai.</p>
+</div>
+
+<div class="ov" id="setup" hidden>
+  <div class="box">
+    <h2>Demo account kholein</h2>
+    <p style="color:var(--mute);margin:0 0 6px;font-size:14px">Apni marzi ka capital daalein aur leverage chunein. Ye nakli paisa hai, sirf practice ke liye.</p>
+    <label for="s-cap">Shuru ka capital (USD)</label>
+    <input id="s-cap" type="number" inputmode="decimal" min="10" max="10000000" value="1000">
+    <div class="chips" id="s-capq"><button data-c="100">$100</button><button data-c="500">$500</button><button data-c="1000">$1,000</button><button data-c="10000">$10,000</button><button data-c="100000">$100,000</button></div>
+    <label for="s-lev">Leverage</label>
+    <div class="levbig">1:<span id="s-levv">100</span></div>
+    <input id="s-lev" type="range" min="1" max="300" value="100" aria-label="Leverage">
+    <div class="chips" id="s-levq"><button data-l="1">1:1</button><button data-l="10">1:10</button><button data-l="50">1:50</button><button data-l="100">1:100</button><button data-l="200">1:200</button><button data-l="300">1:300</button></div>
+    <p id="s-hint" style="font-size:13px;color:#cbd5e1;background:#0b111d;border-radius:10px;padding:8px 10px;margin:10px 0"></p>
+    <button class="btn" id="s-go" style="width:100%">Account kholein</button>
+    <button class="btn sec" id="s-cancel" style="width:100%;margin-top:8px" hidden>Wapas</button>
+  </div>
+</div>
+
+<div class="ov liq" id="liq" hidden>
+  <div class="box">
+    <h2>⚠ Liquidation (Stop-out)</h2>
+    <div id="liq-body"></div>
+    <button class="btn" id="liq-ok" style="width:100%;margin-top:10px">Samajh gaya</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const KEY='mushtari-demo-v1';
+/* ---------------- instruments ---------------- */
+const SYM={
+  XAUUSD:{n:'Gold',d:2,c:100,sp:0.30,v:4.2e-5,p:4200,unit:'$',pip:1,pipN:'$1 move',live:'XAU'},
+  EURUSD:{n:'Euro / Dollar',d:5,c:100000,sp:0.00012,v:1.8e-5,p:1.17,unit:'pips',pip:0.0001,pipN:'1 pip'},
+  GBPUSD:{n:'Pound / Dollar',d:5,c:100000,sp:0.00018,v:2.2e-5,p:1.34,unit:'pips',pip:0.0001,pipN:'1 pip'},
+  BTCUSD:{n:'Bitcoin',d:1,c:1,sp:15,v:1.0e-4,p:95000,unit:'$',pip:100,pipN:'$100 move',live:'BTC'}
+};
+const NAMES=Object.keys(SYM);
+const money=(v,sign)=>{const s=(v<0?'-':(sign&&v>0?'+':''))+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});return s};
+const fx=(s,v)=>v.toFixed(SYM[s].d);
+
+/* ---------------- state ---------------- */
+let S=null;           // persisted
+let cur='XAUUSD',tf=1,speed=5,dirty=true,posCh=false;
+const mk={};          // market per symbol: {p,trend,reg,regT,candles:[[t,o,h,l,c]]}
+function blank(cap,lev){return{cap,lev,bal:cap,pos:[],hist:[],t:Math.floor(Date.now()/1000),nid:1,liqs:0,dep:0}}
+
+/* ---------------- market simulator ---------------- */
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function stepSym(s,m,t){
+  const I=SYM[s];
+  if(t%60===0){ // once a sim-minute: trend and news regime
+    m.trend=Math.max(-1,Math.min(1,m.trend*.97+gauss()*.12));
+    if(m.regT>0)m.regT--;else{m.reg=.75+Math.random()*.5;if(Math.random()<.025){m.reg=2.5+Math.random()*2.5;m.regT=4+Math.floor(Math.random()*10)}}
+  }
+  let r=I.v*m.reg*gauss()+I.v*.06*m.trend;
+  if(m.reg>2&&Math.random()<.002)r+=(Math.random()<.5?-1:1)*I.v*(15+Math.random()*25);
+  m.p*=Math.exp(r);
+  const ct=t-t%60,cs=m.candles,last=cs[cs.length-1];
+  if(!last||last[0]!==ct){cs.push([ct,m.p,m.p,m.p,m.p]);if(cs.length>1500)cs.splice(0,cs.length-1500)}
+  else{last[2]=Math.max(last[2],m.p);last[3]=Math.min(last[3],m.p);last[4]=m.p}
+}
+function seedMarket(live){
+  for(const s of NAMES){const m={p:SYM[s].p,trend:0,reg:1,regT:0,candles:[]};const t0=S.t-240*60;
+    for(let t=t0;t<S.t;t++)stepSym(s,m,t);
+    const want=(live&&live[s])||SYM[s].p,k=want/m.p;m.candles.forEach(c=>{for(let i=1;i<5;i++)c[i]*=k});m.p=want;mk[s]=m}
+}
+const bid=s=>mk[s].p,ask=s=>mk[s].p+SYM[s].sp;
+
+/* ---------------- account math ---------------- */
+const units=p=>p.lots*SYM[p.sym].c;
+const closePx=p=>p.dir>0?bid(p.sym):ask(p.sym);
+const pnl=p=>(closePx(p)-p.open)*p.dir*units(p);
+function acct(){let fl=0,mar=0;for(const p of S.pos){fl+=pnl(p);mar+=p.margin}const eq=S.bal+fl;return{fl,mar,eq,free:eq-mar,lvl:mar>0?eq/mar*100:Infinity}}
+function marginFor(s,lots,price){return lots*SYM[s].c*price/S.lev}
+/* price (bid) of symbol s at which margin level hits 50%, others unchanged */
+function liqPrice(s,extra){const a=acct();let d=0,M=a.mar,E=a.eq;for(const p of S.pos)if(p.sym===s)d+=p.dir*units(p);
+  if(extra){d+=extra.dir*extra.u;M+=extra.m;E-=extra.spread}
+  if(!d||M<=0)return null;const v=bid(s)+(0.5*M-E)/d;return v>0?v:null}
+
+/* ---------------- trading ---------------- */
+function open(dir){
+  const s=cur,lots=Math.round(+$('o-lot').value*100)/100;
+  if(!(lots>=0.01)){toast('Lot size kam az kam 0.01');return}
+  const px=dir>0?ask(s):bid(s),m=marginFor(s,lots,px),a=acct();
+  if(m>a.free){toast(`Margin kaafi nahi: chahiye ${money(m)}, free ${money(a.free)}. Lot kam karein ya leverage barhayein.`);return}
+  const sl=dist('o-sl'),tp=dist('o-tp');
+  const p={id:S.nid++,sym:s,dir,lots,open:px,margin:m,t:S.t,sl:sl?px-dir*sl:null,tp:tp?px+dir*tp:null};
+  S.pos.push(p);save();dirty=true;renderPos();toast(`${dir>0?'BUY':'SELL'} ${lots} ${s} @ ${fx(s,px)}`);
+}
+function dist(id){const v=+$(id).value;if(!(v>0))return 0;return v*(SYM[cur].unit==='pips'?SYM[cur].pip:1)}
+function close(p,why){const pl=pnl(p),px=closePx(p);S.bal+=pl;S.pos=S.pos.filter(x=>x!==p);
+  S.hist.unshift({id:p.id,sym:p.sym,dir:p.dir,lots:p.lots,open:p.open,close:px,pl,why,t0:p.t,t1:S.t});if(S.hist.length>300)S.hist.length=300;dirty=true;posCh=true;return pl}
+function checkOrders(){
+  for(const p of [...S.pos]){const c=closePx(p);
+    if(p.sl!=null&&(p.dir>0?c<=p.sl:c>=p.sl)){const pl=close(p,'Stop loss');toast(`SL laga: ${p.sym} ${money(pl,1)}`)}
+    else if(p.tp!=null&&(p.dir>0?c>=p.tp:c<=p.tp)){const pl=close(p,'Take profit');toast(`TP hit: ${p.sym} ${money(pl,1)} 🎯`)}}
+  let a=acct(),closed=[];
+  if(a.mar>0&&a.lvl<=50){const before=a;
+    while(S.pos.length&&a.lvl<=50){const w=S.pos.reduce((x,y)=>pnl(y)<pnl(x)?y:x);closed.push({sym:w.sym,lots:w.lots,dir:w.dir,pl:close(w,'Liquidation (stop-out)')});a=acct()}
+    let nb=false;if(S.bal<0){S.bal=0;nb=true}
+    S.liqs++;speed=0;setSpeed(0);showLiq(before,closed,nb);save()}
+}
+function showLiq(before,closed,nb){
+  const tot=closed.reduce((x,c)=>x+c.pl,0);
+  $('liq-body').innerHTML=`<p>Aap ka <b>margin level ${before.lvl.toFixed(0)}%</b> tak gir gaya, jo 50% stop-out se neeche hai. Is liye "broker" ne khud aap ki trade band kar di.</p>
+   <div class="prev">${closed.map(c=>`<div><span>${c.dir>0?'BUY':'SELL'} ${c.lots} ${c.sym}</span><b class="bad">${money(c.pl,1)}</b></div>`).join('')}<div><span>Kul nuqsaan</span><b class="bad">${money(tot,1)}</b></div><div><span>Ab balance</span><b>${money(S.bal)}</b></div></div>
+   ${nb?'<p class="wrn">Balance minus mein chala gaya tha; demo mein ise 0 kar diya (negative balance protection).</p>':''}
+   <p><b>Sabaq:</b> leverage zyada aur lot bara tha, aur stop loss nahi tha ya bohat door tha. Har trade par 1% risk rakhein, SL zaroor lagayein, aur lot size calculator ke hisaab se lein.</p>
+   <p style="color:var(--mute);font-size:13px">Market rok di gayi hai. Speed button se dobara chalayein.</p>`;
+  $('liq').hidden=false;
+}
+
+/* ---------------- loop ---------------- */
+let lastT=performance.now(),acc=0,uiT=0,saveT=0;
+function frame(now){
+  const dt=Math.min(1,(now-lastT)/1000);lastT=now;
+  if(S&&speed>0){acc+=dt*speed;let n=0;while(acc>=1&&n<400){S.t++;for(const s of NAMES)stepSym(s,mk[s],S.t);checkOrders();acc-=1;n++;dirty=true;if(speed===0)break}if(n>=400)acc=0}
+  if(S&&dirty&&now-uiT>120){if(posCh){posCh=false;renderPos();if(tab==='hist')renderHist();if(tab==='acc')renderAcc()}draw();renderAcct();renderPosLive();renderPrev();uiT=now;dirty=false}
+  if(S&&now-saveT>3000){save();saveT=now}
+  requestAnimationFrame(frame);
+}
+
+/* ---------------- chart ---------------- */
+const cv=$('chart'),g=cv.getContext('2d');
+function agg(cs,k){if(k===1)return cs;const out=[];for(const c of cs){const t=c[0]-c[0]%(k*60),l=out[out.length-1];if(!l||l[0]!==t)out.push([t,c[1],c[2],c[3],c[4]]);else{l[2]=Math.max(l[2],c[2]);l[3]=Math.min(l[3],c[3]);l[4]=c[4]}}return out}
+function draw(){
+  const dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  const s=cur,I=SYM[s],axis=I.d>3?66:74,cw=8,n=Math.floor((W-axis-6)/cw),cs=agg(mk[s].candles,tf).slice(-n);
+  let hi=-Infinity,lo=Infinity;for(const c of cs){hi=Math.max(hi,c[2]);lo=Math.min(lo,c[3])}
+  const pos=S.pos.filter(p=>p.sym===s);const span=hi-lo||1;
+  for(const p of pos)for(const v of [p.open,p.sl,p.tp])if(v!=null&&v>lo-span*.6&&v<hi+span*.6){hi=Math.max(hi,v);lo=Math.min(lo,v)}
+  const pad=(hi-lo)*.08;hi+=pad;lo-=pad;
+  const Y=v=>8+(hi-v)/(hi-lo)*(H-26),X=i=>4+i*cw+cw/2;
+  // grid
+  g.font='11px "JetBrains Mono",monospace';g.textBaseline='middle';
+  const stepV=niceStep((hi-lo)/6);g.strokeStyle='#1a2438';g.fillStyle='#7d8ba3';g.lineWidth=1;
+  for(let v=Math.ceil(lo/stepV)*stepV;v<hi;v+=stepV){const y=Math.round(Y(v))+.5;g.beginPath();g.moveTo(0,y);g.lineTo(W-axis,y);g.stroke();g.fillText(v.toFixed(I.d>3?4:I.d===1?0:1),W-axis+6,y)}
+  // time labels
+  g.textBaseline='alphabetic';for(let i=0;i<cs.length;i+=Math.max(1,Math.round(90/cw))){const d=new Date(cs[i][0]*1000);g.fillText(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),X(i)-14,H-4)}
+  // candles
+  cs.forEach((c,i)=>{const up=c[4]>=c[1],col=up?'#16c784':'#ea3943',x=X(i);g.strokeStyle=col;g.fillStyle=col;g.beginPath();g.moveTo(x+.5,Y(c[2]));g.lineTo(x+.5,Y(c[3]));g.stroke();
+    const y1=Y(Math.max(c[1],c[4])),y2=Y(Math.min(c[1],c[4]));g.fillRect(x-cw*.35,y1,cw*.7,Math.max(1,y2-y1))});
+  // lines
+  const line=(v,col,txt,dash)=>{if(v==null)return;let y=Y(v),off=false;if(y<10){y=10;off=true}if(y>H-24){y=H-24;off=true}
+    g.strokeStyle=col;g.setLineDash(dash||[]);g.beginPath();g.moveTo(0,Math.round(y)+.5);g.lineTo(W-axis,Math.round(y)+.5);g.stroke();g.setLineDash([]);
+    const lab=(off?(Y(v)<10?'↑ ':'↓ '):'')+txt;g.font='bold 11px Inter,sans-serif';const tw=g.measureText(lab).width+10;g.fillStyle=col;g.fillRect(6,y-9,tw,18);g.fillStyle='#0b111d';g.textBaseline='middle';g.fillText(lab,11,y+.5);
+    g.fillStyle=col;g.fillRect(W-axis,y-9,axis,18);g.fillStyle='#0b111d';g.font='bold 11px "JetBrains Mono",monospace';g.fillText(fx(s,v),W-axis+4,y+.5);g.textBaseline='alphabetic'};
+  for(const p of pos){const pl=pnl(p);line(p.open,p.dir>0?'#4f8cff':'#f472b6',`${p.dir>0?'BUY':'SELL'} ${p.lots}  ${money(pl,1)}`);line(p.sl,'#ea3943','SL',[5,4]);line(p.tp,'#16c784','TP',[5,4])}
+  const lq=liqPrice(s);if(lq)line(lq,'#c084fc','LIQUIDATION ~',[2,3]);
+  line(bid(s),'#f59e0b','Bid');
+}
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p}
+
+/* ---------------- UI render ---------------- */
+function renderSyms(){$('syms').innerHTML=NAMES.map(s=>`<button data-s="${s}" aria-pressed="${s===cur}">${s}<small id="sp-${s}">${fx(s,bid(s))}</small></button>`).join('')}
+function renderAcct(){
+  const a=acct(),lv=isFinite(a.lvl)?a.lvl:null;
+  $('a-bal').textContent=money(S.bal);$('a-eq').textContent=money(a.eq);$('a-eq').className='mono '+(a.fl>0?'good':a.fl<0?'bad':'');
+  $('a-mar').textContent=money(a.mar);$('a-free').textContent=money(a.free);$('a-lev').textContent=S.lev;
+  $('a-lvl').textContent=lv===null?'—':lv.toFixed(0)+'%';$('a-lvl').className='mono '+(lv===null?'':lv<100?'bad':lv<300?'wrn':'good');
+  const b=$('a-lvlbar');b.style.width=lv===null?'0':Math.min(100,lv/10)+'%';b.style.background=lv===null?'':lv<100?'#ea3943':lv<300?'#fbbf24':'#16c784';
+  const mc=$('mcall');if(lv!==null&&lv<100){mc.hidden=false;mc.textContent=`⚠ MARGIN CALL: margin level ${lv.toFixed(0)}%. 50% par trades khud band (liquidate) ho jayengi. Trade band karein ya lot kam karein.`}else mc.hidden=true;
+  for(const s of NAMES){const e=$('sp-'+s);if(e)e.textContent=fx(s,bid(s))}
+  $('c-name').textContent=cur;$('c-px').textContent=fx(cur,bid(cur));
+  $('o-bid').textContent=fx(cur,bid(cur));$('o-ask').textContent=fx(cur,ask(cur));
+}
+function renderPrev(){
+  if(!S)return;const s=cur,I=SYM[s],lots=Math.max(0,+$('o-lot').value||0),a=acct(),u=lots*I.c,m=marginFor(s,lots,ask(s));
+  const sl=dist('o-sl'),tp=dist('o-tp'),pipV=u*I.pip,spreadCost=u*I.sp;
+  const risk=sl?sl*u+spreadCost:null;
+  const lb=liqPrice(s,{dir:1,u,m,spread:spreadCost});
+  const mv=lb?bid(s)-lb:null;
+  let h=`<div><span>Margin chahiye (1:${S.lev})</span><b class="${m>a.free?'bad':''}">${money(m)}</b></div>
+   <div><span>Free margin</span><b>${money(a.free)}</b></div>
+   <div><span>${I.pipN} ki qeemat</span><b>${money(pipV)}</b></div>
+   <div><span>Spread ka kharcha</span><b>${money(spreadCost)}</b></div>`;
+  if(risk!==null)h+=`<div><span>SL lage to nuqsaan</span><b class="${risk>a.eq*.02?'bad':'good'}">${money(-risk)} (${(risk/a.eq*100).toFixed(1)}%)</b></div>`;
+  else h+=`<div><span>Stop loss</span><b class="wrn">Nahi lagaya!</b></div>`;
+  if(tp)h+=`<div><span>TP par munafa</span><b class="good">${money(tp*u-spreadCost,1)}</b></div>`;
+  if(mv!==null&&mv>0)h+=`<div><span>Liquidation kitni ulti move par</span><b class="${mv/bid(s)<.01?'bad':''}">${I.unit==='pips'?(mv/I.pip).toFixed(0)+' pips':'$'+mv.toFixed(I.d===1?0:2)} (${(mv/bid(s)*100).toFixed(2)}%)</b></div>`;
+  $('o-prev').innerHTML=h;$('o-sym').textContent=s;
+  $('o-sl-l').textContent=`Stop loss faasla (${I.unit})`;$('o-tp-l').textContent=`Take profit faasla (${I.unit})`;
+}
+function renderPos(){
+  $('n-pos').textContent=S.pos.length?`(${S.pos.length})`:'';
+  if(!S.pos.length){$('t-pos').innerHTML='<p class="empty">Koi khuli trade nahi. Upar se lot chun kar BUY ya SELL dabayein.</p>';return}
+  $('t-pos').innerHTML=`<div class="scroll"><table class="tbl"><thead><tr><th>Trade</th><th>Open</th><th>Abhi</th><th>SL / TP</th><th>Margin</th><th>Liquidation ~</th><th>P/L</th><th></th></tr></thead><tbody>${S.pos.map(p=>`<tr data-id="${p.id}"><td><b class="${p.dir>0?'good':'bad'}">${p.dir>0?'BUY':'SELL'}</b> ${p.lots} ${p.sym}</td><td class="mono">${fx(p.sym,p.open)}</td><td class="mono" data-f="now"></td><td class="mono">${p.sl!=null?fx(p.sym,p.sl):'—'} / ${p.tp!=null?fx(p.sym,p.tp):'—'}</td><td class="mono">${money(p.margin)}</td><td class="mono" data-f="liq"></td><td class="mono" data-f="pl"></td><td><button class="x" data-close="${p.id}">Band karein</button></td></tr>`).join('')}</tbody></table></div>
+   <p style="margin-top:8px"><button class="x" id="closeall">Sab trades band karein</button></p>`;
+  renderPosLive();
+}
+function renderPosLive(){if(!S.pos.length)return;for(const p of S.pos){const r=document.querySelector(`#t-pos tr[data-id="${p.id}"]`);if(!r)continue;const pl=pnl(p),lq=liqPrice(p.sym);
+  r.querySelector('[data-f=now]').textContent=fx(p.sym,closePx(p));r.querySelector('[data-f=liq]').textContent=lq?fx(p.sym,lq):'—';const e=r.querySelector('[data-f=pl]');e.textContent=money(pl,1);e.className='mono '+(pl>=0?'good':'bad')}}
+function renderHist(){
+  if(!S.hist.length){$('t-hist').innerHTML='<p class="empty">Abhi koi trade band nahi hui.</p>';return}
+  const tm=t=>{const d=new Date(t*1000);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+  $('t-hist').innerHTML=`<div class="scroll"><table class="tbl"><thead><tr><th>Trade</th><th>Open → Close</th><th>Waqt</th><th>Wajah</th><th>P/L</th></tr></thead><tbody>${S.hist.map(h=>`<tr><td><b class="${h.dir>0?'good':'bad'}">${h.dir>0?'BUY':'SELL'}</b> ${h.lots} ${h.sym}</td><td class="mono">${fx(h.sym,h.open)} → ${fx(h.sym,h.close)}</td><td class="mono">${tm(h.t0)}–${tm(h.t1)}</td><td class="${/Liquid/.test(h.why)?'bad':''}">${h.why}</td><td class="mono ${h.pl>=0?'good':'bad'}">${money(h.pl,1)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function renderAcc(){
+  const h=S.hist,w=h.filter(x=>x.pl>0),tot=h.reduce((a,x)=>a+x.pl,0),a=acct(),base=S.cap+S.dep;
+  const best=h.length?Math.max(...h.map(x=>x.pl)):0,worst=h.length?Math.min(...h.map(x=>x.pl)):0;
+  let curve=[base];for(const x of [...h].reverse())curve.push(curve[curve.length-1]+x.pl);
+  const mx=Math.max(...curve),mn=Math.min(...curve),pts=curve.map((v,i)=>`${(i/(Math.max(1,curve.length-1))*300).toFixed(1)},${(70-(v-mn)/((mx-mn)||1)*60).toFixed(1)}`).join(' ');
+  $('t-acc').innerHTML=`<div class="stats">
+    <div><small>Shuru ka capital</small><b class="mono">${money(S.cap)}</b></div>
+    <div><small>Equity abhi</small><b class="mono">${money(a.eq)}</b></div>
+    <div><small>Kul munafa/nuqsaan</small><b class="mono ${tot>=0?'good':'bad'}">${money(tot,1)} (${(tot/base*100).toFixed(1)}%)</b></div>
+    <div><small>Trades</small><b class="mono">${h.length}</b></div>
+    <div><small>Win rate</small><b class="mono">${h.length?(w.length/h.length*100).toFixed(0)+'%':'—'}</b></div>
+    <div><small>Sab se bari jeet</small><b class="mono good">${money(best,1)}</b></div>
+    <div><small>Sab se bari haar</small><b class="mono bad">${money(worst,1)}</b></div>
+    <div><small>Liquidations</small><b class="mono ${S.liqs?'bad':''}">${S.liqs}</b></div>
+    <div><small>Leverage</small><b class="mono">1:${S.lev}</b></div></div>
+   <div class="card" style="margin-top:10px"><small style="color:var(--mute)">Balance ka safar (har band trade ke baad)</small><svg viewBox="0 0 300 75" style="width:100%;height:110px;display:block" role="img" aria-label="Balance curve"><polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${pts}"/></svg></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button class="btn sec" id="acc-dep">+ $1,000 demo deposit</button>
+    <button class="btn sec" id="acc-lev">Leverage badlein</button>
+    <button class="btn" id="acc-new">Naya account (reset)</button></div>`;
+}
+const L=[
+ ['Demo account kya hai?','Nakli paise se asli jaisi trading. Yahan ghalti sasti hai, asli market mein mehngi. Pehle yahan apna model aur risk control pakka karein.'],
+ ['Leverage (1:300 ka matlab)','Leverage broker ka udhaar hai. 1:300 par $1 ke margin se $300 ka sauda khulta hai. Munafa bhi bara, nuqsaan bhi utna hi bara.','lev'],
+ ['Margin aur Used margin','Trade kholne ke liye account ka jo hissa "girwi" rakha jata hai. Formula: lot × contract size × qeemat ÷ leverage. Gold 1 lot = 100 ounce, EURUSD 1 lot = 100,000.'],
+ ['Equity aur Free margin','Equity = Balance + khuli trades ka munafa/nuqsaan. Free margin = Equity − Used margin. Nayi trade sirf free margin se khulti hai.'],
+ ['Margin level','Margin level = Equity ÷ Used margin × 100. 100% se neeche MARGIN CALL (khatre ki ghanti). 50% par STOP-OUT: broker sab se bari nuqsaan wali trade khud band kar deta hai. Isi ko liquidation kehte hain.'],
+ ['Liquidation kyun hota hai?','Jab trade ulti chalti hai to equity ghat-ti hai. Leverage zyada aur lot bara ho to thori si move bhi margin level 50% tak le aati hai. Order panel mein "Liquidation kitni ulti move par" zaroor dekhein.','liq'],
+ ['Lot size aur pip value','EURUSD 1 lot par 1 pip = $10, 0.10 lot par $1, 0.01 par $0.10. Gold 1 lot par $1 ki move = $100, 0.01 lot par $1.'],
+ ['Spread','Buy ask par khulta hai, sell bid par. Dono ka farq spread hai: trade khulte hi itna chhota sa nuqsaan dikhta hai. Ye broker ka kharcha hai.'],
+ ['Stop loss aur 1% risk','Har trade par account ka zyada se zyada 1% risk. "SL = 1% risk" button aap ke lot ke hisaab se SL faasla khud nikal deta hai. Leverage se risk tay nahi hota; lot aur SL se hota hai.'],
+ ['Practice ka tareeqa','Ek hi setup chunein (jaise ICT sweep + FVG), har trade ki wajah likhein, 50-100 trades ke baad win rate aur RR dekhein. Liquidation 0 rakhna pehla target hai.']
+];
+function renderLearn(){
+  const lots=1,cap=S.cap,lev=S.lev,gm=lots*100*bid('XAUUSD')/lev,mv=(cap-0.5*gm)/(lots*100);
+  $('t-learn').innerHTML=`<div class="learn">${L.map(([t,p,k])=>`<article><h3>${t}</h3><p>${p}</p>${k==='lev'?`<div class="ex">Aap ka capital ${money(cap)} aur leverage 1:${lev}: aap zyada se zyada taqreeban ${money(cap*lev)} ka sauda khol sakte hain.</div>`:''}${k==='liq'?`<div class="ex">Misaal: ${money(cap)} account, 1:${lev}, Gold 1 lot. Margin ${money(gm)}. ${gm>cap?'Ye trade khulegi hi nahi: margin kaafi nahi.':`Sirf taqreeban $${mv.toFixed(2)} ki ulti move (${(mv/bid('XAUUSD')*100).toFixed(2)}%) par account liquidate ho jayega.`}</div>`:''}</article>`).join('')}</div>`;
+}
+
+/* ---------------- tabs & events ---------------- */
+let tab='pos';
+function setTab(t){tab=t;document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));for(const k of['pos','hist','learn','acc'])$('t-'+k).hidden=k!==t;
+  if(t==='pos')renderPos();if(t==='hist')renderHist();if(t==='learn')renderLearn();if(t==='acc')renderAcc()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+$('syms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;$('o-sl').value='';$('o-tp').value='';renderSyms();dirty=true;renderPrev()});
+$('tf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tf=+b.dataset.tf;$('tf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dirty=true});
+function setSpeed(v){speed=v;$('spd').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.s===v))}
+$('spd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSpeed(+b.dataset.s)});
+document.querySelector('.lotrow').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=+$('o-lot').value||0,st=v>=1?0.1:0.01;$('o-lot').value=Math.max(0.01,Math.round((v+st*+b.dataset.lot)*100)/100).toFixed(2);renderPrev()});
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('o-lot').value=(+b.dataset.q).toFixed(2);renderPrev()});
+['o-lot','o-sl','o-tp'].forEach(id=>$(id).addEventListener('input',renderPrev));
+$('o-1r').onclick=()=>{const I=SYM[cur],u=(+$('o-lot').value||0)*I.c;if(!u)return;const a=acct(),d=Math.max(I.sp*2,(a.eq*.01-u*I.sp)/u);const k=I.unit==='pips'?1/I.pip:1;
+  $('o-sl').value=(d*k).toFixed(I.unit==='pips'?0:I.d===1?0:2);$('o-tp').value=(d*2*k).toFixed(I.unit==='pips'?0:I.d===1?0:2);renderPrev();toast('SL itna rakha ke lagne par sirf 1% nuqsaan ho')};
+$('o-clr').onclick=()=>{$('o-sl').value='';$('o-tp').value='';renderPrev()};
+$('o-buy').onclick=()=>open(1);$('o-sell').onclick=()=>open(-1);
+$('t-pos').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b){const p=S.pos.find(x=>x.id===+b.dataset.close);if(p){const pl=close(p,'Haath se band');toast(`Trade band: ${money(pl,1)}`);save();renderPos()}}
+  if(e.target.id==='closeall'){let t=0;for(const p of [...S.pos])t+=close(p,'Haath se band');toast(`Sab band: ${money(t,1)}`);save();renderPos()}});
+$('t-acc').addEventListener('click',e=>{if(e.target.id==='acc-dep'){S.bal+=1000;S.dep+=1000;save();renderAcc();dirty=true;toast('$1,000 demo paisa add hua')}
+  if(e.target.id==='acc-lev'){if(S.pos.length){toast('Pehle sab trades band karein, phir leverage badlein');return}openSetup(true)}
+  if(e.target.id==='acc-new'){if(confirm('Purana demo account, trades aur history mit jayegi. Naya account kholein?'))openSetup(false)}});
+$('liq-ok').onclick=()=>{$('liq').hidden=true;renderPos();if(tab==='hist')renderHist()};
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---------------- setup ---------------- */
+let levOnly=false;
+function hint(){const c=+$('s-cap').value||0,l=+$('s-lev').value;$('s-levv').textContent=l;
+  $('s-levq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===l));$('s-capq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c));
+  const gm=100*SYM.XAUUSD.p/l;$('s-hint').innerHTML=`1:${l} par ${money(c)} se taqreeban <b>${money(c*l)}</b> ka sauda khul sakta hai. Gold ki 1 lot ke liye ${money(gm)} margin chahiye.${l>=200?' <span class="wrn">Itna zyada leverage liquidation ko bohat qareeb le aata hai: isi liye to practice yahan karein!</span>':''}`}
+function openSetup(onlyLev){levOnly=onlyLev;$('setup').hidden=false;$('s-cancel').hidden=!S;$('s-cap').disabled=onlyLev;$('s-capq').hidden=onlyLev;
+  if(S){$('s-cap').value=S.cap;$('s-lev').value=S.lev}$('s-go').textContent=onlyLev?'Leverage save karein':'Account kholein';hint()}
+$('s-cap').addEventListener('input',hint);$('s-lev').addEventListener('input',hint);
+$('s-capq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('s-cap').value=b.dataset.c;hint()}});
+$('s-levq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('s-lev').value=b.dataset.l;hint()}});
+$('s-cancel').onclick=()=>$('setup').hidden=true;
+$('s-go').onclick=async()=>{
+  const c=Math.round((+$('s-cap').value||0)*100)/100,l=Math.max(1,Math.min(300,Math.round(+$('s-lev').value)));
+  if(levOnly){S.lev=l;$('setup').hidden=true;save();dirty=true;renderAcc();toast(`Leverage ab 1:${l}`);return}
+  if(!(c>=10)){toast('Capital kam az kam $10');return}
+  $('s-go').disabled=true;$('s-go').textContent='Market tayyar ho rahi hai…';
+  try{window.gtag&&gtag('event','demo_account_open',{leverage:l})}catch(e){}S=blank(c,l);const live=await livePrices();seedMarket(live);save();
+  $('s-go').disabled=false;$('setup').hidden=true;cur='XAUUSD';renderSyms();setTab('pos');dirty=true;setSpeed(5);
+  toast(`Demo account khul gaya: ${money(c)}, 1:${l}`)};
+async function livePrices(){const out={},to=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(0),3500))]);
+  await Promise.all([...['XAUUSD','BTCUSD'].map(s=>to(fetch('https://api.gold-api.com/price/'+SYM[s].live).then(r=>r.json())).then(j=>{if(j&&j.price>0)out[s]=+j.price}).catch(()=>{})),
+    to(fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())).then(j=>{if(j&&j.rates){if(j.rates.EUR)out.EURUSD=1/j.rates.EUR;if(j.rates.GBP)out.GBPUSD=1/j.rates.GBP}}).catch(()=>{})]);
+  return out}
+
+/* ---------------- persistence ---------------- */
+function save(){if(!S)return;try{const m={};for(const s of NAMES){const x=mk[s];m[s]={p:x.p,trend:x.trend,reg:x.reg,regT:x.regT,candles:x.candles.slice(-1500).map(c=>c.map((v,i)=>i?+v.toPrecision(8):v))}}localStorage.setItem(KEY,JSON.stringify({S,m,cur,tf}))}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d||!d.S||!d.m)return false;S=d.S;for(const s of NAMES){if(!d.m[s])return false;mk[s]=d.m[s]}cur=d.cur||cur;tf=d.tf||1;return true}catch(e){return false}}
+
+addEventListener('resize',()=>dirty=true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+function start(){
+  if(load()){renderSyms();$('tf').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.tf===tf));setTab('pos')}
+  else{S=null;for(const s of NAMES)SYM[s].p=SYM[s].p;openSetup(false);
+    // a quiet demo market behind the setup screen
+    const tmp=blank(1000,100);S=tmp;seedMarket(null);renderSyms();setTab('learn');S=null}
+  requestAnimationFrame(t=>{lastT=t;requestAnimationFrame(frame)});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}
+</script>
+</body>
+</html>
