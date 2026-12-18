@@ -1,2 +1,0 @@
-{"name":"Mushtari Racer","short_name":"Mushtari Racer","description":"Arcade car racing game: traffic, gems, nitro aur checkpoints.","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#1b1f4b","theme_color":"#1b1f4b",
- "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
