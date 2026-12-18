@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mushtaritrader.app",
+    "sha256_cert_fingerprints": [
+      "DE:CD:BA:34:3C:EA:27:A7:3B:BB:D2:E4:7A:46:8F:E3:02:95:15:4E:E3:C5:AF:5A:E2:32:52:98:BC:53:F3:2A"
+    ]
+  }
+}]
