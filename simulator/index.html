@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mushtari Demo Trading</title>
-<meta name="claude:search" content="A demo trading simulator for practice: choose your own starting capital and leverage up to 1:300, trade Gold, EURUSD, GBPUSD and Bitcoin on a simulated live candlestick chart, with stop loss, take profit, margin, free margin, margin level, margin call and liquidation (stop-out), trade history, stats and Urdu lessons on leverage and risk. Like a paper trading or forex demo account app.">
+<meta name="claude:search" content="A demo trading simulator for practice: choose your own starting capital and leverage up to 300x, trade Gold, EURUSD, GBPUSD and Bitcoin on a simulated live candlestick chart, with stop loss, take profit, margin, free margin, margin level, margin call and liquidation (stop-out), trade history, stats and Urdu lessons on leverage and risk. Like a paper trading or forex demo account app.">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-G9FX4MCWSB"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-G9FX4MCWSB');</script>
 <link rel="icon" href="/icon-192.png">
@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div><small>Equity</small><b class="mono" id="a-eq">-</b></div>
   <div><small>Used margin</small><b class="mono" id="a-mar">-</b></div>
   <div><small>Free margin</small><b class="mono" id="a-free">-</b></div>
-  <div><small>Margin level · 1:<span id="a-lev">-</span></small><b class="mono" id="a-lvl">-</b><div class="ml" title="100% margin call, 50% liquidation"><span id="a-lvlbar"></span></div></div>
+  <div><small>Margin level</small><b class="mono" id="a-lvl">-</b><div class="ml" title="100% margin call, 50% liquidation"><span id="a-lvlbar"></span></div></div>
 </div>
 <div class="banner call" id="mcall" hidden></div>
 
@@ -124,6 +124,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
   <div class="card" id="order">
     <b>Naya order · <span id="o-sym">-</span></b>
+    <label>Leverage</label>
+    <div class="chips" id="o-lev" style="margin-top:0"><button data-l="1">1x</button><button data-l="10">10x</button><button data-l="50">50x</button><button data-l="100">100x</button><button data-l="200">200x</button><button data-l="300">300x</button></div>
     <label for="o-lot">Lot size</label>
     <div class="lotrow"><button aria-label="Lot kam" data-lot="-1">−</button><input id="o-lot" type="number" inputmode="decimal" step="0.01" min="0.01" value="0.10"><button aria-label="Lot zyada" data-lot="1">+</button></div>
     <div class="quick"><button data-q="0.01">0.01</button><button data-q="0.1">0.10</button><button data-q="0.5">0.50</button><button data-q="1">1.00</button></div>
@@ -158,9 +160,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <input id="s-cap" type="number" inputmode="decimal" min="10" max="10000000" value="1000">
     <div class="chips" id="s-capq"><button data-c="100">$100</button><button data-c="500">$500</button><button data-c="1000">$1,000</button><button data-c="10000">$10,000</button><button data-c="100000">$100,000</button></div>
     <label for="s-lev">Leverage</label>
-    <div class="levbig">1:<span id="s-levv">100</span></div>
+    <div class="levbig"><span id="s-levv">100</span>x</div>
     <input id="s-lev" type="range" min="1" max="300" value="100" aria-label="Leverage">
-    <div class="chips" id="s-levq"><button data-l="1">1:1</button><button data-l="10">1:10</button><button data-l="50">1:50</button><button data-l="100">1:100</button><button data-l="200">1:200</button><button data-l="300">1:300</button></div>
+    <div class="chips" id="s-levq"><button data-l="1">1x</button><button data-l="10">10x</button><button data-l="50">50x</button><button data-l="100">100x</button><button data-l="200">200x</button><button data-l="300">300x</button></div>
     <p id="s-hint" style="font-size:13px;color:#cbd5e1;background:#0b111d;border-radius:10px;padding:8px 10px;margin:10px 0"></p>
     <button class="btn" id="s-go" style="width:100%">Account kholein</button>
     <button class="btn sec" id="s-cancel" style="width:100%;margin-top:8px" hidden>Wapas</button>
@@ -237,8 +239,8 @@ function open(dir){
   const px=dir>0?ask(s):bid(s),m=marginFor(s,lots,px),a=acct();
   if(m>a.free){toast(`Margin kaafi nahi: chahiye ${money(m)}, free ${money(a.free)}. Lot kam karein ya leverage barhayein.`);return}
   const sl=dist('o-sl'),tp=dist('o-tp');
-  const p={id:S.nid++,sym:s,dir,lots,open:px,margin:m,t:S.t,sl:sl?px-dir*sl:null,tp:tp?px+dir*tp:null};
-  S.pos.push(p);save();dirty=true;renderPos();toast(`${dir>0?'BUY':'SELL'} ${lots} ${s} @ ${fx(s,px)}`);
+  const p={id:S.nid++,sym:s,dir,lots,lev:S.lev,open:px,margin:m,t:S.t,sl:sl?px-dir*sl:null,tp:tp?px+dir*tp:null};
+  S.pos.push(p);save();dirty=true;renderPos();toast(`${dir>0?'BUY':'SELL'} ${lots} ${s} @ ${fx(s,px)} · ${S.lev}x`);
 }
 function dist(id){const v=+$(id).value;if(!(v>0))return 0;return v*(SYM[cur].unit==='pips'?SYM[cur].pip:1)}
 function close(p,why){const pl=pnl(p),px=closePx(p);S.bal+=pl;S.pos=S.pos.filter(x=>x!==p);
@@ -311,7 +313,7 @@ function renderSyms(){$('syms').innerHTML=NAMES.map(s=>`<button data-s="${s}" ar
 function renderAcct(){
   const a=acct(),lv=isFinite(a.lvl)?a.lvl:null;
   $('a-bal').textContent=money(S.bal);$('a-eq').textContent=money(a.eq);$('a-eq').className='mono '+(a.fl>0?'good':a.fl<0?'bad':'');
-  $('a-mar').textContent=money(a.mar);$('a-free').textContent=money(a.free);$('a-lev').textContent=S.lev;
+  $('a-mar').textContent=money(a.mar);$('a-free').textContent=money(a.free);
   $('a-lvl').textContent=lv===null?'—':lv.toFixed(0)+'%';$('a-lvl').className='mono '+(lv===null?'':lv<100?'bad':lv<300?'wrn':'good');
   const b=$('a-lvlbar');b.style.width=lv===null?'0':Math.min(100,lv/10)+'%';b.style.background=lv===null?'':lv<100?'#ea3943':lv<300?'#fbbf24':'#16c784';
   const mc=$('mcall');if(lv!==null&&lv<100){mc.hidden=false;mc.textContent=`⚠ MARGIN CALL: margin level ${lv.toFixed(0)}%. 50% par trades khud band (liquidate) ho jayengi. Trade band karein ya lot kam karein.`}else mc.hidden=true;
@@ -325,21 +327,25 @@ function renderPrev(){
   const risk=sl?sl*u+spreadCost:null;
   const lb=liqPrice(s,{dir:1,u,m,spread:spreadCost});
   const mv=lb?bid(s)-lb:null;
-  let h=`<div><span>Margin chahiye (1:${S.lev})</span><b class="${m>a.free?'bad':''}">${money(m)}</b></div>
+  const ls=liqPrice(s,{dir:-1,u,m,spread:spreadCost});
+  const noM=m>a.free,lq=v=>noM?'<span class="bad">Margin kaafi nahi</span>':(v?fx(s,v):'—');
+  let h=`<div><span>BUY par liquidation price</span><b style="color:#c084fc">${lq(lb)}</b></div>
+   <div><span>SELL par liquidation price</span><b style="color:#c084fc">${lq(ls)}</b></div>
+   <div><span>Margin chahiye (${S.lev}x)</span><b class="${m>a.free?'bad':''}">${money(m)}</b></div>
    <div><span>Free margin</span><b>${money(a.free)}</b></div>
    <div><span>${I.pipN} ki qeemat</span><b>${money(pipV)}</b></div>
    <div><span>Spread ka kharcha</span><b>${money(spreadCost)}</b></div>`;
   if(risk!==null)h+=`<div><span>SL lage to nuqsaan</span><b class="${risk>a.eq*.02?'bad':'good'}">${money(-risk)} (${(risk/a.eq*100).toFixed(1)}%)</b></div>`;
   else h+=`<div><span>Stop loss</span><b class="wrn">Nahi lagaya!</b></div>`;
   if(tp)h+=`<div><span>TP par munafa</span><b class="good">${money(tp*u-spreadCost,1)}</b></div>`;
-  if(mv!==null&&mv>0)h+=`<div><span>Liquidation kitni ulti move par</span><b class="${mv/bid(s)<.01?'bad':''}">${I.unit==='pips'?(mv/I.pip).toFixed(0)+' pips':'$'+mv.toFixed(I.d===1?0:2)} (${(mv/bid(s)*100).toFixed(2)}%)</b></div>`;
-  $('o-prev').innerHTML=h;$('o-sym').textContent=s;
+  if(!noM&&mv!==null&&mv>0)h+=`<div><span>Liquidation kitni ulti move par</span><b class="${mv/bid(s)<.01?'bad':''}">${I.unit==='pips'?(mv/I.pip).toFixed(0)+' pips':'$'+mv.toFixed(I.d===1?0:2)} (${(mv/bid(s)*100).toFixed(2)}%)</b></div>`;
+  $('o-prev').innerHTML=h;$('o-sym').textContent=s;$('o-lev').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===S.lev));
   $('o-sl-l').textContent=`Stop loss faasla (${I.unit})`;$('o-tp-l').textContent=`Take profit faasla (${I.unit})`;
 }
 function renderPos(){
   $('n-pos').textContent=S.pos.length?`(${S.pos.length})`:'';
   if(!S.pos.length){$('t-pos').innerHTML='<p class="empty">Koi khuli trade nahi. Upar se lot chun kar BUY ya SELL dabayein.</p>';return}
-  $('t-pos').innerHTML=`<div class="scroll"><table class="tbl"><thead><tr><th>Trade</th><th>Open</th><th>Abhi</th><th>SL / TP</th><th>Margin</th><th>Liquidation ~</th><th>P/L</th><th></th></tr></thead><tbody>${S.pos.map(p=>`<tr data-id="${p.id}"><td><b class="${p.dir>0?'good':'bad'}">${p.dir>0?'BUY':'SELL'}</b> ${p.lots} ${p.sym}</td><td class="mono">${fx(p.sym,p.open)}</td><td class="mono" data-f="now"></td><td class="mono">${p.sl!=null?fx(p.sym,p.sl):'—'} / ${p.tp!=null?fx(p.sym,p.tp):'—'}</td><td class="mono">${money(p.margin)}</td><td class="mono" data-f="liq"></td><td class="mono" data-f="pl"></td><td><button class="x" data-close="${p.id}">Band karein</button></td></tr>`).join('')}</tbody></table></div>
+  $('t-pos').innerHTML=`<div class="scroll"><table class="tbl"><thead><tr><th>Trade</th><th>Leverage</th><th>Open</th><th>Abhi</th><th>SL / TP</th><th>Margin</th><th>Liquidation ~</th><th>P/L</th><th></th></tr></thead><tbody>${S.pos.map(p=>`<tr data-id="${p.id}"><td><b class="${p.dir>0?'good':'bad'}">${p.dir>0?'BUY':'SELL'}</b> ${p.lots} ${p.sym}</td><td class="mono">${p.lev||S.lev}x</td><td class="mono">${fx(p.sym,p.open)}</td><td class="mono" data-f="now"></td><td class="mono">${p.sl!=null?fx(p.sym,p.sl):'—'} / ${p.tp!=null?fx(p.sym,p.tp):'—'}</td><td class="mono">${money(p.margin)}</td><td class="mono" data-f="liq"></td><td class="mono" data-f="pl"></td><td><button class="x" data-close="${p.id}">Band karein</button></td></tr>`).join('')}</tbody></table></div>
    <p style="margin-top:8px"><button class="x" id="closeall">Sab trades band karein</button></p>`;
   renderPosLive();
 }
@@ -364,20 +370,19 @@ function renderAcc(){
     <div><small>Sab se bari jeet</small><b class="mono good">${money(best,1)}</b></div>
     <div><small>Sab se bari haar</small><b class="mono bad">${money(worst,1)}</b></div>
     <div><small>Liquidations</small><b class="mono ${S.liqs?'bad':''}">${S.liqs}</b></div>
-    <div><small>Leverage</small><b class="mono">1:${S.lev}</b></div></div>
+    <div><small>Leverage (chuna hua)</small><b class="mono">${S.lev}x</b></div></div>
    <div class="card" style="margin-top:10px"><small style="color:var(--mute)">Balance ka safar (har band trade ke baad)</small><svg viewBox="0 0 300 75" style="width:100%;height:110px;display:block" role="img" aria-label="Balance curve"><polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${pts}"/></svg></div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
     <button class="btn sec" id="acc-dep">+ $1,000 demo deposit</button>
-    <button class="btn sec" id="acc-lev">Leverage badlein</button>
     <button class="btn" id="acc-new">Naya account (reset)</button></div>`;
 }
 const L=[
  ['Demo account kya hai?','Nakli paise se asli jaisi trading. Yahan ghalti sasti hai, asli market mein mehngi. Pehle yahan apna model aur risk control pakka karein.'],
- ['Leverage (1:300 ka matlab)','Leverage broker ka udhaar hai. 1:300 par $1 ke margin se $300 ka sauda khulta hai. Munafa bhi bara, nuqsaan bhi utna hi bara.','lev'],
+ ['Leverage (300x ka matlab)','Leverage broker ka udhaar hai. 300x par $1 ke margin se $300 ka sauda khulta hai. Munafa bhi bara, nuqsaan bhi utna hi bara.','lev'],
  ['Margin aur Used margin','Trade kholne ke liye account ka jo hissa "girwi" rakha jata hai. Formula: lot × contract size × qeemat ÷ leverage. Gold 1 lot = 100 ounce, EURUSD 1 lot = 100,000.'],
  ['Equity aur Free margin','Equity = Balance + khuli trades ka munafa/nuqsaan. Free margin = Equity − Used margin. Nayi trade sirf free margin se khulti hai.'],
  ['Margin level','Margin level = Equity ÷ Used margin × 100. 100% se neeche MARGIN CALL (khatre ki ghanti). 50% par STOP-OUT: broker sab se bari nuqsaan wali trade khud band kar deta hai. Isi ko liquidation kehte hain.'],
- ['Liquidation kyun hota hai?','Jab trade ulti chalti hai to equity ghat-ti hai. Leverage zyada aur lot bara ho to thori si move bhi margin level 50% tak le aati hai. Order panel mein "Liquidation kitni ulti move par" zaroor dekhein.','liq'],
+ ['Liquidation kyun hota hai?','Jab trade ulti chalti hai to equity ghat-ti hai. Leverage zyada aur lot bara ho to thori si move bhi margin level 50% tak le aati hai. Order panel mein leverage aur lot chunte hi BUY aur SELL ki liquidation price likhi aati hai: trade se pehle zaroor dekhein.','liq'],
  ['Lot size aur pip value','EURUSD 1 lot par 1 pip = $10, 0.10 lot par $1, 0.01 par $0.10. Gold 1 lot par $1 ki move = $100, 0.01 lot par $1.'],
  ['Spread','Buy ask par khulta hai, sell bid par. Dono ka farq spread hai: trade khulte hi itna chhota sa nuqsaan dikhta hai. Ye broker ka kharcha hai.'],
  ['Stop loss aur 1% risk','Har trade par account ka zyada se zyada 1% risk. "SL = 1% risk" button aap ke lot ke hisaab se SL faasla khud nikal deta hai. Leverage se risk tay nahi hota; lot aur SL se hota hai.'],
@@ -385,7 +390,7 @@ const L=[
 ];
 function renderLearn(){
   const lots=1,cap=S.cap,lev=S.lev,gm=lots*100*bid('XAUUSD')/lev,mv=(cap-0.5*gm)/(lots*100);
-  $('t-learn').innerHTML=`<div class="learn">${L.map(([t,p,k])=>`<article><h3>${t}</h3><p>${p}</p>${k==='lev'?`<div class="ex">Aap ka capital ${money(cap)} aur leverage 1:${lev}: aap zyada se zyada taqreeban ${money(cap*lev)} ka sauda khol sakte hain.</div>`:''}${k==='liq'?`<div class="ex">Misaal: ${money(cap)} account, 1:${lev}, Gold 1 lot. Margin ${money(gm)}. ${gm>cap?'Ye trade khulegi hi nahi: margin kaafi nahi.':`Sirf taqreeban $${mv.toFixed(2)} ki ulti move (${(mv/bid('XAUUSD')*100).toFixed(2)}%) par account liquidate ho jayega.`}</div>`:''}</article>`).join('')}</div>`;
+  $('t-learn').innerHTML=`<div class="learn">${L.map(([t,p,k])=>`<article><h3>${t}</h3><p>${p}</p>${k==='lev'?`<div class="ex">Aap ka capital ${money(cap)} aur leverage ${lev}x: aap zyada se zyada taqreeban ${money(cap*lev)} ka sauda khol sakte hain.</div>`:''}${k==='liq'?`<div class="ex">Misaal: ${money(cap)} account, ${lev}x leverage, Gold 1 lot. Margin ${money(gm)}. ${gm>cap?'Ye trade khulegi hi nahi: margin kaafi nahi.':`Sirf taqreeban $${mv.toFixed(2)} ki ulti move (${(mv/bid('XAUUSD')*100).toFixed(2)}%) par account liquidate ho jayega.`}</div>`:''}</article>`).join('')}</div>`;
 }
 
 /* ---------------- tabs & events ---------------- */
@@ -403,6 +408,7 @@ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('o-lot').value
 $('o-1r').onclick=()=>{const I=SYM[cur],u=(+$('o-lot').value||0)*I.c;if(!u)return;const a=acct(),d=Math.max(I.sp*2,(a.eq*.01-u*I.sp)/u);const k=I.unit==='pips'?1/I.pip:1;
   $('o-sl').value=(d*k).toFixed(I.unit==='pips'?0:I.d===1?0:2);$('o-tp').value=(d*2*k).toFixed(I.unit==='pips'?0:I.d===1?0:2);renderPrev();toast('SL itna rakha ke lagne par sirf 1% nuqsaan ho')};
 $('o-clr').onclick=()=>{$('o-sl').value='';$('o-tp').value='';renderPrev()};
+$('o-lev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!S)return;S.lev=+b.dataset.l;save();renderPrev();toast(`Leverage ${S.lev}x: agli trades isi par khulengi`)});
 $('o-buy').onclick=()=>open(1);$('o-sell').onclick=()=>open(-1);
 $('t-pos').addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b){const p=S.pos.find(x=>x.id===+b.dataset.close);if(p){const pl=close(p,'Haath se band');toast(`Trade band: ${money(pl,1)}`);save();renderPos()}}
   if(e.target.id==='closeall'){let t=0;for(const p of [...S.pos])t+=close(p,'Haath se band');toast(`Sab band: ${money(t,1)}`);save();renderPos()}});
@@ -416,7 +422,7 @@ let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add(
 let levOnly=false;
 function hint(){const c=+$('s-cap').value||0,l=+$('s-lev').value;$('s-levv').textContent=l;
   $('s-levq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===l));$('s-capq').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===c));
-  const gm=100*SYM.XAUUSD.p/l;$('s-hint').innerHTML=`1:${l} par ${money(c)} se taqreeban <b>${money(c*l)}</b> ka sauda khul sakta hai. Gold ki 1 lot ke liye ${money(gm)} margin chahiye.${l>=200?' <span class="wrn">Itna zyada leverage liquidation ko bohat qareeb le aata hai: isi liye to practice yahan karein!</span>':''}`}
+  const gm=100*SYM.XAUUSD.p/l;$('s-hint').innerHTML=`${l}x leverage par ${money(c)} se taqreeban <b>${money(c*l)}</b> ka sauda khul sakta hai. Gold ki 1 lot ke liye ${money(gm)} margin chahiye.${l>=200?' <span class="wrn">Itna zyada leverage liquidation ko bohat qareeb le aata hai: isi liye to practice yahan karein!</span>':''}`}
 function openSetup(onlyLev){levOnly=onlyLev;$('setup').hidden=false;$('s-cancel').hidden=!S;$('s-cap').disabled=onlyLev;$('s-capq').hidden=onlyLev;
   if(S){$('s-cap').value=S.cap;$('s-lev').value=S.lev}$('s-go').textContent=onlyLev?'Leverage save karein':'Account kholein';hint()}
 $('s-cap').addEventListener('input',hint);$('s-lev').addEventListener('input',hint);
@@ -425,12 +431,12 @@ $('s-levq').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('s-cancel').onclick=()=>$('setup').hidden=true;
 $('s-go').onclick=async()=>{
   const c=Math.round((+$('s-cap').value||0)*100)/100,l=Math.max(1,Math.min(300,Math.round(+$('s-lev').value)));
-  if(levOnly){S.lev=l;$('setup').hidden=true;save();dirty=true;renderAcc();toast(`Leverage ab 1:${l}`);return}
+  if(levOnly){S.lev=l;$('setup').hidden=true;save();dirty=true;renderAcc();toast(`Leverage ab ${l}x`);return}
   if(!(c>=10)){toast('Capital kam az kam $10');return}
   $('s-go').disabled=true;$('s-go').textContent='Market tayyar ho rahi hai…';
   try{window.gtag&&gtag('event','demo_account_open',{leverage:l})}catch(e){}S=blank(c,l);const live=await livePrices();seedMarket(live);save();
   $('s-go').disabled=false;$('setup').hidden=true;cur='XAUUSD';renderSyms();setTab('pos');dirty=true;setSpeed(5);
-  toast(`Demo account khul gaya: ${money(c)}, 1:${l}`)};
+  toast(`Demo account khul gaya: ${money(c)}, ${l}x`)};
 async function livePrices(){const out={},to=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(0),3500))]);
   await Promise.all([...['XAUUSD','BTCUSD'].map(s=>to(fetch('https://api.gold-api.com/price/'+SYM[s].live).then(r=>r.json())).then(j=>{if(j&&j.price>0)out[s]=+j.price}).catch(()=>{})),
     to(fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())).then(j=>{if(j&&j.rates){if(j.rates.EUR)out.EURUSD=1/j.rates.EUR;if(j.rates.GBP)out.GBPUSD=1/j.rates.GBP}}).catch(()=>{})]);
