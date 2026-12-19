@@ -170,7 +170,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
     <a href="#aaj">Rozana kharcha</a><a href="#lena-dena">Lena dena</a><a href="#balance-sheet">Balance sheet</a><a href="#mis">MIS report</a><a href="#mahina">Mahina close</a><a href="#tarteeb">Tarteeb</a>
   </nav>
 </header>
-<div id="get-bar" hidden><div class="wrap"><span><b>Mushtari Accounts</b> phone mein install karein. Free, bina internet bhi chalti hai.</span><span class="row" style="flex:none;gap:8px"><button type="button" class="pri" id="b-install">App install karein</button><a class="btn" id="b-apk" href="Mushtari-Accounts.apk">Android APK</a></span></div></div>
+<div id="get-bar" hidden><div class="wrap"><span><b>Mushtari Accounts</b> phone mein install karein. Free, bina internet bhi chalti hai.</span><span class="row" style="flex:none;gap:8px"><button type="button" class="pri" id="b-install">App install karein</button><a class="btn" id="b-apk" href="/accounts/Mushtari-Accounts.apk" download="Mushtari-Accounts.apk" type="application/vnd.android.package-archive">Android APK</a></span></div></div>
 <div id="demo-bar" hidden><div class="wrap"><span>Ye demo hisaab hai, taake aap app dekh sakein. Is mein apni entry na karein.</span><button type="button" class="pri" id="b-start">Apna hisaab shuru karein</button></div></div>
 
 <main class="wrap">
@@ -776,12 +776,22 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
   $('b-apk').addEventListener('click',()=>ga('accounts_apk_download'));
   if(site&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(site&&!standalone)$('get-bar').hidden=false;
+  // Instagram / Facebook / TikTok in-app browsers cannot download files or install apps: send people to Chrome (Android) or Safari (iPhone)
+  const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua), android=/Android/i.test(ua);
+  const inApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
+  const chrome=path=>'intent://mushtaritrader.com'+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com'+path)+';end';
+  if(ios)$('b-apk').hidden=true;
+  if(site&&!standalone&&inApp){
+    if(android){$('b-apk').href=chrome('/accounts/Mushtari-Accounts.apk');$('b-apk').removeAttribute('download')}
+    $('get-bar').querySelector('span').innerHTML=android?'<b>Download ke liye Chrome mein kholein.</b> Instagram/Facebook ke andar app download nahi hoti.':'<b>Install ke liye Safari mein kholein:</b> upar <b>…</b> dabayein, phir <b>Open in browser</b>.';
+    $('b-install').textContent=android?'Chrome mein kholein':'Kaise kholein?';
+  }
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
   addEventListener('appinstalled',()=>{ga('accounts_installed');$('get-bar').hidden=true;toast('Mushtari Accounts install ho gayi')});
   $('b-install').onclick=()=>{
     ga('accounts_install_click');
+    if(inApp&&!standalone){if(android){location.href=chrome('/accounts/');return}dlg('Safari mein kholein','<p>Instagram/Facebook ke andar app install nahi hoti.</p><p>1. Upar kone mein <b>…</b> ya <b>⋯</b> dabayein<br>2. <b>Open in browser</b> / <b>Open in Safari</b> chunein<br>3. Wahan <b>Share → Add to Home Screen</b> karein</p>');return}
     if(ev){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
-    const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
     dlg('App install karein',ios?'<p><b>iPhone / iPad (Safari):</b></p><p>1. Neeche <b>Share</b> button dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein</p>':'<p><b>Android (Chrome):</b></p><p>1. Upar kone mein <b>3 dots</b> dabayein<br>2. <b>Install app</b> ya <b>Add to Home screen</b> chunein<br>3. <b>Install</b> dabayein</p><p class="note">Ya neeche wala "Android APK" button daba kar app download karein.</p>');
   };
 }
