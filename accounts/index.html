@@ -59,6 +59,12 @@ header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
 .tabs a[aria-current=page]{background:var(--gold);color:#111;opacity:1;font-weight:700}
 .alert{margin:8px 0 0;padding:6px 6px 6px 12px;border-radius:10px;justify-content:space-between;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.6);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #demo-bar{background:light-dark(#fbf3dc,#1d180b);border-bottom:1px solid rgba(212,175,55,.6);font-size:15px}
+#acc-sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.78);display:flex;align-items:flex-end;justify-content:center}
+#acc-sheet .box{background:#0b0b0b;color:#f4f0e6;border:2px solid #d4af37;border-bottom:0;border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:22px 20px calc(22px + env(safe-area-inset-bottom));text-align:center}
+#acc-sheet img{width:72px;height:72px;border-radius:16px}#acc-sheet h2{color:#d4af37;margin:10px 0 4px;font-size:22px}
+#acc-sheet .big{display:block;width:100%;margin:16px 0 10px;background:#d4af37;color:#0b0b0b;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:900}
+#acc-sheet .skip{background:none;border:0;color:#aaa293;font-size:14px;text-decoration:underline;padding:8px}
+#acc-sheet .steps{text-align:left;font-size:15px;line-height:1.7;background:#161410;border-radius:12px;padding:10px 14px;margin-top:12px}
 #get-bar{background:var(--soft);border-bottom:1px solid var(--rule);font-size:15px}#get-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
 #tut-bar{background:#0b0b0b;border-bottom:1px solid rgba(212,175,55,.6);color:#f3e6bf;font-size:15px}#tut-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}#tut-bar video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto 12px;border:2px solid #d4af37;border-radius:14px;background:#000}#tut-bar .tb{background:#d4af37;color:#000;border:0;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
 #demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
@@ -807,6 +813,18 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
     if(inTrader){dlg('Safari mein kholein','<p>Ye page abhi Mushtari Trader app ke andar khula hai. Mushtari Accounts alag app ki tarah lagane ke liye:</p><p>1. <b>Safari</b> kholein<br>2. <b>mushtaritrader.com/accounts</b> likhein<br>3. Neeche <b>Share</b> dabayein, phir <b>Add to Home Screen</b> → <b>Add</b></p>');return}
     dlg('App install karein',ios?'<p><b>iPhone / iPad (Safari):</b></p><p>1. Neeche <b>Share</b> button dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein</p>':'<p><b>Android (Chrome):</b></p><p>1. Upar kone mein <b>3 dots</b> dabayein<br>2. <b>Install app</b> ya <b>Add to Home screen</b> chunein<br>3. <b>Install</b> dabayein</p><p class="note">Ya neeche wala "Android APK" button daba kar app download karein.</p>');
   };
+  // Phone in a browser (not the installed app): show a big install sheet once per visit, so nobody mistakes the web page for the app
+  if(site&&!standalone&&(android||ios)&&!sessionStorage.getItem('acc-sheet')){
+    const iosSteps=(ios&&!inApp&&!inTrader)?'<div class="steps">1. Neeche <b>Share</b> (⬆️) dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein ✅</div>':'';
+    const label=android?(inApp?'📲 Chrome mein download karein':'📲 App download karein'):(inApp||inTrader?'📲 Safari mein kholein':'📲 Home Screen par lagayein');
+    const d=document.createElement('div');d.id='acc-sheet';
+    d.innerHTML='<div class="box"><img src="/accounts/icon-192.png" alt=""><h2>Mushtari Accounts</h2><div>Apna daily hisaab kitab, bilkul free. Phone mein app ki tarah lagayein, bina internet bhi chalegi.</div><button type="button" class="big" id="acc-go">'+label+'</button>'+iosSteps+'<button type="button" class="skip" id="acc-skip">Abhi website par hi chalayein</button></div>';
+    document.body.appendChild(d);
+    const close=()=>{sessionStorage.setItem('acc-sheet','1');d.remove()};
+    $('acc-skip').onclick=close;
+    $('acc-go').onclick=()=>{ga('accounts_sheet_click');if(ios&&!inApp&&!inTrader){$('acc-go').textContent='⬇️ Neeche Share dabayein';return}close();$('b-install').onclick()};
+    ga('accounts_sheet_shown');
+  }
 }
 
 /* ---------- tutorial video (on the website from /accounts/, elsewhere from mushtaritrader.com) ---------- */
