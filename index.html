@@ -1581,11 +1581,11 @@
     window.closeWelcomePopup = function() {
       const m = document.getElementById('welcome-popup');
       if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-      try { localStorage.setItem('mushtari_welcome_v1', '1'); } catch (e) {}
+      try { sessionStorage.setItem('mushtari_welcome_s1', '1'); } catch (e) {}
     };
     window.maybeShowWelcomePopup = function() {
       let seen = false;
-      try { seen = localStorage.getItem('mushtari_welcome_v1') === '1'; } catch (e) {}
+      try { seen = false /* popup shows on every open, as requested */; } catch (e) {}
       if (seen) return;
       const m = document.getElementById('welcome-popup');
       if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
@@ -3572,7 +3572,10 @@
 
       // Auto-scroll the horizontal tab bar slightly so active Money Flow + Tab 18 ICT Course are immediately visible
       setTimeout(() => {
-        document.getElementById('tab-MONEY_FLOW_MAP')?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        // scroll only the tab bar sideways; never move the page down (keeps App Install button visible on top)
+        const t = document.getElementById('tab-MONEY_FLOW_MAP');
+        const bar = t && t.parentElement;
+        if (t && bar) { const d = t.getBoundingClientRect().left - bar.getBoundingClientRect().left - (bar.clientWidth - t.offsetWidth) / 2; bar.scrollBy({ left: d, behavior: 'smooth' }); }
       }, 350);
 
       if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -3592,10 +3595,14 @@
       var deferred=null, btn=function(){return document.getElementById('app-install-btn');};
       var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
       if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }
-      if(standalone){ var b0=btn(); if(b0) b0.style.display='none'; }
+      // Button always stays visible. Inside the installed app it says so and shares the app link instead.
+      function markInstalled(){ var b=btn(); if(!b) return; var sp=b.querySelectorAll('span span');
+        if(sp[0]) sp[0].textContent='✅ App Installed'; if(sp[2]) sp[2].textContent='Doston ko share karein'; }
+      if(standalone){ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',markInstalled); else markInstalled(); }
       window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); deferred=e; });
-      window.addEventListener('appinstalled',function(){ var b=btn(); if(b) b.style.display='none'; deferred=null; });
+      window.addEventListener('appinstalled',function(){ deferred=null; });
       window.installMushtariApp=function(){
+        if(standalone){ var u='https://mushtaritrader.com/'; if(navigator.share){ navigator.share({title:'Mushtari Trader App',url:u}).catch(function(){}); } else { window.open('https://wa.me/?text='+encodeURIComponent('Mushtari Trader App: '+u),'_blank'); } return; }
         if(deferred){ deferred.prompt(); deferred.userChoice.finally(function(){ deferred=null; }); return; }
         var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent), steps;
         if(ios) steps='<b>iPhone / iPad (Safari):</b><br>1️⃣ Neeche <b>Share ⬆️</b> button dabayein<br>2️⃣ <b>"Add to Home Screen"</b> chunein<br>3️⃣ Upar <b>"Add"</b> dabayein ✅';
