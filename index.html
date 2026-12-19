@@ -425,6 +425,7 @@
         <button type="button" id="wp-TG" onclick="window.welcomeJoin('TG')" class="w-full flex items-center justify-between bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>✈️ Telegram Join</span><span class="wp-tick">→</span></button>
         <a href="https://mushtariperfume.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-gradient-to-r from-amber-500 to-yellow-600 text-black font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>🧴 Mushtari Perfume Order</span><span>→</span></a>
         <a href="https://mushtarifancylight.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-gradient-to-r from-yellow-200 to-amber-400 text-black font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>💡 Mushtari Fancy Lights</span><span>→</span></a>
+        <a href="/accounts/" onclick="try{gtag('event','accounts_popup')}catch(e){}" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📒 Mushtari Accounts App (Free)</span><span>→</span></a>
         <a href="/simulator/" onclick="try{gtag('event','demo_popup')}catch(e){}" class="w-full flex items-center justify-between bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>📈 Demo Trading Practice (Free)</span><span>→</span></a>
       </div>
       <button type="button" onclick="window.closeWelcomePopup()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-hud font-black text-sm py-2.5 rounded-xl cursor-pointer">WEBSITE KHOLEIN →</button>
@@ -618,6 +619,17 @@
 
 
           </div>
+
+          <!-- MUSHTARI ACCOUNTS APP BANNER (/accounts/) -->
+          <a href="/accounts/" id="accounts-banner" onclick="try{gtag('event','accounts_banner')}catch(e){}"
+            style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
+            <img src="/accounts/icon-192.png" alt="Mushtari Accounts" style="width:56px;height:56px;border-radius:12px;flex:none">
+            <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Accounts · App</span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Rozana kharcha, petty cash, lena dena, MIS report</span>
+            </span>
+            <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
+          </a>
 
           <!-- DEMO TRADING SIMULATOR BANNER (/simulator/) -->
           <a href="/simulator/" id="demo-banner" onclick="try{gtag('event','demo_banner')}catch(e){}"
