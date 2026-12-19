@@ -767,7 +767,13 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
 /* ---------- install (only on mushtaritrader.com) ---------- */
 {
   const site=/mushtaritrader\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
-  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||!!window.Android;
+  const standaloneAny=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  // Inside the installed Mushtari Trader app (its scope "/" covers /accounts/), this page is "standalone" but Accounts itself is NOT installed.
+  try{const r=document.referrer?new URL(document.referrer):null;
+    if(new URLSearchParams(location.search).get('source')==='pwa')sessionStorage.setItem('acc-host','own');
+    else if(standaloneAny&&r&&r.host===location.host&&!r.pathname.startsWith('/accounts'))sessionStorage.setItem('acc-host','trader');}catch(e){}
+  const inTrader=standaloneAny&&!window.Android&&sessionStorage.getItem('acc-host')==='trader';
+  const standalone=!!window.Android||(standaloneAny&&!inTrader);
   let ev=null;
   // Website only: anonymous visit/install counts in Google Analytics (no entries or amounts are ever sent)
   const live=/mushtaritrader\.com$/.test(location.hostname);
@@ -775,9 +781,12 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
     const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-G9FX4MCWSB';document.head.appendChild(g)}
   const ga=n=>{try{if(live)gtag('event',n)}catch(e){}};
   if(standalone)ga('accounts_app_open');
-  $('b-apk').addEventListener('click',()=>ga('accounts_apk_download'));
+  const apkSteps='<p><b>Download shuru ho gayi.</b> Ab:</p><p>1. Upar notification mein ya <b>Downloads</b> mein <b>Mushtari-Accounts.apk</b> par tap karein<br>2. Agar <b>"Install unknown apps"</b> ka sawal aaye: <b>Settings</b> dabayein, <b>Allow from this source</b> on karein, phir wapas aayein<br>3. <b>Install</b> dabayein, phir <b>Open</b></p><p class="note">Play Protect ka warning aaye to <b>More details → Install anyway</b>. App sirf aap ke phone mein hisaab rakhti hai, internet par kuch nahi bhejti.</p>';
+  const getApk=()=>{ga('accounts_apk_download');const a=document.createElement('a');a.href='/accounts/Mushtari-Accounts.apk';a.download='Mushtari-Accounts.apk';document.body.appendChild(a);a.click();a.remove();dlg('Mushtari Accounts install',apkSteps)};
+  $('b-apk').addEventListener('click',e=>{if($('b-apk').href.startsWith('intent:')){ga('accounts_apk_download');return}e.preventDefault();getApk()});
   if(site&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(site&&!standalone)$('get-bar').hidden=false;
+  if(inTrader){$('get-bar').querySelector('span').innerHTML='<b>Mushtari Accounts</b> ko alag app ki tarah phone mein lagayein. Free, bina internet bhi chalti hai.'}
   // Instagram / Facebook / TikTok in-app browsers cannot download files or install apps: send people to Chrome (Android) or Safari (iPhone)
   const ua=navigator.userAgent, ios=/iPhone|iPad|iPod/i.test(ua), android=/Android/i.test(ua);
   const inApp=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua);
@@ -793,7 +802,9 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
   $('b-install').onclick=()=>{
     ga('accounts_install_click');
     if(inApp&&!standalone){if(android){location.href=chrome('/accounts/');return}dlg('Safari mein kholein','<p>Instagram/Facebook ke andar app install nahi hoti.</p><p>1. Upar kone mein <b>…</b> ya <b>⋯</b> dabayein<br>2. <b>Open in browser</b> / <b>Open in Safari</b> chunein<br>3. Wahan <b>Share → Add to Home Screen</b> karein</p>');return}
-    if(ev){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
+    if(ev&&!inTrader){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
+    if(android){getApk();return}
+    if(inTrader){dlg('Safari mein kholein','<p>Ye page abhi Mushtari Trader app ke andar khula hai. Mushtari Accounts alag app ki tarah lagane ke liye:</p><p>1. <b>Safari</b> kholein<br>2. <b>mushtaritrader.com/accounts</b> likhein<br>3. Neeche <b>Share</b> dabayein, phir <b>Add to Home Screen</b> → <b>Add</b></p>');return}
     dlg('App install karein',ios?'<p><b>iPhone / iPad (Safari):</b></p><p>1. Neeche <b>Share</b> button dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein</p>':'<p><b>Android (Chrome):</b></p><p>1. Upar kone mein <b>3 dots</b> dabayein<br>2. <b>Install app</b> ya <b>Add to Home screen</b> chunein<br>3. <b>Install</b> dabayein</p><p class="note">Ya neeche wala "Android APK" button daba kar app download karein.</p>');
   };
 }

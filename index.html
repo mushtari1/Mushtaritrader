@@ -425,7 +425,7 @@
         <button type="button" id="wp-TG" onclick="window.welcomeJoin('TG')" class="w-full flex items-center justify-between bg-gradient-to-r from-sky-500 to-cyan-500 text-white font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>✈️ Telegram Join</span><span class="wp-tick">→</span></button>
         <a href="https://mushtariperfume.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-gradient-to-r from-amber-500 to-yellow-600 text-black font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>🧴 Mushtari Perfume Order</span><span>→</span></a>
         <a href="https://mushtarifancylight.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-gradient-to-r from-yellow-200 to-amber-400 text-black font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>💡 Mushtari Fancy Lights</span><span>→</span></a>
-        <a href="/accounts/" onclick="try{gtag('event','accounts_popup')}catch(e){}" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📒 Mushtari Accounts App (Free)</span><span>→</span></a>
+        <a href="/accounts/" onclick="return window.getAccountsApp(event,'accounts_popup')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📒 Mushtari Accounts App (Free)</span><span>→</span></a>
         <a href="/simulator/" onclick="try{gtag('event','demo_popup')}catch(e){}" class="w-full flex items-center justify-between bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>📈 Demo Trading Practice (Free)</span><span>→</span></a>
       </div>
       <button type="button" onclick="window.closeWelcomePopup()" class="w-full bg-amber-500 hover:bg-amber-400 text-black font-hud font-black text-sm py-2.5 rounded-xl cursor-pointer">WEBSITE KHOLEIN →</button>
@@ -621,7 +621,7 @@
           </div>
 
           <!-- MUSHTARI ACCOUNTS APP BANNER (/accounts/) -->
-          <a href="/accounts/" id="accounts-banner" onclick="try{gtag('event','accounts_banner')}catch(e){}"
+          <a href="/accounts/" id="accounts-banner" onclick="return window.getAccountsApp(event,'accounts_banner')"
             style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
             <img src="/accounts/icon-192.png" alt="Mushtari Accounts" style="width:56px;height:56px;border-radius:12px;flex:none">
             <span style="display:flex;flex-direction:column;flex:1;min-width:0">
@@ -3678,6 +3678,38 @@
         document.getElementById('app-install-help').style.display='flex';
       };
     })();
+  </script>
+  <!-- MUSHTARI ACCOUNTS: Android gets the APK download straight away (opening /accounts/ only shows the web app) -->
+  <div id="acc-help" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px">
+    <div style="background:#0b0b0b;border:2px solid #d4af37;border-radius:16px;max-width:380px;width:100%;padding:18px;color:#fff;font-size:13px;line-height:1.6">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="/accounts/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px"><b style="color:#d4af37;font-size:15px">MUSHTARI ACCOUNTS</b></div>
+      <div id="acc-help-body"></div>
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+        <button type="button" onclick="document.getElementById('acc-help').style.display='none'" style="flex:1;background:#d4af37;color:#0b0b0b;font-weight:900;border:0;border-radius:10px;padding:10px;cursor:pointer">THEEK HAI</button>
+        <a href="/accounts/" style="flex:1;text-align:center;border:1px solid #d4af37;color:#d4af37;font-weight:900;border-radius:10px;padding:10px;text-decoration:none">Website par chalayein</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    window.getAccountsApp=function(e,src){
+      function ev(n){ try{ if(window.gtag) gtag('event',n,{from:src}); }catch(_){} }
+      ev(src);
+      var ua=navigator.userAgent;
+      if(!/Android/i.test(ua)) return true; // iPhone / computer: open /accounts/ (Add to Home Screen steps are there)
+      if(e) e.preventDefault();
+      var apk='/accounts/Mushtari-Accounts.apk', body=document.getElementById('acc-help-body');
+      ev('accounts_apk_download');
+      if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua)){
+        body.innerHTML='<p><b>Instagram/Facebook ke andar download nahi hoti.</b> Chrome khul raha hai, wahan download shuru ho jayegi. Na khule to upar <b>⋮</b> dabayein aur <b>Open in Chrome</b> chunein.</p>';
+        document.getElementById('acc-help').style.display='flex';
+        location.href='intent://mushtaritrader.com'+apk+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com'+apk)+';end';
+        return false;
+      }
+      var a=document.createElement('a'); a.href=apk; a.download='Mushtari-Accounts.apk'; document.body.appendChild(a); a.click(); a.remove();
+      body.innerHTML='<p><b>Download shuru ho gayi.</b> Ab:</p><p>1️⃣ Upar notification mein ya <b>Downloads</b> mein <b>Mushtari-Accounts.apk</b> par tap karein<br>2️⃣ <b>"Install unknown apps"</b> ka sawal aaye to <b>Settings</b> dabayein, <b>Allow from this source</b> on karein, wapas aayein<br>3️⃣ <b>Install</b> dabayein, phir <b>Open</b> ✅</p><p style="color:#9ca3af;font-size:11px">Play Protect warning aaye to <b>More details → Install anyway</b>. App sirf aap ke phone mein hisaab rakhti hai.</p>';
+      document.getElementById('acc-help').style.display='flex';
+      return false;
+    };
   </script>
   <!-- VISIT TRACKING (Google Analytics events, no personal data) -->
   <script>

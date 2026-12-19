@@ -1,5 +1,5 @@
 // Mushtari Accounts: works offline after the first visit. All entries stay in the phone's own storage.
-const CACHE='mushtari-accounts-v4';
+const CACHE='mushtari-accounts-v5';
 const FILES=['./','./index.html','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('mushtari-accounts')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim()));});
