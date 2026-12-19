@@ -644,29 +644,10 @@
               return o+'<circle cx="12" cy="12" r="12" fill="#f59e0b"/><path d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 0c2.4 2.4 3.6 5.4 3.6 9s-1.2 6.6-3.6 9m0-18C9.6 5.4 8.4 8.4 8.4 12s1.2 6.6 3.6 9M3.5 9h17M3.5 15h17" fill="none" stroke="#fff" stroke-width="1.4"/></svg>'; }
             window.MT_ICON=ICON;
             var BOXES=[
-              ['Instagram IDs','ig',[
-                ['NEKI_IG','@mushtarieneki','Mushtari Neki','https://www.instagram.com/mushtarieneki','dp-neki.jpg'],
-                ['WAFA_IG','@mushtariewafa','Mushtari-e-Wafa','https://www.instagram.com/mushtariewafa','dp-wafa.jpg'],
-                ['GEMS_IG','@mushtarigems','Mushtari Gems','https://www.instagram.com/mushtarigems','dp-gems.jpg'],
-                ['LIGHTS_IG','@mushtarifancylights','Mushtari Lights','https://www.instagram.com/mushtarifancylights','lights-logo.jpg'],
-                ['TRADER_IG2','@mushtaritrader','Mushtari Trader','https://www.instagram.com/mushtaritrader','dp-trader.jpg'],
-                ['AFROZ_IG','@afrozmerchant','Afroz Merchant','https://www.instagram.com/afrozmerchant','dp-afroz.jpg'],
-                ['CARTOONS_IG','@mushtaricartoon','Mushtari Cartoons','https://www.instagram.com/mushtaricartoon','dp-cartoons.jpg']]],
-              ['YouTube IDs','yt',[
-                ['NEKI_YT','Islamic Videos','Mushtari Neki','https://www.youtube.com/channel/UCXHZ6Q3zA88bMjgmHXUodGg?sub_confirmation=1','dp-neki.jpg'],
-                ['WAFA_YT','Shayari','Mushtari-e-Wafa','https://www.youtube.com/channel/UCH2iJkWOwQypq7I3YA3aG0Q?sub_confirmation=1','dp-wafa.jpg'],
-                ['TRADER_YT2','@MUSHTARI287','Mushtari Trader','https://www.youtube.com/@MUSHTARI287?sub_confirmation=1','dp-trader.jpg'],
-                ['AFROZ_YT','@AFROZMERCHANT','Afroz Merchant','https://www.youtube.com/@AFROZMERCHANT?sub_confirmation=1','dp-afroz.jpg'],
-                ['CARTOONS_YT','@MUSHTARICARTOONS','Mushtari Cartoons','https://www.youtube.com/@MUSHTARICARTOONS?sub_confirmation=1','dp-cartoons.jpg']]],
-              ['Facebook Pages','fb',[
-                ['FB_NEKI','Chalo Neki Ke Taraf','Mushtari Neki','https://www.facebook.com/1531020293434977','dp-neki.jpg'],
-                ['FB_WAFA','Wafa-e-Mushtari','Mushtari-e-Wafa','https://www.facebook.com/107850922254910','dp-wafa.jpg'],
-                ['FB_TRADER','Mushtari Trading Academy','Mushtari Trader','https://www.facebook.com/1442612532274194','dp-trader.jpg'],
-                ['FB_CARTOONS','Mushtaricartoon','Mushtari Cartoons','https://www.facebook.com/1544190658774018','dp-cartoons.jpg']]],
-              ['TikTok • Snapchat','tt',[
-                ['TT_GEMS','@mushtari.gemstone','Mushtari Gemstone','https://www.tiktok.com/@mushtari.gemstone','dp-gems.jpg'],
-                ['TT_AFROZ','@afrozmerchantt','Afroz Merchant','https://www.tiktok.com/@afrozmerchantt','dp-afroz.jpg'],
-                ['SC_AFROZ','Snapchat: afrozmerchantt','Afroz Merchant','https://www.snapchat.com/add/afrozmerchantt','dp-snap.jpg']]],
+              ['Mushtari Trader','mt',[
+                ['TRADER_IG2','@mushtaritrader','Instagram','https://www.instagram.com/mushtaritrader','dp-trader.jpg','ig'],
+                ['TRADER_YT2','@MUSHTARI287','YouTube','https://www.youtube.com/@MUSHTARI287?sub_confirmation=1','dp-trader.jpg','yt'],
+                ['FB_TRADER','Mushtari Trading Academy','Facebook','https://www.facebook.com/1442612532274194','dp-trader.jpg','fb']]],
               ['Websites','web',[
                 ['WEB_TRADER','mushtaritrader.com','Mushtari Trader','https://mushtaritrader.com/','dp-trader.jpg'],
                 ['WEB_PERFUME','mushtariperfume.com','Mushtari Perfume','https://mushtariperfume.com/','perfume-logo.jpg'],
@@ -678,29 +659,30 @@
               yt:{bg:'linear-gradient(to right,#31080c,#140d1a)',bd:'rgba(239,68,68,.8)',gl:'rgba(239,68,68,.35)',tc:'#f87171',sc:'rgba(254,202,202,.8)',t:'▶️ YouTube'},
               fb:{bg:'linear-gradient(to right,#0a1a3a,#0d1426)',bd:'rgba(59,130,246,.8)',gl:'rgba(59,130,246,.35)',tc:'#93c5fd',sc:'rgba(191,219,254,.8)',t:'📘 Facebook'},
               tt:{bg:'linear-gradient(to right,#0b1f24,#1a0b16)',bd:'rgba(45,212,191,.8)',gl:'rgba(244,63,94,.35)',tc:'#5eead4',sc:'rgba(204,251,241,.8)',t:'🎵 TikTok'},
+              mt:{bg:'linear-gradient(to right,#2a1d05,#120d05)',bd:'rgba(245,158,11,.85)',gl:'rgba(245,158,11,.35)',tc:'#fbbf24',sc:'rgba(253,230,138,.8)',t:'📈 Mushtari Trader'},
               web:{bg:'linear-gradient(to right,#2a1d05,#120d05)',bd:'rgba(245,190,70,.8)',gl:'rgba(245,190,70,.35)',tc:'#fcd34d',sc:'rgba(253,230,138,.8)',t:'🌐 Website'}};
             var row=document.getElementById('social-row'); if(!row) return;
             window.FAMILY_SOCIAL={};
             var wrap=document.createElement('div');
             wrap.style.cssText='width:100%;align-self:stretch;margin-top:10px;position:relative;z-index:30;background:rgba(9,13,22,.85);border:2px solid rgba(245,190,70,.6);border-radius:14px;padding:10px;box-shadow:0 0 22px rgba(245,190,70,.25)';
-            wrap.innerHTML='<div class="font-cinzel" style="text-align:center;font-weight:900;font-size:17px;color:#fcd34d;letter-spacing:.06em;text-shadow:0 0 12px rgba(245,190,70,.6)">👑 MERCHANT FAMILY • MUSHTARI FAMILY 👑</div>'+
-              '<div class="font-mono" style="text-align:center;font-size:9px;color:#cbd5e1;margin:2px 0 8px">Tap karein ya QR scan karein • Follow • Subscribe • Like • Visit</div>';
+            wrap.innerHTML='<div class="font-cinzel" style="text-align:center;font-weight:900;font-size:17px;color:#fcd34d;letter-spacing:.06em;text-shadow:0 0 12px rgba(245,190,70,.6)">MUSHTARI TRADER • FOLLOW &amp; VISIT</div>'+
+              '<div class="font-mono" style="text-align:center;font-size:9px;color:#cbd5e1;margin:2px 0 8px">Tap karein ya QR scan karein</div>';
             var grid=document.createElement('div');
             grid.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:8px';
             BOXES.forEach(function(B){
               var st=ST[B[1]], box=document.createElement('div');
               box.style.cssText='min-width:0;background:#0b1220;border:2px solid '+st.bd+';border-radius:12px;padding:7px;box-shadow:0 0 14px '+st.gl;
-              box.innerHTML='<div class="font-hud" style="font-weight:900;font-size:13px;color:'+st.tc+';text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:6px">'+(B[1]==='tt'?ICON('tt',20)+ICON('sc',20):ICON(B[1],20))+'<span>'+B[0]+'</span></div>';
+              box.innerHTML='<div class="font-hud" style="font-weight:900;font-size:13px;color:'+st.tc+';text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;justify-content:center;gap:6px">'+(B[1]==='mt'?ICON('ig',20)+ICON('yt',20)+ICON('fb',20):ICON(B[1],20))+'<span>'+B[0]+'</span></div>';
               var list=document.createElement('div'); list.style.cssText='display:flex;flex-direction:column;gap:6px';
               B[2].forEach(function(c){
-                var k=c[0],url=c[3],e=encodeURIComponent(url);
-                window.FAMILY_SOCIAL[k]={title:(st.t.slice(3)+' • '+c[2]).toUpperCase(),handle:c[1],url:url,qr:Q+'320x320&data='+e};
+                var k=c[0],url=c[3],e=encodeURIComponent(url),ist=ST[c[5]||B[1]];
+                window.FAMILY_SOCIAL[k]={title:(c[5]?ist.t.slice(3)+' • Mushtari Trader':st.t.slice(3)+' • '+c[2]).toUpperCase(),handle:c[1],url:url,qr:Q+'320x320&data='+e};
                 var d=document.createElement('div');
-                d.style.cssText='width:100%;box-sizing:border-box;display:flex;align-items:center;gap:5px;background:'+st.bg+';border:2px solid '+st.bd+';border-radius:12px;padding:5px;box-shadow:0 0 12px '+st.gl;
-                var pl=/^SC_/.test(k)?'sc':B[1];
-                d.innerHTML='<span style="position:relative;flex-shrink:0;width:36px;height:36px"><img src="'+c[4]+'" alt="'+c[2]+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid '+st.bd+'"><span style="position:absolute;right:-4px;bottom:-3px;line-height:0;border-radius:6px;box-shadow:0 0 0 2px #0b1220">'+ICON(pl,15)+'</span></span>'+
+                d.style.cssText='width:100%;box-sizing:border-box;display:flex;align-items:center;gap:5px;background:'+ist.bg+';border:2px solid '+ist.bd+';border-radius:12px;padding:5px;box-shadow:0 0 12px '+ist.gl;
+                var pl=c[5]||B[1];
+                d.innerHTML='<span style="position:relative;flex-shrink:0;width:36px;height:36px"><img src="'+c[4]+'" alt="'+c[2]+'" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid '+ist.bd+'"><span style="position:absolute;right:-4px;bottom:-3px;line-height:0;border-radius:6px;box-shadow:0 0 0 2px #0b1220">'+ICON(pl,15)+'</span></span>'+
                   '<a href="'+url+'" target="_blank" rel="noopener noreferrer" style="flex:1;min-width:0;display:flex;flex-direction:column;padding:0 2px;text-decoration:none;text-align:left">'+
-                  '<span class="font-hud" style="font-weight:900;font-size:10px;color:'+st.tc+';text-transform:uppercase;line-height:1.15">'+c[2].replace(/^Mushtari(-e)?[- ]/,'')+' ↗</span>'+
+                  '<span class="font-hud" style="font-weight:900;font-size:10px;color:'+ist.tc+';text-transform:uppercase;line-height:1.15">'+c[2].replace(/^Mushtari(-e)?[- ]/,'')+' ↗</span>'+
                   '<span class="font-mono" style="font-size:8.5px;color:#fff;font-weight:700;overflow-wrap:anywhere;line-height:1.2">'+c[1]+'</span></a>'+
                   '<button type="button" title="Scan or Enlarge QR" style="background:#fff;padding:3px;border-radius:7px;border:0;cursor:pointer;flex-shrink:0" onclick="window.openSocialQRModal(\''+k+'\')">'+
                   '<img loading="lazy" src="'+Q+'160x160&data='+e+'" alt="QR" style="width:36px;height:36px;display:block"></button>';
