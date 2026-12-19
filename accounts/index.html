@@ -808,11 +808,24 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
   $('b-install').onclick=()=>{
     ga('accounts_install_click');
     if(inApp&&!standalone){if(android){location.href=chrome('/accounts/');return}dlg('Safari mein kholein','<p>Instagram/Facebook ke andar app install nahi hoti.</p><p>1. Upar kone mein <b>…</b> ya <b>⋯</b> dabayein<br>2. <b>Open in browser</b> / <b>Open in Safari</b> chunein<br>3. Wahan <b>Share → Add to Home Screen</b> karein</p>');return}
-    if(ev&&!inTrader){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
+    // Android: always the real APK app. The web install under mushtaritrader.com often becomes only a browser shortcut ("web copy"),
+    // because the Mushtari Trader app (scope "/") already covers /accounts/.
     if(android){getApk();return}
+    if(ev&&!inTrader){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
     if(inTrader){dlg('Safari mein kholein','<p>Ye page abhi Mushtari Trader app ke andar khula hai. Mushtari Accounts alag app ki tarah lagane ke liye:</p><p>1. <b>Safari</b> kholein<br>2. <b>mushtaritrader.com/accounts</b> likhein<br>3. Neeche <b>Share</b> dabayein, phir <b>Add to Home Screen</b> → <b>Add</b></p>');return}
     dlg('App install karein',ios?'<p><b>iPhone / iPad (Safari):</b></p><p>1. Neeche <b>Share</b> button dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein</p>':'<p><b>Android (Chrome):</b></p><p>1. Upar kone mein <b>3 dots</b> dabayein<br>2. <b>Install app</b> ya <b>Add to Home screen</b> chunein<br>3. <b>Install</b> dabayein</p><p class="note">Ya neeche wala "Android APK" button daba kar app download karein.</p>');
   };
+  // Opened from a home-screen shortcut that runs in the browser ("web copy"), not a real app: offer the real APK
+  const shortcut=site&&android&&!window.Android&&!standaloneAny&&new URLSearchParams(location.search).get('source')==='pwa';
+  if(shortcut){
+    ga('accounts_shortcut_seen');
+    const d=document.createElement('div');d.id='acc-sheet';
+    d.innerHTML='<div class="box"><img src="/accounts/icon-192.png" alt=""><h2>Ye asli app nahi hai</h2><div>Ye sirf website ka shortcut hai, is liye browser mein chal rahi hai. Asli <b>Mushtari Accounts</b> app lagayein: bina internet chalegi, browser nahi khulega.</div><button type="button" class="big" id="acc-go">📲 Asli app download karein</button><div class="steps">Install ke baad purana icon hata dein: home screen par us icon ko <b>lamba dabayein</b> → <b>Remove</b>.<br><br><b>Zaroori:</b> purane icon mein jo hisaab likha hai, pehle <b>Backup copy karein</b> dabayein, phir nayi app mein <b>Backup wapas laayein</b> se daal dein.</div><button type="button" class="skip" id="acc-skip">Abhi isi mein chalayein</button></div>';
+    document.body.appendChild(d);
+    $('acc-skip').onclick=()=>{sessionStorage.setItem('acc-sheet','1');d.remove()};
+    $('acc-go').onclick=()=>{sessionStorage.setItem('acc-sheet','1');d.remove();getApk()};
+    sessionStorage.setItem('acc-sheet','1');
+  }
   // Phone in a browser (not the installed app): show a big install sheet once per visit, so nobody mistakes the web page for the app
   if(site&&!standalone&&(android||ios)&&!sessionStorage.getItem('acc-sheet')){
     const iosSteps=(ios&&!inApp&&!inTrader)?'<div class="steps">1. Neeche <b>Share</b> (⬆️) dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein ✅</div>':'';
