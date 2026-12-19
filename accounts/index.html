@@ -60,6 +60,7 @@ header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
 .alert{margin:8px 0 0;padding:6px 6px 6px 12px;border-radius:10px;justify-content:space-between;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.6);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #demo-bar{background:light-dark(#fbf3dc,#1d180b);border-bottom:1px solid rgba(212,175,55,.6);font-size:15px}
 #get-bar{background:var(--soft);border-bottom:1px solid var(--rule);font-size:15px}#get-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
+#tut-bar{background:#0b0b0b;border-bottom:1px solid rgba(212,175,55,.6);color:#f3e6bf;font-size:15px}#tut-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}#tut-bar video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto 12px;border:2px solid #d4af37;border-radius:14px;background:#000}#tut-bar .tb{background:#d4af37;color:#000;border:0;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
 #demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
 
 main{padding-block:22px 80px}
@@ -171,6 +172,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
   </nav>
 </header>
 <div id="get-bar" hidden><div class="wrap"><span><b>Mushtari Accounts</b> phone mein install karein. Free, bina internet bhi chalti hai.</span><span class="row" style="flex:none;gap:8px"><button type="button" class="pri" id="b-install">App install karein</button><a class="btn" id="b-apk" href="/accounts/Mushtari-Accounts.apk" download="Mushtari-Accounts.apk" type="application/vnd.android.package-archive">Android APK</a></span></div></div>
+<div id="tut-bar"><div class="wrap"><span>🎬 <b>Mushtari Accounts kaise chalayein?</b> 1 minute ki video dekhein.</span><button type="button" class="tb" id="b-tut" aria-expanded="false">▶ Tutorial dekhein</button></div><div id="tut-box" hidden></div></div>
 <div id="demo-bar" hidden><div class="wrap"><span>Ye demo hisaab hai, taake aap app dekh sakein. Is mein apni entry na karein.</span><button type="button" class="pri" id="b-start">Apna hisaab shuru karein</button></div></div>
 
 <main class="wrap">
@@ -793,6 +795,18 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
     if(inApp&&!standalone){if(android){location.href=chrome('/accounts/');return}dlg('Safari mein kholein','<p>Instagram/Facebook ke andar app install nahi hoti.</p><p>1. Upar kone mein <b>…</b> ya <b>⋯</b> dabayein<br>2. <b>Open in browser</b> / <b>Open in Safari</b> chunein<br>3. Wahan <b>Share → Add to Home Screen</b> karein</p>');return}
     if(ev){ev.prompt();ev.userChoice.finally(()=>ev=null);return}
     dlg('App install karein',ios?'<p><b>iPhone / iPad (Safari):</b></p><p>1. Neeche <b>Share</b> button dabayein<br>2. <b>Add to Home Screen</b> chunein<br>3. Upar <b>Add</b> dabayein</p>':'<p><b>Android (Chrome):</b></p><p>1. Upar kone mein <b>3 dots</b> dabayein<br>2. <b>Install app</b> ya <b>Add to Home screen</b> chunein<br>3. <b>Install</b> dabayein</p><p class="note">Ya neeche wala "Android APK" button daba kar app download karein.</p>');
+  };
+}
+
+/* ---------- tutorial video (on the website from /accounts/, elsewhere from mushtaritrader.com) ---------- */
+{
+  const onSite=/mushtaritrader\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)&&location.pathname.startsWith('/accounts');
+  const base=onSite?'/accounts/':'https://mushtaritrader.com/accounts/';
+  $('b-tut').onclick=()=>{
+    const box=$('tut-box'),open=box.hidden;
+    if(open&&!box.firstChild)box.innerHTML='<video controls playsinline preload="metadata" poster="'+base+'tutorial.jpg" src="'+base+'tutorial.mp4"></video>';
+    box.hidden=!open;$('b-tut').textContent=open?'✕ Band karein':'▶ Tutorial dekhein';$('b-tut').setAttribute('aria-expanded',open);
+    const v=box.querySelector('video');if(open){v.play().catch(()=>{});try{if(/mushtaritrader\.com$/.test(location.hostname))gtag('event','accounts_tutorial_play')}catch(e){}}else v.pause();
   };
 }
 
