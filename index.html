@@ -1207,6 +1207,61 @@
        TAB 15 (DEFAULT LANDING TAB!): 🏛️ INSTITUTIONAL MONEY FLOW MAP + REAL-TIME DYNAMIC CME COT + CENTRAL BANK GOLD
        ======================================================== -->
   <main id="view-money-flow" class="w-full bg-[#05070c] text-gray-200 flex-1 block pb-6">
+    <!-- ===== MUSHTARI ALPHA ENGINE (live signal tracker, added 2026-12-19) ===== -->
+    <section id="alpha-engine" class="ae" aria-label="Mushtari Alpha Engine">
+      <div class="ae-head">
+        <div class="ae-brand">
+          <svg class="ae-logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#e8b931" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="#e8b931"/><ellipse cx="20" cy="20" rx="19" ry="6" fill="none" stroke="#e8b931" stroke-width="1.4" transform="rotate(-20 20 20)"/></svg>
+          <div><b>MUSHTARI ALPHA ENGINE</b><small>LIVE CRYPTO + GOLD SIGNAL TRACKER · 15M CANDLES</small></div>
+        </div>
+        <div class="ae-stats">
+          <div><small>ASSETS</small><b id="ae-n-assets">8</b></div>
+          <div><small>SIGNALS 24H</small><b id="ae-n-sig">0</b></div>
+          <div><small>HIT RATE</small><b id="ae-hit">--</b></div>
+          <div><small>DATA</small><b id="ae-status" class="ae-warn">CONNECTING</b></div>
+        </div>
+      </div>
+
+      <div class="ae-grid">
+        <div class="ae-card ae-globe-wrap">
+          <h4>MARKET GLOBE <span>· node size = bias strength · lines = correlation</span></h4>
+          <canvas id="ae-globe" width="520" height="520" aria-label="Rotating market globe"></canvas>
+          <div id="ae-globe-info" class="ae-info">Kisi bhi coin ke gol nishaan par tap karein.</div>
+        </div>
+        <div class="ae-card">
+          <h4>LIVE MARKET TAPE <span id="ae-upd">· --:--</span></h4>
+          <div class="ae-scroll">
+            <table class="ae-tape">
+              <thead><tr><th>ASSET</th><th>PRICE</th><th>24H</th><th>TREND</th><th>RSI</th><th>BIAS</th></tr></thead>
+              <tbody id="ae-tape"><tr><td colspan="6" class="ae-dim">Live data aa raha hai…</td></tr></tbody>
+            </table>
+          </div>
+          <p class="ae-mini">GOLD = PAXG token (1 token = 1 troy ounce sona), is liye 24/7 chalta hai.</p>
+        </div>
+      </div>
+
+      <div class="ae-detectors" id="ae-detectors"></div>
+
+      <div class="ae-grid ae-grid-b">
+        <div class="ae-card">
+          <h4>CORRELATION MATRIX <span>· pichle 24 ghante, 15m returns</span></h4>
+          <div class="ae-scroll"><div id="ae-corr" class="ae-corr"></div></div>
+          <p class="ae-mini"><i class="ae-sw ae-sw-pos"></i> saath chalte hain &nbsp; <i class="ae-sw ae-sw-neg"></i> ulta chalte hain &nbsp; 1.00 = bilkul saath</p>
+        </div>
+        <div class="ae-card">
+          <h4>SIGNAL TRACKER <span>· paper tracking, aap ke phone par save</span></h4>
+          <div class="ae-scroll"><div id="ae-track"></div></div>
+          <button type="button" id="ae-clear" class="ae-btn">Tracker saaf karein</button>
+        </div>
+      </div>
+
+      <div class="ae-card">
+        <h4>ENGINE LOG</h4>
+        <div id="ae-log" class="ae-log" role="log" aria-live="polite"></div>
+      </div>
+      <p class="ae-note">⚠️ Ye engine Binance ke live market data se signals khud hisaab karta hai aur unka nateeja track karta hai. Ye financial advice nahi hai; sirf seekhne aur market par nazar rakhne ke liye hai. Trade apni zimmedari par karein.</p>
+    </section>
+    <!-- ===== /MUSHTARI ALPHA ENGINE ===== -->
     <div class="max-w-[1750px] mx-auto grid grid-cols-1 xl:grid-cols-12 border-b border-white/10">
       <div class="xl:col-span-9 p-4 sm:p-5 flex flex-col justify-between border-b xl:border-b-0 xl:border-r border-white/10 bg-[radial-gradient(circle_at_center,#0c1526_0%,#05070c_72%)]">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-2">
@@ -3647,5 +3702,379 @@
       });
     })();
   </script>
+  <!-- ===== MUSHTARI ALPHA ENGINE script ===== -->
+  <style>
+    .ae{max-width:1750px;margin:0 auto;padding:14px 14px 6px;color:#e5e7eb;font-family:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;background:radial-gradient(circle at 30% 0%,#171204 0%,#05070c 55%);border-bottom:1px solid rgba(232,185,49,.25)}
+    .ae h4{margin:0 0 8px;font-size:12px;letter-spacing:.12em;color:#e8b931;font-weight:800}
+    .ae h4 span{color:#8b8f98;font-weight:500;letter-spacing:.04em}
+    .ae-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;padding:8px 10px;border:1px solid rgba(232,185,49,.45);border-radius:10px;background:#0a0903}
+    .ae-brand{display:flex;gap:10px;align-items:center}
+    .ae-logo{width:34px;height:34px;flex:none}
+    .ae-brand b{display:block;color:#f5d061;letter-spacing:.14em;font-size:15px}
+    .ae-brand small{display:block;color:#9ca3af;font-size:10px;letter-spacing:.1em}
+    .ae-stats{display:flex;gap:6px;flex-wrap:wrap}
+    .ae-stats div{background:#000;border:1px solid rgba(232,185,49,.3);border-radius:8px;padding:4px 10px;min-width:74px;text-align:center}
+    .ae-stats small{display:block;font-size:9px;color:#9ca3af;letter-spacing:.1em}
+    .ae-stats b{font-size:15px;color:#fff}
+    .ae-ok{color:#34d399!important}.ae-warn{color:#fbbf24!important}.ae-bad{color:#f87171!important}
+    .ae-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:10px}
+    @media(min-width:900px){.ae-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.ae-grid-b{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}}
+    .ae-card{background:rgba(8,8,6,.92);border:1px solid rgba(232,185,49,.28);border-radius:12px;padding:10px;min-width:0}
+    .ae-globe-wrap canvas{width:100%;max-width:520px;aspect-ratio:1;display:block;margin:0 auto;cursor:pointer;touch-action:manipulation}
+    .ae-info{margin-top:6px;font-size:12px;background:#000;border-left:3px solid #e8b931;padding:6px 8px;border-radius:4px;min-height:32px}
+    .ae-scroll{overflow-x:auto}
+    .ae-tape{width:100%;border-collapse:collapse;font-family:ui-monospace,Menlo,monospace;font-size:12px}
+    .ae-tape th{text-align:left;font-size:10px;color:#9ca3af;font-weight:600;padding:5px 6px;border-bottom:1px solid rgba(232,185,49,.25)}
+    .ae-tape td{padding:6px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+    .ae-tape td:first-child{color:#f5d061;font-weight:700}
+    .ae-up{color:#34d399}.ae-dn{color:#f87171}.ae-dim{color:#6b7280}
+    .ae-bias{display:flex;align-items:center;gap:6px}
+    .ae-bar{position:relative;width:64px;height:7px;background:#1f2937;border-radius:4px;overflow:hidden}
+    .ae-bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+    .ae-bar:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#6b7280}
+    .ae-mini{font-size:10px;color:#8b8f98;margin:6px 0 0}
+    .ae-detectors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+    @media(min-width:900px){.ae-detectors{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    .ae-det{background:#0a0903;border:1px solid rgba(232,185,49,.3);border-radius:10px;padding:8px;min-width:0}
+    .ae-det.on{border-color:#e8b931;box-shadow:0 0 12px rgba(232,185,49,.25)}
+    .ae-det b{display:block;font-size:11px;letter-spacing:.1em;color:#000;background:#e8b931;border-radius:4px;padding:2px 6px;margin-bottom:5px}
+    .ae-det p{margin:0 0 5px;font-size:10px;color:#9ca3af;line-height:1.3}
+    .ae-det .tags{display:flex;flex-wrap:wrap;gap:4px;min-height:20px}
+    .ae-tag{font-size:10px;font-family:ui-monospace,monospace;padding:1px 5px;border-radius:4px;border:1px solid}
+    .ae-tag.up{color:#34d399;border-color:#34d39966}.ae-tag.dn{color:#f87171;border-color:#f8717166}.ae-tag.w{color:#fbbf24;border-color:#fbbf2466}
+    .ae-corr{display:grid;gap:2px;font-family:ui-monospace,monospace;font-size:10px;min-width:330px}
+    .ae-corr div{padding:5px 2px;text-align:center;border-radius:3px;color:#f3f4f6}
+    .ae-corr .h{color:#f5d061;font-weight:700;background:transparent}
+    .ae-sw{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:middle}
+    .ae-sw-pos{background:#c99a1e}.ae-sw-neg{background:#e0463f}
+    .ae-tr{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:11px}
+    .ae-tr th{text-align:left;font-size:10px;color:#9ca3af;padding:4px 5px;border-bottom:1px solid rgba(232,185,49,.25)}
+    .ae-tr td{padding:5px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}
+    .ae-btn{margin-top:8px;font-size:11px;background:transparent;color:#9ca3af;border:1px solid #374151;border-radius:6px;padding:4px 10px;cursor:pointer}
+    .ae-log{font-family:ui-monospace,monospace;font-size:11px;max-height:170px;overflow-y:auto;line-height:1.55}
+    .ae-log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .ae-log .t{color:#6b7280}.ae-log .g{color:#f5d061}
+    .ae-note{font-size:11px;color:#9ca3af;margin:10px 2px 4px}
+  </style>
+  <script>
+  (function () {
+    const SYMS = [['BTC', 'BTCUSDT'], ['ETH', 'ETHUSDT'], ['SOL', 'SOLUSDT'], ['BNB', 'BNBUSDT'], ['XRP', 'XRPUSDT'], ['DOGE', 'DOGEUSDT'], ['LINK', 'LINKUSDT'], ['GOLD', 'PAXGUSDT']];
+    const HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
+    const WS_HOSTS = ['wss://stream.binance.com:9443', 'wss://data-stream.binance.vision'];
+    const TK = 'mushtari-alpha-signals-v1';
+    const A = {}; SYMS.forEach(([k, s]) => { A[k] = { k, s, price: null, open24: null, ok: false }; });
+    let corr = null, lastOk = 0, hostIdx = 0, wsIdx = 0, ws = null;
+    let sigs = []; try { sigs = JSON.parse(localStorage.getItem(TK) || '[]'); } catch (e) { sigs = []; }
+    const $ = id => document.getElementById(id);
+    const save = () => { try { localStorage.setItem(TK, JSON.stringify(sigs.slice(-120))); } catch (e) {} };
+    const pkt = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const fmt = v => v == null ? '--' : '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v >= 1000 ? 2 : v >= 1 ? 3 : 5 });
+    const pct = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+
+    function log(msg, cls) {
+      const el = $('ae-log'); if (!el) return;
+      const d = document.createElement('div');
+      d.innerHTML = '<span class="t">' + pkt(Date.now()) + ' PKT</span> <span class="' + (cls || '') + '"></span>';
+      d.lastChild.textContent = msg;
+      el.prepend(d);
+      while (el.children.length > 60) el.lastChild.remove();
+    }
+
+    async function getJSON(path) {
+      for (let i = 0; i < HOSTS.length; i++) {
+        const h = HOSTS[(hostIdx + i) % HOSTS.length];
+        try {
+          const r = await fetch(h + path, { cache: 'no-store' });
+          if (r.ok) { hostIdx = (hostIdx + i) % HOSTS.length; return await r.json(); }
+        } catch (e) {}
+      }
+      throw new Error('offline');
+    }
+
+    // ---------- indicators ----------
+    function ema(c, n) { const k = 2 / (n + 1); let e = c[0]; const o = [e]; for (let i = 1; i < c.length; i++) { e = c[i] * k + e * (1 - k); o.push(e); } return o; }
+    function rsi(c, n = 14) {
+      if (c.length <= n + 1) return 50;
+      let g = 0, l = 0;
+      for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; }
+      g /= n; l /= n;
+      for (let i = n + 1; i < c.length; i++) { const d = c[i] - c[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; }
+      return l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    }
+    const avg = a => a.reduce((s, x) => s + x, 0) / (a.length || 1);
+    function median(a) { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.floor(b.length / 2)] : 0; }
+    function pearson(x, y) {
+      const n = Math.min(x.length, y.length); if (n < 10) return 0;
+      const a = x.slice(-n), b = y.slice(-n), ma = avg(a), mb = avg(b);
+      let sab = 0, sa = 0, sb = 0;
+      for (let i = 0; i < n; i++) { const da = a[i] - ma, db = b[i] - mb; sab += da * db; sa += da * da; sb += db * db; }
+      return sa && sb ? sab / Math.sqrt(sa * sb) : 0;
+    }
+
+    function analyse(a, rows) {
+      const K = rows.map(r => ({ t: r[0], o: +r[1], h: +r[2], l: +r[3], c: +r[4], v: +r[5] }));
+      const C = K.slice(0, -1); // closed candles only
+      if (C.length < 60) return;
+      const c = C.map(x => x.c), last = c[c.length - 1];
+      const e20 = ema(c, 20), e50 = ema(c, 50), E20 = e20[e20.length - 1], E50 = e50[e50.length - 1];
+      a.trend = last > E20 && E20 > E50 ? 1 : (last < E20 && E20 < E50 ? -1 : 0);
+      a.rsi = rsi(c);
+      const lc = C[C.length - 1];
+      a.volRatio = lc.v / (avg(C.slice(-21, -1).map(x => x.v)) || 1);
+      a.volDir = lc.c >= lc.o ? 1 : -1;
+      const prev = C.slice(-49, -1);
+      const hh = Math.max(...prev.map(x => x.h)), ll = Math.min(...prev.map(x => x.l));
+      a.brk = last > hh ? 1 : (last < ll ? -1 : 0);
+      a.hh = hh; a.ll = ll;
+      const trp = C.map((x, i) => i ? Math.max(x.h - x.l, Math.abs(x.h - C[i - 1].c), Math.abs(x.l - C[i - 1].c)) / x.c : (x.h - x.l) / x.c);
+      const roll = []; for (let i = 14; i <= trp.length; i++) roll.push(avg(trp.slice(i - 14, i)));
+      a.atrPct = roll[roll.length - 1] * 100;
+      a.atrRatio = roll[roll.length - 1] / (median(roll.slice(-150)) || 1);
+      a.ret = c.slice(-97).map((v, i, arr) => i ? Math.log(v / arr[i - 1]) : 0).slice(1);
+      if (a.price == null) a.price = K[K.length - 1].c;
+      a.ok = true;
+    }
+    function chg24(a) { return a.price && a.open24 ? (a.price - a.open24) / a.open24 * 100 : null; }
+    function bias(a) {
+      if (!a.ok) return 0;
+      const ch = chg24(a) || 0;
+      return Math.round(clamp(a.trend * 40 + clamp((a.rsi - 50) * 1.2, -30, 30) + a.brk * 15 + Math.sign(ch) * 15, -100, 100));
+    }
+
+    // ---------- detectors ----------
+    const DET = [
+      { id: 'TREND', name: 'TREND RIDER', desc: 'EMA20 aur EMA50 ek hi taraf, price saath', test: a => a.trend },
+      { id: 'MOMO', name: 'MOMENTUM', desc: 'RSI 60 se upar ya 40 se neeche', test: a => a.rsi >= 60 ? 1 : (a.rsi <= 40 ? -1 : 0) },
+      { id: 'BRK', name: '12H BREAKOUT', desc: 'Pichle 12 ghante ka high ya low toota', test: a => a.brk, track: true },
+      { id: 'VOL', name: 'VOLUME SPIKE', desc: 'Aakhri 15m candle ka volume 2x se zyada', test: a => a.volRatio >= 2 ? a.volDir : 0, track: true },
+      { id: 'FLUSH', name: 'FLUSH / STRETCH', desc: 'RSI 30 se neeche (bounce?) ya 70 se upar', test: a => a.rsi <= 30 ? 1 : (a.rsi >= 70 ? -1 : 0), track: true },
+      { id: 'SHIELD', name: 'VOL SHIELD', desc: 'Volatility normal se 1.6x: size kam rakhein', test: a => a.atrRatio >= 1.6 ? 2 : 0 }
+    ];
+    const DETNAME = Object.fromEntries(DET.map(d => [d.id, d.name]));
+
+    function detect(first) {
+      const now = Date.now();
+      DET.filter(d => d.track).forEach(d => {
+        Object.values(A).forEach(a => {
+          if (!a.ok) return;
+          const dir = d.test(a); if (!dir || dir === 2) return;
+          const key = a.k + ':' + d.id;
+          const prev = sigs.filter(s => s.k + ':' + s.d === key).pop();
+          if (prev && prev.dir === dir && now - prev.t < 2 * 3600e3) return;
+          sigs.push({ t: now, k: a.k, d: d.id, dir, p: a.price });
+          log(a.k + ' · ' + d.name + ' · ' + (dir > 0 ? 'UP' : 'DOWN') + ' @ ' + fmt(a.price), 'g');
+        });
+      });
+      sigs = sigs.filter(s => now - s.t < 7 * 864e5);
+      save();
+    }
+
+    // ---------- render ----------
+    function renderTape() {
+      const tb = $('ae-tape'); if (!tb) return;
+      tb.innerHTML = Object.values(A).map(a => {
+        const ch = chg24(a), b = bias(a);
+        const tr = !a.ok ? '<span class="ae-dim">--</span>' : a.trend > 0 ? '<span class="ae-up">▲ UP</span>' : a.trend < 0 ? '<span class="ae-dn">▼ DOWN</span>' : '<span class="ae-dim">◆ FLAT</span>';
+        const w = Math.abs(b) / 2, col = b > 15 ? '#34d399' : b < -15 ? '#f87171' : '#e8b931';
+        const bar = '<i style="background:' + col + ';width:' + w + '%;' + (b >= 0 ? 'left:50%' : 'right:50%') + '"></i>';
+        return '<tr><td>' + a.k + '</td><td>' + fmt(a.price) + '</td><td class="' + (ch == null ? 'ae-dim' : ch >= 0 ? 'ae-up' : 'ae-dn') + '">' + (ch == null ? '--' : pct(ch)) + '</td><td>' + tr + '</td><td>' + (a.ok ? a.rsi.toFixed(0) : '--') +
+          '</td><td><div class="ae-bias"><div class="ae-bar">' + bar + '</div><span style="color:' + col + '">' + (a.ok ? (b > 0 ? '+' : '') + b : '--') + '</span></div></td></tr>';
+      }).join('');
+    }
+    function renderDetectors() {
+      const el = $('ae-detectors'); if (!el) return;
+      el.innerHTML = DET.map(d => {
+        const hits = Object.values(A).filter(a => a.ok && d.test(a));
+        const tags = hits.map(a => { const v = d.test(a); return '<span class="ae-tag ' + (v === 2 ? 'w' : v > 0 ? 'up' : 'dn') + '">' + a.k + (v === 2 ? ' ⚠' : v > 0 ? ' ▲' : ' ▼') + '</span>'; }).join('');
+        return '<div class="ae-det' + (hits.length ? ' on' : '') + '"><b>' + d.name + '</b><p>' + d.desc + '</p><div class="tags">' + (tags || '<span class="ae-dim" style="font-size:10px">Abhi koi nahi</span>') + '</div></div>';
+      }).join('');
+    }
+    function renderCorr() {
+      const el = $('ae-corr'); if (!el) return;
+      const L = Object.values(A).filter(a => a.ok);
+      if (L.length < 2) { el.innerHTML = '<span class="ae-dim">Data aa raha hai…</span>'; return; }
+      corr = {};
+      L.forEach(a => L.forEach(b => { corr[a.k + b.k] = a === b ? 1 : pearson(a.ret, b.ret); }));
+      el.style.gridTemplateColumns = 'repeat(' + (L.length + 1) + ', minmax(34px, 1fr))';
+      let h = '<div class="h"></div>' + L.map(a => '<div class="h">' + a.k + '</div>').join('');
+      L.forEach(a => {
+        h += '<div class="h">' + a.k + '</div>';
+        L.forEach(b => {
+          const r = corr[a.k + b.k], al = (0.15 + Math.abs(r) * 0.85).toFixed(2);
+          const bg = r >= 0 ? 'rgba(201,154,30,' + al + ')' : 'rgba(224,70,63,' + al + ')';
+          h += '<div style="background:' + bg + '" title="' + a.k + ' / ' + b.k + '">' + r.toFixed(2) + '</div>';
+        });
+      });
+      el.innerHTML = h;
+    }
+    function renderTracker() {
+      const el = $('ae-track'); if (!el) return;
+      const now = Date.now();
+      const rows = sigs.slice().reverse().slice(0, 14);
+      const day = sigs.filter(s => now - s.t < 864e5);
+      $('ae-n-sig').textContent = day.length;
+      const aged = sigs.filter(s => now - s.t > 3600e3 && A[s.k] && A[s.k].price);
+      if (aged.length) {
+        const win = aged.filter(s => (A[s.k].price - s.p) * s.dir > 0).length;
+        $('ae-hit').textContent = Math.round(win / aged.length * 100) + '%';
+        $('ae-hit').title = win + ' / ' + aged.length + ' signals (1 ghante se purane) sahi simt mein';
+      } else { $('ae-hit').textContent = '--'; $('ae-hit').title = 'Hit rate 1 ghante baad banta hai'; }
+      if (!rows.length) { el.innerHTML = '<p class="ae-dim" style="font-size:12px">Abhi koi signal record nahi hua. Breakout, volume spike ya flush aate hi yahan likha jayega aur engine uska nateeja track karega.</p>'; return; }
+      el.innerHTML = '<table class="ae-tr"><thead><tr><th>TIME</th><th>ASSET</th><th>SIGNAL</th><th>ENTRY</th><th>NOW</th><th>RESULT</th></tr></thead><tbody>' + rows.map(s => {
+        const p = A[s.k] && A[s.k].price, mv = p ? (p - s.p) / s.p * 100 * s.dir : null;
+        const d = new Date(s.t), today = new Date().toDateString() === d.toDateString();
+        return '<tr><td>' + (today ? '' : d.toLocaleDateString('en-GB', { timeZone: 'Asia/Karachi', day: '2-digit', month: 'short' }) + ' ') + pkt(s.t) + '</td><td style="color:#f5d061">' + s.k + '</td><td>' + DETNAME[s.d] + (s.dir > 0 ? ' <span class="ae-up">▲</span>' : ' <span class="ae-dn">▼</span>') +
+          '</td><td>' + fmt(s.p) + '</td><td>' + fmt(p) + '</td><td class="' + (mv == null ? 'ae-dim' : mv >= 0 ? 'ae-up' : 'ae-dn') + '">' + (mv == null ? '--' : pct(mv)) + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    }
+    function renderAll() {
+      renderTape(); renderDetectors(); renderCorr(); renderTracker();
+      const st = $('ae-status');
+      if (st) {
+        const live = Date.now() - lastOk < 3 * 60e3;
+        st.textContent = lastOk ? (live ? 'LIVE' : 'STALE') : 'CONNECTING';
+        st.className = lastOk ? (live ? 'ae-ok' : 'ae-warn') : 'ae-warn';
+      }
+      if (lastOk && $('ae-upd')) $('ae-upd').textContent = '· updated ' + pkt(lastOk) + ' PKT';
+    }
+
+    // ---------- data ----------
+    let busy = false, firstRun = true;
+    async function refresh() {
+      if (busy) return; busy = true;
+      try {
+        const res = await Promise.allSettled(SYMS.map(([k, s]) => getJSON('/api/v3/klines?symbol=' + s + '&interval=15m&limit=200').then(rows => analyse(A[k], rows))));
+        try {
+          const t = await getJSON('/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(SYMS.map(x => x[1]))));
+          t.forEach(x => { const a = Object.values(A).find(a => a.s === x.symbol); if (a) { a.open24 = +x.openPrice; if (!ws || ws.readyState !== 1) a.price = +x.lastPrice; } });
+        } catch (e) {}
+        const okN = res.filter(r => r.status === 'fulfilled').length;
+        if (okN) {
+          lastOk = Date.now();
+          if (firstRun) log('Engine shuru: ' + okN + ' markets ka data mil gaya. Har minute update hoga.');
+          detect(firstRun); firstRun = false;
+        } else log('Market data nahi mila, 1 minute baad dobara koshish…', 'ae-bad');
+      } finally { busy = false; renderAll(); }
+    }
+    function connectWS() {
+      try {
+        ws = new WebSocket(WS_HOSTS[wsIdx % WS_HOSTS.length] + '/stream?streams=' + SYMS.map(x => x[1].toLowerCase() + '@miniTicker').join('/'));
+        ws.onmessage = ev => {
+          try {
+            const d = JSON.parse(ev.data).data; if (!d || !d.s) return;
+            const a = Object.values(A).find(a => a.s === d.s); if (!a) return;
+            a.price = +d.c; a.open24 = +d.o;
+          } catch (e) {}
+        };
+        ws.onclose = () => { wsIdx++; setTimeout(connectWS, 5000); };
+      } catch (e) {}
+    }
+
+    // ---------- globe ----------
+    const G = { rot: 0, pts: [], pairs: [], nodes: [], hit: [] };
+    (function buildGlobe() {
+      const N = 240;
+      for (let i = 0; i < N; i++) {
+        const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996323;
+        G.pts.push([Math.cos(th) * r, y, Math.sin(th) * r]);
+      }
+      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const a = G.pts[i], b = G.pts[j];
+        if ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2 < 0.075) G.pairs.push([i, j]);
+      }
+      const LAT = [35, -20, 10, 55, -45, 25, -5, 0], LON = [0, 45, 100, 160, 210, 260, 310, 180];
+      SYMS.forEach(([k], i) => {
+        const la = LAT[i] * Math.PI / 180, lo = LON[i] * Math.PI / 180;
+        G.nodes.push({ k, v: [Math.cos(la) * Math.cos(lo), Math.sin(la), Math.cos(la) * Math.sin(lo)] });
+      });
+    })();
+    function proj(v, cx, cy, R) {
+      const cr = Math.cos(G.rot), sr = Math.sin(G.rot), t = -0.35, ct = Math.cos(t), st = Math.sin(t);
+      const x = v[0] * cr + v[2] * sr, z = -v[0] * sr + v[2] * cr;
+      const y = v[1] * ct - z * st, z2 = v[1] * st + z * ct;
+      return [cx + x * R, cy - y * R, z2];
+    }
+    function drawGlobe() {
+      const cv = $('ae-globe'); if (!cv) return;
+      const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = W * 0.36;
+      ctx.clearRect(0, 0, W, H);
+      const glow = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, R * 1.25);
+      glow.addColorStop(0, 'rgba(232,185,49,0.16)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+      // HUD rings
+      ctx.strokeStyle = 'rgba(232,185,49,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2); ctx.stroke();
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(-G.rot * 2);
+      ctx.strokeStyle = 'rgba(232,185,49,0.8)'; ctx.lineWidth = 3;
+      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(0, 0, R * 1.3, i * Math.PI / 2, i * Math.PI / 2 + 0.5); ctx.stroke(); }
+      ctx.restore();
+      const P = G.pts.map(p => proj(p, cx, cy, R));
+      ctx.lineWidth = 0.7;
+      G.pairs.forEach(([i, j]) => {
+        const a = P[i], b = P[j], z = (a[2] + b[2]) / 2;
+        ctx.strokeStyle = 'rgba(232,185,49,' + (z > 0 ? 0.08 + z * 0.3 : 0.05).toFixed(3) + ')';
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      });
+      P.forEach(p => { ctx.fillStyle = 'rgba(245,208,97,' + (p[2] > 0 ? 0.35 + p[2] * 0.6 : 0.12).toFixed(3) + ')'; ctx.fillRect(p[0] - 1.2, p[1] - 1.2, 2.4, 2.4); });
+      const NP = G.nodes.map(n => ({ n, p: proj(n.v, cx, cy, R) }));
+      if (corr) {
+        for (let i = 0; i < NP.length; i++) for (let j = i + 1; j < NP.length; j++) {
+          const r = corr[NP[i].n.k + NP[j].n.k]; if (r == null || Math.abs(r) < 0.5) continue;
+          const a = NP[i].p, b = NP[j].p;
+          ctx.strokeStyle = (r > 0 ? 'rgba(245,208,97,' : 'rgba(248,113,113,') + (0.25 + Math.abs(r) * 0.5).toFixed(2) + ')';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(cx + (a[0] + b[0] - 2 * cx) * 0.3, cy + (a[1] + b[1] - 2 * cy) * 0.3, b[0], b[1]); ctx.stroke();
+        }
+      }
+      G.hit = [];
+      NP.sort((x, y) => x.p[2] - y.p[2]).forEach(({ n, p }) => {
+        const a = A[n.k], b = bias(a), front = p[2] > -0.15;
+        const col = b > 15 ? '#34d399' : b < -15 ? '#f87171' : '#f5d061';
+        const r = 7 + Math.abs(b) / 9;
+        ctx.globalAlpha = front ? 1 : 0.35;
+        ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, Math.PI * 2);
+        ctx.fillStyle = '#000'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 12; ctx.stroke(); ctx.shadowBlur = 0;
+        ctx.fillStyle = '#fff'; ctx.font = '700 13px "Chakra Petch", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(n.k, p[0], p[1] - r - 6);
+        if (front && a.ok) { ctx.fillStyle = col; ctx.font = '600 11px monospace'; ctx.fillText((b > 0 ? '+' : '') + b, p[0], p[1] + r + 13); }
+        ctx.globalAlpha = 1;
+        if (front) G.hit.push({ k: n.k, x: p[0], y: p[1], r: r + 14 });
+      });
+    }
+    function bindGlobe() {
+      const cv = $('ae-globe'); if (!cv) return;
+      cv.addEventListener('click', ev => {
+        const rc = cv.getBoundingClientRect(), sx = (ev.clientX - rc.left) * cv.width / rc.width, sy = (ev.clientY - rc.top) * cv.height / rc.height;
+        const h = G.hit.slice().reverse().find(n => Math.hypot(n.x - sx, n.y - sy) <= n.r);
+        const info = $('ae-globe-info'); if (!h || !info) return;
+        const a = A[h.k];
+        if (!a.ok) { info.textContent = h.k + ': data abhi aa raha hai.'; return; }
+        const ch = chg24(a), on = DET.filter(d => d.test(a)).map(d => d.name).join(', ') || 'koi detector on nahi';
+        info.innerHTML = '<b style="color:#f5d061">' + h.k + '</b> ' + fmt(a.price) + ' · 24h ' + (ch == null ? '--' : pct(ch)) + ' · RSI ' + a.rsi.toFixed(0) + ' · ATR ' + a.atrPct.toFixed(2) + '% · Bias ' + bias(a) + '<br><span class="ae-dim">12h range ' + fmt(a.ll) + ' – ' + fmt(a.hh) + ' · ' + on + '</span>';
+      });
+    }
+
+    let visible = true;
+    function loop() {
+      const active = !window.currentActiveView || window.currentActiveView === 'MONEY_FLOW_MAP';
+      if (active && visible && document.visibilityState === 'visible') { G.rot += 0.0035; drawGlobe(); }
+      requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (!$('alpha-engine')) return;
+      $('ae-n-assets').textContent = SYMS.length;
+      $('ae-clear').addEventListener('click', () => { if (confirm('Saare record kiye hue signals mita dein?')) { sigs = []; save(); renderTracker(); log('Tracker saaf kar diya.'); } });
+      if ('IntersectionObserver' in window) new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe($('ae-globe'));
+      bindGlobe(); renderAll(); refresh(); connectWS();
+      setInterval(refresh, 60000);
+      setInterval(() => { renderTape(); renderTracker(); }, 3000);
+      requestAnimationFrame(loop);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  })();
+  </script>
+  <!-- ===== /MUSHTARI ALPHA ENGINE script ===== -->
 </body>
   </html>
