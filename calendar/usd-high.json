@@ -1,15 +1,8 @@
 [
  {
-  "title": "Core PPI m/m",
-  "date": "2026-12-15T08:30:00-05:00",
+  "title": "Core PCE Price Index m/m",
+  "date": "2026-12-23T08:30:00-05:00",
   "forecast": "0.2%",
-  "previous": "0.3%",
-  "actual": ""
- },
- {
-  "title": "PPI m/m",
-  "date": "2026-12-15T08:30:00-05:00",
-  "forecast": "-0.1%",
   "previous": "0.3%",
   "actual": ""
  }
