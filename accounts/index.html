@@ -67,6 +67,7 @@ header{background:var(--band);color:#fff;border-bottom:3px solid var(--gold)}
 #acc-sheet .steps{text-align:left;font-size:15px;line-height:1.7;background:#161410;border-radius:12px;padding:10px 14px;margin-top:12px}
 #get-bar{background:var(--soft);border-bottom:1px solid var(--rule);font-size:15px}#get-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
 #tut-bar{background:#0b0b0b;border-bottom:1px solid rgba(212,175,55,.6);color:#f3e6bf;font-size:15px}#tut-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:8px}#tut-bar video{display:block;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto 12px;border:2px solid #d4af37;border-radius:14px;background:#000}#tut-bar .tb{background:#d4af37;color:#000;border:0;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer}
+#upd-bar{background:#16c784;color:#04140d;font-size:15px}#upd-bar .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}#upd-bar .btn{background:#04140d;color:#fff;border-color:#04140d;font-weight:700}#upd-bar .ghost{background:transparent;color:#04140d;border-color:#04140d}
 #demo-bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:10px}
 
 main{padding-block:22px 80px}
@@ -191,6 +192,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 </header>
 <div id="get-bar" hidden><div class="wrap"><span><b>Mushtari Accounts</b> phone mein install karein. Free, bina internet bhi chalti hai.</span><span class="row" style="flex:none;gap:8px"><button type="button" class="pri" id="b-install">App install karein</button><a class="btn" id="b-apk" href="/accounts/Mushtari-Accounts.apk" download="Mushtari-Accounts.apk" type="application/vnd.android.package-archive">Android APK</a></span></div></div>
 <div id="tut-bar"><div class="wrap"><span>🎬 <b>Mushtari Accounts kaise chalayein?</b> 1 minute ki video dekhein.</span><button type="button" class="tb" id="b-tut" aria-expanded="false">▶ Tutorial dekhein</button></div><div id="tut-box" hidden></div></div>
+<div id="upd-bar" hidden><div class="wrap"><span id="upd-t"></span><span class="row" style="flex:none;gap:8px"><a class="btn" id="upd-go" target="_blank" rel="noopener">⬇️ Update karein</a><button type="button" class="ghost" id="upd-no">Baad mein</button></span></div></div>
 <div id="demo-bar" hidden><div class="wrap"><span>Ye demo hisaab hai, taake aap app dekh sakein. Is mein apni entry na karein.</span><button type="button" class="pri" id="b-start">Apna hisaab shuru karein</button></div></div>
 
 <main class="wrap">
@@ -1067,6 +1069,15 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
 }
 
 /* ---------- start ---------- */
+/* app update (only inside the APK; build_apk.sh writes the APK's versionCode into APP_CODE) */
+const APP_CODE=0;
+function checkUpdate(){if(!APP_CODE||!window.Android||!navigator.onLine)return;
+  fetch('https://mushtaritrader.com/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
+    if(!(v.code>APP_CODE)||sessionStorage.getItem('upd-no')===String(v.code))return;
+    $('upd-t').innerHTML='🔔 <b>Naya update aaya hai: Mushtari Accounts '+esc(v.name)+'</b>'+(v.notes?'<br><small>'+esc(v.notes)+'</small>':'')+'<br><small>Update dabayein, file download hogi, phir us par tap karke Update / Install karein. Aap ka hisaab mehfooz rahega.</small>';
+    $('upd-go').href=v.apk+'?v='+v.code;$('upd-bar').hidden=false;
+    $('upd-no').onclick=()=>{sessionStorage.setItem('upd-no',String(v.code));$('upd-bar').hidden=true}}).catch(()=>{})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});setTimeout(checkUpdate,1500);
 if(!load())demo();
 $('f-date').value=today();$('ld-date').value=today();$('bs-date').value=today();
 setKind('exp');setSide('pay');renderAll();route();

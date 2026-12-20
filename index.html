@@ -632,7 +632,7 @@
             style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
             <img src="/accounts/icon-192.png" alt="Mushtari Accounts" style="width:56px;height:56px;border-radius:12px;flex:none">
             <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Accounts · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">NAYA 1.2</span></span>
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Accounts · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle" id="acc-ver">UPDATE 1.4</span></span>
               <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Paisa aaya / gaya, Khate (lena hai · dena hai), Kharcha Book, Balance sheet. Free</span>
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
@@ -4008,6 +4008,8 @@
       };
     })();
   </script>
+  <script>/* Accounts app: the banner shows the newest version from /accounts/version.json */
+fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){var e=document.getElementById('acc-ver');if(e&&v.name)e.textContent='UPDATE '+v.name}).catch(function(){});</script>
   <!-- MUSHTARI ACCOUNTS: Android gets the APK download straight away (opening /accounts/ only shows the web app) -->
   <div id="acc-help" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px">
     <div style="background:#0b0b0b;border:2px solid #d4af37;border-radius:16px;max-width:380px;width:100%;padding:18px;color:#fff;font-size:13px;line-height:1.6">
