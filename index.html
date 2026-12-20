@@ -4036,7 +4036,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
         location.href='intent://mushtaritrader.com'+apk+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com'+apk)+';end';
         return false;
       }
-      var a=document.createElement('a'); a.href=apk; a.download='Mushtari-Accounts.apk'; document.body.appendChild(a); a.click(); a.remove();
+      var a=document.createElement('a'); a.href='https://raw.githubusercontent.com/mushtari1/mushtari-videos/main/apps/hisaab/Mushtari-Accounts.apk'; /* raw GitHub file: no installed web-app can catch this link, Chrome downloads it */ document.body.appendChild(a); a.click(); a.remove();
       body.innerHTML='<p><b>Download shuru ho gayi.</b> Ab:</p><p>1️⃣ Upar notification mein ya <b>Downloads</b> mein <b>Mushtari-Accounts.apk</b> par tap karein<br>2️⃣ <b>"Install unknown apps"</b> ka sawal aaye to <b>Settings</b> dabayein, <b>Allow from this source</b> on karein, wapas aayein<br>3️⃣ <b>Install</b> dabayein, phir <b>Open</b> ✅</p><p style="color:#9ca3af;font-size:11px">Play Protect warning aaye to <b>More details → Install anyway</b>. App sirf aap ke phone mein hisaab rakhti hai.</p>';
       document.getElementById('acc-help').style.display='flex';
       return false;

@@ -1004,7 +1004,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
   const ga=n=>{try{if(live)gtag('event',n)}catch(e){}};
   if(standalone)ga('accounts_app_open');
   const apkSteps='<p><b>Download shuru ho gayi.</b> Ab:</p><p>1. Upar notification mein ya <b>Downloads</b> mein <b>Mushtari-Accounts.apk</b> par tap karein<br>2. Agar <b>"Install unknown apps"</b> ka sawal aaye: <b>Settings</b> dabayein, <b>Allow from this source</b> on karein, phir wapas aayein<br>3. <b>Install</b> dabayein, phir <b>Open</b></p><p class="note">Play Protect ka warning aaye to <b>More details → Install anyway</b>. App sirf aap ke phone mein hisaab rakhti hai, internet par kuch nahi bhejti.</p>';
-  const getApk=()=>{ga('accounts_apk_download');const a=document.createElement('a');a.href='/accounts/Mushtari-Accounts.apk';a.download='Mushtari-Accounts.apk';document.body.appendChild(a);a.click();a.remove();dlg('Mushtari Accounts install',apkSteps)};
+  const getApk=()=>{ga('accounts_apk_download');const a=document.createElement('a');a.href='https://raw.githubusercontent.com/mushtari1/mushtari-videos/main/apps/hisaab/Mushtari-Accounts.apk';document.body.appendChild(a);a.click();a.remove();dlg('Mushtari Accounts install',apkSteps)};
   $('b-apk').addEventListener('click',e=>{if($('b-apk').href.startsWith('intent:')){ga('accounts_apk_download');return}e.preventDefault();getApk()});
   if(site&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(site&&!standalone)$('get-bar').hidden=false;
@@ -1015,7 +1015,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
   const chrome=path=>'intent://mushtaritrader.com'+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com'+path)+';end';
   if(ios)$('b-apk').hidden=true;
   if(site&&!standalone&&inApp){
-    if(android){$('b-apk').href=chrome('/accounts/Mushtari-Accounts.apk');$('b-apk').removeAttribute('download')}
+    if(android){$('b-apk').href='https://raw.githubusercontent.com/mushtari1/mushtari-videos/main/apps/hisaab/Mushtari-Accounts.apk';$('b-apk').removeAttribute('download')}
     $('get-bar').querySelector('span').innerHTML=android?'<b>Download ke liye Chrome mein kholein.</b> Instagram/Facebook ke andar app download nahi hoti.':'<b>Install ke liye Safari mein kholein:</b> upar <b>…</b> dabayein, phir <b>Open in browser</b>.';
     $('b-install').textContent=android?'Chrome mein kholein':'Kaise kholein?';
   }
@@ -1069,8 +1069,10 @@ addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sor
 }
 
 /* ---------- start ---------- */
-/* app update (only inside the APK; build_apk.sh writes the APK's versionCode into APP_CODE) */
-const APP_CODE=0;
+/* updates: WEB_CODE = version of this page (the APK downloads newer pages by itself, see MainActivity);
+   APP_CODE = the installed APK's versionCode; a higher "code" in version.json means a new APK is needed */
+const WEB_CODE=6;
+const APP_CODE=(()=>{try{return window.Android&&Android.code?Android.code():0}catch(e){return 0}})();
 function checkUpdate(){if(!APP_CODE||!window.Android||!navigator.onLine)return;
   fetch('https://mushtaritrader.com/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(v=>{
     if(!(v.code>APP_CODE)||sessionStorage.getItem('upd-no')===String(v.code))return;
