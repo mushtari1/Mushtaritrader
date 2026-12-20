@@ -113,6 +113,11 @@ body.simple #f-kind button[data-k=exp].on{background:#c0392b;border-color:#c0392
 .kpis div{padding:12px 12px 12px 0}.kpis span{display:block;font-size:13px;color:var(--mut)}
 .kpis b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:28px;line-height:1.2}
 .kpis small{font-size:13px}
+.folds{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 18px}
+.fold{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:86px;padding:12px 14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);text-align:left;cursor:pointer}
+.fold:hover,.fold.on{border-color:var(--acc)}.fold .t{font-weight:700}.fold small{color:var(--mut);font-size:13px}
+.fold b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:24px;line-height:1.2}
+.ent .sub{grid-column:1/-1;font-size:13px;color:var(--mut);padding-left:12px;border-left:2px solid var(--rule)}
 .finding{font-size:clamp(24px,3.4vw,34px);margin:4px 0 6px}
 .note{color:var(--mut);font-size:14px;margin:0 0 14px}
 .split{display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden;margin:8px 0}
@@ -222,12 +227,20 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
 
 <!-- KHATE (LEDGER) -->
 <section id="v-khate" class="view" hidden>
-  <div class="kpis" id="kh-kpi"></div>
+  <div class="folds" id="kh-kpi"></div>
+  <div class="panel" id="kh-fold" hidden>
+    <div class="lhead"><h2 id="kf-t"></h2><button type="button" class="ghost" id="kf-back">← Saare khate</button></div>
+    <select id="kf-mon" aria-label="Mahina" hidden></select>
+    <div id="kf-sum" class="note"></div>
+    <div id="kf-list"></div>
+    <div class="row" style="margin-top:12px"><a class="btn pri" id="kf-wa" target="_blank" rel="noopener">WhatsApp par bhejein</a><button type="button" id="kf-copy">Copy karein</button></div>
+  </div>
   <div class="grid2">
     <div class="panel">
       <div class="lhead"><h2>Saare khate</h2></div>
       <input id="kh-q" type="search" placeholder="Naam talaash karein" aria-label="Naam talaash">
       <div id="kh-list"></div>
+      <div class="row" style="margin-top:12px"><a class="btn" id="kh-wa" target="_blank" rel="noopener">Sab khate WhatsApp par</a></div>
     </div>
     <div class="panel" id="kh-left">
       <h2>Naya khata kholein</h2>
@@ -253,7 +266,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <p class="msg" id="ko-msg" role="status"></p>
     </form>
     <div id="ko-list"></div>
-    <div class="row" style="margin-top:12px"><button type="button" class="danger" id="ko-del">Khata band karein</button></div>
+    <div class="row" style="margin-top:12px"><a class="btn pri" id="ko-wa" target="_blank" rel="noopener">Is bande ko WhatsApp par bhejein</a><button type="button" class="danger" id="ko-del">Khata band karein</button></div>
   </div>
 </section>
 
@@ -278,6 +291,7 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
     <div class="panel"><h2>Lena hai (kis se)</h2><div id="kl-ar"></div></div>
     <div class="panel"><h2>Dena hai (kis ko)</h2><div id="kl-ap"></div></div>
   </div>
+  <div class="row" style="margin-top:14px"><a class="btn pri" id="kl-wa" target="_blank" rel="noopener">WhatsApp par bhejein (har bande ki raqam)</a><button type="button" id="kl-copy">Copy karein</button></div>
 </section>
 
 <!-- LENA DENA -->
@@ -691,7 +705,7 @@ function plMIS(m){
 function misText(m){
   const c=pl(m),it=expItems(inM(m)),by={need:0,want:0,waste:0},bc={};for(const x of it){by[x.cls]+=x.amt;bc[x.cat]=(bc[x.cat]||0)+x.amt}
   const cs=Object.entries(bc).sort((a,b)=>b[1]-a[1]).slice(0,8);
-  return `*MIS report: ${mLabel(m)}*${S.set.name?'\n'+S.set.name:''}\nAamdani: ${money(c.i)}\nKharcha: ${money(c.e)}\n${c.p>=0?'Munafa':'Nuqsan'}: ${money(c.p)}\n\nZaroori: ${money(by.need)}\nTheek hai: ${money(by.want)}\nFazool: ${money(by.waste)} (${pct(by.waste,c.e)}%)\n\nCategory:\n${cs.map(([k,v])=>'- '+k+': '+money(v)).join('\n')}\n\n(Mushtari Accounts app)`;
+  return `*MIS report: ${mLabel(m)}*${S.set.name?'\n'+S.set.name:''}\nAamdani: ${money(c.i)}\nKharcha: ${money(c.e)}\n${c.p>=0?'Munafa':'Nuqsan'}: ${money(c.p)}\n\nZaroori: ${money(by.need)}\nTheek hai: ${money(by.want)}\nFazool: ${money(by.waste)} (${pct(by.waste,c.e)}%)\n\nCategory:\n${cs.map(([k,v])=>'- '+k+': '+money(v)).join('\n')}\n\n${ldLines(today())}\n(Mushtari Accounts app)`;
 }
 function renderMIS(){
   const m=$('mis-mon').value;for(const b of $('mis-side').children)b.classList.toggle('on',b.dataset.s===misSide);
@@ -744,7 +758,7 @@ function renderClose(){
   $('mc-hist').innerHTML=hs.length?`<table class="stack"><thead><tr><th>Mahina</th><th>Grade</th><th class="n">Kharcha</th><th class="n">Fazool</th><th class="n">Bachat</th></tr></thead><tbody>${hs.map(([k,o])=>`<tr><td>${mLabel(k)}</td><td><b>${o.g}</b></td><td class="n">${money(o.e)}</td><td class="n">${money(o.w)}</td><td class="n">${money(o.p)}</td></tr>`).join('')}</tbody></table>`:'<p class="note">Abhi koi mahina close nahi hua. Mahina khatam hone par close karein; phir us ki entries badli nahi ja sakti.</p>';
 }
 function closeText(m){const r=review(m);const wc=Object.entries(r.wcat).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  return `*Mahina report: ${mLabel(m)}* (Grade ${r.g})${S.set.name?'\n'+S.set.name:''}\nAamdani: ${money(r.c.i)}\nKharcha: ${money(r.c.e)}\nBachat: ${money(r.c.p)}\nFazool: ${money(r.W)} (${Math.round(r.wp)}%)\nBach sakta tha: ${money(r.save)}\n${wc.length?'\nFazool kahan gaya:\n'+wc.map(([k,v])=>'- '+k+': '+money(v)).join('\n')+'\n':''}${r.over.length?'\nBudget se zyada:\n'+r.over.map(o=>'- '+o.k+': +'+money(o.x)).join('\n')+'\n':''}\n(Mushtari Accounts app)`}
+  return `*Mahina report: ${mLabel(m)}* (Grade ${r.g})${S.set.name?'\n'+S.set.name:''}\nAamdani: ${money(r.c.i)}\nKharcha: ${money(r.c.e)}\nBachat: ${money(r.c.p)}\nFazool: ${money(r.W)} (${Math.round(r.wp)}%)\nBach sakta tha: ${money(r.save)}\n${wc.length?'\nFazool kahan gaya:\n'+wc.map(([k,v])=>'- '+k+': '+money(v)).join('\n')+'\n':''}${r.over.length?'\nBudget se zyada:\n'+r.over.map(o=>'- '+o.k+': +'+money(o.x)).join('\n')+'\n':''}\n${ldLines(today())}\n(Mushtari Accounts app)`}
 function toggleClose(){
   const m=$('mc-mon').value;
   if(S.closed[m]){dlg('Mahina dobara kholein?',`<p>${mLabel(m)} ki entries phir se badli ja sakengi.</p>`,true,()=>{delete S.closed[m];save();renderAll()},'Haan, kholein');return}
@@ -812,18 +826,66 @@ let koId=null,koDir='gave',koMode='cash';
 function pBal(pid,asOf){let v=0;for(const l of S.led)if(l.pid===pid&&(!asOf||l.d<=asOf))v+=l.dir==='gave'?l.amt:-l.amt;return v}
 function ledAll(asOf){let ar=0,ap=0;for(const p of S.parties){const v=pBal(p.id,asOf);if(v>0)ar+=v;else ap+=-v}return{ar,ap}}
 const pName=id=>(S.parties.find(p=>p.id===id)||{n:'?'}).n;
+/* har bande ki raqam (khate + purane lena dena bills), naam ke hisaab se jama */
+function ldList(d){const m=new Map();const put=(k,n,v,pid)=>{const o=m.get(k)||{k,n:n.trim(),v:0,pid};o.v+=v;m.set(k,o)};
+  for(const p of S.parties)put('k'+p.id,p.n,pBal(p.id,d),p.id);
+  for(const r of S.rec){const o=r.amt-r.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(r.d<=d&&o>0.5)put('r'+r.party.trim().toLowerCase(),r.party,o)}
+  for(const p of S.pay){const o=p.amt-p.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(p.d<=d&&o>0.5)put('p'+p.party.trim().toLowerCase(),p.party,-o)}
+  const a=[...m.values()];return{ar:a.filter(x=>x.v>0.5).sort((a,b)=>b.v-a.v),ap:a.filter(x=>x.v<-0.5).sort((a,b)=>a.v-b.v)}}
+function ldLines(d){const L=ldList(d),f=(a)=>a.map((x,i)=>(i+1)+'. '+x.n+': '+money(Math.abs(x.v))).join('\n');let s='';
+  if(L.ap.length)s+='*Dena hai (kis ko kitna):*\n'+f(L.ap)+'\nKul dena: '+money(L.ap.reduce((s,x)=>s-x.v,0))+'\n';
+  if(L.ar.length)s+=(s?'\n':'')+'*Lena hai (kis se kitna):*\n'+f(L.ar)+'\nKul lena: '+money(L.ar.reduce((s,x)=>s+x.v,0))+'\n';
+  return s||'Kisi ka lena dena baqi nahi.\n'}
+function ldText(d){return `*Lena dena: ${dLabel(d)} tak*${S.set.name?'\n'+S.set.name:''}\n\n${ldLines(d)}\n(Mushtari Accounts app)`}
+function waNum(ph){let n=String(ph||'').replace(/[^0-9]/g,'');if(n.startsWith('00'))n=n.slice(2);else if(n.startsWith('0'))n='92'+n.slice(1);return n.length>=10?n:''}
+function waLink(t,ph){return 'https://wa.me/'+waNum(ph)+'?text='+encodeURIComponent(t)}
+function koText(p){const g=S.led.filter(l=>l.pid===p.id).sort((a,b)=>a.d.localeCompare(b.d)||(a.id>b.id?1:-1));let run=0;
+  const rows=g.map((l,i)=>{run+=l.dir==='gave'?l.amt:-l.amt;return (i+1)+'. '+dLabel(l.d)+': '+(l.dir==='gave'?'Maine diya ':'Maine liya ')+money(l.amt)+(l.mode==='maal'?' (maal)':'')+(l.note?' ('+l.note+')':'')});
+  const v=pBal(p.id);return `*${p.n} ka khata*${S.set.name?'\n'+S.set.name:''}\n\n${rows.join('\n')||'Abhi koi entry nahi.'}\n\n${v>0.5?'Aap ne dene hain: '+money(v):v<-0.5?'Main ne dene hain: '+money(-v):'Hisaab barabar'}\n\n(Mushtari Accounts app)`}
 function balTxt(v){return v>0.5?`<span class="pos">Lena hai ${money(v)}</span>`:v<-0.5?`<span class="due">Dena hai ${money(-v)}</span>`:'<span class="note">Barabar</span>'}
 function renderKhate(){
-  const t=ledAll();$('kh-kpi').innerHTML=`<div><span>Kul lena hai (receivable)</span><b class="pos">${money(t.ar)}</b></div><div><span>Kul dena hai (payable)</span><b class="due">${money(t.ap)}</b></div><div><span>Khate</span><b>${S.parties.length}</b></div>`;
-  const one=!!koId&&S.parties.some(p=>p.id===koId);$('kh-one').hidden=!one;for(const e of document.querySelectorAll('#v-khate > .grid2'))e.hidden=one;
+  const L=ldList(today()),em=mon(today()),ex=expItems(inM(em));
+  $('kh-kpi').innerHTML=`<button type="button" class="fold${khFold==='ap'?' on':''}" data-f="ap"><span class="t">📂 Accounts Payable</span><small>Dena hai: ${L.ap.length} log</small><b class="due">${money(L.ap.reduce((s,x)=>s-x.v,0))}</b></button><button type="button" class="fold${khFold==='ar'?' on':''}" data-f="ar"><span class="t">📂 Accounts Receivable</span><small>Lena hai: ${L.ar.length} log</small><b class="pos">${money(L.ar.reduce((s,x)=>s+x.v,0))}</b></button><button type="button" class="fold${khFold==='exp'?' on':''}" data-f="exp"><span class="t">📂 Expense</span><small>${mLabel(em)}: ${ex.length} kharche</small><b>${money(sum(ex))}</b></button>`;
+  const one=!!koId&&S.parties.some(p=>p.id===koId);$('kh-one').hidden=!one;
+  const fold=!one&&!!khFold;$('kh-fold').hidden=!fold;for(const e of document.querySelectorAll('#v-khate > .grid2'))e.hidden=one||fold;
   if(one)return renderOne();
+  if(fold)return renderFold();
   const q=$('kh-q').value.trim().toLowerCase();
   const ps=S.parties.filter(p=>!q||p.n.toLowerCase().includes(q)).map(p=>({p,v:pBal(p.id)})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)||a.p.n.localeCompare(b.p.n));
   $('kh-list').innerHTML=ps.length?ps.map(({p,v})=>`<div class="ent tap" role="button" tabindex="0" data-pid="${p.id}"><div><b>${esc(p.n)}</b><small>${esc(p.ph||'')}${p.ph?' • ':''}${S.led.filter(l=>l.pid===p.id).length} entries</small></div><div class="v">${balTxt(v)}</div></div>`).join(''):'<p class="note">Abhi koi khata nahi. Baayein naam likh kar pehla khata kholein.</p>';
+  $('kh-wa').href=waLink(ldText(today()));
 }
+let khFold=null;
+/* ek naam ki saari entries (khate + bills), tareekh ke hisaab se */
+function nameRows(x,d){const k=x.n.trim().toLowerCase(),r=[];
+  if(x.pid)for(const l of S.led)if(l.pid===x.pid&&l.d<=d)r.push({d:l.d,t:(l.dir==='gave'?'Maine diya ':'Maine liya ')+money(l.amt)+(l.mode==='maal'?' (maal)':''),note:l.note});
+  if(x.k[0]==='p')for(const b of S.pay)if(b.party.trim().toLowerCase()===k&&b.d<=d){const o=b.amt-b.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(o>0.5)r.push({d:b.d,t:'Bill '+money(b.amt)+(o<b.amt-0.5?', baqi '+money(o):''),note:b.note})}
+  if(x.k[0]==='r')for(const b of S.rec)if(b.party.trim().toLowerCase()===k&&b.d<=d){const o=b.amt-b.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(o>0.5)r.push({d:b.d,t:'Bill '+money(b.amt)+(o<b.amt-0.5?', baqi '+money(o):''),note:b.note})}
+  return r.sort((a,b)=>a.d.localeCompare(b.d))}
+function foldText(f){const d=today();
+  if(f==='exp'){const m=$('kf-mon').value||mon(d),it=expItems(inM(m)).sort((a,b)=>a.d.localeCompare(b.d));
+    return `*Expense: ${mLabel(m)}*${S.set.name?'\n'+S.set.name:''}\n\n${it.map((x,i)=>(i+1)+'. '+dLabel(x.d)+': '+x.cat+' '+money(x.amt)+(x.note?' ('+x.note+')':'')).join('\n')||'Koi kharcha nahi.'}\n\nKul kharcha: ${money(sum(it))}\n\n(Mushtari Accounts app)`}
+  const L=ldList(d),a=f==='ap'?L.ap:L.ar,tot=a.reduce((s,x)=>s+Math.abs(x.v),0);
+  const body=a.map((x,i)=>(i+1)+'. *'+x.n+': '+money(Math.abs(x.v))+'*'+nameRows(x,d).map(r=>'\n   - '+dLabel(r.d)+': '+r.t+(r.note?' ('+r.note+')':'')).join('')).join('\n\n');
+  return `*${f==='ap'?'Accounts Payable: kis ko kitna dena hai':'Accounts Receivable: kis se kitna lena hai'}*\n${dLabel(d)} tak${S.set.name?' • '+S.set.name:''}\n\n${body||'Koi nahi.'}\n\n${f==='ap'?'Kul dena':'Kul lena'}: ${money(tot)}\n\n(Mushtari Accounts app)`}
+function renderFold(){const f=khFold,d=today(),ms=$('kf-mon');ms.hidden=f!=='exp';
+  if(f==='exp'){
+    const m=ms.value||mon(d),it=expItems(inM(m)).sort((a,b)=>b.d.localeCompare(a.d));$('kf-t').textContent='📂 Expense';
+    $('kf-sum').innerHTML=`${mLabel(m)}: <b>${money(sum(it))}</b> (${it.length} kharche)`;
+    $('kf-list').innerHTML=it.length?it.map(x=>`<div class="ent"><div><b>${esc(x.cat)}</b><small>${dLabel(x.d)}${x.note?' • '+esc(x.note):''}</small></div><div class="v">${money(x.amt)}</div></div>`).join(''):'<p class="note">Is mahine koi kharcha nahi. Hisaab mein "Paisa gaya" likhein.</p>'}
+  else{const L=ldList(d),a=f==='ap'?L.ap:L.ar,tot=a.reduce((s,x)=>s+Math.abs(x.v),0);
+    $('kf-t').textContent=f==='ap'?'📂 Accounts Payable (Dena hai)':'📂 Accounts Receivable (Lena hai)';
+    $('kf-sum').innerHTML=`${a.length} log • Kul ${f==='ap'?'dena':'lena'}: <b class="${f==='ap'?'due':'pos'}">${money(tot)}</b>`;
+    $('kf-list').innerHTML=a.length?a.map(x=>{const p=x.pid&&S.parties.find(q=>q.id===x.pid);
+      return `<div class="ent${p?' tap':''}"${p?` role="button" tabindex="0" data-pid="${p.id}"`:''}><div><b>${esc(x.n)}</b></div><div class="v ${f==='ap'?'due':'pos'}">${money(Math.abs(x.v))}</div><div class="sub">${nameRows(x,d).map(r=>`${dLabel(r.d)}: ${esc(r.t)}${r.note?' • '+esc(r.note):''}`).join('<br>')}</div></div>`}).join(''):`<p class="note">Abhi kisi ka ${f==='ap'?'dena':'lena'} baqi nahi. Khate mein entry karein, wo yahan khud aa jayegi.</p>`}
+  const tx=foldText(f);$('kf-wa').href=waLink(tx);$('kf-copy').onclick=()=>copyText(tx,'List')}
+$('kh-kpi').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;khFold=khFold===b.dataset.f?null:b.dataset.f;koId=null;renderKhate();if(khFold)$('kh-fold').scrollIntoView({behavior:'smooth',block:'start'})};
+$('kf-back').onclick=()=>{khFold=null;renderKhate()};
+$('kf-mon').onchange=renderFold;
+$('kf-list').onclick=e=>{const b=e.target.closest('[data-pid]');if(b){khFold=null;openKo(b.dataset.pid)}};
 function renderOne(){
   const p=S.parties.find(x=>x.id===koId),v=pBal(p.id);
-  $('ko-name').textContent=p.n+(p.ph?' • '+p.ph:'');
+  $('ko-name').textContent=p.n+(p.ph?' • '+p.ph:'');$('ko-wa').href=waLink(koText(p),p.ph);
   const g=S.led.filter(l=>l.pid===p.id),gave=g.filter(l=>l.dir==='gave').reduce((s,l)=>s+l.amt,0),got=g.filter(l=>l.dir==='got').reduce((s,l)=>s+l.amt,0);
   $('ko-kpi').innerHTML=`<div><span>Maine diya</span><b>${money(gave)}</b></div><div><span>Maine liya</span><b>${money(got)}</b></div><div><span>Ab</span><b>${balTxt(v)}</b></div>`;
   let run=0;const rows=g.slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.id>b.id?1:-1)).map(l=>{run+=l.dir==='gave'?l.amt:-l.amt;return{l,run}}).reverse();
@@ -865,11 +927,11 @@ function renderKL(){
   $('kl-date').textContent=dLabel(d)+' tak';
   $('kl-t').innerHTML=`<tr><td>Mere paas cash${S.set.adv?' (petty cash + bank)':''}</td><td class="n">${money(cash)}</td></tr><tr><td>+ Lena hai (accounts receivable)</td><td class="n pos">${money(b.recOut)}</td></tr><tr><td>− Dena hai (accounts payable)</td><td class="n due">${money(b.payOut)}</td></tr><tr class="tot"><td>= Asal raqam (net)</td><td class="n">${money(net)}</td></tr>`;
   $('kl-eq').innerHTML=`<b>Cash ${money(cash)} + Lena ${money(b.recOut)} − Dena ${money(b.payOut)} = ${money(net)}</b><br>Agar sab log aap ka paisa de dein aur aap sab ka paisa de dein, to aap ke paas <b>${money(net)}</b> bachenge.`;
-  const ps=S.parties.map(p=>({n:p.n,v:pBal(p.id,d)}));
-  for(const r of S.rec){const o=r.amt-r.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(r.d<=d&&o>0.5)ps.push({n:r.party,v:o})}
-  for(const p of S.pay){const o=p.amt-p.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(p.d<=d&&o>0.5)ps.push({n:p.party,v:-o})}
+  const L=ldList(d);
   const li=a=>a.length?a.map(x=>`<div class="ent"><div><b>${esc(x.n)}</b></div><div class="v">${money(Math.abs(x.v))}</div></div>`).join(''):'<p class="note">Koi nahi.</p>';
-  $('kl-ar').innerHTML=li(ps.filter(x=>x.v>0.5).sort((a,b)=>b.v-a.v));$('kl-ap').innerHTML=li(ps.filter(x=>x.v<-0.5).sort((a,b)=>a.v-b.v));
+  $('kl-ar').innerHTML=li(L.ar);$('kl-ap').innerHTML=li(L.ap);
+  const bt=`*Balance sheet: ${dLabel(d)} tak*${S.set.name?'\n'+S.set.name:''}\nCash: ${money(cash)}\n+ Lena hai: ${money(b.recOut)}\n- Dena hai: ${money(b.payOut)}\n= Asal raqam: ${money(net)}\n\n${ldLines(d)}\n(Mushtari Accounts app)`;
+  $('kl-wa').href=waLink(bt);$('kl-copy').onclick=()=>copyText(bt,'Balance sheet');
 }
 
 /* ---------- routing & render ---------- */
@@ -879,7 +941,7 @@ function renderView(){
   for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',false),a.getAttribute('href')==='#'+view&&a.setAttribute('aria-current','page');
   if(view==='aaj')renderList();else if(view==='khate')renderKhate();else if(view==='kharcha')renderKB();else if(view==='khulasa')renderKL();else if(view==='lena-dena')renderLD();else if(view==='balance-sheet')renderBS();else if(view==='mis')renderMIS();else if(view==='mahina')renderClose();else renderSet();
 }
-function renderAll(){head();for(const s of ['l-mon','mis-mon','mc-mon','kb-mon'])fillMonths($(s));renderView()}
+function renderAll(){head();for(const s of ['l-mon','mis-mon','mc-mon','kb-mon','kf-mon'])fillMonths($(s));renderView()}
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)&&(!simple()||['aaj','khate','kharcha','khulasa','tarteeb'].includes(h))?h:'aaj';renderView();}
 
 /* ---------- events ---------- */
