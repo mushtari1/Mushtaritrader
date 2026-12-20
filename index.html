@@ -1572,6 +1572,7 @@
     <div class="glass-panel rounded-xl p-4 border-2 border-cyan-400/70 bg-gradient-to-r from-[#04131a] via-[#0b1120] to-[#1a1105]">
       <h2 class="font-cinzel text-base sm:text-xl font-black text-cyan-300 uppercase">🛰️ 11 Agents Scanner — trade se pehle poori team check kare</h2>
       <p class="text-xs font-mono text-gray-200 mt-1">Upar se asset chunein. 11 agents asli candles parh kar batayenge: is dauran kya hua, kitna volume gaya, kahan stop-loss hunt hue, aur ab market kidhar ja sakti hai.</p>
+      <p class="text-[11px] font-mono text-cyan-200 mt-1">📡 Data kahan se: BTC = Binance (asli volume, 24/7 khula). Gold, Silver, Oil = Yahoo Finance (CME futures market). Ye market Hafte aur Itwar ko band hoti hai.</p>
     </div>
     <div class="glass-panel rounded-xl p-4 border border-amber-400/50 space-y-3">
       <div><span class="text-sm font-black text-amber-300 block mb-2">1️⃣ Kis ki trade leni hai?</span>
@@ -1582,11 +1583,14 @@
           <button type="button" class="ag-chip" data-a="oil" onclick="window.agentPick('oil')">🛢️ OIL</button>
         </div></div>
       <div><span class="text-sm font-black text-amber-300 block mb-2">2️⃣ Kitni der ka hisaab? (candle)</span>
-        <div class="grid grid-cols-3 gap-2 text-sm" id="ag-tfs">
-          <button type="button" class="ag-chip" data-t="5M" onclick="window.agentTF('5M')">5 min (scalp)</button>
-          <button type="button" class="ag-chip" data-t="15M" onclick="window.agentTF('15M')">15 min (intraday)</button>
-          <button type="button" class="ag-chip" data-t="1H" onclick="window.agentTF('1H')">1 ghanta (swing)</button>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 text-sm" id="ag-tfs">
+          <button type="button" class="ag-chip" data-t="5M" onclick="window.agentTF('5M')">5 min<br><small>scalp</small></button>
+          <button type="button" class="ag-chip" data-t="15M" onclick="window.agentTF('15M')">15 min<br><small>intraday</small></button>
+          <button type="button" class="ag-chip" data-t="1H" onclick="window.agentTF('1H')">1 ghanta<br><small>intraday</small></button>
+          <button type="button" class="ag-chip" data-t="4H" onclick="window.agentTF('4H')">4 ghante<br><small>swing</small></button>
+          <button type="button" class="ag-chip" data-t="1D" onclick="window.agentTF('1D')">1 din<br><small>lambi trade</small></button>
         </div></div>
+      <div id="ag-closed" class="hidden rounded-xl border-2 border-amber-400 bg-amber-500/10 p-3 text-sm font-mono text-amber-100"></div>
       <button type="button" onclick="window.agentScan()" class="w-full bg-gradient-to-r from-cyan-400 via-purple-500 to-amber-400 text-black font-black text-sm py-3 rounded-xl cursor-pointer uppercase tracking-wider">🔍 11 Agents se scan karao</button>
       <p id="ag-status" class="text-[11px] font-mono text-gray-300 text-center"></p>
     </div>
@@ -3599,7 +3603,7 @@
       silver: { name: 'SILVER (XAGUSD)', icon: '⚪', dec: 3 },
       oil:    { name: 'OIL (WTI)', icon: '🛢️', dec: 2 }
     };
-    const AG_TF_MIN = { '5M': 5, '15M': 15, '1H': 60 };
+    const AG_TF_MIN = { '5M': 5, '15M': 15, '1H': 60, '4H': 240, '1D': 1440 };
     window.agState = { asset: 'btc', tf: '15M', busy: false, last: null, timer: null };
     async function agBinance(sym, tf) {
       const q = `/api/v3/klines?symbol=${sym}&interval=${BINANCE_TF[tf]}&limit=300`;
@@ -3623,16 +3627,17 @@
           return { c, src: asset === 'gold' ? 'Gold spot (Yahoo) + PAXG volume' : 'Yahoo futures' };
         }
       } catch (e) {}
-      if (asset === 'gold') return { c: await agBinance('PAXGUSDT', tf), src: 'PAXG (gold token, Binance)' };
+      if (asset === 'gold') { let c = await agBinance('PAXGUSDT', tf); if (!agMarketOpen('gold').open) { c = c.filter(k => k.t < agFridayClose()); } return { c, src: 'PAXG (gold token, Binance)' }; }
       throw new Error('Is waqt ' + AG_ASSETS[asset].name + ' ki candles nahi mil rahin. Thori der baad dobara scan karein.');
     }
+    function agFridayClose() { const d = new Date(); const back = (d.getUTCDay() + 2) % 7; const f = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - back, 22)); if (f > d) f.setUTCDate(f.getUTCDate() - 7); return f.getTime() / 1000; }
     const agEMA = (a, n) => { const k = 2 / (n + 1); let e = a[0]; return a.map(x => (e = x * k + e * (1 - k))); };
     function agRSI(c, n = 14) { let g = 0, l = 0; for (let i = c.length - n; i < c.length; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; } return l === 0 ? 100 : 100 - 100 / (1 + g / l); }
     const agPKT = t => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t * 1000));
     function agMarketOpen(asset) {
       if (AG_ASSETS[asset].crypto) return { open: true };
       const d = new Date(), wd = d.getUTCDay(), h = d.getUTCHours() + d.getUTCMinutes() / 60;
-      if (wd === 6 || (wd === 5 && h >= 22) || (wd === 0 && h < 23)) return { open: false, why: 'Weekend: market band hai. Somwar subah ~4 baje (PKT) khulegi.' };
+      if (wd === 6 || (wd === 5 && h >= 22) || (wd === 0 && h < 23)) return { open: false, weekend: true, why: 'Aaj market band hai (Hafta/Itwar). Somwar subah ~4 baje (PKT) khulegi.' };
       if (h >= 22 && h < 23) return { open: false, why: 'Rozana ka 1 ghante ka break (subah 3–4 baje PKT).' };
       return { open: true };
     }
@@ -3659,7 +3664,7 @@
       const px = live || C[C.length - 1].c, atr = R.atr || 0, dec = AG_ASSETS[asset].dec;
       const P = v => '$' + fmtNum(v, dec);
       const W = Math.max(12, Math.round(360 / AG_TF_MIN[tf]));       // look-back window ≈ last 6 hours (min 12 candles)
-      const win = closed.slice(-W), hrs = (W * AG_TF_MIN[tf] / 60);
+      const win = closed.slice(-W), hrs = (W * AG_TF_MIN[tf] / 60), per = hrs >= 48 ? `${Math.round(hrs / 24)} din` : `${hrs.toFixed(0)} ghante`;
       const hasVol = win.some(k => k.v > 0);
       const prevV = closed.slice(-W * 5, -W).filter(k => k.v > 0), avgV = prevV.length ? prevV.reduce((s, k) => s + k.v, 0) / prevV.length : 0;
       // ---- stop-loss hunts: a wick takes a swing high/low and the candle CLOSES back inside ----
@@ -3703,7 +3708,7 @@
         A.push({ icon: '🧱', name: 'Structure Agent', vote: t, head: t > 0 ? 'Bullish structure' : t < 0 ? 'Bearish structure' : 'Range',
           txt: lb ? `Aakhri ${lb.type || 'break'} ${lb.dir > 0 ? 'upar ki taraf' : 'neeche ki taraf'} (${R.ago} candle pehle).` : 'Abhi koi saaf break of structure nahi.' }); }
       // 3 Stop hunt
-      { let v = 0, head = 'Koi stop hunt nahi', txt = `Pichle ${hrs.toFixed(0)} ghante mein kisi purane high/low ke stop nahi uthaye gaye.`;
+      { let v = 0, head = 'Koi stop hunt nahi', txt = `Pichle ${per} mein kisi purane high/low ke stop nahi uthaye gaye.`;
         if (lastSweep) {
           const after = closed.slice(lastSweep.i + 1), moved = lastSweep.side === 'BSL' ? (lastSweep.wick - px) : (px - lastSweep.wick);
           v = lastSweep.side === 'BSL' ? -1 : 1;
@@ -3716,7 +3721,7 @@
         if (hasVol && avgV) {
           const ratio = winV / normV; v = buyPct > 55 ? 1 : buyPct < 45 ? -1 : 0;
           head = `Volume ${ratio.toFixed(1)}x normal • Khareed ${buyPct.toFixed(0)}%`;
-          txt = `Pichle ${hrs.toFixed(0)} ghante mein ${fmtNum(winV, asset === 'btc' ? 0 : 1)} ${asset === 'btc' ? 'BTC' : 'units'} ka volume (normal se ${ratio >= 1 ? 'zyada' : 'kam'}). ${hasBV ? 'Asli' : 'Andazan'} khareedne walon ka hissa ${buyPct.toFixed(0)}%, bechne walon ka ${(100 - buyPct).toFixed(0)}%. ${spikes.length} candle mein 2x se zyada volume.`;
+          txt = `Pichle ${per} mein ${fmtNum(winV, asset === 'btc' ? 0 : 1)} ${asset === 'btc' ? 'BTC' : 'units'} ka volume (normal se ${ratio >= 1 ? 'zyada' : 'kam'}). ${hasBV ? 'Asli' : 'Andazan'} khareedne walon ka hissa ${buyPct.toFixed(0)}%, bechne walon ka ${(100 - buyPct).toFixed(0)}%. ${spikes.length} candle mein 2x se zyada volume.`;
         }
         A.push({ icon: '📊', name: 'Volume Agent', vote: v, head, txt }); }
       // 5 Momentum
@@ -3761,17 +3766,18 @@
       }
       A.push({ icon: '🛡️', name: 'Risk Agent', vote: 0, head: plan ? `R:R 1 : ${plan.rr.toFixed(1)}` : 'Trade nahi',
         txt: plan ? `Stop loss ${P(plan.sl)} (${P(Math.abs(plan.entry - plan.sl))} door). Account ka 1% se zyada risk mat lein.` : 'Agents ki raye bati hui hai: paisa bachana bhi trade hai.' });
-      return { A, score, votesUp, votesDn, dir, plan, blocked, P, px, chg, wHi, wLo, hrs, sweeps, hasVol, winV, normV, buyPct, rsi, mkt };
+      return { A, score, votesUp, votesDn, dir, plan, blocked, P, px, chg, wHi, wLo, hrs, per, sweeps, hasVol, winV, normV, buyPct, rsi, mkt };
     }
 
     function agRender(X, src) {
       const V = document.getElementById('ag-verdict'), S = document.getElementById('ag-story'), G = document.getElementById('ag-grid');
       const a = AG_ASSETS[window.agState.asset], P = X.P;
       let cls = 'border-gray-400/60', title = '⏸️ ABHI TRADE MAT LO', sub = `Agents ki raye bati hui hai (${X.votesUp} upar, ${X.votesDn} neeche). Saaf setup ka intezar karein.`;
-      if (X.blocked) { title = '⛔ RUKO — ABHI TRADE NAHI'; sub = X.blocked.txt; cls = 'border-amber-400'; }
+      if (!X.mkt.open) { title = '🔒 AAJ MARKET BAND HAI — PREDICTION NAHI'; sub = `${X.mkt.why} Neeche sirf pichle session (aakhri candles) ka hisaab hai, trade ka faisla market khulne ke baad scan karke karein. Sirf BTC 24 ghante khula hai.`; cls = 'border-amber-400'; }
+      else if (X.blocked) { title = '⛔ RUKO — ABHI TRADE NAHI'; sub = X.blocked.txt; cls = 'border-amber-400'; }
       else if (X.dir > 0) { cls = 'border-emerald-400'; title = `✅ BUY ka setup — ${a.name}`; sub = `${X.votesUp} agents upar, ${X.votesDn} neeche. Market ${P(X.plan.tp1)} ki taraf ja sakti hai.`; }
       else if (X.dir < 0) { cls = 'border-rose-400'; title = `🔻 SELL ka setup — ${a.name}`; sub = `${X.votesDn} agents neeche, ${X.votesUp} upar. Market ${P(X.plan.tp1)} ki taraf ja sakti hai.`; }
-      const pl = X.plan && !X.blocked ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center text-xs font-mono">
+      const pl = X.plan && !X.blocked && X.mkt.open ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center text-xs font-mono">
           <div class="bg-black/60 rounded-lg p-2">Entry<br><b class="text-white text-sm">${P(X.plan.entry)}</b></div>
           <div class="bg-rose-950/60 rounded-lg p-2">Stop loss<br><b class="text-rose-300 text-sm">${P(X.plan.sl)}</b></div>
           <div class="bg-emerald-950/60 rounded-lg p-2">Target 1<br><b class="text-emerald-300 text-sm">${P(X.plan.tp1)}</b></div>
@@ -3781,7 +3787,7 @@
         <div class="text-xl sm:text-2xl font-black text-white mt-1">${title}</div><p class="text-sm font-mono text-gray-200 mt-1">${sub}</p>${pl}</div>`;
       const sw = X.sweeps.slice(-4).reverse().map(s => `<li>${agPKT(s.t)} PKT: ${s.side === 'BSL' ? '⬆️ upar' : '⬇️ neeche'} ${P(s.lvl)} ke stop hunt (wick ${P(s.wick)})${s.vx ? ` • volume ${s.vx.toFixed(1)}x` : ''}</li>`).join('');
       S.innerHTML = `<div class="radar-card p-4 border border-purple-500/50 space-y-2 text-xs font-mono">
-        <span class="text-sm font-black text-purple-300 block">📜 Pichle ${X.hrs.toFixed(0)} ghante mein kya hua?</span>
+        <span class="text-sm font-black text-purple-300 block">📜 Pichle ${X.per} mein kya hua?</span>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
           <div class="bg-black/50 rounded p-2">Abhi<br><b class="text-white">${P(X.px)}</b></div>
           <div class="bg-black/50 rounded p-2">Badlaav<br><b class="${X.chg >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${X.chg >= 0 ? '+' : ''}${X.chg.toFixed(2)}%</b></div>
@@ -3809,7 +3815,18 @@
       st.busy = false;
     };
     function agChips() {
-      document.querySelectorAll('#ag-assets .ag-chip').forEach(b => b.classList.toggle('on', b.dataset.a === window.agState.asset));
+      const shut = agMarketOpen('gold'), a = window.agState.asset, box = document.getElementById('ag-closed');
+      document.querySelectorAll('#ag-assets .ag-chip').forEach(b => {
+        b.classList.toggle('on', b.dataset.a === a);
+        const lock = !shut.open && b.dataset.a !== 'btc';
+        if (!b.dataset.label) b.dataset.label = b.innerHTML;
+        b.innerHTML = b.dataset.label + (lock ? ' <small class="block text-[10px]">🔒 band</small>' : b.dataset.a === 'btc' ? ' <small class="block text-[10px]">🟢 24/7</small>' : '');
+      });
+      if (box) {
+        const show = !shut.open && a !== 'btc';
+        box.classList.toggle('hidden', !show);
+        if (show) box.innerHTML = `🔒 <b>${AG_ASSETS[a].name}:</b> ${shut.why} Market band ho to nayi candles nahi banti, is liye agents aaj ki prediction nahi de sakte. Sirf pichle session ka hisaab dikhega.<br><button type="button" onclick="window.agentPick('btc')" class="mt-2 px-3 py-2 rounded-lg bg-amber-400 text-black font-black cursor-pointer">🟠 BTC scan karein (24 ghante khula)</button>`;
+      }
       document.querySelectorAll('#ag-tfs .ag-chip').forEach(b => b.classList.toggle('on', b.dataset.t === window.agState.tf));
     }
     window.agentPick = function(a) { window.agState.asset = a; agChips(); window.agentScan(); };
