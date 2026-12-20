@@ -1,0 +1,45 @@
+name: USD high-impact calendar
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch ForexFactory weekly feed (USD + High only)
+        run: |
+          set +e
+          for w in thisweek nextweek; do
+            curl -sfL --max-time 30 -A "Mozilla/5.0" "https://nfs.faireconomy.media/ff_calendar_${w}.json" -o "/tmp/${w}.json" || echo "[]" > "/tmp/${w}.json"
+          done
+          python3 - <<'PY'
+          import json, re
+          keep = re.compile(r'(cpi|ppi|pce|federal funds rate|fomc)', re.I)
+          out = []
+          for w in ('thisweek', 'nextweek'):
+              try:
+                  rows = json.load(open(f'/tmp/{w}.json'))
+              except Exception:
+                  rows = []
+              for r in rows if isinstance(rows, list) else []:
+                  if r.get('country') == 'USD' and r.get('impact') == 'High' and keep.search(r.get('title', '')):
+                      out.append({k: r.get(k, '') for k in ('title', 'date', 'forecast', 'previous', 'actual')})
+          old = []
+          try:
+              old = json.load(open('calendar/usd-high.json'))
+          except Exception:
+              pass
+          if out or not old:
+              json.dump(out, open('calendar/usd-high.json', 'w'), indent=1)
+          print(len(out), 'events')
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add calendar/usd-high.json
+          git diff --cached --quiet || (git commit -m "Update USD high-impact calendar" && git push)

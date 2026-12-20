@@ -752,10 +752,10 @@
       <button type="button" onclick="window.switchView('QUANT_DESK')" id="tab-QUANT_DESK" class="nav-tab-btn tcol-quant">🪐 6•3D QUANT DESK</button>
       <button type="button" onclick="window.switchView('AI_SKILLS')" id="tab-AI_SKILLS" class="nav-tab-btn tcol-skills">🤖 7•11 AI SKILLS</button>
       <button type="button" onclick="window.switchView('LIVE_SIGNALS')" id="tab-LIVE_SIGNALS" class="nav-tab-btn tcol-outlook">📚 8•STRUCTURE STUDY</button>
-      <button type="button" onclick="window.switchView('FOREX_FACTORY')" id="tab-FOREX_FACTORY" class="nav-tab-btn tcol-cal">📅 9•ECON CALENDAR</button>
+      <button type="button" onclick="window.switchView('FOREX_FACTORY')" id="tab-FOREX_FACTORY" class="nav-tab-btn tcol-cal">📅 9•USD NEWS CALENDAR</button>
       <button type="button" onclick="window.switchView('BLOOMBERG_NEWS')" id="tab-BLOOMBERG_NEWS" class="nav-tab-btn tcol-bb">📰 10•FINANCE NEWS</button>
       <button type="button" onclick="window.switchView('WORLD_NEWS')" id="tab-WORLD_NEWS" class="nav-tab-btn tcol-world">🌍 11•WORLD & WAR</button>
-      <button type="button" onclick="window.switchView('AI_INTELLIGENCE')" id="tab-AI_INTELLIGENCE" class="nav-tab-btn tcol-ai">🧠 12•AI PREDICTOR</button>
+      <button type="button" onclick="window.switchView('AI_INTELLIGENCE')" id="tab-AI_INTELLIGENCE" class="nav-tab-btn tcol-ai">🧠 12•AI PREDICTOR (ASAAN)</button>
       <button type="button" onclick="window.switchView('MULTI_SWEEP_MATRIX')" id="tab-MULTI_SWEEP_MATRIX" class="nav-tab-btn tcol-matrix">📊 13•6-TV CHARTS</button>
       <button type="button" onclick="window.switchView('TERMINAL_HUB')" id="tab-TERMINAL_HUB" class="nav-tab-btn tcol-hub">🚀 14•TV WATCHLIST & LUNAR</button>
       <button type="button" onclick="window.switchView('MONEY_FLOW_MAP')" id="tab-MONEY_FLOW_MAP" class="nav-tab-btn tcol-flow nav-tab-active">🏛️ 15•MONEY FLOW & COT</button>
@@ -1032,20 +1032,27 @@
        TAB 9: 📅 DIRECT TRADINGVIEW ECONOMIC CALENDAR
        ======================================================== -->
   <main id="view-forex-factory" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
-    <div class="glass-panel rounded-xl p-3.5 border border-orange-500/50 flex flex-wrap justify-between items-center gap-2">
-      <h2 class="font-cinzel text-lg font-black text-orange-300 uppercase">📅 OFFICIAL TRADINGVIEW ECONOMIC CALENDAR & FOMC SCHEDULE</h2>
-      <span class="text-xs font-mono text-amber-300">Click any row below to launch Tab 12 AI Predictor</span>
+    <div class="glass-panel rounded-xl p-3.5 border border-orange-500/50">
+      <h2 class="font-cinzel text-lg font-black text-orange-300 uppercase">📅 Dollar ki badi news (USD high impact)</h2>
+      <p class="text-xs font-mono text-amber-200 mt-1">Sirf wo 4 news jo Dollar aur Gold ko sab se zyada hilati hain. Waqt Pakistan time (PKT) mein. Baqi news yahan nahi.</p>
     </div>
-    <div id="tv-econ-calendar-box" class="radar-card p-2 bg-[#05080f] h-[440px] overflow-hidden"></div>
-    <div class="radar-card overflow-x-auto border border-orange-500/30">
-      <table class="w-full text-left border-collapse text-xs font-mono">
-        <thead><tr class="bg-black/80 text-orange-300 uppercase text-[11px] font-hud"><th class="p-3">Schedule</th><th class="p-3">Cur</th><th class="p-3">Impact</th><th class="p-3">Macro Catalyst</th><th class="p-3">AI Simulator</th></tr></thead>
-        <tbody class="divide-y divide-white/5">
-          <tr onclick="window.jumpToAISimulator('PPI_CPI')" class="hover:bg-purple-950/30 cursor-pointer"><td class="p-3 font-bold text-white">Wed, Nov 25, 2026</td><td class="p-3 text-cyan-300 font-bold">USD</td><td class="p-3"><span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px]">🔴 HIGH</span></td><td class="p-3 font-bold text-amber-200">US Core PCE Inflation & Q3 GDP Revision</td><td class="p-3 text-purple-300 font-bold">Simulate in Tab 12 ↗</td></tr>
-          <tr onclick="window.jumpToAISimulator('FED_FOMC')" class="hover:bg-purple-950/30 cursor-pointer"><td class="p-3 font-bold text-white">Wed, Dec 9, 2026</td><td class="p-3 text-cyan-300 font-bold">USD</td><td class="p-3"><span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px]">🔴 HIGH</span></td><td class="p-3 font-bold text-amber-200">FOMC Rate Decision & Powell Press Conference</td><td class="p-3 text-purple-300 font-bold">Simulate in Tab 12 ↗</td></tr>
-          <tr onclick="window.jumpToAISimulator('WAR_HORMUZ')" class="hover:bg-purple-950/30 cursor-pointer"><td class="p-3 font-bold text-white">Weekly EIA / OPEC+</td><td class="p-3 text-rose-300 font-bold">OIL</td><td class="p-3"><span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px]">🔴 HIGH</span></td><td class="p-3 font-bold text-amber-200">EIA Crude Oil Inventories & Middle East Supply</td><td class="p-3 text-purple-300 font-bold">Simulate in Tab 12 ↗</td></tr>
-        </tbody>
-      </table>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 space-y-3">
+        <div id="usd-next" class="radar-card p-4 border-2 border-amber-400/70"></div>
+        <div id="usd-cal-list" class="space-y-2"></div>
+        <p id="usd-cal-src" class="text-[10px] font-mono text-gray-400"></p>
+      </div>
+      <aside class="lg:col-span-4 space-y-3 text-xs font-mono">
+        <div class="radar-card p-4 border border-cyan-500/40 space-y-3">
+          <span class="font-hud font-black text-cyan-300 text-sm block">💵 Dollar ko hilane wali 4 main news</span>
+          <div><b class="text-amber-300">🏦 1. Interest Rate (Fed / FOMC)</b><br>Fed rate barhaye ya "aage barhayenge" kahe → Dollar ⬆ → <b class="text-rose-400">Gold ⬇</b>. Rate ghataye ya ghatane ka ishara de → Dollar ⬇ → <b class="text-emerald-400">Gold ⬆</b>. Saal mein 8 meeting.</div>
+          <div><b class="text-amber-300">🔥 2. CPI (mehngai, har mahine)</b><br>Forecast se zyada → Fed rate kam nahi karega → Dollar ⬆ → <b class="text-rose-400">Gold ⬇</b>. Forecast se kam → Dollar ⬇ → <b class="text-emerald-400">Gold ⬆</b>.</div>
+          <div><b class="text-amber-300">🏭 3. PPI (factory / thok mehngai)</b><br>CPI se ek din pehle ya baad. Wahi asar, thora kam: zyada aaye to <b class="text-rose-400">Gold ⬇</b>, kam aaye to <b class="text-emerald-400">Gold ⬆</b>.</div>
+          <div><b class="text-amber-300">📊 4. PCE Inflation (Fed ka pasandeeda number)</b><br>Mahine ke aakhir mein. Zyada aaye → <b class="text-rose-400">Gold ⬇</b>, kam aaye → <b class="text-emerald-400">Gold ⬆</b>.</div>
+          <div class="bg-black/60 p-2 rounded border-l-2 border-amber-400">💡 <b>Yaad rakhein:</b> news ka pehla jhatka aam taur par upar wala hota hai. Lekin agar mehngai lambe waqt tak barhti rahe aur Fed rate na barhaye, to Gold mehngai se bachao ke liye <b class="text-emerald-400">upar</b> ja sakta hai.</div>
+          <div class="text-[10px] text-gray-400">⚠️ Ye aam taur par hota hai, guarantee nahi. News ke pehle 5-15 minute mein ulta jhatka (fakeout) aa sakta hai. Sirf taleem ke liye, financial advice nahi.</div>
+        </div>
+      </aside>
     </div>
   </main>
 
@@ -1106,52 +1113,35 @@
        TAB 12: 🧠 COMPLETE 5-CATALYST AI PREDICTOR
        ======================================================== -->
   <main id="view-ai-intelligence" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
-    <div class="glass-panel rounded-xl p-4 border-2 border-amber-400/80 bg-gradient-to-r from-[#1a1105] via-[#0b1120] to-[#130924] space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 pb-2.5">
-        <div>
-          <span class="bg-amber-500 text-black text-[10px] font-black px-2 py-0.5 rounded uppercase">MUSHTARI AI QUANT ENGINE • ABJAD 287</span>
-          <h2 class="font-cinzel text-base sm:text-xl font-black text-amber-300 uppercase mt-1">🧠 AAJ MARKET MEIN KYA HO SAKTA HAI — AI SCENARIO STUDY (EDUCATIONAL)</h2>
-        </div>
-        <span class="bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-mono font-bold px-3 py-1 rounded-lg">🎯 XAU $<span data-sync-price="gold">3,634.80</span> • OIL $<span data-sync-price="oil">80.24</span> • BTC $<span data-sync-price="btc">61,131</span></span>
-      </div>
-      <div id="ai-house-conviction-box" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono"></div>
+    <div class="glass-panel rounded-xl p-4 border-2 border-amber-400/80 bg-gradient-to-r from-[#1a1105] via-[#0b1120] to-[#130924]">
+      <h2 class="font-cinzel text-base sm:text-xl font-black text-amber-300 uppercase">🧠 AI Predictor — news aaye to Gold kahan jayega?</h2>
+      <p class="text-xs font-mono text-gray-200 mt-1">2 cheezein chunein: <b>kaun si news</b> aur <b>kaisi aayi</b>. Jawab neeche foran aa jayega.</p>
+      <p class="text-xs font-mono text-emerald-300 mt-1">Abhi: Gold $<span data-sync-price="gold">3,634.80</span> • Silver $<span data-sync-price="silver">—</span> • BTC $<span data-sync-price="btc">61,131</span></p>
     </div>
-
     <div class="glass-panel rounded-xl p-4 border-2 border-purple-500/60 space-y-3">
-      <span class="text-[11px] font-mono text-purple-300 font-bold uppercase block">1️⃣ SELECT MACRO / GEOPOLITICAL CATALYST:</span>
-      <div class="flex flex-wrap gap-1.5">
-        <button type="button" onclick="window.setAINewsEvent('PPI_CPI')" id="aiev-PPI_CPI" class="ai-ev-active px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">🔥 US PCE / CPI Inflation</button>
-        <button type="button" onclick="window.setAINewsEvent('FED_FOMC')" id="aiev-FED_FOMC" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">🏦 Dec 9 Fed Rate Decision</button>
-        <button type="button" onclick="window.setAINewsEvent('NFP_JOBS')" id="aiev-NFP_JOBS" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">👷 US NFP / Jobless Claims</button>
-        <button type="button" onclick="window.setAINewsEvent('WAR_HORMUZ')" id="aiev-WAR_HORMUZ" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">🛢️ Hormuz / Crude Oil Shock</button>
-        <button type="button" onclick="window.setAINewsEvent('BOND_DXY')" id="aiev-BOND_DXY" class="px-3 py-1.5 rounded-lg bg-white/10 text-xs font-bold cursor-pointer">📈 US10Y & DXY Flow</button>
+      <span class="text-sm font-hud font-black text-purple-300 block">1️⃣ Kaun si news?</span>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="aiev-row">
+        <button type="button" onclick="window.setAINewsEvent('FED_FOMC')" id="aiev-FED_FOMC" class="px-3 py-3 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">🏦 Interest Rate (Fed)</button>
+        <button type="button" onclick="window.setAINewsEvent('CPI')" id="aiev-CPI" class="ai-ev-active px-3 py-3 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">🔥 CPI (mehngai)</button>
+        <button type="button" onclick="window.setAINewsEvent('PPI')" id="aiev-PPI" class="px-3 py-3 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">🏭 PPI</button>
+        <button type="button" onclick="window.setAINewsEvent('PCE')" id="aiev-PCE" class="px-3 py-3 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">📊 PCE Inflation</button>
+        <button type="button" onclick="window.setAINewsEvent('NFP_JOBS')" id="aiev-NFP_JOBS" class="px-3 py-3 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">👷 NFP (naukriyan)</button>
+        <button type="button" onclick="window.setAINewsEvent('WAR_HORMUZ')" id="aiev-WAR_HORMUZ" class="px-3 py-3 rounded-xl bg-white/10 text-sm font-bold cursor-pointer">🛢️ Jang / Oil</button>
       </div>
-
-      <span class="text-[11px] font-mono text-amber-300 font-bold uppercase block pt-1">2️⃣ SELECT OUTCOME SCENARIO ("NEWS KE BAAD KYA HOGA?"):</span>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
-        <button type="button" onclick="window.setAIScenario('HOT')" id="aisc-HOT" class="ai-sc-hot px-3 py-2.5 rounded-xl bg-white/10 text-xs font-extrabold text-left flex justify-between items-center cursor-pointer border border-white/15">
-          <span>🔴 AGAR NEWS GARM / HAWKISH AAYI<br><small class="font-mono opacity-80">Hot PCE • Strong USD • Escalation</small></span><span class="text-lg">⚡</span>
-        </button>
-        <button type="button" onclick="window.setAIScenario('SOFT')" id="aisc-SOFT" class="px-3 py-2.5 rounded-xl bg-white/10 text-xs font-extrabold text-left flex justify-between items-center cursor-pointer border border-white/15 text-gray-200">
-          <span>🟢 AGAR NEWS NARAM / DOVISH AAYI<br><small class="font-mono opacity-80">Cool PCE • Yield Drop • Relief</small></span><span class="text-lg">🚀</span>
-        </button>
-        <button type="button" onclick="window.setAIScenario('POST_DAY')" id="aisc-POST_DAY" class="px-3 py-2.5 rounded-xl bg-white/10 text-xs font-extrabold text-left flex justify-between items-center cursor-pointer border border-white/15 text-gray-200">
-          <span>🌙 POST-NEWS / EOD EQUILIBRIUM<br><small class="font-mono opacity-80">Institutional NY Settlement</small></span><span class="text-lg">🧭</span>
-        </button>
+      <span class="text-sm font-hud font-black text-amber-300 block pt-1">2️⃣ News kaisi aayi?</span>
+      <div class="grid grid-cols-2 gap-2">
+        <button type="button" onclick="window.setAIScenario('HOT')" id="aisc-HOT" class="ai-sc-hot px-3 py-3 rounded-xl bg-white/10 text-sm font-extrabold cursor-pointer border border-white/15" ><span id="aisc-HOT-t">⬆️ Forecast se ZYADA</span></button>
+        <button type="button" onclick="window.setAIScenario('SOFT')" id="aisc-SOFT" class="px-3 py-3 rounded-xl bg-white/10 text-sm font-extrabold cursor-pointer border border-white/15 text-gray-200"><span id="aisc-SOFT-t">⬇️ Forecast se KAM</span></button>
       </div>
     </div>
-
-    <div class="glass-panel rounded-xl p-4 border-2 border-emerald-400/70 space-y-2">
-      <button type="button" id="real-ai-btn" onclick="window.askRealAI()" class="w-full bg-gradient-to-r from-emerald-500 to-cyan-400 hover:from-amber-400 hover:to-yellow-300 text-black font-hud font-black text-sm py-3 rounded-xl cursor-pointer uppercase tracking-wider">
-        🧠 ASK REAL AI (LIVE PRICES + LATEST NEWS)
-      </button>
-      <div id="real-ai-status" class="text-[11px] font-mono text-gray-300 text-center">Catalyst aur scenario chunein, phir button dabayein. AI live gold, silver, BTC, ETH prices aur taaza news padh kar outlook dega.</div>
+    <div id="ai-simple-answer" class="glass-panel rounded-xl p-4 border-2 border-emerald-400/70 space-y-3"></div>
+    <div class="glass-panel rounded-xl p-4 border border-cyan-500/50 space-y-2">
+      <span class="text-sm font-hud font-black text-cyan-300 block">🤖 Aur tafseel chahiye? AI se poochein</span>
+      <button type="button" id="real-ai-btn" onclick="window.askRealAI()" class="w-full bg-gradient-to-r from-emerald-500 to-cyan-400 hover:from-amber-400 hover:to-yellow-300 text-black font-hud font-black text-sm py-3 rounded-xl cursor-pointer uppercase tracking-wider">🧠 AI se poochein (live price + taaza news)</button>
+      <div id="real-ai-status" class="text-[11px] font-mono text-gray-300 text-center">AI live Gold, Silver, BTC price aur taaza khabrein parh kar jawab dega (10-20 second).</div>
       <div id="real-ai-output" class="hidden space-y-3"></div>
-      <p class="text-[10px] font-mono text-amber-300/80 text-center">⚠️ AI ka jawab sirf taleem (education) ke liye hai — financial advice nahi. Apna risk khud manage karein.</p>
     </div>
-
-    <div id="ai-master-briefing" class="radar-card p-3.5 border-l-4 border-purple-500 bg-gradient-to-r from-purple-950/35 via-black to-black text-xs font-mono space-y-1"></div>
-    <div id="ai-quad-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+    <p class="text-[10px] font-mono text-amber-300/80 text-center">⚠️ Sirf taleem (education) ke liye, financial advice nahi. Market kabhi bhi ulta ja sakta hai. Apna risk khud manage karein.</p>
   </main>
 
   <!-- ========================================================
@@ -3204,7 +3194,7 @@
     // ========================================================
     // 11. TAB 12 AI PREDICTOR, PLANETARY HOURS, CLOCKS, SKILLS & TV WIDGETS
     // ========================================================
-    window.currentAIEvent = 'PPI_CPI'; window.currentAIScenario = 'HOT';
+    window.currentAIEvent = 'CPI'; window.currentAIScenario = 'HOT';
 
     // ===== REAL AI PREDICTOR (Claude via your Cloudflare Worker) =====
     // Cloudflare Worker banane ke baad uska URL yahan paste karein, jaise:
@@ -3231,7 +3221,7 @@
       try {
         const r = await fetch(window.AI_WORKER_URL, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ event: window.currentAIEvent, scenario: window.currentAIScenario, prices, headlines })
+          body: JSON.stringify({ event: AI_WORKER_EVENT[window.currentAIEvent] || 'PPI_CPI', eventName: (AI_RULES[window.currentAIEvent] || {}).name, scenario: window.currentAIScenario, prices, headlines })
         });
         const d = await r.json();
         if (!r.ok || d.error) throw new Error(d.error || ('HTTP ' + r.status));
@@ -3273,27 +3263,82 @@
       out.classList.remove('hidden');
     };
     window.jumpToAISimulator = function(k) { window.switchView('AI_INTELLIGENCE'); window.setAINewsEvent(k); };
-    window.clearRealAI = function() { document.getElementById('real-ai-output')?.classList.add('hidden'); const st = document.getElementById('real-ai-status'); if (st) st.textContent = 'Naya catalyst/scenario chuna gaya — AI se dobara poochne ke liye button dabayein.'; };
-    window.setAINewsEvent = function(k) { window.currentAIEvent = k; window.clearRealAI(); ['PPI_CPI', 'FED_FOMC', 'NFP_JOBS', 'WAR_HORMUZ', 'BOND_DXY'].forEach(x => document.getElementById('aiev-' + x)?.classList.toggle('ai-ev-active', x === k)); window.renderAIIntelligenceTab(); };
-    window.setAIScenario = function(s) { window.currentAIScenario = s; window.clearRealAI(); ['HOT', 'SOFT', 'POST_DAY'].forEach(x => document.getElementById('aisc-' + x)?.classList.remove('ai-sc-hot', 'ai-sc-soft', 'ai-sc-eod')); document.getElementById('aisc-' + s)?.classList.add(s === 'HOT' ? 'ai-sc-hot' : (s === 'SOFT' ? 'ai-sc-soft' : 'ai-sc-eod')); window.renderAIIntelligenceTab(); };
-    window.renderAIIntelligenceTab = function() {
-      const P = window.masterState.prices, sc = window.currentAIScenario, isWar = window.currentAIEvent === 'WAR_HORMUZ';
-      const hb = document.getElementById('ai-house-conviction-box'), mb = document.getElementById('ai-master-briefing'), gr = document.getElementById('ai-quad-cards-grid');
-      if (hb) hb.innerHTML = `<div class="bg-black/75 p-3 rounded-xl border border-amber-400/50"><strong class="text-amber-400">🟡 GOLD ($${fmtNum(P.gold, 2)})</strong><p class="text-[11px] text-gray-300 mt-1">Shelf $${fmtNum(P.gold - 30, 0)} • BSL $${fmtNum(P.gold + 45, 0)}</p></div><div class="bg-black/75 p-3 rounded-xl border border-cyan-400/50"><strong class="text-cyan-300">⚪ SILVER ($${fmtNum(P.silver, 2)})</strong><p class="text-[11px] text-gray-300 mt-1">Shelf $${fmtNum(P.silver - 0.65, 2)} • BSL $${fmtNum(P.silver + 1.1, 2)}</p></div><div class="bg-black/75 p-3 rounded-xl border border-emerald-400/50"><strong class="text-emerald-400">🟠 BTC ($${fmtNum(P.btc, 0)})</strong><p class="text-[11px] text-gray-300 mt-1">Shelf $${fmtNum(P.btc - 1100, 0)} • BSL $${fmtNum(P.btc + 1800, 0)}</p></div><div class="bg-rose-950/40 p-3 rounded-xl border border-rose-400/60"><strong class="text-rose-300">🛢️ WTI OIL ($${fmtNum(P.oil, 2)})</strong><p class="text-[11px] text-gray-200 mt-1">Floor $${fmtNum(P.oil - 1.0, 2)} • BSL $${fmtNum(P.oil + 1.8, 2)}</p></div>`;
-      if (mb) mb.innerHTML = `<strong class="text-purple-300">📡 ACTIVE CATALYST (${window.currentAIEvent} • ${sc}):</strong> 🪐 Mushtari [287] Rule — Wait for initial 15-minute Judas fakeout sweep before institutional continuation.`;
-      if (gr) {
-        const projections = [
-          { name: '🟡 XAUUSD GOLD', live: P.gold, dec: 2, move: sc === 'HOT' ? (isWar ? +68 : -42) : (sc === 'SOFT' ? +56 : +24), wick: -16, prob: 92 },
-          { name: '⚪ XAGUSD SILVER', live: P.silver, dec: 2, move: sc === 'HOT' ? (isWar ? +1.6 : -1.1) : (sc === 'SOFT' ? +1.45 : +0.6), wick: -0.35, prob: 88 },
-          { name: '🟠 BTCUSD LIVE', live: P.btc, dec: 2, move: sc === 'HOT' ? -1800 : (sc === 'SOFT' ? +2400 : +950), wick: -580, prob: 90 },
-          { name: '🛢️ WTI CRUDE OIL', live: P.oil, dec: 2, move: sc === 'HOT' ? (isWar ? +3.9 : -1.2) : (sc === 'SOFT' ? +1.5 : +0.65), wick: -0.45, prob: 86 }
-        ];
-        gr.innerHTML = projections.map(item => {
-          const isUp = item.move >= 0, targetP = item.live + item.move, wickP = item.live + item.wick, eodP = item.live + item.move * 0.7;
-          return `<div class="radar-card p-4 border-2 ${isUp ? 'border-emerald-500/60' : 'border-rose-500/60'} space-y-2.5"><div class="flex justify-between"><strong class="text-amber-300 text-xs">${item.name}</strong><span class="text-[10px] font-mono font-bold ${isUp ? 'text-emerald-400' : 'text-rose-400'}">${item.prob}% PROB</span></div><div class="${isUp ? 'bg-emerald-500 text-black' : 'bg-rose-600 text-white'} rounded py-1 text-center font-extrabold text-xs uppercase">${isUp ? '🚀 UPSIDE EXPANSION' : '🩸 DOWNSIDE SWEEP'}</div><div class="flex justify-between border-b border-white/10 pb-2"><div><span class="text-[9px] text-gray-400 block">LIVE SPOT</span><strong class="text-white">$${fmtNum(item.live, item.dec)}</strong></div><div class="text-right"><span class="text-[9px] text-gray-400 block">TARGET</span><strong class="${isUp ? 'text-emerald-400' : 'text-rose-400'}">$${fmtNum(targetP, item.dec)}</strong></div></div><div class="bg-black/75 p-2 rounded text-[11px] font-mono space-y-1"><div class="flex justify-between"><span>⚠️ Judas Wick:</span><strong>$${fmtNum(wickP, item.dec)}</strong></div><div class="flex justify-between"><span>🌙 NY Settlement:</span><strong class="text-purple-200">$${fmtNum(eodP, item.dec)}</strong></div></div></div>`;
-        }).join('');
-      }
+    window.clearRealAI = function() { document.getElementById('real-ai-output')?.classList.add('hidden'); const st = document.getElementById('real-ai-status'); if (st) st.textContent = 'News ya halat badli: AI se dobara poochne ke liye button dabayein.'; };
+    const AI_EVENTS = ['FED_FOMC', 'CPI', 'PPI', 'PCE', 'NFP_JOBS', 'WAR_HORMUZ'];
+    // the AI worker knows these keys: CPI/PPI/PCE are all inflation news
+    const AI_WORKER_EVENT = { CPI: 'PPI_CPI', PPI: 'PPI_CPI', PCE: 'PPI_CPI', FED_FOMC: 'FED_FOMC', NFP_JOBS: 'NFP_JOBS', WAR_HORMUZ: 'WAR_HORMUZ', PPI_CPI: 'PPI_CPI', BOND_DXY: 'BOND_DXY' };
+    window.setAINewsEvent = function(k) { if (k === 'PPI_CPI') k = 'CPI'; if (k === 'BOND_DXY') k = 'FED_FOMC'; window.currentAIEvent = k; window.clearRealAI(); AI_EVENTS.forEach(x => document.getElementById('aiev-' + x)?.classList.toggle('ai-ev-active', x === k)); window.renderAIIntelligenceTab(); };
+    window.setAIScenario = function(s) { if (s !== 'SOFT') s = 'HOT'; window.currentAIScenario = s; window.clearRealAI(); ['HOT', 'SOFT'].forEach(x => document.getElementById('aisc-' + x)?.classList.remove('ai-sc-hot', 'ai-sc-soft')); document.getElementById('aisc-' + s)?.classList.add(s === 'HOT' ? 'ai-sc-hot' : 'ai-sc-soft'); window.renderAIIntelligenceTab(); };
+    // Simple, honest rules (direction only, no fake targets)
+    const AI_RULES = {
+      FED_FOMC: { name: 'Interest Rate (Fed)', hot: 'Rate barhaya / "aage barhayenge" kaha', soft: 'Rate ghataya / ghatane ka ishara', HOT: { usd: 1, gold: -1, silver: -1, btc: -1 }, SOFT: { usd: -1, gold: 1, silver: 1, btc: 1 },
+        why: { HOT: 'Rate zyada = dollar par zyada munafa. Log dollar khareedte hain aur gold (jis par koi sood nahi) bechte hain.', SOFT: 'Rate kam = dollar kamzor. Paisa gold aur crypto ki taraf jata hai.' } },
+      CPI: { name: 'CPI (mehngai)', hot: 'Forecast se ZYADA aayi', soft: 'Forecast se KAM aayi', HOT: { usd: 1, gold: -1, silver: -1, btc: -1 }, SOFT: { usd: -1, gold: 1, silver: 1, btc: 1 },
+        why: { HOT: 'Mehngai zyada = Fed rate jaldi kam nahi karega. Dollar mazboot, gold par dabao.', SOFT: 'Mehngai kam = Fed rate ghata sakta hai. Dollar kamzor, gold ko sahara.' } },
+      PPI: { name: 'PPI (thok mehngai)', hot: 'Forecast se ZYADA aayi', soft: 'Forecast se KAM aayi', HOT: { usd: 1, gold: -1, silver: -1, btc: -1 }, SOFT: { usd: -1, gold: 1, silver: 1, btc: 1 },
+        why: { HOT: 'Factory ki cheezein mehngi = aage dukaan par bhi mehngai. Dollar ⬆, gold ⬇ (asar CPI se kam).', SOFT: 'Thok mehngai kam = aage mehngai kam. Dollar ⬇, gold ⬆ (asar CPI se kam).' } },
+      PCE: { name: 'PCE Inflation', hot: 'Forecast se ZYADA aayi', soft: 'Forecast se KAM aayi', HOT: { usd: 1, gold: -1, silver: -1, btc: -1 }, SOFT: { usd: -1, gold: 1, silver: 1, btc: 1 },
+        why: { HOT: 'Ye Fed ka pasandeeda mehngai number hai. Zyada aaya to rate cut door, dollar ⬆, gold ⬇.', SOFT: 'Kam aaya to rate cut qareeb, dollar ⬇, gold ⬆.' } },
+      NFP_JOBS: { name: 'NFP (naukriyan)', hot: 'Forecast se ZYADA naukriyan', soft: 'Forecast se KAM naukriyan', HOT: { usd: 1, gold: -1, silver: -1, btc: -1 }, SOFT: { usd: -1, gold: 1, silver: 1, btc: 1 },
+        why: { HOT: 'Economy mazboot = Fed ko rate ghatane ki jaldi nahi. Dollar ⬆, gold ⬇.', SOFT: 'Economy kamzor = rate cut ki umeed. Dollar ⬇, gold ⬆.' } },
+      WAR_HORMUZ: { name: 'Jang / Oil', hot: 'Jang barhi / oil ka rasta band', soft: 'Sulah / tanao kam', HOT: { usd: 1, gold: 1, silver: 1, btc: -1, oil: 1 }, SOFT: { usd: -1, gold: -1, silver: -1, btc: 1, oil: -1 },
+        why: { HOT: 'Dar ke waqt log mehfooz cheez (gold) khareedte hain. Oil mehnga, crypto par dabao.', SOFT: 'Dar kam = gold se paisa nikal kar shares/crypto mein jata hai. Oil sasta.' } }
     };
+    window.renderAIIntelligenceTab = function() {
+      const box = document.getElementById('ai-simple-answer'); if (!box) return;
+      let k = window.currentAIEvent; if (!AI_RULES[k]) { k = 'CPI'; window.currentAIEvent = k; }
+      const sc = window.currentAIScenario === 'SOFT' ? 'SOFT' : 'HOT', R = AI_RULES[k], m = R[sc], P = window.masterState.prices;
+      const th = document.getElementById('aisc-HOT-t'), ts = document.getElementById('aisc-SOFT-t');
+      if (th) th.textContent = '⬆️ ' + R.hot; if (ts) ts.textContent = '⬇️ ' + R.soft;
+      AI_EVENTS.forEach(x => document.getElementById('aiev-' + x)?.classList.toggle('ai-ev-active', x === k));
+      const row = (icon, name, dir, price) => `<div class="flex items-center justify-between bg-black/60 rounded-xl px-3 py-2.5 border ${dir > 0 ? 'border-emerald-500/60' : 'border-rose-500/60'}"><span class="font-bold text-white">${icon} ${name}${price ? ` <small class="text-gray-400 font-mono">${price}</small>` : ''}</span><span class="font-black text-base ${dir > 0 ? 'text-emerald-400' : 'text-rose-400'}">${dir > 0 ? '⬆️ UPAR' : '⬇️ NEECHE'}</span></div>`;
+      const rows = [row('💵', 'Dollar (DXY)', m.usd), row('🟡', 'Gold', m.gold, P.gold ? '$' + fmtNum(P.gold, 2) : ''), row('⚪', 'Silver', m.silver, P.silver ? '$' + fmtNum(P.silver, 2) : ''), row('🟠', 'Bitcoin', m.btc, P.btc ? '$' + fmtNum(P.btc, 0) : '')];
+      if (m.oil) rows.push(row('🛢️', 'Oil', m.oil, P.oil ? '$' + fmtNum(P.oil, 2) : ''));
+      box.innerHTML = `<span class="text-sm font-hud font-black text-emerald-300 block">✅ Jawab: ${escHTML(R.name)} — ${escHTML(sc === 'HOT' ? R.hot : R.soft)}</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">${rows.join('')}</div>
+        <p class="text-xs font-mono text-gray-100 bg-white/5 p-2.5 rounded border-l-2 border-amber-400">💡 <b>Kyun?</b> ${escHTML(R.why[sc])}</p>
+        <p class="text-[11px] font-mono text-amber-200">⏱️ Tip: news ke foran baad 5-15 minute ulta jhatka aa sakta hai. 15 minute ki candle band hone ka intezar karein, phir faisla karein.</p>`;
+    };
+
+    // ===== USD high-impact calendar (official dates + live forecast feed) =====
+    const USD_SCHED = [["PCE","2026-12-23T13:30Z","Nov 2026"],["CPI","2027-01-13T13:30Z","Dec 2026"],["PPI","2027-01-14T13:30Z","Dec 2026"],["RATE","2027-01-27T19:00Z",""],["PCE","2027-01-28T13:30Z","Dec 2026"],["CPI","2027-02-11T13:30Z","Jan"],["PPI","2027-02-12T13:30Z","Jan"],["PCE","2027-02-25T13:30Z","Jan"],["CPI","2027-03-10T13:30Z","Feb"],["PPI","2027-03-12T13:30Z","Feb"],["RATE","2027-03-17T18:00Z","SEP"],["PCE","2027-03-31T12:30Z","Feb"],["CPI","2027-04-13T12:30Z","Mar"],["PPI","2027-04-14T12:30Z","Mar"],["RATE","2027-04-28T18:00Z",""],["PCE","2027-04-29T12:30Z","Mar"],["CPI","2027-05-12T12:30Z","Apr"],["PPI","2027-05-13T12:30Z","Apr"],["PCE","2027-05-27T12:30Z","Apr"],["RATE","2027-06-09T18:00Z","SEP"],["CPI","2027-06-10T12:30Z","May"],["PPI","2027-06-11T12:30Z","May"],["PCE","2027-06-25T12:30Z","May"],["CPI","2027-07-14T12:30Z","Jun"],["PPI","2027-07-15T12:30Z","Jun"],["RATE","2027-07-28T18:00Z",""],["PCE","2027-07-29T12:30Z","Jun"],["PPI","2027-08-10T12:30Z","Jul"],["CPI","2027-08-11T12:30Z","Jul"],["PCE","2027-08-25T12:30Z","Jul"],["PPI","2027-09-10T12:30Z","Aug"],["CPI","2027-09-14T12:30Z","Aug"],["RATE","2027-09-15T18:00Z","SEP"],["PCE","2027-09-30T12:30Z","Aug"],["CPI","2027-10-14T12:30Z","Sep"],["PPI","2027-10-15T12:30Z","Sep"],["PCE","2027-10-28T12:30Z","Sep"],["CPI","2027-11-10T13:30Z","Oct"],["PPI","2027-11-12T13:30Z","Oct"],["RATE","2027-11-17T19:00Z","SEP"],["PCE","2027-11-24T13:30Z","Oct"],["CPI","2027-12-10T13:30Z","Nov"],["PPI","2027-12-15T13:30Z","Nov"],["PCE","2027-12-22T13:30Z","Nov"]];
+    const USD_INFO = {
+      RATE: { icon: '🏦', name: 'Interest Rate faisla (Fed / FOMC)', ff: /federal funds rate/i, ai: 'FED_FOMC',
+        up: 'Rate barhaya ya sakht lehja → Dollar ⬆ → Gold ⬇', down: 'Rate ghataya ya naram lehja → Dollar ⬇ → Gold ⬆' },
+      CPI: { icon: '🔥', name: 'CPI — mehngai', ff: /^cpi m\/m/i, ai: 'CPI', up: 'Forecast se zyada → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam → Dollar ⬇ → Gold ⬆' },
+      PPI: { icon: '🏭', name: 'PPI — thok / factory mehngai', ff: /^ppi m\/m/i, ai: 'PPI', up: 'Forecast se zyada → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam → Dollar ⬇ → Gold ⬆' },
+      PCE: { icon: '📊', name: 'PCE Inflation (Fed ka pasandeeda)', ff: /core pce price index m\/m/i, ai: 'PCE', up: 'Forecast se zyada → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam → Dollar ⬇ → Gold ⬆' }
+    };
+    let usdFF = [];
+    const pkt = d => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(d);
+    function usdLeft(ms) { if (ms < 0) return 'aa chuki'; const m = Math.floor(ms / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mm = m % 60; return d ? `${d} din ${h} ghante baad` : h ? `${h} ghante ${mm} min baad` : `${mm} min baad`; }
+    function usdFFfor(k, t) { const I = USD_INFO[k]; return usdFF.find(x => I.ff.test(x.title || '') && Math.abs(new Date(x.date) - t) < 36 * 3600e3); }
+    window.renderUSDCalendar = function() {
+      const list = document.getElementById('usd-cal-list'), nx = document.getElementById('usd-next'); if (!list) return;
+      const now = Date.now();
+      const evs = USD_SCHED.map(([k, t, ref]) => ({ k, t: new Date(t), ref })).filter(e => e.t.getTime() > now - 6 * 3600e3).slice(0, 12);
+      if (!evs.length) { list.innerHTML = '<p class="text-xs font-mono text-gray-400">Calendar update ho raha hai.</p>'; nx.innerHTML = ''; return; }
+      const card = (e, big) => { const I = USD_INFO[e.k], f = usdFFfor(e.k, e.t), past = e.t.getTime() < now;
+        const fc = f ? `<div class="flex flex-wrap gap-3 text-[11px] font-mono mt-1"><span>Forecast: <b class="text-amber-300">${escHTML(f.forecast || '—')}</b></span><span>Pichla: <b class="text-white">${escHTML(f.previous || '—')}</b></span>${f.actual ? `<span>Asal: <b class="text-cyan-300">${escHTML(f.actual)}</b></span>` : ''}</div>` : '';
+        const ref = e.k === 'RATE' ? (e.ref === 'SEP' ? 'Saath mein Fed ka andaza (dot plot) bhi' : '') : (e.ref ? e.ref + ' ka data' : '');
+        return `<div class="radar-card p-3 ${big ? '' : 'border border-white/10'} ${past ? 'opacity-60' : ''}">
+          <div class="flex flex-wrap justify-between items-start gap-2"><div><span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px] font-black">🔴 HIGH • USD</span>
+          <div class="${big ? 'text-lg' : 'text-sm'} font-black text-amber-200 mt-1">${I.icon} ${I.name}</div><div class="text-[11px] font-mono text-gray-300">${pkt(e.t)} PKT${ref ? ' • ' + ref : ''}</div></div>
+          <div class="text-right"><div class="text-xs font-black ${past ? 'text-gray-400' : 'text-cyan-300'}">⏳ ${usdLeft(e.t.getTime() - now)}</div>
+          <button type="button" onclick="window.jumpToAISimulator('${I.ai}')" class="mt-1 text-[11px] font-bold text-purple-300 underline cursor-pointer">AI Predictor ↗</button></div></div>
+          ${fc}<div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2 text-[11px] font-mono"><div class="bg-rose-950/40 border border-rose-500/40 rounded p-1.5">⬆️ ${I.up}</div><div class="bg-emerald-950/40 border border-emerald-500/40 rounded p-1.5">⬇️ ${I.down}</div></div></div>`; };
+      const next = evs.find(e => e.t.getTime() > now) || evs[0];
+      nx.innerHTML = `<span class="text-[11px] font-hud font-black text-amber-300 uppercase">⭐ Agli badi news</span>` + card(next, true);
+      list.innerHTML = `<span class="text-[11px] font-hud font-black text-orange-300 uppercase block">📋 Aage aane wali news</span>` + evs.filter(e => e !== next).map(e => card(e, false)).join('');
+      document.getElementById('usd-cal-src').textContent = 'Tareekhein: Federal Reserve, BLS (CPI, PPI), BEA (PCE) ke sarkari schedule. Forecast/Pichla: ForexFactory feed' + (usdFF.length ? ' (live).' : ' (is hafte ka data aate hi dikhega).') + ' Sarkar kabhi tareekh badal bhi sakti hai.';
+    };
+    let usdCalStarted = false;
+    function mountUSDCalendar() {
+      window.renderUSDCalendar();
+      if (usdCalStarted) return; usdCalStarted = true;
+      fetch('/calendar/usd-high.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : []).then(d => { usdFF = Array.isArray(d) ? d : (d.events || []); window.renderUSDCalendar(); }).catch(() => {});
+      setInterval(() => { if (!document.getElementById('view-forex-factory')?.classList.contains('hidden')) window.renderUSDCalendar(); }, 60000);
+    }
 
     function calculatePlanetaryHours() {
       const CHALDEAN = [
@@ -3534,7 +3579,7 @@
       }
       else if (tabKey === 'AI_SKILLS') { views.skills.classList.remove('hidden'); window.runLotCalculator(); window.runRiskManagerGuard(); window.runExitPlanner(); window.runChartScanner(); }
       else if (tabKey === 'LIVE_SIGNALS') { views.signals.classList.remove('hidden'); window.renderLiveSignalCards(); }
-      else if (tabKey === 'FOREX_FACTORY') { views.forexfactory.classList.remove('hidden'); mountTVEconCalendar(); }
+      else if (tabKey === 'FOREX_FACTORY') { views.forexfactory.classList.remove('hidden'); mountUSDCalendar(); }
       else if (tabKey === 'BLOOMBERG_NEWS') { views.bloomberg.classList.remove('hidden'); window.renderBloombergArticles(); mountTVNewsTimeline(); }
       else if (tabKey === 'WORLD_NEWS') { views.world.classList.remove('hidden'); window.renderWorldNews(); }
       else if (tabKey === 'AI_INTELLIGENCE') { views.aiintel.classList.remove('hidden'); window.renderAIIntelligenceTab(); }
