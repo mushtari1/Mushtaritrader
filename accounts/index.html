@@ -76,6 +76,13 @@ main{padding-block:22px 80px}
 .form>*+*{margin-top:14px}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 150px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
+body.simple .adv{display:none!important}
+body:not(.simple) .simonly{display:none!important}
+body.simple #f-kind button{font-size:18px;padding:14px 8px}
+body.simple #f-kind button[data-k=inc].on{background:#1f9d55;border-color:#1f9d55;color:#fff}
+body.simple #f-kind button[data-k=exp].on{background:#c0392b;border-color:#c0392b;color:#fff}
+.modebox{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line,#333);border-radius:12px;margin-bottom:14px}
+.modebox input{width:22px;height:22px;flex:none;margin-top:2px}
 .seg button{flex:1 1 auto;font-size:15px}
 .seg button.on{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -94,7 +101,7 @@ main{padding-block:22px 80px}
 .ent.tap{cursor:pointer;border-radius:8px}.ent.tap:hover{background:var(--soft)}
 .ent .acts{grid-column:1/-1;display:flex;gap:6px}
 .ent .acts button{min-height:36px;padding:4px 12px;font-size:13px}
-.neg{color:var(--ink)}.pos{color:var(--good)}
+.neg{color:var(--ink)}.pos{color:var(--good)}.due{color:#e0574a}
 .tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--rule);margin-left:6px;vertical-align:2px;font-weight:600}
 .tag i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .c-need{background:var(--s1)}.c-want{background:var(--s3)}.c-waste{background:var(--s2)}
@@ -163,18 +170,18 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <button type="button" id="b-new">Apna hisaab</button>
     </div>
     <div class="hero">
-      <div class="big"><span class="lbl">Petty cash haath mein</span><b id="h-cash">Rs 0</b><small id="h-cash-n"></small></div>
+      <div class="big"><span class="lbl" id="h-cash-l">Petty cash haath mein</span><b id="h-cash">Rs 0</b><small id="h-cash-n"></small></div>
       <div class="hk">
-        <div><span>Bank</span><b id="h-bank">Rs 0</b></div>
-        <div><span>Aaj ka kharcha</span><b id="h-today">Rs 0</b></div>
-        <div><span>Is mahine kharcha</span><b id="h-month">Rs 0</b></div>
-        <div><span>Is mahine munafa / bachat</span><b id="h-profit">Rs 0</b></div>
+        <div class="adv"><span>Bank</span><b id="h-bank">Rs 0</b></div>
+        <div><span id="h-today-l">Aaj ka kharcha</span><b id="h-today">Rs 0</b></div>
+        <div class="sim" hidden><span>Is mahine aaya</span><b id="h-minc">Rs 0</b></div><div><span id="h-month-l">Is mahine kharcha</span><b id="h-month">Rs 0</b></div>
+        <div><span id="h-profit-l">Is mahine munafa / bachat</span><b id="h-profit">Rs 0</b></div>
       </div>
     </div>
-    <div id="h-alert"></div>
+    <div id="h-alert" class="adv"></div>
   </div>
   <nav class="tabs scroll wrap" aria-label="Hisse">
-    <a href="#aaj">Rozana kharcha</a><a href="#lena-dena">Lena dena</a><a href="#balance-sheet">Balance sheet</a><a href="#mis">MIS report</a><a href="#mahina">Mahina close</a><a href="#tarteeb">Tarteeb</a>
+    <a href="#aaj" id="t-aaj">Rozana kharcha</a><a href="#khate">Khate</a><a href="#kharcha">Kharcha Book</a><a class="simonly" href="#khulasa">Balance sheet</a><a class="adv" href="#lena-dena">Lena dena</a><a class="adv" href="#balance-sheet">Balance sheet</a><a class="adv" href="#mis">MIS report</a><a class="adv" href="#mahina">Mahina close</a><a href="#tarteeb">Tarteeb</a>
   </nav>
 </header>
 <div id="get-bar" hidden><div class="wrap"><span><b>Mushtari Accounts</b> phone mein install karein. Free, bina internet bhi chalti hai.</span><span class="row" style="flex:none;gap:8px"><button type="button" class="pri" id="b-install">App install karein</button><a class="btn" id="b-apk" href="/accounts/Mushtari-Accounts.apk" download="Mushtari-Accounts.apk" type="application/vnd.android.package-archive">Android APK</a></span></div></div>
@@ -189,15 +196,15 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       <h2 id="f-title">Nayi entry</h2>
       <form id="f-tx" class="form" autocomplete="off">
         <div class="seg" id="f-kind">
-          <button type="button" data-k="exp" class="on">Kharcha</button><button type="button" data-k="inc">Aamdani</button><button type="button" data-k="trf">Petty cash refill</button><button type="button" data-k="cap">Capital</button>
+          <button type="button" data-k="exp" class="on">Kharcha</button><button type="button" data-k="inc">Aamdani</button><button type="button" data-k="trf" class="adv">Petty cash refill</button><button type="button" data-k="cap" class="adv">Capital</button>
         </div>
         <label class="amt">Raqam<input id="f-amt" type="text" inputmode="decimal" placeholder="0"></label>
         <div id="f-cat-w"><span class="lab" id="f-cat-l">Kis cheez par?</span><div class="chips" id="f-cats"></div></div>
-        <div id="f-cls-w"><span class="lab">Ye kharcha kaisa tha?</span>
+        <div id="f-cls-w" class="adv"><span class="lab">Ye kharcha kaisa tha?</span>
           <div class="seg" id="f-cls"><button type="button" data-c="need">Zaroori</button><button type="button" data-c="want">Theek hai</button><button type="button" data-c="waste">Fazool</button></div>
         </div>
         <div class="row">
-          <label><span id="f-acc-l">Kahan se?</span><select id="f-acc"></select></label>
+          <label class="adv"><span id="f-acc-l">Kahan se?</span><select id="f-acc"></select></label>
           <label>Tareekh<input id="f-date" type="date"></label>
         </div>
         <label>Note<input id="f-note" type="text" placeholder="Maslan: doodh aur anday"></label>
@@ -206,10 +213,70 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
       </form>
     </div>
     <div class="panel">
-      <div class="lhead"><h2>Entries</h2><select id="l-mon" aria-label="Mahina"></select></div>
+      <div class="lhead"><h2 id="l-title">Entries</h2><select id="l-mon" aria-label="Mahina"></select></div>
       <input id="l-q" type="search" placeholder="Talaash: category, note ya raqam" aria-label="Talaash">
       <div id="tx-list"></div>
     </div>
+  </div>
+</section>
+
+<!-- KHATE (LEDGER) -->
+<section id="v-khate" class="view" hidden>
+  <div class="kpis" id="kh-kpi"></div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="lhead"><h2>Saare khate</h2></div>
+      <input id="kh-q" type="search" placeholder="Naam talaash karein" aria-label="Naam talaash">
+      <div id="kh-list"></div>
+    </div>
+    <div class="panel" id="kh-left">
+      <h2>Naya khata kholein</h2>
+      <form id="f-party" class="form" autocomplete="off">
+        <label>Naam<input id="p-n" placeholder="Maslan: Ahmed bhai / Bilal Store"></label>
+        <label>Phone (zaroori nahi)<input id="p-ph" inputmode="tel" placeholder="03xx..."></label>
+        <button type="submit" class="pri">Khata kholein</button>
+        <p class="msg" id="p-msg" role="status"></p>
+      </form>
+      <p class="note">Har bande ka alag khata. Aap ne paisa ya maal <b>diya</b> to wo aap ko dega (<b>Lena hai</b>). Aap ne <b>liya</b> to aap ko dena hai (<b>Dena hai</b>).</p>
+    </div>
+  </div>
+  <div class="panel" id="kh-one" hidden>
+    <div class="lhead"><h2 id="ko-name"></h2><button type="button" class="ghost" id="ko-back">← Saare khate</button></div>
+    <div class="kpis" id="ko-kpi"></div>
+    <form id="f-led" class="form" autocomplete="off">
+      <div class="seg" id="ko-dir"><button type="button" data-d="gave" class="on">Maine diya</button><button type="button" data-d="got">Maine liya</button></div>
+      <label class="amt">Raqam<input id="ko-amt" type="text" inputmode="decimal" placeholder="0"></label>
+      <span class="lab">Kya diya / liya?</span>
+      <div class="seg" id="ko-mode"><button type="button" data-m="cash" class="on">Paisa (cash)</button><button type="button" data-m="maal">Maal / kaam udhaar</button></div>
+      <div class="row"><label>Tareekh<input id="ko-date" type="date"></label><label>Note<input id="ko-note" placeholder="Maslan: bill 12 / qarz"></label></div>
+      <button type="submit" class="pri">Save karein</button>
+      <p class="msg" id="ko-msg" role="status"></p>
+    </form>
+    <div id="ko-list"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="danger" id="ko-del">Khata band karein</button></div>
+  </div>
+</section>
+
+<!-- KHARCHA BOOK -->
+<section id="v-kharcha" class="view" hidden>
+  <div class="lhead"><h2>Kharcha Book</h2><select id="kb-mon" aria-label="Mahina"></select></div>
+  <div class="kpis" id="kb-kpi"></div>
+  <div class="grid2">
+    <div class="panel"><h2>Kis cheez par kitna</h2><div class="bars" id="kb-cats"></div></div>
+    <div class="panel"><h2>Saare kharche</h2><div id="kb-list"></div></div>
+  </div>
+</section>
+
+<!-- BALANCE SHEET (ASAAN) -->
+<section id="v-khulasa" class="view" hidden>
+  <div class="lhead"><h2>Balance sheet</h2><span class="note" id="kl-date"></span></div>
+  <div class="panel">
+    <table class="bs"><tbody id="kl-t"></tbody></table>
+    <p class="note" id="kl-eq" style="margin-top:12px"></p>
+  </div>
+  <div class="grid2" style="margin-top:14px">
+    <div class="panel"><h2>Lena hai (kis se)</h2><div id="kl-ar"></div></div>
+    <div class="panel"><h2>Dena hai (kis ko)</h2><div id="kl-ap"></div></div>
   </div>
 </section>
 
@@ -279,20 +346,21 @@ tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
   <div class="grid2">
     <div class="panel">
       <h2>Account ki tarteeb</h2>
+      <label class="modebox"><input type="checkbox" id="s-adv"><span><b>Pura hisaab (business ke liye)</b><br><small>On karein to Lena dena, Balance sheet, MIS report, Mahina close, Bank aur Petty cash refill bhi dikhenge. Off = sirf Paisa aaya / Paisa gaya.</small></span></label>
       <form id="f-set" class="form">
         <label>Aap ka ya business ka naam<input id="s-name" type="text" placeholder="Maslan: Mushtari Store"></label>
         <div class="row"><label>Currency<input id="s-cur" type="text" maxlength="4"></label><label>Hisaab shuru tareekh<input id="s-start" type="date"></label></div>
-        <div class="row"><label>Shuru mein petty cash<input id="s-cash" inputmode="decimal"></label><label>Shuru mein bank<input id="s-bank" inputmode="decimal"></label></div>
-        <label>Petty cash kam hone ki warning (is se neeche)<input id="s-min" inputmode="decimal"></label>
+        <div class="row"><label><span id="s-cash-l">Shuru mein petty cash</span><input id="s-cash" inputmode="decimal"></label><label class="adv">Shuru mein bank<input id="s-bank" inputmode="decimal"></label></div>
+        <label class="adv">Petty cash kam hone ki warning (is se neeche)<input id="s-min" inputmode="decimal"></label>
         <button type="submit" class="pri">Save karein</button>
         <p class="msg" id="s-msg" role="status"></p>
       </form>
       <h3>Backup</h3>
       <p class="note">Data sirf is phone / browser mein rehta hai. Har hafte backup copy karke WhatsApp ya email par apne paas rakh lein.</p>
       <div class="row"><button type="button" id="b-backup">Backup copy karein</button><button type="button" id="b-restore">Backup wapas laayein</button></div>
-      <div class="row" style="margin-top:10px"><button type="button" id="b-csv">Sab entries CSV copy</button><button type="button" class="danger" id="b-reset">Sab data mitayein</button></div>
+      <div class="row" style="margin-top:10px"><button type="button" class="adv" id="b-csv">Sab entries CSV copy</button><button type="button" class="danger" id="b-reset">Sab data mitayein</button></div>
     </div>
-    <div class="panel">
+    <div class="panel adv">
       <h2>Mahana budget</h2>
       <p class="note">Jis category ka budget likhenge, MIS aur mahina close mein budget se zyada kharcha alag dikhega. Khali chhorein to budget nahi.</p>
       <form id="f-bud"><div class="bars" id="bud-list"></div><button type="submit" class="pri" style="margin-top:14px">Budget save karein</button><p class="msg" id="bud-msg" role="status"></p></form>
@@ -334,7 +402,7 @@ const sum=a=>a.reduce((s,x)=>s+x.amt,0);
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 let S, view='aaj', fk='exp', fcat='', fcls='need', editId=null, ldSide='pay', misSide='exp';
-const blank=()=>({v:1,demo:false,set:{name:'',cur:'Rs',start:today(),cash:0,bank:0,min:2000},tx:[],pay:[],rec:[],oa:[],ol:[],bud:{},cats:[],closed:{}});
+const blank=()=>({v:1,demo:false,set:{name:'',cur:'Rs',start:today(),cash:0,bank:0,min:2000},tx:[],pay:[],rec:[],oa:[],ol:[],bud:{},cats:[],closed:{},parties:[],led:[]});
 const money=n=>{const v=Math.round(n||0);return (v<0?'-':'')+S.set.cur+' '+Math.abs(v).toLocaleString('en-US')};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Save nahi ho saka: is browser mein storage band hai')}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(blank(),o);S.set=Object.assign(blank().set,o.set);return true}}catch(e){}return false}
@@ -346,11 +414,13 @@ const closed=d=>!!S.closed[mon(d)];
 function expItems(f){
   const a=S.tx.filter(t=>t.k==='exp'&&f(t.d)).map(t=>({d:t.d,cat:t.cat,amt:t.amt,cls:t.cls,note:t.note,acc:ACC[t.acc]}));
   for(const p of S.pay) if(p.type==='exp'&&f(p.d)) a.push({d:p.d,cat:p.cat,amt:p.amt,cls:p.cls||defCls(p.cat),note:p.party+(p.note?' • '+p.note:''),acc:'Udhaar'});
+  for(const l of S.led) if(l.mode==='maal'&&l.dir==='got'&&f(l.d)) a.push({d:l.d,cat:'Udhaar maal / kaam',amt:l.amt,cls:'need',note:pName(l.pid)+(l.note?' • '+l.note:''),acc:'Udhaar'});
   return a;
 }
 function incItems(f){
   const a=S.tx.filter(t=>t.k==='inc'&&f(t.d)).map(t=>({d:t.d,cat:t.cat,amt:t.amt,note:t.note}));
   for(const r of S.rec) if(r.type==='sale'&&f(r.d)) a.push({d:r.d,cat:r.cat||'Bikri / Sale',amt:r.amt,note:'Udhaar: '+r.party});
+  for(const l of S.led) if(l.mode==='maal'&&l.dir==='gave'&&f(l.d)) a.push({d:l.d,cat:'Udhaar bikri / kaam',amt:l.amt,note:'Udhaar: '+pName(l.pid)});
   return a;
 }
 const inM=m=>d=>mon(d)===m;
@@ -369,12 +439,14 @@ function bal(asOf){
     for(const x of p.parts)if(x.d<=asOf){paid+=x.amt;add(x.acc,-x.amt)}payOut+=p.amt-paid}
   for(const r of S.rec){if(r.d>asOf)continue;let got=0;if(r.type==='loan'){add(r.acc,-r.amt);loanOut+=r.amt}
     for(const x of r.parts)if(x.d<=asOf){got+=x.amt;add(x.acc,x.amt)}recOut+=r.amt-got}
+  for(const l of S.led){if(l.d>asOf||l.mode==='maal')continue;add('cash',l.dir==='gave'?-l.amt:l.amt)}
+  const lg=ledAll(asOf);payOut+=lg.ap;recOut+=lg.ar;
   return{cash,bank,payOut,recOut,cap,draw};
 }
 const paidOf=p=>p.parts.reduce((s,x)=>s+x.amt,0);
 function months(){
   const set=new Set([mon(today()),mon(S.set.start)]);
-  for(const t of S.tx)set.add(mon(t.d));for(const p of S.pay)set.add(mon(p.d));for(const r of S.rec)set.add(mon(r.d));
+  for(const t of S.tx)set.add(mon(t.d));for(const l of S.led)set.add(mon(l.d));for(const p of S.pay)set.add(mon(p.d));for(const r of S.rec)set.add(mon(r.d));
   let m=mon(S.set.start);const end=mon(today());let g=0;while(m<end&&g++<240){set.add(m);m=mon(ymd((()=>{const d=pd(m+'-01');d.setMonth(d.getMonth()+1);return d})()))}
   return [...set].sort().reverse();
 }
@@ -395,13 +467,24 @@ function msg(id,t,ok){const e=$(id);e.textContent=t;e.className='msg '+(ok?'ok':
 function guardDemo(){if(!S.demo)return false;dlg('Pehle apna hisaab shuru karein','<p>Abhi demo hisaab chal raha hai. Apni entries is mein mix na hon, is liye pehle demo saaf karke apna hisaab shuru karein.</p>',true,()=>{setupDlg()},'Apna hisaab shuru karein');return true}
 
 /* ---------- header ---------- */
-function head(){
+const simple=()=>!S.set.adv;
+function applyMode(){
+  const sm=simple();document.body.classList.toggle('simple',sm);
+  const kb=$('f-kind').children;kb[0].textContent=sm?'➖ Paisa gaya':'Kharcha';kb[1].textContent=sm?'➕ Paisa aaya':'Aamdani';
+  if(sm&&(fk==='trf'||fk==='cap')){fk='exp'}
+  $('t-aaj').textContent=sm?'Hisaab':'Rozana kharcha';$('l-title').textContent=sm?'Aaya / Gaya':'Entries';
+  $('h-cash-l').textContent=sm?'Mere paas':'Petty cash haath mein';$('h-today-l').textContent=sm?'Aaj gaya':'Aaj ka kharcha';
+  $('h-month-l').textContent=sm?'Is mahine gaya':'Is mahine kharcha';$('h-profit-l').textContent=sm?'Is mahine bachat':'Is mahine munafa / bachat';
+  for(const e of document.querySelectorAll('.sim'))e.hidden=!sm;
+  $('s-cash-l').textContent=sm?'Shuru mein mere paas paisa':'Shuru mein petty cash';$('s-adv').checked=!sm;
+}
+function head(){applyMode();
   const t=today(),b=bal(t),m=pl(mon(t));
-  $('biz').textContent=(S.set.name?S.set.name+' • ':'')+(S.set.name?'Hisaab Kitab':'Hisaab Kitab • rozana kharcha, petty cash aur MIS');
-  $('h-cash').textContent=money(b.cash);$('h-bank').textContent=money(b.bank);
+  $('biz').textContent=(S.set.name?S.set.name+' • ':'')+(simple()?'Paisa aaya, paisa gaya • asaan hisaab':(S.set.name?'Hisaab Kitab':'Hisaab Kitab • rozana kharcha, petty cash aur MIS'));
+  $('h-cash').textContent=money(simple()?b.cash+b.bank:b.cash);$('h-minc').textContent=money(m.i);$('h-bank').textContent=money(b.bank);
   $('h-today').textContent=money(sum(expItems(d=>d===t)));$('h-month').textContent=money(m.e);
   $('h-profit').textContent=money(m.p);
-  $('h-cash-n').textContent='Aaj '+dLabel(t)+(b.payOut||b.recOut?' • Dena '+money(b.payOut)+' • Lena '+money(b.recOut):'');
+  $('h-cash-n').textContent='Aaj '+dLabel(t)+(!simple()&&(b.payOut||b.recOut)?' • Dena '+money(b.payOut)+' • Lena '+money(b.recOut):'');
   const al=[];
   if(b.cash<(+S.set.min||0))al.push(`<span><b>Petty cash kam hai:</b> ${money(b.cash)} baqi</span><button type="button" class="ghost" data-go="refill" style="color:inherit;border-color:currentColor">Refill likhein</button>`);
   const od=S.pay.filter(p=>p.amt-paidOf(p)>0.5&&p.due&&p.due<t).length;
@@ -417,12 +500,12 @@ function setKind(k){
   if(k==='trf'){acc.innerHTML='<option value="bank">Bank se petty cash mein</option><option value="cash">Petty cash se bank mein</option>';$('f-acc-l').textContent='Kahan se kahan?'}
   else{acc.innerHTML='<option value="cash">Petty cash</option><option value="bank">Bank</option>';$('f-acc-l').textContent=k==='exp'?'Kahan se diya?':'Kahan aaya / gaya?'}
   $('f-cat-w').hidden=k==='trf';$('f-cls-w').hidden=k!=='exp';
-  $('f-cat-l').textContent=k==='exp'?'Kis cheez par?':k==='inc'?'Aamdani kahan se?':'Malik ka paisa';
+  $('f-cat-l').textContent=k==='exp'?(simple()?'Kis cheez par gaya?':'Kis cheez par?'):k==='inc'?(simple()?'Kahan se aaya?':'Aamdani kahan se?'):'Malik ka paisa';
   const list=k==='exp'?cats().map(c=>c[0]):k==='inc'?INC:['Paisa daala','Paisa nikala (ghar / zaati)'];
   if(!list.includes(fcat))fcat=list[0];
   $('f-cats').innerHTML=list.map(c=>`<button type="button" class="${c===fcat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
   if(k==='exp'&&!editId)setCls(defCls(fcat));
-  if(!editId)$('f-title').textContent={exp:'Naya kharcha',inc:'Nayi aamdani',trf:'Petty cash refill',cap:'Capital daala / nikala'}[k];
+  if(!editId)$('f-title').textContent=simple()?(k==='inc'?'Paisa aaya':'Paisa gaya'):{exp:'Naya kharcha',inc:'Nayi aamdani',trf:'Petty cash refill',cap:'Capital daala / nikala'}[k];
 }
 function setCls(c){fcls=c;for(const b of $('f-cls').children)b.classList.toggle('on',b.dataset.c===c)}
 function resetForm(){editId=null;$('f-amt').value='';$('f-note').value='';$('f-date').value=today();$('f-cancel').hidden=true;$('f-del').hidden=true;$('f-save').textContent='Save karein';setKind(fk)}
@@ -458,13 +541,13 @@ function kindText(t){return t.k==='trf'?(t.acc==='bank'?'Bank se petty cash':'Pe
 function renderList(){
   const rows=txRows();let html='',last='';
   rows.slice(0,listN).forEach(t=>{
-    if(t.d!==last){last=t.d;const de=sum(rows.filter(x=>x.d===t.d&&x.k==='exp'));html+=`<div class="day"><span>${dLabel(t.d)}</span><span>Kharcha ${money(de)}</span></div>`}
+    if(t.d!==last){last=t.d;const de=sum(rows.filter(x=>x.d===t.d&&x.k==='exp'));html+=`<div class="day"><span>${dLabel(t.d)}</span><span>${simple()?'Gaya':'Kharcha'} ${money(de)}</span></div>`}
     const out=t.k==='exp'||t.k==='draw',sign=t.k==='trf'?'':out?'-':'+';
-    html+=`<div class="ent${closed(t.d)?'':' tap'}" ${closed(t.d)?'':`role="button" tabindex="0" data-ed="${t.id}" aria-label="Badlein: ${esc(kindText(t))} ${money(t.amt)}"`}><div><b>${esc(kindText(t))}</b>${t.k==='exp'?tag(t.cls||'want'):''}<small>${esc(t.note||'')}${t.note?' • ':''}${t.k==='trf'?'Transfer':ACC[t.acc]}</small></div><div class="v ${out?'neg':t.k==='trf'?'':'pos'}">${sign}${money(t.amt)}</div></div>`;
+    html+=`<div class="ent${closed(t.d)?'':' tap'}" ${closed(t.d)?'':`role="button" tabindex="0" data-ed="${t.id}" aria-label="Badlein: ${esc(kindText(t))} ${money(t.amt)}"`}><div><b>${esc(kindText(t))}</b>${t.k==='exp'&&!simple()?tag(t.cls||'want'):''}<small>${esc(t.note||'')}${simple()?'':(t.note?' • ':'')+(t.k==='trf'?'Transfer':ACC[t.acc])}</small></div><div class="v ${out?'neg':t.k==='trf'?'':'pos'}">${sign}${money(t.amt)}</div></div>`;
   });
-  if(!rows.length)html='<p class="note" style="margin-top:14px">Is mahine koi entry nahi. Baayein form se pehla kharcha likhein.</p>';
+  if(!rows.length)html='<p class="note" style="margin-top:14px">'+(simple()?'Is mahine koi entry nahi. Upar "Paisa aaya" ya "Paisa gaya" dabayein, raqam likhein aur Save karein.':'Is mahine koi entry nahi. Baayein form se pehla kharcha likhein.')+'</p>';
   if(rows.length>listN)html+=`<button type="button" class="more" id="l-more">Aur ${rows.length-listN} entries dikhayein</button>`;
-  html+='<p class="note" style="margin-top:12px">Kisi entry par tap karein to badal ya hata sakte hain. Udhaar par liye gaye bill Lena dena mein hain; wo MIS mein bhi gine jaate hain.</p>';
+  html+='<p class="note" style="margin-top:12px">Kisi entry par tap karein to badal ya hata sakte hain.'+(simple()?'':' Udhaar par liye gaye bill Lena dena mein hain; wo MIS mein bhi gine jaate hain.')+'</p>';
   $('tx-list').innerHTML=html;
 }
 
@@ -677,8 +760,8 @@ function renderSet(){
   $('cat-list').innerHTML=S.cats.length?S.cats.map((c,i)=>`<div class="ent"><div><b>${esc(c.n)}</b>${tag(c.c)}</div><div></div><div class="acts"><button type="button" data-catdel="${i}">Hatayein</button></div></div>`).join(''):'<p class="note">Apni koi category nahi. Upar se add karein.</p>';
 }
 function setupDlg(){
-  dlg('Apna hisaab shuru karein',`<p class="note">Demo data mit jayega. Aaj jitna paisa aap ke paas hai wo likhein.</p><label>Aap ka ya business ka naam<input id="n-name" placeholder="Maslan: Mushtari Store"></label><label>Abhi petty cash (haath mein)<input id="n-cash" inputmode="decimal" placeholder="0"></label><label>Abhi bank mein<input id="n-bank" inputmode="decimal" placeholder="0"></label><label>Currency<input id="n-cur" value="Rs" maxlength="4"></label>`,true,()=>{
-    const n=blank();n.set.name=$('n-name').value.trim();n.set.cash=num($('n-cash').value)||0;n.set.bank=num($('n-bank').value)||0;n.set.cur=$('n-cur').value.trim()||'Rs';
+  dlg('Apna hisaab shuru karein',`<p class="note">Demo data mit jayega. Aaj jitna paisa aap ke paas hai wo likhein.</p><label>Aap ka ya business ka naam<input id="n-name" placeholder="Maslan: Mushtari Store"></label><label>${S.set.adv?'Abhi petty cash (haath mein)':'Abhi aap ke paas kitna paisa hai?'}<input id="n-cash" inputmode="decimal" placeholder="0"></label>${S.set.adv?'<label>Abhi bank mein<input id="n-bank" inputmode="decimal" placeholder="0"></label>':''}<label>Currency<input id="n-cur" value="Rs" maxlength="4"></label>`,true,()=>{
+    const n=blank();n.set.name=$('n-name').value.trim();n.set.cash=num($('n-cash').value)||0;n.set.bank=$('n-bank')?num($('n-bank').value)||0:0;n.set.adv=!!S.set.adv;n.set.cur=$('n-cur').value.trim()||'Rs';
     S=n;save();resetForm();location.hash='#aaj';renderAll();toast('Apna hisaab shuru ho gaya. Pehla kharcha likhein.');
   },'Shuru karein');
 }
@@ -718,18 +801,86 @@ function demo(){
   D.rec=[{id:uid(),party:'Bilal Store',amt:18000,d:ad(-8),due:ad(7),type:'sale',cat:'Bikri / Sale',note:'Udhaar maal',parts:[]},
     {id:uid(),party:'Zahid sahib',amt:7500,d:ad(-40),due:ad(-10),type:'sale',cat:'Bikri / Sale',note:'',parts:[{id:uid(),d:ad(-20),amt:2500,acc:'cash'}]},
     {id:uid(),party:'Imran (qarz diya)',amt:10000,d:ad(-25),due:ad(20),type:'loan',cat:'',acc:'cash',note:'',parts:[]}];
+  D.parties=[{id:'p1',n:'Ahmed bhai',ph:''},{id:'p2',n:'Bilal Store',ph:''}];
+  D.led=[{id:uid(),pid:'p1',d:ad(-12),amt:15000,dir:'gave',mode:'cash',note:'Qarz diya'},{id:uid(),pid:'p1',d:ad(-3),amt:5000,dir:'got',mode:'cash',note:'Wapas mila'},{id:uid(),pid:'p2',d:ad(-6),amt:9000,dir:'got',mode:'maal',note:'Maal udhaar liya'}];
   S=D;const fm=mon(ymd(st));const r=review(fm);S.closed[fm]={at:today(),g:r.g,e:r.c.e,i:r.c.i,p:r.c.p,w:r.W};save();
 }
 
+
+/* ---------- khate (ledger) ---------- */
+let koId=null,koDir='gave',koMode='cash';
+function pBal(pid,asOf){let v=0;for(const l of S.led)if(l.pid===pid&&(!asOf||l.d<=asOf))v+=l.dir==='gave'?l.amt:-l.amt;return v}
+function ledAll(asOf){let ar=0,ap=0;for(const p of S.parties){const v=pBal(p.id,asOf);if(v>0)ar+=v;else ap+=-v}return{ar,ap}}
+const pName=id=>(S.parties.find(p=>p.id===id)||{n:'?'}).n;
+function balTxt(v){return v>0.5?`<span class="pos">Lena hai ${money(v)}</span>`:v<-0.5?`<span class="due">Dena hai ${money(-v)}</span>`:'<span class="note">Barabar</span>'}
+function renderKhate(){
+  const t=ledAll();$('kh-kpi').innerHTML=`<div><span>Kul lena hai (receivable)</span><b class="pos">${money(t.ar)}</b></div><div><span>Kul dena hai (payable)</span><b class="due">${money(t.ap)}</b></div><div><span>Khate</span><b>${S.parties.length}</b></div>`;
+  const one=!!koId&&S.parties.some(p=>p.id===koId);$('kh-one').hidden=!one;for(const e of document.querySelectorAll('#v-khate > .grid2'))e.hidden=one;
+  if(one)return renderOne();
+  const q=$('kh-q').value.trim().toLowerCase();
+  const ps=S.parties.filter(p=>!q||p.n.toLowerCase().includes(q)).map(p=>({p,v:pBal(p.id)})).sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)||a.p.n.localeCompare(b.p.n));
+  $('kh-list').innerHTML=ps.length?ps.map(({p,v})=>`<div class="ent tap" role="button" tabindex="0" data-pid="${p.id}"><div><b>${esc(p.n)}</b><small>${esc(p.ph||'')}${p.ph?' • ':''}${S.led.filter(l=>l.pid===p.id).length} entries</small></div><div class="v">${balTxt(v)}</div></div>`).join(''):'<p class="note">Abhi koi khata nahi. Baayein naam likh kar pehla khata kholein.</p>';
+}
+function renderOne(){
+  const p=S.parties.find(x=>x.id===koId),v=pBal(p.id);
+  $('ko-name').textContent=p.n+(p.ph?' • '+p.ph:'');
+  const g=S.led.filter(l=>l.pid===p.id),gave=g.filter(l=>l.dir==='gave').reduce((s,l)=>s+l.amt,0),got=g.filter(l=>l.dir==='got').reduce((s,l)=>s+l.amt,0);
+  $('ko-kpi').innerHTML=`<div><span>Maine diya</span><b>${money(gave)}</b></div><div><span>Maine liya</span><b>${money(got)}</b></div><div><span>Ab</span><b>${balTxt(v)}</b></div>`;
+  let run=0;const rows=g.slice().sort((a,b)=>a.d.localeCompare(b.d)||(a.id>b.id?1:-1)).map(l=>{run+=l.dir==='gave'?l.amt:-l.amt;return{l,run}}).reverse();
+  $('ko-list').innerHTML=rows.length?rows.map(({l,run})=>`<div class="ent"><div><b>${l.dir==='gave'?'Maine diya':'Maine liya'}${l.mode==='maal'?' (maal / kaam)':' (paisa)'}</b><small>${dLabel(l.d)}${l.note?' • '+esc(l.note):''} • baad mein: ${run>0.5?'lena '+money(run):run<-0.5?'dena '+money(-run):'barabar'}</small></div><div class="v ${l.dir==='gave'?'pos':'due'}">${l.dir==='gave'?'+':'-'}${money(l.amt)}</div><div class="acts"><button type="button" data-ldel="${l.id}">Hatayein</button></div></div>`).join(''):'<p class="note">Is khate mein abhi koi entry nahi.</p>';
+  setKo();
+}
+function setKo(){for(const b of $('ko-dir').children)b.classList.toggle('on',b.dataset.d===koDir);for(const b of $('ko-mode').children)b.classList.toggle('on',b.dataset.m===koMode);if(!$('ko-date').value)$('ko-date').value=today()}
+function openKo(id){koId=id;koDir='gave';koMode='cash';$('ko-amt').value='';$('ko-note').value='';$('ko-date').value=today();$('ko-msg').textContent='';renderKhate();$('kh-one').scrollIntoView({behavior:'smooth',block:'start'})}
+$('f-party').onsubmit=e=>{e.preventDefault();if(guardDemo())return;const n=$('p-n').value.trim();if(!n)return msg('p-msg','Naam likhein.');
+  if(S.parties.some(p=>p.n.toLowerCase()===n.toLowerCase()))return msg('p-msg','Is naam ka khata pehle se hai.');
+  const p={id:uid(),n,ph:$('p-ph').value.trim()};S.parties.push(p);save();$('p-n').value='';$('p-ph').value='';msg('p-msg','Khata khul gaya: '+n,true);openKo(p.id)};
+$('kh-q').oninput=renderKhate;
+$('kh-list').onclick=e=>{const b=e.target.closest('[data-pid]');if(b)openKo(b.dataset.pid)};
+$('kh-list').onkeydown=e=>{const b=e.target.closest('[data-pid]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openKo(b.dataset.pid)}};
+$('ko-back').onclick=()=>{koId=null;renderKhate()};
+$('ko-dir').onclick=e=>{const b=e.target.closest('button');if(b){koDir=b.dataset.d;setKo()}};
+$('ko-mode').onclick=e=>{const b=e.target.closest('button');if(b){koMode=b.dataset.m;setKo()}};
+$('f-led').onsubmit=e=>{e.preventDefault();if(guardDemo())return;const amt=num($('ko-amt').value),d=$('ko-date').value||today();
+  if(!(amt>0))return msg('ko-msg','Raqam likhein (0 se zyada).');if(closed(d))return msg('ko-msg',mLabel(mon(d))+' close ho chuka hai.');
+  S.led.push({id:uid(),pid:koId,d,amt,dir:koDir,mode:koMode,note:$('ko-note').value.trim()});save();$('ko-amt').value='';$('ko-note').value='';
+  msg('ko-msg','Save ho gaya: '+(koDir==='gave'?'diya ':'liya ')+money(amt),true);renderAll()};
+$('ko-list').onclick=e=>{const b=e.target.closest('[data-ldel]');if(!b)return;const i=S.led.findIndex(l=>l.id===b.dataset.ldel);if(i<0)return;const l=S.led[i];if(closed(l.d))return toast('Ye mahina close hai');
+  S.led.splice(i,1);save();renderAll();toast('Entry hata di: '+money(l.amt),()=>{S.led.splice(i,0,l);save();renderAll()})};
+$('ko-del').onclick=()=>{const p=S.parties.find(x=>x.id===koId);if(!p)return;const n=S.led.filter(l=>l.pid===p.id).length;
+  dlg('Khata band karein?',`<p><b>${esc(p.n)}</b> ka khata aur us ki ${n} entries hat jayengi.</p>`,true,()=>{S.parties=S.parties.filter(x=>x.id!==p.id);S.led=S.led.filter(l=>l.pid!==p.id);koId=null;save();renderAll();toast('Khata band ho gaya')},'Band karein')};
+
+/* ---------- kharcha book ---------- */
+function renderKB(){
+  const m=$('kb-mon').value,it=expItems(inM(m)).sort((a,b)=>b.d.localeCompare(a.d)),tot=sum(it),days=new Set(it.map(x=>x.d)).size;
+  $('kb-kpi').innerHTML=`<div><span>${mLabel(m)} ka kul kharcha</span><b>${money(tot)}</b></div><div><span>Kharche</span><b>${it.length}</b></div><div><span>Roz ka average</span><b>${money(days?tot/days:0)}</b></div>`;
+  const by={};for(const x of it)by[x.cat]=(by[x.cat]||0)+x.amt;const cs=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=cs.length?cs[0][1]:1;
+  $('kb-cats').innerHTML=cs.length?cs.map(([c,v])=>`<div class="bar"><span>${esc(c)}</span><span class="tr"><span class="f" style="display:block;width:${Math.max(2,v/mx*100)}%"></span></span><span class="v">${money(v)}</span></div>`).join(''):'<p class="note">Is mahine koi kharcha nahi.</p>';
+  $('kb-list').innerHTML=it.length?it.map(x=>`<div class="ent"><div><b>${esc(x.cat)}</b><small>${dLabel(x.d)}${x.note?' • '+esc(x.note):''}</small></div><div class="v">${money(x.amt)}</div></div>`).join(''):'<p class="note">Hisaab mein "Paisa gaya" likhein, wo yahan aa jayega.</p>';
+}
+
+/* ---------- balance sheet (asaan) ---------- */
+function renderKL(){
+  const d=today(),b=bal(d),cash=b.cash+b.bank,net=cash+b.recOut-b.payOut;
+  $('kl-date').textContent=dLabel(d)+' tak';
+  $('kl-t').innerHTML=`<tr><td>Mere paas cash${S.set.adv?' (petty cash + bank)':''}</td><td class="n">${money(cash)}</td></tr><tr><td>+ Lena hai (accounts receivable)</td><td class="n pos">${money(b.recOut)}</td></tr><tr><td>− Dena hai (accounts payable)</td><td class="n due">${money(b.payOut)}</td></tr><tr class="tot"><td>= Asal raqam (net)</td><td class="n">${money(net)}</td></tr>`;
+  $('kl-eq').innerHTML=`<b>Cash ${money(cash)} + Lena ${money(b.recOut)} − Dena ${money(b.payOut)} = ${money(net)}</b><br>Agar sab log aap ka paisa de dein aur aap sab ka paisa de dein, to aap ke paas <b>${money(net)}</b> bachenge.`;
+  const ps=S.parties.map(p=>({n:p.n,v:pBal(p.id,d)}));
+  for(const r of S.rec){const o=r.amt-r.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(r.d<=d&&o>0.5)ps.push({n:r.party,v:o})}
+  for(const p of S.pay){const o=p.amt-p.parts.filter(x=>x.d<=d).reduce((s,x)=>s+x.amt,0);if(p.d<=d&&o>0.5)ps.push({n:p.party,v:-o})}
+  const li=a=>a.length?a.map(x=>`<div class="ent"><div><b>${esc(x.n)}</b></div><div class="v">${money(Math.abs(x.v))}</div></div>`).join(''):'<p class="note">Koi nahi.</p>';
+  $('kl-ar').innerHTML=li(ps.filter(x=>x.v>0.5).sort((a,b)=>b.v-a.v));$('kl-ap').innerHTML=li(ps.filter(x=>x.v<-0.5).sort((a,b)=>a.v-b.v));
+}
+
 /* ---------- routing & render ---------- */
-const VIEWS=['aaj','lena-dena','balance-sheet','mis','mahina','tarteeb'];
+const VIEWS=['aaj','khate','kharcha','khulasa','lena-dena','balance-sheet','mis','mahina','tarteeb'];
 function renderView(){
   for(const v of VIEWS)$('v-'+v).hidden=v!==view;
   for(const a of document.querySelectorAll('.tabs a'))a.toggleAttribute('aria-current',false),a.getAttribute('href')==='#'+view&&a.setAttribute('aria-current','page');
-  if(view==='aaj')renderList();else if(view==='lena-dena')renderLD();else if(view==='balance-sheet')renderBS();else if(view==='mis')renderMIS();else if(view==='mahina')renderClose();else renderSet();
+  if(view==='aaj')renderList();else if(view==='khate')renderKhate();else if(view==='kharcha')renderKB();else if(view==='khulasa')renderKL();else if(view==='lena-dena')renderLD();else if(view==='balance-sheet')renderBS();else if(view==='mis')renderMIS();else if(view==='mahina')renderClose();else renderSet();
 }
-function renderAll(){head();for(const s of ['l-mon','mis-mon','mc-mon'])fillMonths($(s));renderView()}
-function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'aaj';renderView();}
+function renderAll(){head();for(const s of ['l-mon','mis-mon','mc-mon','kb-mon'])fillMonths($(s));renderView()}
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)&&(!simple()||['aaj','khate','kharcha','khulasa','tarteeb'].includes(h))?h:'aaj';renderView();}
 
 /* ---------- events ---------- */
 $('f-kind').onclick=e=>{const b=e.target.closest('button');if(b){if(editId)resetForm();fcat='';setKind(b.dataset.k)}};
@@ -753,7 +904,7 @@ $('f-oa').onsubmit=addOX('oa','oa-n','oa-v');$('f-ol').onsubmit=addOX('ol','ol-n
 $('v-balance-sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const k of ['oa','ol']){const id=b.dataset[k+'del'];if(id){S[k]=S[k].filter(x=>x.id!==id);save();renderAll()}}});
 $('mis-side').onclick=e=>{const b=e.target.closest('button');if(b){misSide=b.dataset.s;renderMIS()}};
 $('mis-mon').onchange=renderMIS;$('mis-copy').onclick=()=>copyText(misText($('mis-mon').value),'MIS report');
-$('mc-mon').onchange=renderClose;$('mc-close').onclick=toggleClose;$('mc-copy').onclick=()=>copyText(closeText($('mc-mon').value),'Mahina report');
+$('kb-mon').onchange=renderKB;$('mc-mon').onchange=renderClose;$('mc-close').onclick=toggleClose;$('mc-copy').onclick=()=>copyText(closeText($('mc-mon').value),'Mahina report');
 $('f-set').onsubmit=e=>{e.preventDefault();S.set.name=$('s-name').value.trim();S.set.cur=$('s-cur').value.trim()||'Rs';S.set.start=$('s-start').value||S.set.start;S.set.cash=num($('s-cash').value)||0;S.set.bank=num($('s-bank').value)||0;S.set.min=num($('s-min').value)||0;save();renderAll();msg('s-msg','Save ho gaya.',true)};
 $('f-bud').onsubmit=e=>{e.preventDefault();S.bud={};for(const i of $('bud-list').querySelectorAll('input')){const v=num(i.value);if(v>0)S.bud[i.dataset.cat]=v}save();msg('bud-msg','Budget save ho gaya.',true)};
 $('f-cat').onsubmit=e=>{e.preventDefault();const n=$('c-n').value.trim();if(!n||cats().some(c=>c[0].toLowerCase()===n.toLowerCase()))return toast('Naya naam likhein');S.cats.push({n,c:$('c-c').value});$('c-n').value='';save();renderSet();setKind(fk)};
@@ -768,6 +919,7 @@ $('b-new').onclick=()=>S.demo?setupDlg():(location.hash='#tarteeb');$('b-start')
 $('dlg').onclick=e=>{if(e.target.id==='dlg')$('dlg').hidden=true};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dlg').hidden=true});
 addEventListener('hashchange',route);
+$('s-adv').onchange=e=>{S.set.adv=e.target.checked;save();if(!S.set.adv&&(fk==='trf'||fk==='cap'))fk='exp';setKind(fk);renderAll();toast(S.set.adv?'Pura hisaab on: saare hisse dikh rahe hain':'Asaan hisaab: sirf Paisa aaya / Paisa gaya')};
 addEventListener('claude:export',e=>e.detail.setRows('#tx-list',S.tx.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(t=>({Tareekh:t.d,Qisam:kindText(t),Raqam:t.amt,Account:ACC[t.acc],'Kharcha qisam':t.cls?CLS[t.cls]:'',Note:t.note||''}))));
 
 /* ---------- install (only on mushtaritrader.com) ---------- */
