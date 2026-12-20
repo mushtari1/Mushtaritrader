@@ -338,6 +338,13 @@
     .tcol-tweets  { background: linear-gradient(135deg, #0ea5e9, #1d4ed8); color: #fff; border: 1px solid #7dd3fc; }
     .tcol-bio     { background: linear-gradient(135deg, #fde047, #14b8a6); color: #041318; border: 2px solid #fef08a; }
     .tcol-demo    { background: linear-gradient(135deg, #16c784, #0e7490); color: #ffffff; border: 2px solid #6ee7b7; box-shadow: 0 0 16px rgba(22, 199, 132, 0.5); }
+    .tcol-agents  { background: linear-gradient(135deg, #22d3ee, #a855f7 55%, #f59e0b); color: #ffffff; border: 2px solid #fde047; box-shadow: 0 0 16px rgba(34, 211, 238, 0.55); }
+    .ag-chip { padding: .65rem .9rem; border-radius: .8rem; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); font-weight: 800; cursor: pointer; }
+    .ag-chip.on { background: linear-gradient(135deg,#f59e0b,#fde047); color: #000; border-color: #fff; box-shadow: 0 0 14px rgba(253,224,71,.5); }
+    .ag-card { transition: opacity .3s, transform .3s; }
+    .ag-card.wait { opacity: .35; transform: scale(.98); }
+    @keyframes agpulse { 0%,100% { box-shadow: 0 0 0 0 rgba(34,211,238,.6); } 50% { box-shadow: 0 0 0 6px rgba(34,211,238,0); } }
+    .ag-card.busy { animation: agpulse 1s infinite; opacity: .8; }
     .tcol-ict     { background: linear-gradient(135deg, #f59e0b, #7c3aed); color: #ffffff; border: 2px solid #fde047; box-shadow: 0 0 16px rgba(245, 158, 11, 0.55); }
 
     .nav-tab-active {
@@ -763,11 +770,12 @@
       <button type="button" onclick="window.switchView('BIO_SPIRITUAL')" id="tab-BIO_SPIRITUAL" class="nav-tab-btn tcol-bio">✨ 17•BIO-SPIRITUAL RESET</button>
       <button type="button" onclick="window.switchView('ICT_COURSE')" id="tab-ICT_COURSE" class="nav-tab-btn tcol-ict">🎓 18•ICT & SMC COURSE</button>
       <a href="/simulator/" id="tab-DEMO" class="nav-tab-btn tcol-demo" style="text-decoration:none">📈 19•DEMO TRADING</a>
+      <button type="button" onclick="window.switchView('AGENT_DESK')" id="tab-AGENT_DESK" class="nav-tab-btn tcol-agents">🛰️ 20•11 AGENTS SCANNER</button>
     </nav>
   </div>
 
   <!-- ========================================================
-       3B. GLOBAL AUTO-UPDATING BLOOMBERG & VIP TWEET FLASH BAR (ALL 18 TABS)
+       3B. GLOBAL AUTO-UPDATING BLOOMBERG & VIP TWEET FLASH BAR (ALL TABS)
        ======================================================== -->
   <div class="w-full bg-[#060b14] border-b border-cyan-500/40 px-3 py-1.5 flex items-center gap-2 text-xs font-mono">
     <button type="button" onclick="window.fetchAllLiveNews(true)" class="bg-cyan-500 hover:bg-cyan-400 text-black font-hud font-black text-[10px] px-2 py-0.5 rounded shrink-0 cursor-pointer flex items-center gap-1">
@@ -1559,6 +1567,33 @@
 
     <!-- ALL 12 INTERACTIVE ICT/SMC COURSE CHAPTER CARDS + VISUAL SVG DIAGRAMS -->
     <div id="ict-modules-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+  </main>
+  <main id="view-agent-desk" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
+    <div class="glass-panel rounded-xl p-4 border-2 border-cyan-400/70 bg-gradient-to-r from-[#04131a] via-[#0b1120] to-[#1a1105]">
+      <h2 class="font-cinzel text-base sm:text-xl font-black text-cyan-300 uppercase">🛰️ 11 Agents Scanner — trade se pehle poori team check kare</h2>
+      <p class="text-xs font-mono text-gray-200 mt-1">Upar se asset chunein. 11 agents asli candles parh kar batayenge: is dauran kya hua, kitna volume gaya, kahan stop-loss hunt hue, aur ab market kidhar ja sakti hai.</p>
+    </div>
+    <div class="glass-panel rounded-xl p-4 border border-amber-400/50 space-y-3">
+      <div><span class="text-sm font-black text-amber-300 block mb-2">1️⃣ Kis ki trade leni hai?</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm" id="ag-assets">
+          <button type="button" class="ag-chip" data-a="btc" onclick="window.agentPick('btc')">🟠 BTC</button>
+          <button type="button" class="ag-chip" data-a="gold" onclick="window.agentPick('gold')">🟡 GOLD</button>
+          <button type="button" class="ag-chip" data-a="silver" onclick="window.agentPick('silver')">⚪ SILVER</button>
+          <button type="button" class="ag-chip" data-a="oil" onclick="window.agentPick('oil')">🛢️ OIL</button>
+        </div></div>
+      <div><span class="text-sm font-black text-amber-300 block mb-2">2️⃣ Kitni der ka hisaab? (candle)</span>
+        <div class="grid grid-cols-3 gap-2 text-sm" id="ag-tfs">
+          <button type="button" class="ag-chip" data-t="5M" onclick="window.agentTF('5M')">5 min (scalp)</button>
+          <button type="button" class="ag-chip" data-t="15M" onclick="window.agentTF('15M')">15 min (intraday)</button>
+          <button type="button" class="ag-chip" data-t="1H" onclick="window.agentTF('1H')">1 ghanta (swing)</button>
+        </div></div>
+      <button type="button" onclick="window.agentScan()" class="w-full bg-gradient-to-r from-cyan-400 via-purple-500 to-amber-400 text-black font-black text-sm py-3 rounded-xl cursor-pointer uppercase tracking-wider">🔍 11 Agents se scan karao</button>
+      <p id="ag-status" class="text-[11px] font-mono text-gray-300 text-center"></p>
+    </div>
+    <div id="ag-verdict"></div>
+    <div id="ag-story"></div>
+    <div id="ag-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    <p class="text-[10px] font-mono text-amber-300/80 text-center">⚠️ Ye agents purani candles ka hisaab lagate hain, mustaqbil ki guarantee nahi. Sirf taleem ke liye, financial advice nahi. Hamesha stop loss lagayein aur utna hi risk lein jitna kho sakte hain.</p>
   </main>
 
   <footer class="w-full bg-[#0b0f18] border-t border-amber-500/20 px-4 py-3 text-xs flex flex-wrap justify-between items-center gap-2">
@@ -3301,7 +3336,7 @@
     };
 
     // ===== USD high-impact calendar (official dates + live forecast feed) =====
-    const USD_SCHED = [["PCE","2026-12-23T13:30Z","Nov 2026"],["CPI","2027-01-13T13:30Z","Dec 2026"],["PPI","2027-01-14T13:30Z","Dec 2026"],["RATE","2027-01-27T19:00Z",""],["PCE","2027-01-28T13:30Z","Dec 2026"],["CPI","2027-02-11T13:30Z","Jan"],["PPI","2027-02-12T13:30Z","Jan"],["PCE","2027-02-25T13:30Z","Jan"],["CPI","2027-03-10T13:30Z","Feb"],["PPI","2027-03-12T13:30Z","Feb"],["RATE","2027-03-17T18:00Z","SEP"],["PCE","2027-03-31T12:30Z","Feb"],["CPI","2027-04-13T12:30Z","Mar"],["PPI","2027-04-14T12:30Z","Mar"],["RATE","2027-04-28T18:00Z",""],["PCE","2027-04-29T12:30Z","Mar"],["CPI","2027-05-12T12:30Z","Apr"],["PPI","2027-05-13T12:30Z","Apr"],["PCE","2027-05-27T12:30Z","Apr"],["RATE","2027-06-09T18:00Z","SEP"],["CPI","2027-06-10T12:30Z","May"],["PPI","2027-06-11T12:30Z","May"],["PCE","2027-06-25T12:30Z","May"],["CPI","2027-07-14T12:30Z","Jun"],["PPI","2027-07-15T12:30Z","Jun"],["RATE","2027-07-28T18:00Z",""],["PCE","2027-07-29T12:30Z","Jun"],["PPI","2027-08-10T12:30Z","Jul"],["CPI","2027-08-11T12:30Z","Jul"],["PCE","2027-08-25T12:30Z","Jul"],["PPI","2027-09-10T12:30Z","Aug"],["CPI","2027-09-14T12:30Z","Aug"],["RATE","2027-09-15T18:00Z","SEP"],["PCE","2027-09-30T12:30Z","Aug"],["CPI","2027-10-14T12:30Z","Sep"],["PPI","2027-10-15T12:30Z","Sep"],["PCE","2027-10-28T12:30Z","Sep"],["CPI","2027-11-10T13:30Z","Oct"],["PPI","2027-11-12T13:30Z","Oct"],["RATE","2027-11-17T19:00Z","SEP"],["PCE","2027-11-24T13:30Z","Oct"],["CPI","2027-12-10T13:30Z","Nov"],["PPI","2027-12-15T13:30Z","Nov"],["PCE","2027-12-22T13:30Z","Nov"]];
+    const USD_SCHED = window.USD_SCHED_LIST = [["PCE","2026-12-23T13:30Z","Nov 2026"],["CPI","2027-01-13T13:30Z","Dec 2026"],["PPI","2027-01-14T13:30Z","Dec 2026"],["RATE","2027-01-27T19:00Z",""],["PCE","2027-01-28T13:30Z","Dec 2026"],["CPI","2027-02-11T13:30Z","Jan"],["PPI","2027-02-12T13:30Z","Jan"],["PCE","2027-02-25T13:30Z","Jan"],["CPI","2027-03-10T13:30Z","Feb"],["PPI","2027-03-12T13:30Z","Feb"],["RATE","2027-03-17T18:00Z","SEP"],["PCE","2027-03-31T12:30Z","Feb"],["CPI","2027-04-13T12:30Z","Mar"],["PPI","2027-04-14T12:30Z","Mar"],["RATE","2027-04-28T18:00Z",""],["PCE","2027-04-29T12:30Z","Mar"],["CPI","2027-05-12T12:30Z","Apr"],["PPI","2027-05-13T12:30Z","Apr"],["PCE","2027-05-27T12:30Z","Apr"],["RATE","2027-06-09T18:00Z","SEP"],["CPI","2027-06-10T12:30Z","May"],["PPI","2027-06-11T12:30Z","May"],["PCE","2027-06-25T12:30Z","May"],["CPI","2027-07-14T12:30Z","Jun"],["PPI","2027-07-15T12:30Z","Jun"],["RATE","2027-07-28T18:00Z",""],["PCE","2027-07-29T12:30Z","Jun"],["PPI","2027-08-10T12:30Z","Jul"],["CPI","2027-08-11T12:30Z","Jul"],["PCE","2027-08-25T12:30Z","Jul"],["PPI","2027-09-10T12:30Z","Aug"],["CPI","2027-09-14T12:30Z","Aug"],["RATE","2027-09-15T18:00Z","SEP"],["PCE","2027-09-30T12:30Z","Aug"],["CPI","2027-10-14T12:30Z","Sep"],["PPI","2027-10-15T12:30Z","Sep"],["PCE","2027-10-28T12:30Z","Sep"],["CPI","2027-11-10T13:30Z","Oct"],["PPI","2027-11-12T13:30Z","Oct"],["RATE","2027-11-17T19:00Z","SEP"],["PCE","2027-11-24T13:30Z","Oct"],["CPI","2027-12-10T13:30Z","Nov"],["PPI","2027-12-15T13:30Z","Nov"],["PCE","2027-12-22T13:30Z","Nov"]];
     const USD_INFO = {
       RATE: { icon: '🏦', name: 'Interest Rate faisla (Fed / FOMC)', ff: /federal funds rate/i, ai: 'FED_FOMC',
         up: 'Rate barhaya ya sakht lehja → Dollar ⬆ → Gold ⬇', down: 'Rate ghataya ya naram lehja → Dollar ⬇ → Gold ⬆' },
@@ -3553,9 +3588,240 @@
     // ========================================================
     // 12. MASTER 18-TAB SWITCHER (DEFAULT = MONEY FLOW MAP!)
     // ========================================================
+    // ========================================================
+    // TAB 20: 11 AGENTS SCANNER — every agent reads REAL candles of the chosen asset
+    //   BTC: Binance (real volume + real taker-buy volume)  •  Gold: Worker (Yahoo) else PAXG on Binance
+    //   Silver / Oil: Worker (Yahoo). Nothing here is random: no data = the agent says so.
+    // ========================================================
+    const AG_ASSETS = {
+      btc:    { name: 'BTC (Bitcoin)', icon: '🟠', dec: 0, crypto: true },
+      gold:   { name: 'GOLD (XAUUSD)', icon: '🟡', dec: 2 },
+      silver: { name: 'SILVER (XAGUSD)', icon: '⚪', dec: 3 },
+      oil:    { name: 'OIL (WTI)', icon: '🛢️', dec: 2 }
+    };
+    const AG_TF_MIN = { '5M': 5, '15M': 15, '1H': 60 };
+    window.agState = { asset: 'btc', tf: '15M', busy: false, last: null, timer: null };
+    async function agBinance(sym, tf) {
+      const q = `/api/v3/klines?symbol=${sym}&interval=${BINANCE_TF[tf]}&limit=300`;
+      for (const host of ['https://api.binance.com', 'https://data-api.binance.vision']) {
+        try {
+          const r = await fetch(host + q, { cache: 'no-store' }); if (!r.ok) continue;
+          const j = await r.json();
+          return j.map(k => ({ t: k[0] / 1000, o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5], bv: +k[9] }));
+        } catch (e) {}
+      }
+      throw new Error('Binance candles nahi mile');
+    }
+    async function agCandles(asset, tf) {
+      if (asset === 'btc') return { c: await agBinance('BTCUSDT', tf), src: 'Binance BTCUSDT (asli volume)' };
+      try {
+        const c = await fetchWorkerCandles(asset, tf);
+        if (c && c.length > 40) {
+          if (asset === 'gold' && !c.some(k => k.v > 0)) {   // gold volume from PAXG (1 token = 1 oz gold), price from spot
+            try { const px = await agBinance('PAXGUSDT', tf); const m = {}; px.forEach(k => m[k.t] = k); c.forEach(k => { const x = m[k.t]; if (x) { k.v = x.v; k.bv = x.bv; } }); } catch (e) {}
+          }
+          return { c, src: asset === 'gold' ? 'Gold spot (Yahoo) + PAXG volume' : 'Yahoo futures' };
+        }
+      } catch (e) {}
+      if (asset === 'gold') return { c: await agBinance('PAXGUSDT', tf), src: 'PAXG (gold token, Binance)' };
+      throw new Error('Is waqt ' + AG_ASSETS[asset].name + ' ki candles nahi mil rahin. Thori der baad dobara scan karein.');
+    }
+    const agEMA = (a, n) => { const k = 2 / (n + 1); let e = a[0]; return a.map(x => (e = x * k + e * (1 - k))); };
+    function agRSI(c, n = 14) { let g = 0, l = 0; for (let i = c.length - n; i < c.length; i++) { const d = c[i] - c[i - 1]; if (d > 0) g += d; else l -= d; } return l === 0 ? 100 : 100 - 100 / (1 + g / l); }
+    const agPKT = t => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date(t * 1000));
+    function agMarketOpen(asset) {
+      if (AG_ASSETS[asset].crypto) return { open: true };
+      const d = new Date(), wd = d.getUTCDay(), h = d.getUTCHours() + d.getUTCMinutes() / 60;
+      if (wd === 6 || (wd === 5 && h >= 22) || (wd === 0 && h < 23)) return { open: false, why: 'Weekend: market band hai. Somwar subah ~4 baje (PKT) khulegi.' };
+      if (h >= 22 && h < 23) return { open: false, why: 'Rozana ka 1 ghante ka break (subah 3–4 baje PKT).' };
+      return { open: true };
+    }
+    function agSession() {
+      const d = new Date(), h = d.getUTCHours() + d.getUTCMinutes() / 60;
+      if (h >= 7 && h < 10) return { kz: true, txt: 'London killzone chal raha hai (sab se zyada stop hunt isi waqt).' };
+      if (h >= 12.5 && h < 16) return { kz: true, txt: 'New York killzone chal raha hai (sab se tez move isi waqt).' };
+      if (h >= 0 && h < 5) return { kz: false, txt: 'Asia session: market aam taur par dheema, range banti hai.' };
+      return { kz: false, txt: 'Killzone nahi. Agla acha waqt: London 12–3 PM PKT, NY 5:30–9 PM PKT.' };
+    }
+    function agNextNews() {
+      const L = window.USD_SCHED_LIST || [], now = Date.now();
+      const nm = { RATE: 'Interest Rate (Fed)', CPI: 'CPI', PPI: 'PPI', PCE: 'PCE Inflation' };
+      for (const [k, t] of L) { const ms = new Date(t) - now; if (ms > -45 * 60000) return { name: nm[k] || k, ms }; }
+      return null;
+    }
+
+    function agAnalyze(raw, asset, tf, live) {
+      if (!raw || raw.length < 60) return null;
+      const lastC = raw[raw.length - 1].c;
+      live = live && Math.abs(live - lastC) / lastC < 0.005 ? live : lastC;   // live tick only if it matches the candles
+      const R = analyzeSMC(raw, live) || {};
+      const C = raw.slice(-250), closed = C.slice(0, -1), n = closed.length, closes = closed.map(k => k.c);
+      const px = live || C[C.length - 1].c, atr = R.atr || 0, dec = AG_ASSETS[asset].dec;
+      const P = v => '$' + fmtNum(v, dec);
+      const W = Math.max(12, Math.round(360 / AG_TF_MIN[tf]));       // look-back window ≈ last 6 hours (min 12 candles)
+      const win = closed.slice(-W), hrs = (W * AG_TF_MIN[tf] / 60);
+      const hasVol = win.some(k => k.v > 0);
+      const prevV = closed.slice(-W * 5, -W).filter(k => k.v > 0), avgV = prevV.length ? prevV.reduce((s, k) => s + k.v, 0) / prevV.length : 0;
+      // ---- stop-loss hunts: a wick takes a swing high/low and the candle CLOSES back inside ----
+      const sweeps = [];
+      for (let i = n - W; i < n; i++) {
+        if (i < 6) continue;
+        const k = closed[i], back = closed.slice(Math.max(0, i - 60), i - 1);
+        // nearest untaken swing level that this candle's wick pierced
+        const untakenHi = [], untakenLo = [];
+        for (let j = 1; j < back.length - 1; j++) {
+          if (back[j].h > back[j - 1].h && back[j].h >= back[j + 1].h && back.slice(j + 1).every(x => x.h < back[j].h)) untakenHi.push(back[j].h);
+          if (back[j].l < back[j - 1].l && back[j].l <= back[j + 1].l && back.slice(j + 1).every(x => x.l > back[j].l)) untakenLo.push(back[j].l);
+        }
+        const hitH = untakenHi.filter(p => k.h > p && k.c < p), hitL = untakenLo.filter(p => k.l < p && k.c > p);
+        const vx = avgV && k.v ? k.v / avgV : 0;
+        if (hitH.length) sweeps.push({ side: 'BSL', t: k.t, lvl: Math.max(...hitH), wick: k.h, n: hitH.length, vx, i });
+        if (hitL.length) sweeps.push({ side: 'SSL', t: k.t, lvl: Math.min(...hitL), wick: k.l, n: hitL.length, vx, i });
+      }
+      const lastSweep = sweeps[sweeps.length - 1] || null;
+      // ---- volume ----
+      const winV = win.reduce((s, k) => s + (k.v || 0), 0), normV = avgV * W;
+      const hasBV = win.some(k => k.bv > 0);
+      const buyV = hasBV ? win.reduce((s, k) => s + (k.bv || 0), 0) : win.reduce((s, k) => s + (k.c >= k.o ? (k.v || 0) : 0), 0);
+      const buyPct = winV ? buyV / winV * 100 : 50;
+      const spikes = hasVol && avgV ? win.filter(k => k.v > avgV * 2) : [];
+      // ---- trend / momentum ----
+      const e50 = agEMA(closes, 50), e200 = agEMA(closes, 200), E50 = e50[e50.length - 1], E200 = e200[e200.length - 1];
+      const rsi = agRSI(closes);
+      const first = win[0].o, chg = (px - first) / first * 100, wHi = Math.max(px, ...win.map(k => k.h), C[C.length - 1].h), wLo = Math.min(px, ...win.map(k => k.l), C[C.length - 1].l);
+      const recentRange = win.slice(-6).reduce((s, k) => s + (k.h - k.l), 0) / 6;
+      const mkt = agMarketOpen(asset), ses = agSession(), news = agNextNews();
+      const bsl = (R.bsl || []).filter(p => p > px), ssl = (R.ssl || []).filter(p => p < px);
+
+      const A = [];  // {icon,name,vote(-1/0/1),head,txt}
+      // 1 Trend
+      { const v = px > E50 && E50 > E200 ? 1 : px < E50 && E50 < E200 ? -1 : 0;
+        A.push({ icon: '📈', name: 'Trend Agent', vote: v, head: v > 0 ? 'Trend UPAR' : v < 0 ? 'Trend NEECHE' : 'Trend saaf nahi',
+          txt: `Qeemat ${px > E50 ? 'upar' : 'neeche'} hai average (EMA 50 ${P(E50)}) se, aur EMA 50 ${E50 > E200 ? 'upar' : 'neeche'} hai EMA 200 se.` }); }
+      // 2 Structure
+      { const t = R.trend || 0, lb = R.lastBreak;
+        A.push({ icon: '🧱', name: 'Structure Agent', vote: t, head: t > 0 ? 'Bullish structure' : t < 0 ? 'Bearish structure' : 'Range',
+          txt: lb ? `Aakhri ${lb.type || 'break'} ${lb.dir > 0 ? 'upar ki taraf' : 'neeche ki taraf'} (${R.ago} candle pehle).` : 'Abhi koi saaf break of structure nahi.' }); }
+      // 3 Stop hunt
+      { let v = 0, head = 'Koi stop hunt nahi', txt = `Pichle ${hrs.toFixed(0)} ghante mein kisi purane high/low ke stop nahi uthaye gaye.`;
+        if (lastSweep) {
+          const after = closed.slice(lastSweep.i + 1), moved = lastSweep.side === 'BSL' ? (lastSweep.wick - px) : (px - lastSweep.wick);
+          v = lastSweep.side === 'BSL' ? -1 : 1;
+          head = lastSweep.side === 'BSL' ? 'Upar ke stop-loss hunt hue' : 'Neeche ke stop-loss hunt hue';
+          txt = `${sweeps.length} baar hunt. Aakhri: ${agPKT(lastSweep.t)} PKT, ${P(lastSweep.lvl)} ke ${lastSweep.side === 'BSL' ? 'upar (sellers ke stop)' : 'neeche (buyers ke stop)'} wick ${P(lastSweep.wick)} tak gayi aur wapas band hui${lastSweep.vx ? `, volume ${lastSweep.vx.toFixed(1)}x` : ''}. Us ke baad ${moved >= 0 ? 'ulti taraf' : 'usi taraf'} ${P(Math.abs(moved))} chali (${after.length} candle).`;
+        }
+        A.push({ icon: '🎯', name: 'Stop-Hunt Agent', vote: v, head, txt }); }
+      // 4 Volume
+      { let v = 0, head = 'Volume data nahi', txt = 'Is market ka volume feed nahi mila, sirf qeemat se hisaab lagaya.';
+        if (hasVol && avgV) {
+          const ratio = winV / normV; v = buyPct > 55 ? 1 : buyPct < 45 ? -1 : 0;
+          head = `Volume ${ratio.toFixed(1)}x normal • Khareed ${buyPct.toFixed(0)}%`;
+          txt = `Pichle ${hrs.toFixed(0)} ghante mein ${fmtNum(winV, asset === 'btc' ? 0 : 1)} ${asset === 'btc' ? 'BTC' : 'units'} ka volume (normal se ${ratio >= 1 ? 'zyada' : 'kam'}). ${hasBV ? 'Asli' : 'Andazan'} khareedne walon ka hissa ${buyPct.toFixed(0)}%, bechne walon ka ${(100 - buyPct).toFixed(0)}%. ${spikes.length} candle mein 2x se zyada volume.`;
+        }
+        A.push({ icon: '📊', name: 'Volume Agent', vote: v, head, txt }); }
+      // 5 Momentum
+      { const v = rsi > 55 && rsi < 72 ? 1 : rsi < 45 && rsi > 28 ? -1 : 0;
+        A.push({ icon: '⚡', name: 'Momentum Agent', vote: v, head: `RSI ${rsi.toFixed(0)}`,
+          txt: rsi >= 72 ? 'Bohat zyada khareedari ho chuki (overbought): naya BUY khatarnak, pullback aa sakta hai.' : rsi <= 28 ? 'Bohat zyada bikwali ho chuki (oversold): naya SELL khatarnak, bounce aa sakta hai.' : rsi > 55 ? 'Taqat khareedne walon ke paas.' : rsi < 45 ? 'Taqat bechne walon ke paas.' : 'Dono barabar, koi taqat nahi.' }); }
+      // 6 Volatility
+      { const r = atr ? recentRange / atr : 1;
+        A.push({ icon: '🌊', name: 'Volatility Agent', vote: 0, head: r > 1.4 ? 'Market TEZ hai' : r < 0.6 ? 'Market SUST hai' : 'Normal raftaar',
+          txt: `Aam candle ${P(atr)} ki. Abhi ki candles ${(r * 100).toFixed(0)}% size ki. ${r > 1.4 ? 'Stop loss thora door rakhein, lot chhota.' : r < 0.6 ? 'Breakout ka intezar, abhi jaldi na karein.' : ''}` }); }
+      // 7 FVG
+      { const bf = R.bullF, sf = R.bearF; let v = 0, txt = 'Qareeb koi khali gap (FVG) nahi.';
+        if (bf && px >= bf.bot - atr * 0.3 && px <= bf.top + atr * 0.6) { v = 1; txt = `Qeemat bullish FVG ${P(bf.bot)}–${P(bf.top)} par: yahan se upar uchhal sakti hai.`; }
+        else if (sf && px <= sf.top + atr * 0.3 && px >= sf.bot - atr * 0.6) { v = -1; txt = `Qeemat bearish FVG ${P(sf.bot)}–${P(sf.top)} par: yahan se neeche aa sakti hai.`; }
+        else if (bf || sf) txt = `${bf ? `${bf.bot > px ? 'Upar' : 'Neeche'} bullish FVG ${P(bf.bot)}–${P(bf.top)}. ` : ''}${sf ? `${sf.top < px ? 'Neeche' : 'Upar'} bearish FVG ${P(sf.bot)}–${P(sf.top)}.` : ''}`;
+        A.push({ icon: '🕳️', name: 'FVG Agent', vote: v, head: v > 0 ? 'Buy zone mein' : v < 0 ? 'Sell zone mein' : 'Zone se bahar', txt }); }
+      // 8 Liquidity (where the remaining stops are = magnet)
+      { const up = bsl[0], dn = ssl[0]; let v = 0, txt = 'Saaf target nazar nahi aa raha.';
+        if (lastSweep && lastSweep.side === 'BSL' && dn) { v = -1; txt = `Upar ke stop le liye gaye. Ab agla shikar neeche ${P(dn)} ke buyers ke stop.`; }
+        else if (lastSweep && lastSweep.side === 'SSL' && up) { v = 1; txt = `Neeche ke stop le liye gaye. Ab agla shikar upar ${P(up)} ke sellers ke stop.`; }
+        else if (up || dn) { const du = up ? up - px : 1e18, dd = dn ? px - dn : 1e18; v = du < dd ? 1 : -1; txt = `Qareeb ka stop-loss dher: ${du < dd ? 'upar ' + P(up) : 'neeche ' + P(dn)}. Market aksar pehle qareeb wale ko leti hai.`; }
+        A.push({ icon: '💧', name: 'Liquidity Agent', vote: v, head: v > 0 ? 'Agla target UPAR' : v < 0 ? 'Agla target NEECHE' : 'Target saaf nahi', txt }); }
+      // 9 Session
+      A.push({ icon: '🕐', name: 'Session Agent', vote: 0, head: !mkt.open ? 'Market BAND' : ses.kz ? 'Acha waqt' : 'Dheema waqt', txt: mkt.open ? ses.txt : mkt.why, block: !mkt.open });
+      // 10 News
+      { const soon = news && news.ms < 90 * 60000;
+        A.push({ icon: '📰', name: 'News Agent', vote: 0, head: soon ? `⚠️ ${news.name} qareeb hai` : 'Badi news door hai',
+          txt: news ? `Agli badi USD news: ${news.name}, ${news.ms > 0 ? usdLeft(news.ms) : 'abhi abhi aayi'}. ${soon ? 'News se pehle/baad 30 min trade na karein.' : 'Abhi news ka khatra nahi.'}` : 'Calendar data nahi.', block: soon }); }
+      // ---- 11 Risk / final ----
+      const score = A.reduce((s, a) => s + a.vote, 0), votesUp = A.filter(a => a.vote > 0).length, votesDn = A.filter(a => a.vote < 0).length;
+      const blocked = A.find(a => a.block);
+      let dir = score >= 3 ? 1 : score <= -3 ? -1 : 0;
+      if (dir > 0 && rsi >= 75) dir = 0; if (dir < 0 && rsi <= 25) dir = 0;
+      let plan = null;
+      if (dir) {
+        const swingSL = dir > 0 ? Math.min(...win.slice(-12).map(k => k.l)) - atr * 0.3 : Math.max(...win.slice(-12).map(k => k.h)) + atr * 0.3;
+        const sl = dir > 0 ? Math.min(swingSL, px - atr * 0.8) : Math.max(swingSL, px + atr * 0.8);
+        const risk = Math.abs(px - sl);
+        const tgt = dir > 0 ? (bsl.find(p => p - px > risk * 1.2) || px + risk * 2) : (ssl.find(p => px - p > risk * 1.2) || px - risk * 2);
+        const tp2 = dir > 0 ? Math.max(tgt + risk, px + risk * 3) : Math.min(tgt - risk, px - risk * 3);
+        plan = { entry: px, sl, tp1: tgt, tp2, rr: Math.abs(tgt - px) / risk };
+      }
+      A.push({ icon: '🛡️', name: 'Risk Agent', vote: 0, head: plan ? `R:R 1 : ${plan.rr.toFixed(1)}` : 'Trade nahi',
+        txt: plan ? `Stop loss ${P(plan.sl)} (${P(Math.abs(plan.entry - plan.sl))} door). Account ka 1% se zyada risk mat lein.` : 'Agents ki raye bati hui hai: paisa bachana bhi trade hai.' });
+      return { A, score, votesUp, votesDn, dir, plan, blocked, P, px, chg, wHi, wLo, hrs, sweeps, hasVol, winV, normV, buyPct, rsi, mkt };
+    }
+
+    function agRender(X, src) {
+      const V = document.getElementById('ag-verdict'), S = document.getElementById('ag-story'), G = document.getElementById('ag-grid');
+      const a = AG_ASSETS[window.agState.asset], P = X.P;
+      let cls = 'border-gray-400/60', title = '⏸️ ABHI TRADE MAT LO', sub = `Agents ki raye bati hui hai (${X.votesUp} upar, ${X.votesDn} neeche). Saaf setup ka intezar karein.`;
+      if (X.blocked) { title = '⛔ RUKO — ABHI TRADE NAHI'; sub = X.blocked.txt; cls = 'border-amber-400'; }
+      else if (X.dir > 0) { cls = 'border-emerald-400'; title = `✅ BUY ka setup — ${a.name}`; sub = `${X.votesUp} agents upar, ${X.votesDn} neeche. Market ${P(X.plan.tp1)} ki taraf ja sakti hai.`; }
+      else if (X.dir < 0) { cls = 'border-rose-400'; title = `🔻 SELL ka setup — ${a.name}`; sub = `${X.votesDn} agents neeche, ${X.votesUp} upar. Market ${P(X.plan.tp1)} ki taraf ja sakti hai.`; }
+      const pl = X.plan && !X.blocked ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 text-center text-xs font-mono">
+          <div class="bg-black/60 rounded-lg p-2">Entry<br><b class="text-white text-sm">${P(X.plan.entry)}</b></div>
+          <div class="bg-rose-950/60 rounded-lg p-2">Stop loss<br><b class="text-rose-300 text-sm">${P(X.plan.sl)}</b></div>
+          <div class="bg-emerald-950/60 rounded-lg p-2">Target 1<br><b class="text-emerald-300 text-sm">${P(X.plan.tp1)}</b></div>
+          <div class="bg-emerald-950/60 rounded-lg p-2">Target 2<br><b class="text-emerald-300 text-sm">${P(X.plan.tp2)}</b></div></div>
+          <p class="text-[11px] font-mono text-amber-200 mt-2">💡 Target 1 par aadha band karein aur stop loss entry par le aayein.${X.plan.rr < 1.5 ? ' R:R kam hai: behtar hai qeemat thora wapas aaye to entry lein.' : ''}</p>` : '';
+      V.innerHTML = `<div class="glass-panel rounded-xl p-4 border-2 ${cls}"><span class="text-[11px] font-black text-cyan-300 uppercase">🧠 11 agents ka faisla • ${a.icon} ${a.name} • ${window.agState.tf}</span>
+        <div class="text-xl sm:text-2xl font-black text-white mt-1">${title}</div><p class="text-sm font-mono text-gray-200 mt-1">${sub}</p>${pl}</div>`;
+      const sw = X.sweeps.slice(-4).reverse().map(s => `<li>${agPKT(s.t)} PKT: ${s.side === 'BSL' ? '⬆️ upar' : '⬇️ neeche'} ${P(s.lvl)} ke stop hunt (wick ${P(s.wick)})${s.vx ? ` • volume ${s.vx.toFixed(1)}x` : ''}</li>`).join('');
+      S.innerHTML = `<div class="radar-card p-4 border border-purple-500/50 space-y-2 text-xs font-mono">
+        <span class="text-sm font-black text-purple-300 block">📜 Pichle ${X.hrs.toFixed(0)} ghante mein kya hua?</span>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-black/50 rounded p-2">Abhi<br><b class="text-white">${P(X.px)}</b></div>
+          <div class="bg-black/50 rounded p-2">Badlaav<br><b class="${X.chg >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${X.chg >= 0 ? '+' : ''}${X.chg.toFixed(2)}%</b></div>
+          <div class="bg-black/50 rounded p-2">Upar tak<br><b class="text-white">${P(X.wHi)}</b></div>
+          <div class="bg-black/50 rounded p-2">Neeche tak<br><b class="text-white">${P(X.wLo)}</b></div></div>
+        <p>📊 Volume: ${X.hasVol ? `<b>${(X.winV / X.normV).toFixed(1)}x normal</b>, khareedne wale ${X.buyPct.toFixed(0)}% / bechne wale ${(100 - X.buyPct).toFixed(0)}%` : 'is market ka volume feed nahi'}.</p>
+        <p>🎯 Stop-loss hunt: <b>${X.sweeps.length} baar</b>${sw ? '' : ' (koi nahi)'}</p>${sw ? `<ul class="list-disc pl-5 space-y-0.5">${sw}</ul>` : ''}
+        <p class="text-[10px] text-gray-400">Data: ${escHTML(src)} • scan ${new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' })} PKT</p></div>`;
+      G.innerHTML = X.A.map((g, i) => `<div class="ag-card wait radar-card p-3 border ${g.block ? 'border-amber-400' : g.vote > 0 ? 'border-emerald-500/60' : g.vote < 0 ? 'border-rose-500/60' : 'border-white/15'}" data-i="${i}">
+        <div class="flex justify-between items-center"><span class="text-[11px] font-black text-cyan-300">${String(i + 1).padStart(2, '0')} • ${g.icon} ${g.name}</span>
+        <span class="text-[10px] font-black px-2 py-0.5 rounded ${g.block ? 'bg-amber-500 text-black' : g.vote > 0 ? 'bg-emerald-500 text-black' : g.vote < 0 ? 'bg-rose-500 text-white' : 'bg-white/15 text-gray-200'}">${g.block ? 'RUKO' : g.vote > 0 ? '⬆ UPAR' : g.vote < 0 ? '⬇ NEECHE' : '• INFO'}</span></div>
+        <div class="text-sm font-black text-white mt-1">${escHTML(g.head)}</div><p class="text-[11px] font-mono text-gray-300 mt-1">${escHTML(g.txt)}</p></div>`).join('');
+      [...G.children].forEach((el, i) => { setTimeout(() => el.classList.add('busy'), i * 110); setTimeout(() => el.classList.remove('wait', 'busy'), i * 110 + 450); });
+    }
+
+    window.agentScan = async function() {
+      const st = window.agState, msg = document.getElementById('ag-status'); if (!msg || st.busy) return;
+      st.busy = true; msg.textContent = `⏳ 11 agents ${AG_ASSETS[st.asset].name} (${st.tf}) ki candles parh rahe hain...`;
+      try {
+        const { c, src } = await agCandles(st.asset, st.tf);
+        const X = agAnalyze(c, st.asset, st.tf, window.masterState.prices[st.asset]);
+        if (!X) throw new Error('Candles kam hain, thori der baad scan karein.');
+        agRender(X, src); st.last = Date.now(); msg.textContent = '✅ Scan mukammal. Har 1 minute baad khud update hoga jab tak ye tab khula hai.';
+      } catch (e) { msg.textContent = '⚠️ ' + e.message; document.getElementById('ag-verdict').innerHTML = ''; document.getElementById('ag-story').innerHTML = ''; document.getElementById('ag-grid').innerHTML = ''; }
+      st.busy = false;
+    };
+    function agChips() {
+      document.querySelectorAll('#ag-assets .ag-chip').forEach(b => b.classList.toggle('on', b.dataset.a === window.agState.asset));
+      document.querySelectorAll('#ag-tfs .ag-chip').forEach(b => b.classList.toggle('on', b.dataset.t === window.agState.tf));
+    }
+    window.agentPick = function(a) { window.agState.asset = a; agChips(); window.agentScan(); };
+    window.agentTF = function(t) { window.agState.tf = t; agChips(); window.agentScan(); };
+    window.agentOpen = function() {
+      agChips(); if (!window.agState.last || Date.now() - window.agState.last > 60000) window.agentScan();
+      if (!window.agState.timer) window.agState.timer = setInterval(() => { if (window.currentActiveView === 'AGENT_DESK' && !document.hidden) window.agentScan(); }, 60000);
+    };
+
     window.switchView = function(tabKey) {
       window.currentActiveView = tabKey;
-      const allTabs = ['BTC', 'ETH', 'GOLD', 'SILVER', 'OIL', 'QUANT_DESK', 'AI_SKILLS', 'LIVE_SIGNALS', 'FOREX_FACTORY', 'BLOOMBERG_NEWS', 'WORLD_NEWS', 'AI_INTELLIGENCE', 'MULTI_SWEEP_MATRIX', 'TERMINAL_HUB', 'MONEY_FLOW_MAP', 'VIP_TWEETS', 'BIO_SPIRITUAL', 'ICT_COURSE'];
+      const allTabs = ['BTC', 'ETH', 'GOLD', 'SILVER', 'OIL', 'QUANT_DESK', 'AI_SKILLS', 'LIVE_SIGNALS', 'FOREX_FACTORY', 'BLOOMBERG_NEWS', 'WORLD_NEWS', 'AI_INTELLIGENCE', 'MULTI_SWEEP_MATRIX', 'TERMINAL_HUB', 'MONEY_FLOW_MAP', 'VIP_TWEETS', 'BIO_SPIRITUAL', 'ICT_COURSE', 'AGENT_DESK'];
       allTabs.forEach(k => document.getElementById('tab-' + k)?.classList.toggle('nav-tab-active', k === tabKey));
 
       const views = {
@@ -3565,11 +3831,12 @@
         world: document.getElementById('view-world-news'), aiintel: document.getElementById('view-ai-intelligence'),
         matrix: document.getElementById('view-multi-sweep-matrix'), hub: document.getElementById('view-terminal-hub'),
         moneyflow: document.getElementById('view-money-flow'), viptweets: document.getElementById('view-vip-tweets'),
-        biospiritual: document.getElementById('view-bio-spiritual'), ictcourse: document.getElementById('view-ict-course')
+        biospiritual: document.getElementById('view-bio-spiritual'), ictcourse: document.getElementById('view-ict-course'), agentdesk: document.getElementById('view-agent-desk')
       };
       Object.values(views).forEach(v => { if (v) { v.classList.add('hidden'); v.classList.remove('block'); } });
 
-      if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
+      if (tabKey === 'AGENT_DESK') { views.agentdesk.classList.remove('hidden'); views.agentdesk.classList.add('block'); window.agentOpen(); }
+      else if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
       else if (tabKey === 'BIO_SPIRITUAL') { views.biospiritual.classList.remove('hidden'); views.biospiritual.classList.add('block'); window.renderBioConsole(); }
       else if (tabKey === 'VIP_TWEETS') { views.viptweets.classList.remove('hidden'); views.viptweets.classList.add('block'); window.renderVIPTweets(); }
       else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
