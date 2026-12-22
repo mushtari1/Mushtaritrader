@@ -1574,16 +1574,19 @@
   <main id="view-psx-desk" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
     <div class="glass-panel rounded-xl p-4 border-2 border-emerald-400/70 bg-gradient-to-r from-[#03140c] via-[#0b1120] to-[#1a1105]">
       <h2 class="font-cinzel text-base sm:text-xl font-black text-emerald-300 uppercase">🇵🇰 Pakistan Stock Exchange (PSX) — KSE-100, shares aur naye IPO</h2>
-      <p class="text-xs font-mono text-gray-200 mt-1">Rates TradingView ke PSX feed se aate hain aur khud update hote rehte hain (exchange ki taraf se thori der ho sakti hai). PSX: Peer se Jumma, 9:30 AM se 3:30 PM (PKT).</p>
+      <p class="text-xs font-mono text-gray-200 mt-1">KSE-100 aur 27 bare shares ke closing rates, har kaarobaari din shaam ko update. PSX: Peer se Jumma, 9:30 AM se 3:30 PM (PKT).</p>
       <p class="text-[11px] font-mono text-amber-200 mt-1">⚠️ Sirf taleem ke liye, financial advice nahi. Har faisla apni tehqeeq se karein.</p>
     </div>
-    <div class="glass-panel rounded-xl p-3 border border-emerald-400/40">
-      <span class="text-sm font-black text-emerald-300 block mb-2">📈 KSE-100 live chart <span class="text-[11px] text-gray-400 font-mono">(upar symbol badal kar koi bhi PSX share dekhein, maslan PSX:HUBC)</span></span>
-      <div id="tv-psx-chart" class="h-[460px] rounded overflow-hidden bg-black/40"></div>
+    <div id="psx-kse-card" class="glass-panel rounded-xl p-4 border-2 border-amber-400/60 bg-black/40 flex flex-wrap items-center justify-between gap-3">
+      <div><div class="text-xs font-mono text-gray-400">PSX KSE-100 INDEX</div><div id="psx-kse-val" class="text-3xl sm:text-4xl font-black text-white font-mono">--</div><div id="psx-kse-date" class="text-[11px] font-mono text-gray-400"></div></div>
+      <div id="psx-kse-chg" class="text-xl font-black font-mono px-4 py-2 rounded-full bg-gray-700/50 text-gray-200">--</div>
+      <a href="https://www.tradingview.com/symbols/PSX-KSE100/" target="_blank" rel="noopener" class="text-xs font-black text-black bg-amber-300 hover:bg-amber-200 rounded-lg px-3 py-2">📈 Live chart TradingView par</a>
     </div>
     <div class="glass-panel rounded-xl p-3 border border-amber-400/40">
-      <span class="text-sm font-black text-amber-300 block mb-2">💹 Shares ke rates (sector wise)</span>
-      <div id="tv-psx-quotes" class="h-[620px] rounded overflow-hidden bg-black/40"></div>
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2"><span class="text-sm font-black text-amber-300">💹 Shares ke rates (closing price)</span><span id="psx-upd" class="text-[11px] font-mono text-gray-400"></span></div>
+      <input id="psx-q" type="search" placeholder="Share dhoondein: HBL, Meezan, Lucky…" class="w-full mb-3 px-3 py-2 rounded-lg bg-black/60 border border-amber-400/30 text-sm text-white font-mono">
+      <div id="psx-rates" class="space-y-4 text-xs font-mono">Load ho raha hai…</div>
+      <p class="text-[11px] font-mono text-gray-400 mt-2">Rates har kaarobaari din shaam ko update hote hain (PSX ka closing price). Live tick-by-tick rate ke liye share par click karein, TradingView khulega.</p>
     </div>
     <div class="glass-panel rounded-xl p-4 border border-cyan-400/40 space-y-3">
       <span class="text-sm font-black text-cyan-300 block">🆕 Naye IPO (aane wale aur haal hi ke)</span>
@@ -3863,21 +3866,26 @@
     let psxDeskMounted = false;
     window.psxDeskOpen = function() {
       if (psxDeskMounted) return; psxDeskMounted = true;
-      injectTVWidget('tv-psx-chart', 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js', {
-        autosize: true, symbol: "PSX:KSE100", interval: "D", timezone: "Asia/Karachi", theme: "dark", style: "1", locale: "en",
-        allow_symbol_change: true, hide_side_toolbar: true, calendar: false, support_host: "https://www.tradingview.com"
-      });
-      const g = (n, a) => ({ name: n, symbols: a.map(s => ({ name: "PSX:" + s, displayName: s })) });
-      injectTVWidget('tv-psx-quotes', 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js', {
-        width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, locale: "en", showSymbolLogo: false,
-        symbolsGroups: [
-          g("Indices", ["KSE100", "KSE30", "KMI30", "ALLSHR"]),
-          g("Banks", ["HBL", "MEBL", "MCB", "UBL", "BAFL", "BAHL", "NBP", "SCBPL"]),
-          g("Oil, Gas & Power", ["OGDC", "PPL", "MARI", "POL", "PSO", "HUBC", "APL"]),
-          g("Fertilizer & Cement", ["FFC", "EFERT", "FATIMA", "LUCK", "DGKC", "MLCF", "FCCL"]),
-          g("Auto & Tech", ["SAZEW", "INDU", "HCAR", "MTL", "SYS", "TRG"])
-        ]
-      });
+      const esc0 = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const fmt = (v, d = 2) => Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+      const pc = v => `<span class="${v >= 0 ? 'text-emerald-400' : 'text-red-400'}">${v >= 0 ? '▲ +' : '▼ '}${fmt(v)}%</span>`;
+      const spark = a => { if (!a || a.length < 2) return ''; const lo = Math.min(...a), hi = Math.max(...a), r = (hi - lo) || 1;
+        const pts = a.map((v, i) => `${(i / (a.length - 1) * 80).toFixed(1)},${(22 - (v - lo) / r * 20).toFixed(1)}`).join(' ');
+        return `<svg width="80" height="24" viewBox="0 0 80 24"><polyline fill="none" stroke="${a[a.length - 1] >= a[0] ? '#34d399' : '#f87171'}" stroke-width="2" points="${pts}"/></svg>`; };
+      fetch('psx/rates.json?t=' + Date.now()).then(r => r.json()).then(d => {
+        const k = d.kse100;
+        if (k) { document.getElementById('psx-kse-val').textContent = fmt(k.close);
+          const c = document.getElementById('psx-kse-chg'); c.textContent = (k.chg >= 0 ? '▲ +' : '▼ ') + fmt(k.chg) + '%';
+          c.className = 'text-xl font-black font-mono px-4 py-2 rounded-full ' + (k.chg >= 0 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/20 text-red-300');
+          document.getElementById('psx-kse-date').textContent = 'Closing: ' + k.date; }
+        document.getElementById('psx-upd').textContent = 'Update: ' + d.updated_pkt + ' PKT';
+        const box = document.getElementById('psx-rates');
+        box.innerHTML = d.groups.map(g => `<div class="psx-g"><div class="text-amber-300 font-black text-sm mb-1">${esc0(g.name)}</div><div class="overflow-x-auto"><table class="w-full"><thead><tr class="text-gray-400 text-[11px]"><th class="text-left py-1">Share</th><th class="text-right">Rate (Rs)</th><th class="text-right">Aaj</th><th class="text-right hidden sm:table-cell">1 mahina</th><th class="text-right">Chart</th></tr></thead><tbody>` +
+          g.rows.map(r => `<tr class="psx-r border-t border-white/10 cursor-pointer hover:bg-white/5" data-k="${esc0((r.sym + ' ' + r.name).toLowerCase())}" onclick="window.open('https://www.tradingview.com/symbols/PSX-${esc0(r.sym)}/','_blank','noopener')"><td class="py-1.5"><b class="text-white">${esc0(r.sym)}</b> <span class="text-gray-400">${esc0(r.name)}</span></td><td class="text-right text-white font-bold">${fmt(r.close)}</td><td class="text-right">${pc(r.chg)}</td><td class="text-right hidden sm:table-cell">${pc(r.chg_1m)}</td><td class="text-right">${spark(r.spark)}</td></tr>`).join('') + '</tbody></table></div></div>').join('');
+        document.getElementById('psx-q').addEventListener('input', e => { const q = e.target.value.trim().toLowerCase();
+          box.querySelectorAll('.psx-r').forEach(tr => tr.style.display = !q || tr.dataset.k.includes(q) ? '' : 'none');
+          box.querySelectorAll('.psx-g').forEach(g => g.style.display = [...g.querySelectorAll('.psx-r')].some(tr => tr.style.display !== 'none') ? '' : 'none'); });
+      }).catch(() => { document.getElementById('psx-rates').textContent = 'Rates abhi load nahi hue. Thori der baad dobara dekhein.'; });
       fetch('psx/ipo.json?t=' + Date.now()).then(r => r.json()).then(d => {
         const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
         document.getElementById('psx-ipo-list').innerHTML = (d.items || []).map(i => `<div class="rounded-lg border border-cyan-400/30 bg-black/40 p-3"><div class="text-sm font-black text-white">${esc(i.name)}</div><div class="text-amber-300">${esc(i.stage)}</div><div>💰 ${esc(i.price)}</div><div>📅 ${esc(i.dates)}</div><a class="text-cyan-300 underline" href="${esc(i.url)}" target="_blank" rel="noopener">Source: ${esc(i.source)}</a></div>`).join('') + `<div class="md:col-span-2 text-[11px] text-gray-400">Aakhri check: ${esc(d.checked)}. ${esc(d.note)}</div>`;
