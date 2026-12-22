@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T19:10Z",
+ "updated": "2026-12-22",
  "cats": [
   {
    "id": "mushtari",
@@ -221,11 +221,12 @@
     },
     {
      "t": "CNBC International Live",
-     "sub": "Taaza videos",
-     "type": "uploads",
+     "sub": "LIVE",
+     "type": "live",
      "c": "UCF8HUTbUwPKh2Q-KpGOCVGw",
      "img": "https://yt3.googleusercontent.com/reAoyh6sprn7BR-YSWCOc0MHmvvey_tx_NeCZ5jKZw6ezRsVrRA_HMTu3E0rCp9ip37TptDJWw=s240-c-k-c0x00ffffff-no-rj",
-     "livech": true
+     "livech": true,
+     "v": "yD7aneVBFZU"
     },
     {
      "t": "CNBC-TV18",
