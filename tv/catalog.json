@@ -519,6 +519,62 @@
    "icon": "📺",
    "items": [
     {
+     "t": "Shararat (Season 1)",
+     "sub": "StarPlus · 166 qistein",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2Go1NcZqjVy2Rs4DPtIFJ2T",
+     "img": "https://i.ytimg.com/vi/9HDW65HH5s8/hqdefault.jpg"
+    },
+    {
+     "t": "Shararat: Thoda Jaadu, Thodi Nazaakat",
+     "sub": "StarPlus Classics · 50 qistein",
+     "type": "pl",
+     "pl": "PLeMnskvL5uSg666em-mOu_OAfFlo6XrDh",
+     "img": "https://i.ytimg.com/vi/MZLWs9z_Ijg/hqdefault.jpg"
+    },
+    {
+     "t": "Ssshhhh...Koi Hai (poora)",
+     "sub": "StarPlus Thriller · 301 qistein",
+     "type": "pl",
+     "pl": "PLNfw6xVGrOf0y49ZkZH4wmCCK1UMlBPuT",
+     "img": "https://i.ytimg.com/vi/wgCn6JKhYy0/hqdefault.jpg"
+    },
+    {
+     "t": "Ssshhhh...Koi Hai (Season 1)",
+     "sub": "StarPlus · 117 qistein",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2H2e5gaL7d1Dp2fpTMAZf7n",
+     "img": "https://i.ytimg.com/vi/_IZ_RatDLzI/hqdefault.jpg"
+    },
+    {
+     "t": "Hatim (The Adventures of Hatim)",
+     "sub": "Star Bharat · 67 qistein",
+     "type": "pl",
+     "pl": "PL7hlHltrQx9u2UMqKWQlcbaPbQNzeK1m-",
+     "img": "https://i.ytimg.com/vi/enaODZvBtWg/hqdefault.jpg"
+    },
+    {
+     "t": "Aahat (Episode 1 se)",
+     "sub": "SET India (Sony) · 50 qistein",
+     "type": "pl",
+     "pl": "PLzufeTFnhupyE0Yq7UxJthtnEP3CTvUoV",
+     "img": "https://i.ytimg.com/vi/KefPO0LLtMU/hqdefault.jpg"
+    },
+    {
+     "t": "Hum Paanch",
+     "sub": "BIG Magic · 72 qistein",
+     "type": "pl",
+     "pl": "PLEtF4Mn_IXmIeRoF3mkCuf7iZzOe6iSDl",
+     "img": "https://i.ytimg.com/vi/KafiERpquoE/hqdefault.jpg"
+    },
+    {
+     "t": "Karishma Kaa Karishma",
+     "sub": "StarPlus · 128 qistein",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2FZAa7A4XChAzquTzuZwD0J",
+     "img": "https://i.ytimg.com/vi/Gf8LOSDlqFw/hqdefault.jpg"
+    },
+    {
      "t": "Kyunki Saas Bhi Kabhi Bahu Thi-Season 1",
      "sub": "StarPlus · 670 videos",
      "type": "pl",
@@ -902,6 +958,468 @@
      "type": "v",
      "v": "sSr2fO1b7HA",
      "img": "https://i.ytimg.com/vi/sSr2fO1b7HA/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "id": "classic",
+   "name": "Purani Filmein (Classic)",
+   "icon": "🎞️",
+   "items": [
+    {
+     "t": "Pati Patni",
+     "sub": "Rajshri · 2:23:06",
+     "type": "v",
+     "v": "w849fnZIuPk",
+     "img": "https://i.ytimg.com/vi/w849fnZIuPk/hqdefault.jpg"
+    },
+    {
+     "t": "Jaan-E-Bahar",
+     "sub": "Rajshri · 2:06:23",
+     "type": "v",
+     "v": "OOEQB38EoDM",
+     "img": "https://i.ytimg.com/vi/OOEQB38EoDM/hqdefault.jpg"
+    },
+    {
+     "t": "Kitaab",
+     "sub": "Rajshri · 2:02:03",
+     "type": "v",
+     "v": "yFb5S10sGl0",
+     "img": "https://i.ytimg.com/vi/yFb5S10sGl0/hqdefault.jpg"
+    },
+    {
+     "t": "Suraj",
+     "sub": "Rajshri · 2:40:54",
+     "type": "v",
+     "v": "7U2hXESQqYQ",
+     "img": "https://i.ytimg.com/vi/7U2hXESQqYQ/hqdefault.jpg"
+    },
+    {
+     "t": "Phulwari",
+     "sub": "Rajshri · 2:38:46",
+     "type": "v",
+     "v": "RK7l9IStVLg",
+     "img": "https://i.ytimg.com/vi/RK7l9IStVLg/hqdefault.jpg"
+    },
+    {
+     "t": "Naiyya",
+     "sub": "Rajshri · 1:56:29",
+     "type": "v",
+     "v": "MPlWKhkImzs",
+     "img": "https://i.ytimg.com/vi/MPlWKhkImzs/hqdefault.jpg"
+    },
+    {
+     "t": "Aag Aur Daag",
+     "sub": "Shemaroo · 2:17:10",
+     "type": "v",
+     "v": "5KVr0QdUtsM",
+     "img": "https://i.ytimg.com/vi/5KVr0QdUtsM/hqdefault.jpg"
+    },
+    {
+     "t": "Sawan Bhadon",
+     "sub": "Shemaroo · 2:32:04",
+     "type": "v",
+     "v": "3eidve61lI4",
+     "img": "https://i.ytimg.com/vi/3eidve61lI4/hqdefault.jpg"
+    },
+    {
+     "t": "Bachpan",
+     "sub": "Shemaroo Movies · 2:02:23",
+     "type": "v",
+     "v": "iBcWLn9851E",
+     "img": "https://i.ytimg.com/vi/iBcWLn9851E/hqdefault.jpg"
+    },
+    {
+     "t": "Gauri",
+     "sub": "Shemaroo · 2:32:08",
+     "type": "v",
+     "v": "UW1WNaU2c6E",
+     "img": "https://i.ytimg.com/vi/UW1WNaU2c6E/hqdefault.jpg"
+    },
+    {
+     "t": "Ban Phool",
+     "sub": "Shemaroo Movies · 2:17:14",
+     "type": "v",
+     "v": "PIs_CdOWl2w",
+     "img": "https://i.ytimg.com/vi/PIs_CdOWl2w/hqdefault.jpg"
+    },
+    {
+     "t": "Sachaa Jhutha",
+     "sub": "Shemaroo · 2:30:05",
+     "type": "v",
+     "v": "bw8P-AWHaH8",
+     "img": "https://i.ytimg.com/vi/bw8P-AWHaH8/hqdefault.jpg"
+    },
+    {
+     "t": "Boot Polish (1954)",
+     "sub": "Shemaroo · 2:17:38",
+     "type": "v",
+     "v": "wKQDyWfezBk",
+     "img": "https://i.ytimg.com/vi/wKQDyWfezBk/hqdefault.jpg"
+    },
+    {
+     "t": "Dharti Kahe Pukarke",
+     "sub": "Shemaroo · 2:45:42",
+     "type": "v",
+     "v": "OnOFzff7xUE",
+     "img": "https://i.ytimg.com/vi/OnOFzff7xUE/hqdefault.jpg"
+    },
+    {
+     "t": "Souten",
+     "sub": "Shemaroo · 2:43:05",
+     "type": "v",
+     "v": "QRXfSwl_G3s",
+     "img": "https://i.ytimg.com/vi/QRXfSwl_G3s/hqdefault.jpg"
+    },
+    {
+     "t": "Roti",
+     "sub": "Shemaroo · 2:28:29",
+     "type": "v",
+     "v": "GQ0D7vxgCrQ",
+     "img": "https://i.ytimg.com/vi/GQ0D7vxgCrQ/hqdefault.jpg"
+    },
+    {
+     "t": "Chhailla Babu",
+     "sub": "Shemaroo Movies · 2:24:27",
+     "type": "v",
+     "v": "ou1amgURT7s",
+     "img": "https://i.ytimg.com/vi/ou1amgURT7s/hqdefault.jpg"
+    },
+    {
+     "t": "Aanchal",
+     "sub": "Shemaroo · 2:17:45",
+     "type": "v",
+     "v": "3Axm88g2EgE",
+     "img": "https://i.ytimg.com/vi/3Axm88g2EgE/hqdefault.jpg"
+    },
+    {
+     "t": "Adhikar",
+     "sub": "Shemaroo · 2:07:58",
+     "type": "v",
+     "v": "LvKVG6U3TmA",
+     "img": "https://i.ytimg.com/vi/LvKVG6U3TmA/hqdefault.jpg"
+    },
+    {
+     "t": "Fifty Fifty",
+     "sub": "Shemaroo · 2:16:57",
+     "type": "v",
+     "v": "Fk0iszauVgo",
+     "img": "https://i.ytimg.com/vi/Fk0iszauVgo/hqdefault.jpg"
+    },
+    {
+     "t": "Do Raaste",
+     "sub": "Shemaroo · 2:31:00",
+     "type": "v",
+     "v": "bvbcnpTfH0A",
+     "img": "https://i.ytimg.com/vi/bvbcnpTfH0A/hqdefault.jpg"
+    },
+    {
+     "t": "Prem Nagar",
+     "sub": "Shemaroo · 2:37:56",
+     "type": "v",
+     "v": "SWDDltW_QtU",
+     "img": "https://i.ytimg.com/vi/SWDDltW_QtU/hqdefault.jpg"
+    },
+    {
+     "t": "Khoon Aur Paani (1981)",
+     "sub": "Goldmines Movies · 2:03:45",
+     "type": "v",
+     "v": "y0D2L91eZRA",
+     "img": "https://i.ytimg.com/vi/y0D2L91eZRA/hqdefault.jpg"
+    },
+    {
+     "t": "Amrit (1986)",
+     "sub": "Shemaroo Movies · 2:18:34",
+     "type": "v",
+     "v": "aUuhpI1WkZE",
+     "img": "https://i.ytimg.com/vi/aUuhpI1WkZE/hqdefault.jpg"
+    },
+    {
+     "t": "Farishtey",
+     "sub": "Shemaroo · 3:08:44",
+     "type": "v",
+     "v": "zNthtYhEZjw",
+     "img": "https://i.ytimg.com/vi/zNthtYhEZjw/hqdefault.jpg"
+    },
+    {
+     "t": "Kaajal",
+     "sub": "Shemaroo · 2:48:01",
+     "type": "v",
+     "v": "8euozMGoNTY",
+     "img": "https://i.ytimg.com/vi/8euozMGoNTY/hqdefault.jpg"
+    },
+    {
+     "t": "Mera Karam Mera Dharam",
+     "sub": "Shemaroo · 2:05:09",
+     "type": "v",
+     "v": "RZo52atLQ9Q",
+     "img": "https://i.ytimg.com/vi/RZo52atLQ9Q/hqdefault.jpg"
+    },
+    {
+     "t": "Sachai Ki Taqat",
+     "sub": "Shemaroo · 2:07:36",
+     "type": "v",
+     "v": "MW3BKLOQ3pQ",
+     "img": "https://i.ytimg.com/vi/MW3BKLOQ3pQ/hqdefault.jpg"
+    },
+    {
+     "t": "Dream Girl (1977)",
+     "sub": "Shemaroo · 2:37:32",
+     "type": "v",
+     "v": "ZaJAWuy8KuA",
+     "img": "https://i.ytimg.com/vi/ZaJAWuy8KuA/hqdefault.jpg"
+    },
+    {
+     "t": "Devar",
+     "sub": "Shemaroo · 2:37:27",
+     "type": "v",
+     "v": "ttxC6NDnjRk",
+     "img": "https://i.ytimg.com/vi/ttxC6NDnjRk/hqdefault.jpg"
+    },
+    {
+     "t": "Samadhi",
+     "sub": "Shemaroo Movies · 2:19:46",
+     "type": "v",
+     "v": "mW8L2DxOoZQ",
+     "img": "https://i.ytimg.com/vi/mW8L2DxOoZQ/hqdefault.jpg"
+    },
+    {
+     "t": "Hera Pheri (1976)",
+     "sub": "Shemaroo Movies · 2:37:28",
+     "type": "v",
+     "v": "p3bu7tf5Q1c",
+     "img": "https://i.ytimg.com/vi/p3bu7tf5Q1c/hqdefault.jpg"
+    },
+    {
+     "t": "Vidhaata (1982)",
+     "sub": "Shemaroo · 2:50:11",
+     "type": "v",
+     "v": "6bYP9gQ6t0U",
+     "img": "https://i.ytimg.com/vi/6bYP9gQ6t0U/hqdefault.jpg"
+    },
+    {
+     "t": "Naya Daur (1957)",
+     "sub": "Shemaroo Movies · 2:54:06",
+     "type": "v",
+     "v": "Nz3Ph-I8YPY",
+     "img": "https://i.ytimg.com/vi/Nz3Ph-I8YPY/hqdefault.jpg"
+    },
+    {
+     "t": "Yahudi",
+     "sub": "Shemaroo · 2:30:49",
+     "type": "v",
+     "v": "T0J4Cw54b6g",
+     "img": "https://i.ytimg.com/vi/T0J4Cw54b6g/hqdefault.jpg"
+    },
+    {
+     "t": "Madhumati",
+     "sub": "Shemaroo Movies · 2:46:22",
+     "type": "v",
+     "v": "kDiDP4l6u70",
+     "img": "https://i.ytimg.com/vi/kDiDP4l6u70/hqdefault.jpg"
+    },
+    {
+     "t": "Shikast",
+     "sub": "Shemaroo · 1:50:19",
+     "type": "v",
+     "v": "miChwJzc0dI",
+     "img": "https://i.ytimg.com/vi/miChwJzc0dI/hqdefault.jpg"
+    },
+    {
+     "t": "Devdas (1955)",
+     "sub": "Shemaroo · 2:35:25",
+     "type": "v",
+     "v": "5vTH16nAXhY",
+     "img": "https://i.ytimg.com/vi/5vTH16nAXhY/hqdefault.jpg"
+    },
+    {
+     "t": "Mela (1948)",
+     "sub": "Shemaroo · 2:26:41",
+     "type": "v",
+     "v": "3dxKcz96qrc",
+     "img": "https://i.ytimg.com/vi/3dxKcz96qrc/hqdefault.jpg"
+    },
+    {
+     "t": "Nishabd",
+     "sub": "Shemaroo · 1:41:08",
+     "type": "v",
+     "v": "jOF9g_SGcyQ",
+     "img": "https://i.ytimg.com/vi/jOF9g_SGcyQ/hqdefault.jpg"
+    },
+    {
+     "t": "Namak Halaal (1982)",
+     "sub": "Shemaroo Movies · 2:52:02",
+     "type": "v",
+     "v": "_pBF4vSqKS4",
+     "img": "https://i.ytimg.com/vi/_pBF4vSqKS4/hqdefault.jpg"
+    },
+    {
+     "t": "Mahaan",
+     "sub": "Shemaroo · 2:52:34",
+     "type": "v",
+     "v": "iVBX_XrVRSg",
+     "img": "https://i.ytimg.com/vi/iVBX_XrVRSg/hqdefault.jpg"
+    },
+    {
+     "t": "Majboor (1974)",
+     "sub": "Shemaroo · 2:28:39",
+     "type": "v",
+     "v": "OWFxLiLp3DI",
+     "img": "https://i.ytimg.com/vi/OWFxLiLp3DI/hqdefault.jpg"
+    },
+    {
+     "t": "Amar Akbar Anthony",
+     "sub": "Shemaroo Movies · 2:46:53",
+     "type": "v",
+     "v": "aO-F8JsXG2g",
+     "img": "https://i.ytimg.com/vi/aO-F8JsXG2g/hqdefault.jpg"
+    },
+    {
+     "t": "Suhaag",
+     "sub": "Shemaroo · 2:43:58",
+     "type": "v",
+     "v": "egXazXr6DDk",
+     "img": "https://i.ytimg.com/vi/egXazXr6DDk/hqdefault.jpg"
+    },
+    {
+     "t": "Izzat Ki Roti",
+     "sub": "Ultra Movie Parlour · 2:28:45",
+     "type": "v",
+     "v": "ac4CD1VwdhA",
+     "img": "https://i.ytimg.com/vi/ac4CD1VwdhA/hqdefault.jpg"
+    },
+    {
+     "t": "Zahreelay",
+     "sub": "Ultra Movie Parlour · 2:51:02",
+     "type": "v",
+     "v": "Z14DNQ4mep0",
+     "img": "https://i.ytimg.com/vi/Z14DNQ4mep0/hqdefault.jpg"
+    },
+    {
+     "t": "Bahurani",
+     "sub": "Shemaroo Movies · 2:26:06",
+     "type": "v",
+     "v": "ChZo64C5gfQ",
+     "img": "https://i.ytimg.com/vi/ChZo64C5gfQ/hqdefault.jpg"
+    },
+    {
+     "t": "Doli Saja Ke Rakhna",
+     "sub": "Shemaroo Movies · 2:46:52",
+     "type": "v",
+     "v": "qUnczRjPkXM",
+     "img": "https://i.ytimg.com/vi/qUnczRjPkXM/hqdefault.jpg"
+    },
+    {
+     "t": "Pyar Diwana Hota Hai (2002)",
+     "sub": "Shemaroo · 2:25:10",
+     "type": "v",
+     "v": "qHYliM8WOtg",
+     "img": "https://i.ytimg.com/vi/qHYliM8WOtg/hqdefault.jpg"
+    },
+    {
+     "t": "Kunwara",
+     "sub": "Shemaroo · 2:20:07",
+     "type": "v",
+     "v": "kOO8f8y2Ik0",
+     "img": "https://i.ytimg.com/vi/kOO8f8y2Ik0/hqdefault.jpg"
+    },
+    {
+     "t": "Aag (1994)",
+     "sub": "Shemaroo · 2:31:25",
+     "type": "v",
+     "v": "lvQsbvDvFnU",
+     "img": "https://i.ytimg.com/vi/lvQsbvDvFnU/hqdefault.jpg"
+    },
+    {
+     "t": "Chhote Sarkar (1996)",
+     "sub": "Shemaroo · 2:26:02",
+     "type": "v",
+     "v": "nD8GCzuDSCo",
+     "img": "https://i.ytimg.com/vi/nD8GCzuDSCo/hqdefault.jpg"
+    },
+    {
+     "t": "Zulm Ki Hukumat (1992)",
+     "sub": "Shemaroo · 2:32:37",
+     "type": "v",
+     "v": "8JtnRpgB3bo",
+     "img": "https://i.ytimg.com/vi/8JtnRpgB3bo/hqdefault.jpg"
+    },
+    {
+     "t": "Shatranj",
+     "sub": "Ultra Movie World · 2:31:18",
+     "type": "v",
+     "v": "VugftQmUEt4",
+     "img": "https://i.ytimg.com/vi/VugftQmUEt4/hqdefault.jpg"
+    },
+    {
+     "t": "Swarag Se Sunder",
+     "sub": "Shemaroo · 2:42:56",
+     "type": "v",
+     "v": "F7jPESpmRwM",
+     "img": "https://i.ytimg.com/vi/F7jPESpmRwM/hqdefault.jpg"
+    },
+    {
+     "t": "Meherbaan",
+     "sub": "Shemaroo · 2:41:17",
+     "type": "v",
+     "v": "ARNgJdqaxNw",
+     "img": "https://i.ytimg.com/vi/ARNgJdqaxNw/hqdefault.jpg"
+    },
+    {
+     "t": "Deewana Tere Naam Ka",
+     "sub": "Shemaroo Movies · 2:06:26",
+     "type": "v",
+     "v": "6vBZw_8Ngr4",
+     "img": "https://i.ytimg.com/vi/6vBZw_8Ngr4/hqdefault.jpg"
+    },
+    {
+     "t": "Disco Dancer (1982)",
+     "sub": "Shemaroo Movies · 2:14:27",
+     "type": "v",
+     "v": "oqz0x3TH2no",
+     "img": "https://i.ytimg.com/vi/oqz0x3TH2no/hqdefault.jpg"
+    },
+    {
+     "t": "Mithun Chakraborty's MOST ICONIC Movie M",
+     "sub": "Shemaroo Movies · 2:41:39",
+     "type": "v",
+     "v": "siGoeLbB6lU",
+     "img": "https://i.ytimg.com/vi/siGoeLbB6lU/hqdefault.jpg"
+    },
+    {
+     "t": "Ganga Ki Kasam",
+     "sub": "Shemaroo Movies · 2:03:39",
+     "type": "v",
+     "v": "jdXexeg2cu4",
+     "img": "https://i.ytimg.com/vi/jdXexeg2cu4/hqdefault.jpg"
+    },
+    {
+     "t": "Kasam Paida Karne Wale Ki",
+     "sub": "Shemaroo Movies · 2:19:21",
+     "type": "v",
+     "v": "PGXwLF9oqxQ",
+     "img": "https://i.ytimg.com/vi/PGXwLF9oqxQ/hqdefault.jpg"
+    },
+    {
+     "t": "Charanon Ki Saugandh",
+     "sub": "Shemaroo Movies · 2:42:09",
+     "type": "v",
+     "v": "T24zAj2wd7Y",
+     "img": "https://i.ytimg.com/vi/T24zAj2wd7Y/hqdefault.jpg"
+    },
+    {
+     "t": "Daata (1989)",
+     "sub": "Shemaroo Movies · 2:47:07",
+     "type": "v",
+     "v": "_8GXzQWC9aQ",
+     "img": "https://i.ytimg.com/vi/_8GXzQWC9aQ/hqdefault.jpg"
+    },
+    {
+     "t": "Ek Duuje Ke Liye",
+     "sub": "Rajshri · 2:03:31",
+     "type": "v",
+     "v": "CFyuRDSZaJ4",
+     "img": "https://i.ytimg.com/vi/CFyuRDSZaJ4/hqdefault.jpg"
     }
    ]
   },
