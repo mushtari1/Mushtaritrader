@@ -28,8 +28,11 @@ h2{font-size:18px;margin:18px 2px 10px;color:var(--gold2)}h2:first-child{margin-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .tile{position:relative;background:var(--card);border:2px solid transparent;border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0;font:inherit;outline:none;transition:transform .12s}
 .tile:hover,.tile:focus{border-color:var(--gold);transform:scale(1.04);z-index:2}
-.tile .im{aspect-ratio:16/9;background:#222 center/cover no-repeat;display:block}
-.tile.ch .im{background-size:contain;background-color:#fff}
+.tile .im{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 30% 25%,#3a2d0c,#141008 70%)}
+.tile .im b{font-size:clamp(18px,3.2vw,28px);color:#f3d77a;font-weight:800;letter-spacing:1px;text-align:center;padding:0 10px;line-height:1.15;text-shadow:0 2px 8px #000}
+.tile .im i{position:absolute;right:8px;bottom:4px;font-style:normal;font-size:22px;opacity:.85}
+.tile .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.ch .im img{object-fit:contain;background:#fff}
 .tile .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin:8px 10px 3px;font-size:14px;font-weight:600;line-height:1.3;min-height:2.6em;overflow:hidden}
 .tile .s{display:block;padding:0 10px 9px;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{position:absolute;top:7px;left:7px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:5px;letter-spacing:1px}
@@ -63,17 +66,19 @@ footer a{color:var(--gold)}
 <footer>Sab programs unke apne official YouTube channels se chalte hain. Mushtari TV kisi program ka maalik nahi aur koi video apne paas nahi rakhta.<br>Internet zaroori hai. <a href="https://mushtaritrader.com/">mushtaritrader.com</a></footer>
 <div id="player" role="dialog" aria-label="Player">
  <div class="bar"><button class="back" id="pback">← Wapas</button><b id="ptitle"></b><button id="palt" hidden>Taaza videos</button><a class="yt" id="pyt" href="#" target="_blank" rel="noopener">▶ <span>YouTube par</span></a></div>
- <div class="vid"><iframe id="pframe" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <div class="vid"><div id="ppromo" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 35%,#3a2d0c,#000 70%);text-align:center;padding:20px"><div style="font-size:64px">▶</div><div id="ppt" style="font-size:30px;font-weight:800;color:#f3d77a"></div><div id="ppq" style="font-size:19px;color:#eee"></div></div><iframe id="pframe" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
  <div class="hint" id="phint"></div>
 </div>
 <script>
-const $=s=>document.querySelector(s);let CAT=null,cur=localStorage.getItem('mtv-cat')||'all';
+const $=s=>document.querySelector(s);const PROMO=/[?&]promo=1/.test(location.search);let CAT=null,cur=localStorage.getItem('mtv-cat')||'all';
 const recent=()=>{try{return JSON.parse(localStorage.getItem('mtv-recent')||'[]')}catch(e){return[]}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function key(it){return it.v||it.pl||it.c}
 function tile(it){const ch=it.type==='live'||it.type==='uploads';
  const b=it.type==='live'?'<span class="badge">LIVE</span>':it.yt?'<span class="badge g">▶ YouTube</span>':it.type==='pl'?'<span class="badge g">QISTEIN</span>':'';
- return `<button class="tile${ch?' ch':''}" data-k="${esc(key(it))}"><span class="im" style="background-image:url('${esc(it.img||'')}')"></span>${b}<span class="t">${esc(it.t)}</span><span class="s">${esc(it.sub||'')}</span></button>`}
+ const img=it.img&&!PROMO?`<img loading="lazy" alt="" src="${esc(it.img)}" onerror="this.remove()">`:'';
+ const short=it.t.replace(/\s*\(.*$/,'').split(/[:\-–]/)[0].trim();
+ return `<button class="tile${ch?' ch':''}" data-k="${esc(key(it))}"><span class="im"><b>${esc(short)}</b><i>${it.icon||''}</i>${img}</span>${b}<span class="t">${esc(it.t)}</span><span class="s">${esc(it.sub||'')}</span></button>`}
 function all(){const m=new Map();CAT.cats.forEach(c=>c.items.forEach(i=>m.set(key(i),i)));return m}
 function render(){const q=$('#q').value.trim().toLowerCase();let h='';
  if(q){const r=[];CAT.cats.forEach(c=>c.items.forEach(i=>{if((i.t+' '+i.sub+' '+c.name).toLowerCase().includes(q))r.push(i)}));
@@ -96,7 +101,7 @@ function ytUrl(it){return it.type==='live'?'https://www.youtube.com/channel/'+it
 let playing=null,lastFocus=null;
 function openYT(it){const u=ytUrl(it);if(window.MushtariTV&&MushtariTV.openYouTube)MushtariTV.openYouTube(u);else window.open(u,'_blank','noopener');
  const r=recent().filter(k=>k!==key(it));r.unshift(key(it));localStorage.setItem('mtv-recent',JSON.stringify(r.slice(0,12)))}
-function play(it,alt){if(it.yt){openYT(it);return}playing=it;lastFocus=document.activeElement;$('#ptitle').textContent=it.t;$('#pframe').src=src(it,alt);$('#pyt').href=ytUrl(it);$('#pyt').onclick=e=>{if(window.MushtariTV){e.preventDefault();openYT(it)}};
+function play(it,alt){if(it.yt){openYT(it);return}playing=it;lastFocus=document.activeElement;$('#ptitle').textContent=it.t;if(PROMO){$('#ppromo').style.display='flex';$('#ppt').textContent=it.t;$('#ppq').textContent=it.type==='pl'?'Qist 1 ▸ Qist 2 ▸ Qist 3 … non-stop':it.type==='live'?'🔴 LIVE':'Poori film';$('#pframe').src='about:blank'}else $('#pframe').src=src(it,alt);$('#pyt').href=ytUrl(it);$('#pyt').onclick=e=>{if(window.MushtariTV){e.preventDefault();openYT(it)}};
  $('#palt').hidden=it.type!=='live';$('#palt').textContent=alt?'🔴 Live wapas':'Taaza videos';$('#palt').onclick=()=>play(it,!alt);
  $('#phint').textContent=it.type==='live'?'Agar live band ho to "Taaza videos" dabayein. Video na chale to "YouTube par" dabayein.':'Video na chale to "YouTube par" dabayein.';
  if(!$('#player').classList.contains('on')){$('#player').classList.add('on');history.pushState({p:1},'')}
@@ -117,7 +122,7 @@ document.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,
  for(const x of els){if(x===a)continue;const q=x.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy;
   const along=dx*d[0]+dy*d[1];if(along<=4)continue;const side=Math.abs(dx*d[1]+dy*d[0]);const s=along+side*2.5;if(s<bd){bd=s;best=x}}
  if(best){e.preventDefault();best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'})}});
-fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{CAT=d;if(cur!=='all'&&!CAT.cats.find(c=>c.id===cur))cur='all';nav();render();
+fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{CAT=d;CAT.cats.forEach(c=>c.items.forEach(i=>i.icon=c.icon));if(cur!=='all'&&!CAT.cats.find(c=>c.id===cur))cur='all';nav();render();
  const f=document.querySelector('.tile');f&&matchMedia('(pointer:fine),(hover:none) and (min-width:900px)').matches&&f.focus()})
  .catch(()=>{$('#main').innerHTML='<p class="empty">Internet check karein, phir dobara kholein.</p>'});
 if(/Android/i.test(navigator.userAgent)&&!window.MushtariTV&&!/[?&]app=1/.test(location.search))$('#getapp').style.display='block';
