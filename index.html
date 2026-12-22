@@ -3563,16 +3563,18 @@
       });
     }
     let psxMounted = false;
-    function mountTVPSX() {
+    function mountTVPSX() {  // TradingView's free widgets show no PSX data: use our daily closing rates (psx/rates.json)
       if (psxMounted) return; psxMounted = true;
-      injectTVWidget('tv-psx-box', 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js', {
-        width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, locale: "en",
-        symbolsGroups: [{ name: "PSX", symbols: [
-          { name: "PSX:KSE100", displayName: "KSE-100" }, { name: "PSX:HUBC", displayName: "HUBC" },
-          { name: "PSX:PSO", displayName: "PSO" }, { name: "PSX:FFC", displayName: "FFC" },
-          { name: "PSX:OGDC", displayName: "OGDC" }, { name: "PSX:LUCK", displayName: "LUCK" }
-        ] }]
-      });
+      const box = document.getElementById('tv-psx-box'); if (!box) return;
+      box.classList.add('overflow-y-auto', 'p-2');
+      fetch('psx/rates.json?t=' + Date.now()).then(r => r.json()).then(d => {
+        const want = ['HBL', 'MEBL', 'PSO', 'FFC', 'OGDC', 'LUCK', 'SAZEW', 'SYS'];
+        const all = {}; d.groups.forEach(g => g.rows.forEach(r => all[r.sym] = r));
+        const f2 = v => Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const row = (n, v, c) => `<div class="flex justify-between border-b border-white/10 py-1"><span class="text-white font-bold">${n}</span><span class="text-gray-200">${f2(v)} <span class="${c >= 0 ? 'text-emerald-400' : 'text-red-400'}">${c >= 0 ? '+' : ''}${f2(c)}%</span></span></div>`;
+        box.innerHTML = (d.kse100 ? row('KSE-100', d.kse100.close, d.kse100.chg) : '') + want.filter(s => all[s]).map(s => row(s, all[s].close, all[s].chg)).join('') +
+          `<div class="text-[10px] text-gray-400 pt-1">Closing rates · ${d.updated_pkt} · <a class="text-cyan-300 underline" href="#" onclick="window.switchView('PSX_DESK');return false;">Tab 21 mein sab shares</a></div>`;
+      }).catch(() => { box.textContent = 'PSX rates abhi load nahi hue.'; });
     }
 
     let calMounted = false;
