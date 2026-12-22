@@ -1,0 +1,10 @@
+{
+ "checked": "22 Dec 2026",
+ "note": "Haftawar news se update hoti hai. Final dates sirf PSX/SECP ke final prospectus mein hoti hain.",
+ "items": [
+  {"name": "Khaadi Pakistan", "stage": "Draft prospectus (public comments)", "price": "Floor Rs 12.40, upper Rs 18.00", "dates": "Book building ki tareekh abhi elaan nahi hui (23 Oct 2026 tak)", "source": "Mettis Global", "url": "https://mettisglobal.news/Khaadi-heads-to-PSX-at-992x-face-value-64070"},
+  {"name": "Adal Fintech", "stage": "Draft prospectus", "price": "Floor Rs 8.75, upper Rs 13", "dates": "Tareekh abhi khaali (draft)", "source": "Pakera", "url": "https://pakera.pk/psx-upcoming-ipo-november-2026-adal-fintech-integrated-equities/"},
+  {"name": "Integrated Equities", "stage": "Draft prospectus", "price": "Floor Rs 8.75, upper Rs 13", "dates": "Tareekh abhi khaali (draft)", "source": "Pakera", "url": "https://pakera.pk/psx-upcoming-ipo-november-2026-adal-fintech-integrated-equities/"},
+  {"name": "Abhi Microfinance Bank", "stage": "Listed (trading shuru)", "price": "Book building 1.6 guna oversubscribe", "dates": "PSX par trading jaari", "source": "Dawn", "url": "https://www.dawn.com/news/2046861"}
+ ]
+}

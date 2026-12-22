@@ -773,6 +773,7 @@
       <button type="button" onclick="window.switchView('ICT_COURSE')" id="tab-ICT_COURSE" class="nav-tab-btn tcol-ict">🎓 18•ICT & SMC COURSE</button>
       <a href="/simulator/" id="tab-DEMO" class="nav-tab-btn tcol-demo" style="text-decoration:none">📈 19•DEMO TRADING</a>
       <button type="button" onclick="window.switchView('AGENT_DESK')" id="tab-AGENT_DESK" class="nav-tab-btn tcol-agents">🛰️ 20•11 AGENTS SCANNER</button>
+      <button type="button" onclick="window.switchView('PSX_DESK')" id="tab-PSX_DESK" class="nav-tab-btn tcol-agents">🇵🇰 21•PAKISTAN STOCK EXCHANGE</button>
     </nav>
   </div>
 
@@ -1569,6 +1570,26 @@
 
     <!-- ALL 12 INTERACTIVE ICT/SMC COURSE CHAPTER CARDS + VISUAL SVG DIAGRAMS -->
     <div id="ict-modules-container" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+  </main>
+  <main id="view-psx-desk" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
+    <div class="glass-panel rounded-xl p-4 border-2 border-emerald-400/70 bg-gradient-to-r from-[#03140c] via-[#0b1120] to-[#1a1105]">
+      <h2 class="font-cinzel text-base sm:text-xl font-black text-emerald-300 uppercase">🇵🇰 Pakistan Stock Exchange (PSX) — KSE-100, shares aur naye IPO</h2>
+      <p class="text-xs font-mono text-gray-200 mt-1">Rates TradingView ke PSX feed se aate hain aur khud update hote rehte hain (exchange ki taraf se thori der ho sakti hai). PSX: Peer se Jumma, 9:30 AM se 3:30 PM (PKT).</p>
+      <p class="text-[11px] font-mono text-amber-200 mt-1">⚠️ Sirf taleem ke liye, financial advice nahi. Har faisla apni tehqeeq se karein.</p>
+    </div>
+    <div class="glass-panel rounded-xl p-3 border border-emerald-400/40">
+      <span class="text-sm font-black text-emerald-300 block mb-2">📈 KSE-100 live chart <span class="text-[11px] text-gray-400 font-mono">(upar symbol badal kar koi bhi PSX share dekhein, maslan PSX:HUBC)</span></span>
+      <div id="tv-psx-chart" class="h-[460px] rounded overflow-hidden bg-black/40"></div>
+    </div>
+    <div class="glass-panel rounded-xl p-3 border border-amber-400/40">
+      <span class="text-sm font-black text-amber-300 block mb-2">💹 Shares ke rates (sector wise)</span>
+      <div id="tv-psx-quotes" class="h-[620px] rounded overflow-hidden bg-black/40"></div>
+    </div>
+    <div class="glass-panel rounded-xl p-4 border border-cyan-400/40 space-y-3">
+      <span class="text-sm font-black text-cyan-300 block">🆕 Naye IPO (aane wale aur haal hi ke)</span>
+      <div id="psx-ipo-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono text-gray-200">Load ho raha hai…</div>
+      <p class="text-[11px] font-mono text-gray-400">Pakki tareekhein sirf final prospectus mein hoti hain: <a class="text-cyan-300 underline" href="https://www.psx.com.pk" target="_blank" rel="noopener">psx.com.pk</a> · <a class="text-cyan-300 underline" href="https://dps.psx.com.pk" target="_blank" rel="noopener">PSX Data Portal</a></p>
+    </div>
   </main>
   <main id="view-agent-desk" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
     <div class="glass-panel rounded-xl p-4 border-2 border-cyan-400/70 bg-gradient-to-r from-[#04131a] via-[#0b1120] to-[#1a1105]">
@@ -3839,9 +3860,33 @@
       if (!window.agState.timer) window.agState.timer = setInterval(() => { if (window.currentActiveView === 'AGENT_DESK' && !document.hidden) window.agentScan(); }, 60000);
     };
 
+    let psxDeskMounted = false;
+    window.psxDeskOpen = function() {
+      if (psxDeskMounted) return; psxDeskMounted = true;
+      injectTVWidget('tv-psx-chart', 'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js', {
+        autosize: true, symbol: "PSX:KSE100", interval: "D", timezone: "Asia/Karachi", theme: "dark", style: "1", locale: "en",
+        allow_symbol_change: true, hide_side_toolbar: true, calendar: false, support_host: "https://www.tradingview.com"
+      });
+      const g = (n, a) => ({ name: n, symbols: a.map(s => ({ name: "PSX:" + s, displayName: s })) });
+      injectTVWidget('tv-psx-quotes', 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js', {
+        width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, locale: "en", showSymbolLogo: false,
+        symbolsGroups: [
+          g("Indices", ["KSE100", "KSE30", "KMI30", "ALLSHR"]),
+          g("Banks", ["HBL", "MEBL", "MCB", "UBL", "BAFL", "BAHL", "NBP", "SCBPL"]),
+          g("Oil, Gas & Power", ["OGDC", "PPL", "MARI", "POL", "PSO", "HUBC", "APL"]),
+          g("Fertilizer & Cement", ["FFC", "EFERT", "FATIMA", "LUCK", "DGKC", "MLCF", "FCCL"]),
+          g("Auto & Tech", ["SAZEW", "INDU", "HCAR", "MTL", "SYS", "TRG"])
+        ]
+      });
+      fetch('psx/ipo.json?t=' + Date.now()).then(r => r.json()).then(d => {
+        const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        document.getElementById('psx-ipo-list').innerHTML = (d.items || []).map(i => `<div class="rounded-lg border border-cyan-400/30 bg-black/40 p-3"><div class="text-sm font-black text-white">${esc(i.name)}</div><div class="text-amber-300">${esc(i.stage)}</div><div>💰 ${esc(i.price)}</div><div>📅 ${esc(i.dates)}</div><a class="text-cyan-300 underline" href="${esc(i.url)}" target="_blank" rel="noopener">Source: ${esc(i.source)}</a></div>`).join('') + `<div class="md:col-span-2 text-[11px] text-gray-400">Aakhri check: ${esc(d.checked)}. ${esc(d.note)}</div>`;
+      }).catch(() => { document.getElementById('psx-ipo-list').textContent = 'IPO list abhi load nahi hui. psx.com.pk dekhein.'; });
+    };
+
     window.switchView = function(tabKey) {
       window.currentActiveView = tabKey;
-      const allTabs = ['BTC', 'ETH', 'GOLD', 'SILVER', 'OIL', 'QUANT_DESK', 'AI_SKILLS', 'LIVE_SIGNALS', 'FOREX_FACTORY', 'BLOOMBERG_NEWS', 'WORLD_NEWS', 'AI_INTELLIGENCE', 'MULTI_SWEEP_MATRIX', 'TERMINAL_HUB', 'MONEY_FLOW_MAP', 'VIP_TWEETS', 'BIO_SPIRITUAL', 'ICT_COURSE', 'AGENT_DESK'];
+      const allTabs = ['BTC', 'ETH', 'GOLD', 'SILVER', 'OIL', 'QUANT_DESK', 'AI_SKILLS', 'LIVE_SIGNALS', 'FOREX_FACTORY', 'BLOOMBERG_NEWS', 'WORLD_NEWS', 'AI_INTELLIGENCE', 'MULTI_SWEEP_MATRIX', 'TERMINAL_HUB', 'MONEY_FLOW_MAP', 'VIP_TWEETS', 'BIO_SPIRITUAL', 'ICT_COURSE', 'AGENT_DESK', 'PSX_DESK'];
       allTabs.forEach(k => document.getElementById('tab-' + k)?.classList.toggle('nav-tab-active', k === tabKey));
 
       const views = {
@@ -3851,11 +3896,12 @@
         world: document.getElementById('view-world-news'), aiintel: document.getElementById('view-ai-intelligence'),
         matrix: document.getElementById('view-multi-sweep-matrix'), hub: document.getElementById('view-terminal-hub'),
         moneyflow: document.getElementById('view-money-flow'), viptweets: document.getElementById('view-vip-tweets'),
-        biospiritual: document.getElementById('view-bio-spiritual'), ictcourse: document.getElementById('view-ict-course'), agentdesk: document.getElementById('view-agent-desk')
+        biospiritual: document.getElementById('view-bio-spiritual'), ictcourse: document.getElementById('view-ict-course'), agentdesk: document.getElementById('view-agent-desk'), psxdesk: document.getElementById('view-psx-desk')
       };
       Object.values(views).forEach(v => { if (v) { v.classList.add('hidden'); v.classList.remove('block'); } });
 
-      if (tabKey === 'AGENT_DESK') { views.agentdesk.classList.remove('hidden'); views.agentdesk.classList.add('block'); window.agentOpen(); }
+      if (tabKey === 'PSX_DESK') { views.psxdesk.classList.remove('hidden'); views.psxdesk.classList.add('block'); window.psxDeskOpen(); }
+      else if (tabKey === 'AGENT_DESK') { views.agentdesk.classList.remove('hidden'); views.agentdesk.classList.add('block'); window.agentOpen(); }
       else if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
       else if (tabKey === 'BIO_SPIRITUAL') { views.biospiritual.classList.remove('hidden'); views.biospiritual.classList.add('block'); window.renderBioConsole(); }
       else if (tabKey === 'VIP_TWEETS') { views.viptweets.classList.remove('hidden'); views.viptweets.classList.add('block'); window.renderVIPTweets(); }
