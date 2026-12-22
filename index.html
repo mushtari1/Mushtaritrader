@@ -433,6 +433,7 @@
         <a href="https://mushtariperfume.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-gradient-to-r from-amber-500 to-yellow-600 text-black font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>🧴 Mushtari Perfume Order</span><span>→</span></a>
         <a href="https://mushtarifancylight.com/" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-gradient-to-r from-yellow-200 to-amber-400 text-black font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>💡 Mushtari Fancy Lights</span><span>→</span></a>
         <a href="/accounts/" onclick="return window.getAccountsApp(event,'accounts_popup')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📒 Mushtari Accounts App (Free)</span><span>→</span></a>
+        <a href="/tv/" onclick="return window.getTvApp(event,'tv_menu')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📺 Mushtari TV App (Free)</span><span>→</span></a>
         <a href="/simulator/" onclick="try{gtag('event','demo_popup')}catch(e){}" class="w-full flex items-center justify-between bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>📈 Demo Trading Practice (Free)</span><span>→</span></a>
         <a href="/links.html" onclick="try{gtag('event','links_popup')}catch(e){}" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:linear-gradient(90deg,#b8860b,#e8be5c);color:#0b0b0b"><span>🌐 Mushtari Family: Saare Channels</span><span>→</span></a>
       </div>
@@ -638,6 +639,17 @@
               <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Paisa aaya / gaya, Khate (lena hai · dena hai), Kharcha Book, Balance sheet. Free</span>
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
+          </a>
+
+          <!-- MUSHTARI TV APP BANNER (/tv/) -->
+          <a href="/tv/" id="tv-banner" onclick="return window.getTvApp(event,'tv_banner')"
+            style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
+            <img src="/tv/icon-192.png" alt="Mushtari TV" style="width:56px;height:56px;border-radius:12px;flex:none">
+            <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari TV · App <span style="background:#e0312b;color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">LIVE</span></span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Live news, Makkah Madinah live, Islamic, drame, filmein. Phone aur Android TV. Free</span>
+            </span>
+            <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">DEKHEIN →</span>
           </a>
 
           <!-- DEMO TRADING SIMULATOR BANNER (/simulator/) -->
@@ -4072,11 +4084,11 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
   <!-- MUSHTARI ACCOUNTS: Android gets the APK download straight away (opening /accounts/ only shows the web app) -->
   <div id="acc-help" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:16px">
     <div style="background:#0b0b0b;border:2px solid #d4af37;border-radius:16px;max-width:380px;width:100%;padding:18px;color:#fff;font-size:13px;line-height:1.6">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="/accounts/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px"><b style="color:#d4af37;font-size:15px">MUSHTARI ACCOUNTS</b></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><img src="/accounts/icon-192.png" alt="" style="width:40px;height:40px;border-radius:10px"><b id="acc-help-title" style="color:#d4af37;font-size:15px">MUSHTARI ACCOUNTS</b></div>
       <div id="acc-help-body"></div>
       <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
         <button type="button" onclick="document.getElementById('acc-help').style.display='none'" style="flex:1;background:#d4af37;color:#0b0b0b;font-weight:900;border:0;border-radius:10px;padding:10px;cursor:pointer">THEEK HAI</button>
-        <a href="/accounts/" style="flex:1;text-align:center;border:1px solid #d4af37;color:#d4af37;font-weight:900;border-radius:10px;padding:10px;text-decoration:none">Website par chalayein</a>
+        <a id="acc-help-web" href="/accounts/" style="flex:1;text-align:center;border:1px solid #d4af37;color:#d4af37;font-weight:900;border-radius:10px;padding:10px;text-decoration:none">Website par chalayein</a>
       </div>
     </div>
   </div>
@@ -4087,7 +4099,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       var ua=navigator.userAgent;
       if(!/Android/i.test(ua)) return true; // iPhone / computer: open /accounts/ (Add to Home Screen steps are there)
       if(e) e.preventDefault();
-      var apk='/accounts/Mushtari-Accounts.apk', body=document.getElementById('acc-help-body');
+      var apk='/accounts/Mushtari-Accounts.apk', body=document.getElementById('acc-help-body'); document.getElementById('acc-help-title').textContent='MUSHTARI ACCOUNTS'; document.getElementById('acc-help-web').href='/accounts/';
       ev('accounts_apk_download');
       if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua)){
         body.innerHTML='<p><b>Instagram/Facebook ke andar download nahi hoti.</b> Chrome khul raha hai, wahan download shuru ho jayegi. Na khule to upar <b>⋮</b> dabayein aur <b>Open in Chrome</b> chunein.</p>';
@@ -4097,6 +4109,28 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       }
       var a=document.createElement('a'); a.href='https://raw.githubusercontent.com/mushtari1/mushtari-videos/main/apps/hisaab/Mushtari-Accounts.apk'; /* raw GitHub file: no installed web-app can catch this link, Chrome downloads it */ document.body.appendChild(a); a.click(); a.remove();
       body.innerHTML='<p><b>Download shuru ho gayi.</b> Ab:</p><p>1️⃣ Upar notification mein ya <b>Downloads</b> mein <b>Mushtari-Accounts.apk</b> par tap karein<br>2️⃣ <b>"Install unknown apps"</b> ka sawal aaye to <b>Settings</b> dabayein, <b>Allow from this source</b> on karein, wapas aayein<br>3️⃣ <b>Install</b> dabayein, phir <b>Open</b> ✅</p><p style="color:#9ca3af;font-size:11px">Play Protect warning aaye to <b>More details → Install anyway</b>. App sirf aap ke phone mein hisaab rakhti hai.</p>';
+      document.getElementById('acc-help').style.display='flex';
+      return false;
+    };
+  </script>
+  <!-- MUSHTARI TV: Android gets the APK, everyone else opens /tv/ in the browser -->
+  <script>
+    window.getTvApp=function(e,src){
+      try{ if(window.gtag) gtag('event',src); }catch(_){}
+      var ua=navigator.userAgent;
+      if(!/Android/i.test(ua)) return true;
+      if(e) e.preventDefault();
+      var apk='https://raw.githubusercontent.com/mushtari1/mushtari-videos/main/apps/tv/Mushtari-TV.apk', body=document.getElementById('acc-help-body');
+      document.getElementById('acc-help-title').textContent='MUSHTARI TV';
+      document.getElementById('acc-help-web').href='/tv/';
+      if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua)){
+        body.innerHTML='<p><b>Instagram/Facebook ke andar download nahi hoti.</b> Chrome khul raha hai. Na khule to upar <b>⋮</b> dabayein aur <b>Open in Chrome</b> chunein.</p>';
+        document.getElementById('acc-help').style.display='flex';
+        location.href='intent://mushtaritrader.com/tv/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com/tv/')+';end';
+        return false;
+      }
+      var a=document.createElement('a'); a.href=apk; document.body.appendChild(a); a.click(); a.remove();
+      body.innerHTML='<p><b>Mushtari TV ki download shuru ho gayi.</b> Ab:</p><p>1️⃣ <b>Downloads</b> mein <b>Mushtari-TV.apk</b> par tap karein<br>2️⃣ <b>"Install unknown apps"</b> aaye to <b>Allow from this source</b> on karein<br>3️⃣ <b>Install</b>, phir <b>Open</b> ✅</p><p style="color:#9ca3af;font-size:11px">Android TV par: yahi APK pen drive ya "Send Files to TV" app se TV mein daal kar install karein. Ya abhi "Website par chalayein" dabayein.</p>';
       document.getElementById('acc-help').style.display='flex';
       return false;
     };

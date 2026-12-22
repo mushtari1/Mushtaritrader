@@ -1,0 +1,23 @@
+name: Mushtari TV catalog
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # live news: pick up each channel's current live video
+    - cron: '41 21 * * *'    # once a day: also re-check that every film/drama still plays inside the app
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh catalog
+        run: |
+          pip install -q requests
+          if [ "${{ github.event.schedule }}" = "23 */3 * * *" ]; then python3 tv/tools/refresh_catalog.py --live-only; else python3 tv/tools/refresh_catalog.py; fi
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add tv/catalog.json
+          git diff --cached --quiet -- tv/catalog.json || (git commit -m "Update Mushtari TV catalog" && (git push || (git pull --rebase && git push)))

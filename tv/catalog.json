@@ -1,0 +1,1483 @@
+{
+ "updated": "2026-12-22",
+ "cats": [
+  {
+   "id": "mushtari",
+   "name": "Mushtari",
+   "icon": "🪐",
+   "items": [
+    {
+     "t": "Mushtari Neki",
+     "sub": "Hamara channel",
+     "type": "uploads",
+     "c": "UCXHZ6Q3zA88bMjgmHXUodGg",
+     "img": "https://yt3.googleusercontent.com/uYdeqA3T7rMbSEOoPPIgms3jz2SGl_tHbcylyGjA8mIDpI4-KH6y20aMr1wQvcmT_QKHHoIAij4=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
+     "t": "Mushtari Cartoons",
+     "sub": "Hamara channel",
+     "type": "uploads",
+     "c": "UCRwgD5KcT0QHnWNZSy4UqIw",
+     "img": "https://yt3.googleusercontent.com/YDlHi-Pc623SLC4urxCkuxlIIVi-NPA2BrHtJfaMoAhtk0uxv17I3R0W8d3oJh7CrLkDny05sg=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
+     "t": "Mushtari-e-Wafa",
+     "sub": "Hamara channel",
+     "type": "uploads",
+     "c": "UCH2iJkWOwQypq7I3YA3aG0Q",
+     "img": "https://yt3.googleusercontent.com/6J6dZjlQzIkpbN6-swixDSw08prOCuKGzKxiyaRqx7-d8PNCkXEepTtnJkTJ4YVmxle9IgVlOko=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
+     "t": "Mushtari Trader",
+     "sub": "Hamara channel",
+     "type": "uploads",
+     "c": "UC699E9PQHUGIV2jtInEI13g",
+     "img": "https://yt3.googleusercontent.com/TfswyW9wXqZ4fVXIVaEp7EGPth70WiwNdIpFMXo0y1aYvNaPrnuUE97rg5LzSNKUhqQihp1Qw3A=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
+     "t": "Mushtari Gems",
+     "sub": "Hamara channel",
+     "type": "uploads",
+     "c": "UCseZUXeVvFOcJbkft4_Uz4g",
+     "img": "https://yt3.googleusercontent.com/Q0QjWJ2VL3ExE1ebzWbPXJSVYcq_8H3zmoSLUWwg3IWMWHUlC4AgHymUGNKyubWVoFR_iTog1Q=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
+     "t": "Afroz Merchant",
+     "sub": "Hamara channel",
+     "type": "uploads",
+     "c": "UCoN5Q9sNzvSFIhxeg3EPbbQ",
+     "img": "https://yt3.googleusercontent.com/-jT5zXnyv4UEuB6DQXXLLnGCiyEgDBW1Ndsq1xHdiSPT8Xqqx70xtu6bqmVZVJfjzQ0mZFXp3H4=s240-c-k-c0x00ffffff-no-rj"
+    }
+   ]
+  },
+  {
+   "id": "news",
+   "name": "Live News Pakistan",
+   "icon": "🔴",
+   "items": [
+    {
+     "t": "Geo News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UC_vt34wimdCzdkrzVejwX9g",
+     "img": "https://yt3.googleusercontent.com/ba1XSUznVGirkC7dP-iDCf3EcL8uUjDea3-4wxkqdyWGUlCVwLXotwRNdjQBRYg7VQ4dIEI7=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "t3fvgmDDmdc"
+    },
+    {
+     "t": "ARY News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCMmpLL2ucRHAXbNHiCPyIyg",
+     "img": "https://yt3.googleusercontent.com/aFll6hZv30m0y0jJbjNYLlyuzYtOPQ7ctxXD7XW2ND8tmEhV8yHrHo8PSFcmb5LlrazeRJLd1A=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "J8o_ND8Jo00"
+    },
+    {
+     "t": "Express News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCTur7oM6mLL0rM2k0znuZpQ",
+     "img": "https://yt3.googleusercontent.com/k-jivmg9360iSkUzKNQ_BTIXiQvvz2SfV26vOD4X6xQ93JnPqh9u5ouW5cHZerQZ1c0lTxLu3g=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "KNvaWHgOBMw"
+    },
+    {
+     "t": "Dunya News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCnMBV5Iw4WqKILKue1nP6Hg",
+     "img": "https://yt3.googleusercontent.com/EmB54Qk4In8FzGBiKsAdJgBUiFEA0okL9CsRd6VV7BmBQMEQldJeD6gPiQMlsnTXOfJhBhN9RQ=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "MNBVAYMxFhI"
+    },
+    {
+     "t": "HUM News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UC0Um3pnZ2WGBEeoA3BX2sKw",
+     "img": "https://yt3.googleusercontent.com/-fU36Wb-OG08ZHxSmjelBIqnu_LD_zVTrGtMrRibHpNtiMWvu1SFeAU4NIMwkrPdyrLYJPmH4Q=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "AHEhtZUMML8"
+    },
+    {
+     "t": "Aaj News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCgBAPAcLsh_MAPvJprIz89w",
+     "img": "https://yt3.googleusercontent.com/7ceWstIx_9L12Q2pwPQWS4-1eIHGxjfzH1cXMIS_bgHtqRYL0yfjERcSU9aCKbYv3CsewJ4v=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "gndJHsQ5zR4"
+    },
+    {
+     "t": "GNN",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UC35KuZBNIj4S5Ls0yjY-UHQ",
+     "img": "https://yt3.googleusercontent.com/ehEWKNzXNBLXpFaS7qxZJUQ0jLodEMjDuPExRrk1vBUwKPglvxmwbZmpdhlTmsouI5jCGXN9OnE=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "Pzv58lUgiVo"
+    },
+    {
+     "t": "SAMAA TV",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCJekW1Vj5fCVEGdye_mBN6Q",
+     "img": "https://yt3.googleusercontent.com/tTXEQKei5Aknpq66juIUMMOGsU9iGNzMcWyeYau6bnxMLxN_i7THGsFS1AtQ09OARSklaMZ6_w=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "pEkKaLU_FqU"
+    },
+    {
+     "t": "PTV News",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UC5RvV_LtR1dxPCVFGw6dxXA",
+     "img": "https://yt3.googleusercontent.com/nnqueGOaGSP81pIgfClenqnT2fGNiQH0pgX35GVqWFeO-YLk3dUPWhaAdaHN0w0IXosHxrPM=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    },
+    {
+     "t": "92 News HD",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UCsgC5cbz3DE2Shh34gNKiog",
+     "img": "https://yt3.googleusercontent.com/hSTolMeWLzOEL4imZHpmbp_nVqpGU-sFh6k3G0GvPG2Hj7cLGEfNAmbtnwgnatptpHMlXD-7=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    },
+    {
+     "t": "BBC Urdu",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UCvm8V4Dwtz0fbPGbpk7RYAg",
+     "img": "https://yt3.googleusercontent.com/bIwcdRpo81ZyyPh9-UOSlg8MEW1kZBk_MO4akqD9J4lE0d2NLsBwhBtvefl76pUp1BMy9dGLZw=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "name": "International News",
+   "icon": "🌍",
+   "items": [
+    {
+     "t": "Al Jazeera English",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCNye-wNBqNL5ZzHSJj3l8Bg",
+     "img": "https://yt3.googleusercontent.com/XsTga3Nsfc1E6ZgC6HfHfzTG_3zhuZleOnsKxSK2aILMjwkkIm-0vdALFaU-yt0Lw07iLtbSifk=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "gCNeDWCI0vo"
+    },
+    {
+     "t": "Sky News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCoMdktPbSTixAyNGwb-UYkQ",
+     "img": "https://yt3.googleusercontent.com/dGnkztdrLtXRlzkdqReeL-NES2761xxmNVcJhGKqFpR0vQBoP9XaxnXF95FDpwrjyFr2iJvV8Es=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "53SxFKpbKDE"
+    },
+    {
+     "t": "DW News",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCknLrEdhRCp1aegoMqRaCZg",
+     "img": "https://yt3.googleusercontent.com/NSOdTQTWlqMy8O_j32dx-ftfTCHMOt04Hm7KZ4pfAK6-eQzQSZMWvvss90kG8KQfJ7iNP3phyA=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "LuKwFajn37U"
+    },
+    {
+     "t": "France 24 English",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCQfwfsi5VrQ8yKZ-UWmAEFg",
+     "img": "https://yt3.googleusercontent.com/ytc/AIdro_n_QTJ5-GLGnftQFkb7Kp36W2eBH3H-7ZqTQxzFkkqGrIE=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "HvZt-nh9sGg"
+    },
+    {
+     "t": "Bloomberg",
+     "sub": "LIVE",
+     "type": "live",
+     "c": "UCIALMKvObZNtJ6AmdCLP7Lg",
+     "img": "https://yt3.googleusercontent.com/4-w44catDebzaDSUWgereql0G5_z5o7VpJXuIYL_eZ3H1vXy0lTmrole9V500jTUXCnQPZ5CuKQ=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "v": "QB5BNdBFujE"
+    },
+    {
+     "t": "BBC News",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UC16niRr50-MSBwiO3YDb3RA",
+     "img": "https://yt3.googleusercontent.com/v4JamQ9B-PUiJHjmZQs9UwTaoLQW8vijJMMpV5QvA2wHQ6iwWM8Q1s6O4jgTl0dtDigVWAi7SA=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    },
+    {
+     "t": "CNBC Television",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UCrp_UI8XtuYfpiqluWLD7Lw",
+     "img": "https://yt3.googleusercontent.com/m5dRXUmCucfjKzBPXgu_Rztfe2glZ3Otj22pX3hoRkzMYY9A7YcW3CZI-3VMa-KVBQPXE3eQLA=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    },
+    {
+     "t": "CNBC International Live",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UCF8HUTbUwPKh2Q-KpGOCVGw",
+     "img": "https://yt3.googleusercontent.com/reAoyh6sprn7BR-YSWCOc0MHmvvey_tx_NeCZ5jKZw6ezRsVrRA_HMTu3E0rCp9ip37TptDJWw=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    },
+    {
+     "t": "CNBC-TV18",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UCmRbHAgG2k2vDUvb3xsEunQ",
+     "img": "https://yt3.googleusercontent.com/Lx0d55mPtYcBtRL9EkvtT2HOAZLLpk2-FrRmyajJuf4NVwWH5Qm5pw0GcPGCqGAfwOKWZBgJ9A=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    },
+    {
+     "t": "TRT World",
+     "sub": "Taaza videos",
+     "type": "uploads",
+     "c": "UC7fWeaHhqgM4Ry-RMpM2YYw",
+     "img": "https://yt3.googleusercontent.com/luLQWmGFG4iDC1U_2JlzZ1mquci_sUdfZfFl4eWgBkDpW6tvZT0MEA4c4JebJdi9hCo518q1=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true
+    }
+   ]
+  },
+  {
+   "id": "islamic",
+   "name": "Islamic",
+   "icon": "🕋",
+   "items": [
+    {
+     "t": "Makkah Live",
+     "sub": "Masjid al-Haram LIVE",
+     "type": "live",
+     "c": "UCos52azQNBgW63_9uDJoPDA",
+     "img": "https://yt3.googleusercontent.com/ytc/AIdro_mesiGG76gww2WnpFVUFbMz-s2d4IjJJVhDqJuCVscqKLY=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "lsub": "Masjid al-Haram LIVE",
+     "v": "IsJTAdC3-Jw"
+    },
+    {
+     "t": "Madinah Live",
+     "sub": "Masjid an-Nabawi LIVE",
+     "type": "live",
+     "c": "UCROKYPep-UuODNwyipe6JMw",
+     "img": "https://yt3.googleusercontent.com/ytc/AIdro_mQEOSPf6okcuPezKOKSfhc6kKQxF1q57i2SsTOazhCg2s=s240-c-k-c0x00ffffff-no-rj",
+     "livech": true,
+     "lsub": "Masjid an-Nabawi LIVE",
+     "v": "lsOqkXH9reI"
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Tamam Iqsaat",
+     "sub": "Urdu Dubbed · Prophet Yousuf (official)",
+     "type": "pl",
+     "pl": "PL_0QenrQtTpDTV6zGYxW6kCLG8Wdj3uFv",
+     "img": "https://i.ytimg.com/vi/7o9l4PL4ogI/hqdefault.jpg",
+     "yt": true
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Hissa 1",
+     "sub": "Urdu Dubbed · 3 ghante+",
+     "type": "v",
+     "v": "CfEdn4Z_0-U",
+     "img": "https://i.ytimg.com/vi/CfEdn4Z_0-U/hqdefault.jpg"
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Hissa 2",
+     "sub": "Urdu Dubbed · 3 ghante+",
+     "type": "v",
+     "v": "D8IlBnoMKqU",
+     "img": "https://i.ytimg.com/vi/D8IlBnoMKqU/hqdefault.jpg"
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Hissa 3",
+     "sub": "Urdu Dubbed · 3 ghante+",
+     "type": "v",
+     "v": "sNX3mxR6SWk",
+     "img": "https://i.ytimg.com/vi/sNX3mxR6SWk/hqdefault.jpg"
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Hissa 4",
+     "sub": "Urdu Dubbed · 3 ghante+",
+     "type": "v",
+     "v": "rZ3kMNSqZzQ",
+     "img": "https://i.ytimg.com/vi/rZ3kMNSqZzQ/hqdefault.jpg"
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Hissa 5",
+     "sub": "Urdu Dubbed · 3 ghante+",
+     "type": "v",
+     "v": "YitFbHWL5a4",
+     "img": "https://i.ytimg.com/vi/YitFbHWL5a4/hqdefault.jpg"
+    },
+    {
+     "t": "Hazrat Yousuf (AS) - Hissa 6",
+     "sub": "Urdu Dubbed · 3 ghante+",
+     "type": "v",
+     "v": "0iwboY1MdwI",
+     "img": "https://i.ytimg.com/vi/0iwboY1MdwI/hqdefault.jpg"
+    },
+    {
+     "t": "Hazrat Sulaiman (AS) - Film",
+     "sub": "Salam Media Urdu · 1:44:33",
+     "type": "v",
+     "v": "8iO0RTijQTE",
+     "img": "https://i.ytimg.com/vi/8iO0RTijQTE/hqdefault.jpg"
+    },
+    {
+     "t": "Ashab-e-Kahf (Men of Angelos)",
+     "sub": "Salam Media English · 1:50:59",
+     "type": "v",
+     "v": "3fHuFi4LK8E",
+     "img": "https://i.ytimg.com/vi/3fHuFi4LK8E/hqdefault.jpg"
+    },
+    {
+     "t": "Waqia Hazrat Nooh (AS)",
+     "sub": "Qasas ul Anbiya · IRC TV · 54:00",
+     "type": "v",
+     "v": "EsPgZQQyMJE",
+     "img": "https://i.ytimg.com/vi/EsPgZQQyMJE/hqdefault.jpg"
+    },
+    {
+     "t": "Waqia Hazrat Adam (AS)",
+     "sub": "Qasas ul Anbiya · IRC TV · 1:25:32",
+     "type": "v",
+     "v": "GbDfj7sUNno",
+     "img": "https://i.ytimg.com/vi/GbDfj7sUNno/hqdefault.jpg"
+    },
+    {
+     "t": "Waqia Hazrat Ibrahim (AS)",
+     "sub": "Qasas ul Anbiya · IRC TV · 3:12:19",
+     "type": "v",
+     "v": "N0oLPbj5kKc",
+     "img": "https://i.ytimg.com/vi/N0oLPbj5kKc/hqdefault.jpg"
+    },
+    {
+     "t": "Waqia Hazrat Musa (AS)",
+     "sub": "Qasas ul Anbiya · IRC TV · 1:21:59",
+     "type": "v",
+     "v": "axntzmdpkFA",
+     "img": "https://i.ytimg.com/vi/axntzmdpkFA/hqdefault.jpg"
+    },
+    {
+     "t": "Waqia Hazrat Isa (AS)",
+     "sub": "Qasas ul Anbiya · IRC TV · 45:49",
+     "type": "v",
+     "v": "t9mYinO0yfU",
+     "img": "https://i.ytimg.com/vi/t9mYinO0yfU/hqdefault.jpg"
+    },
+    {
+     "t": "Ertugrul Ghazi (Urdu) - Mukammal",
+     "sub": "tabii Urdu (official)",
+     "type": "pl",
+     "pl": "PLgirwYDDPtS2_Ve3nDepIY_TmCN3ni3Rz",
+     "img": "https://i.ytimg.com/vi/dfbpAlnJmKs/hqdefault.jpg"
+    },
+    {
+     "t": "Kurulus Osman (Urdu) - Season 1",
+     "sub": "Kurulus Osman Urdu by atv",
+     "type": "pl",
+     "pl": "PLI6jYYEI0TDodGW-VaIyT1-sEpTW62mMC",
+     "img": "https://i.ytimg.com/vi/yzC6IWPLg78/hqdefault.jpg"
+    },
+    {
+     "t": "Kurulus Osman (Urdu) - Season 2",
+     "sub": "Kurulus Osman Urdu by atv",
+     "type": "pl",
+     "pl": "PLI6jYYEI0TDosbAsew3Iauk6n_lCqXjAb",
+     "img": "https://i.ytimg.com/vi/Kjit11anb4M/hqdefault.jpg"
+    },
+    {
+     "t": "Kurulus Osman (Urdu) - Season 3",
+     "sub": "Kurulus Osman Urdu by atv",
+     "type": "pl",
+     "pl": "PLI6jYYEI0TDqmDJv8zG9Zg7TkXk-atjht",
+     "img": "https://i.ytimg.com/vi/vjiNRiUTuEg/hqdefault.jpg"
+    },
+    {
+     "t": "Sultan Abdulhamid (Urdu)",
+     "sub": "tabii Urdu (official)",
+     "type": "pl",
+     "pl": "PLgirwYDDPtS2f6nOY3jtenaLI3gUrvqoI",
+     "img": "https://i.ytimg.com/vi/GyqbUrT_7j8/hqdefault.jpg",
+     "yt": true
+    },
+    {
+     "t": "Yunus Emre - Rah-e-Ishq",
+     "sub": "tabii Urdu (official)",
+     "type": "pl",
+     "pl": "PLgirwYDDPtS3AgavyUHqWVwFaalp-lv-P",
+     "img": "https://i.ytimg.com/vi/6ufrJgsIS70/hqdefault.jpg"
+    },
+    {
+     "t": "Khairuddin Barbaros",
+     "sub": "tabii Urdu (official)",
+     "type": "pl",
+     "pl": "PLgirwYDDPtS1w_Vxce9owh3nuKkps31yD",
+     "img": "https://i.ytimg.com/vi/YHC0nH5Bz5M/hqdefault.jpg"
+    },
+    {
+     "t": "Omar & Hana - Bachon ke liye",
+     "sub": "Islamic cartoons",
+     "type": "pl",
+     "pl": "PLw37Cz21Cob0zDNkmDBfzycTMDeWyVTLD",
+     "img": "https://i.ytimg.com/vi/fykRLPQCRl8/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "id": "pakdrama",
+   "name": "Pakistani Drame",
+   "icon": "📺",
+   "items": [
+    {
+     "t": "Humsafar - 2022",
+     "sub": "HUM TV · 24 videos",
+     "type": "pl",
+     "pl": "PLbVdwtmx18suCuPDLce5slcf8uCyJREBp",
+     "img": "https://i.ytimg.com/vi/tvUUNNlDjj8/hqdefault.jpg"
+    },
+    {
+     "t": "Zindagi Gulzar Hai",
+     "sub": "HUM TV · 27 videos",
+     "type": "pl",
+     "pl": "PLbVdwtmx18st6T0etQZFfmCkD38xE6zxz",
+     "img": "https://i.ytimg.com/vi/OrkuogQOKuQ/hqdefault.jpg"
+    },
+    {
+     "t": "Deewar e Shab",
+     "sub": "HUM TV · 45 videos",
+     "type": "pl",
+     "pl": "PLbVdwtmx18stpk5GDDAsyRn3CDpKUcoTy",
+     "img": "https://i.ytimg.com/vi/9CBhIvbpPlw/hqdefault.jpg"
+    },
+    {
+     "t": "Parizaad",
+     "sub": "HUM TV · 30 videos",
+     "type": "pl",
+     "pl": "PLbVdwtmx18stXNeBl2fTxbHUsP-HbIYth",
+     "img": "https://i.ytimg.com/vi/fwZ6JNfXezg/hqdefault.jpg"
+    },
+    {
+     "t": "Suno Chanda",
+     "sub": "HUM TV · 35 videos",
+     "type": "pl",
+     "pl": "PLbVdwtmx18stFM_FE9VAoqlNSfA3QtFtD",
+     "img": "https://i.ytimg.com/vi/ODl-DYTyNyM/hqdefault.jpg"
+    },
+    {
+     "t": "Bas Tera Saath Ho",
+     "sub": "ARY Digital HD · 51 videos",
+     "type": "pl",
+     "pl": "PLb2aaNHUy_gGgkDK4gTOWeGpBfKXDcS6t",
+     "img": "https://i.ytimg.com/vi/n7Hi2k6aHBw/hqdefault.jpg"
+    },
+    {
+     "t": "Sinf e Aahan",
+     "sub": "ARY Digital HD · 24 videos",
+     "type": "pl",
+     "pl": "PLb2aaNHUy_gGLC-fH3JYcmvPEo933cKvB",
+     "img": "https://i.ytimg.com/vi/3frfl267sos/hqdefault.jpg"
+    },
+    {
+     "t": "Telefilm",
+     "sub": "HAR PAL GEO · 101 videos",
+     "type": "pl",
+     "pl": "PLdZNFVCDo_1f32N9KQCKM5iAA8j5iEKKH",
+     "img": "https://i.ytimg.com/vi/ZN2OmChtHJM/hqdefault.jpg"
+    },
+    {
+     "t": "Khuda aur Muhabbat Season 2",
+     "sub": "HAR PAL GEO · 13 videos",
+     "type": "pl",
+     "pl": "PLdZNFVCDo_1fHCqua3WU1Qtpi3z8WLo7b",
+     "img": "https://i.ytimg.com/vi/89sEDrYNzuA/hqdefault.jpg",
+     "yt": true
+    },
+    {
+     "t": "Ishq Murshid",
+     "sub": "HUM TV · 32 videos",
+     "type": "pl",
+     "pl": "PLbVdwtmx18stTtCjoSSn7qHWzT_O9wPsd",
+     "img": "https://i.ytimg.com/vi/3dCQ4g1DwB0/hqdefault.jpg"
+    },
+    {
+     "t": "Bulbulay Season 2",
+     "sub": "ARY Digital HD · 385 videos",
+     "type": "pl",
+     "pl": "PLb2aaNHUy_gH_xhwbsDLcMiQbrSCg17l3",
+     "img": "https://i.ytimg.com/vi/eF7cRFiZChQ/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "id": "inddrama",
+   "name": "Purane Indian Drame",
+   "icon": "📺",
+   "items": [
+    {
+     "t": "Kyunki Saas Bhi Kabhi Bahu Thi-Season 1",
+     "sub": "StarPlus · 670 videos",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2Hq9QxSH3RhRPcVuJVh8rsG",
+     "img": "https://i.ytimg.com/vi/ju2fTZEJnxQ/hqdefault.jpg"
+    },
+    {
+     "t": "Yeh Rishta Kya Kehlata Hai",
+     "sub": "StarPlus · 4,165 videos",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2EVx0VNQYGrE-6PedESEKYf",
+     "img": "https://i.ytimg.com/vi/Zc574TYitF0/hqdefault.jpg"
+    },
+    {
+     "t": "Saath Nibhaana Saathiya",
+     "sub": "StarPlus · 2,622 videos",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2HFKZVnzLCyOD7irUZyURgA",
+     "img": "https://i.ytimg.com/vi/MUop4_C5CBs/hqdefault.jpg"
+    },
+    {
+     "t": "Diya Aur Baati Hum",
+     "sub": "StarPlus Classics · 1,412 videos",
+     "type": "pl",
+     "pl": "PLeMnskvL5uSgK5Q5117Kqkmqg4olf_3ks",
+     "img": "https://i.ytimg.com/vi/ql5bjeBsvs8/hqdefault.jpg"
+    },
+    {
+     "t": "Sasural Genda Phool - S1 - Full Episodes",
+     "sub": "StarPlus · 606 videos",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2HIK57Z6UHyZjJsbh6B3wdZ",
+     "img": "https://i.ytimg.com/vi/mF9bgJecP0w/hqdefault.jpg"
+    },
+    {
+     "t": "Iss Pyar Ko Kya Naam Doon?",
+     "sub": "StarPlus Classics · 639 videos",
+     "type": "pl",
+     "pl": "PLeMnskvL5uSiiCGlj9FFhqQhW-kPEkIRt",
+     "img": "https://i.ytimg.com/vi/Si_kXqokB7I/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "id": "pakfilm",
+   "name": "Pakistani Filmein",
+   "icon": "🎬",
+   "items": [
+    {
+     "t": "NAQAAB - FULL MOVIE",
+     "sub": "ARY Films · 2:23:30",
+     "type": "v",
+     "v": "FwXjrhKvEIk",
+     "img": "https://i.ytimg.com/vi/FwXjrhKvEIk/hqdefault.jpg"
+    },
+    {
+     "t": "MERI ZINDAGI HAI TU - FULL MOVIE",
+     "sub": "ARY Films · 2:27:22",
+     "type": "v",
+     "v": "db-ee9yNMIg",
+     "img": "https://i.ytimg.com/vi/db-ee9yNMIg/hqdefault.jpg"
+    },
+    {
+     "t": "KABHI MAIN KABHI TUM - FULL MOVIE",
+     "sub": "ARY Films · 2:29:58",
+     "type": "v",
+     "v": "XOTBrzyhZyo",
+     "img": "https://i.ytimg.com/vi/XOTBrzyhZyo/hqdefault.jpg"
+    },
+    {
+     "t": "PEHLI SI MUHABBAT - FULL MOVIE",
+     "sub": "ARY Films · 2:27:42",
+     "type": "v",
+     "v": "Pxu_ijWWgO8",
+     "img": "https://i.ytimg.com/vi/Pxu_ijWWgO8/hqdefault.jpg"
+    },
+    {
+     "t": "PARWARISH - FULL MOVIE",
+     "sub": "ARY Films · 2:27:57",
+     "type": "v",
+     "v": "XfeZyz2Y2tM",
+     "img": "https://i.ytimg.com/vi/XfeZyz2Y2tM/hqdefault.jpg"
+    },
+    {
+     "t": "JAISAY AAPKI MARZI - FULL MOVIE",
+     "sub": "ARY Films · 2:18:25",
+     "type": "v",
+     "v": "eSm0_ePBYh8",
+     "img": "https://i.ytimg.com/vi/eSm0_ePBYh8/hqdefault.jpg"
+    },
+    {
+     "t": "PREM GALI - FULL MOVIE",
+     "sub": "ARY Films · 2:28:10",
+     "type": "v",
+     "v": "qGvPTusyBHY",
+     "img": "https://i.ytimg.com/vi/qGvPTusyBHY/hqdefault.jpg"
+    },
+    {
+     "t": "NOOR JAHAN - FULL MOVIE",
+     "sub": "ARY Films · 2:16:23",
+     "type": "v",
+     "v": "UV8-AB-EDuw",
+     "img": "https://i.ytimg.com/vi/UV8-AB-EDuw/hqdefault.jpg"
+    },
+    {
+     "t": "Mujhe Pyaar Hua Tha",
+     "sub": "ARY Films · 2:19:58",
+     "type": "v",
+     "v": "VxoBq0FJcdI",
+     "img": "https://i.ytimg.com/vi/VxoBq0FJcdI/hqdefault.jpg"
+    },
+    {
+     "t": "Mere HumSafar",
+     "sub": "ARY Films · 2:26:18",
+     "type": "v",
+     "v": "EJgJEAXA5C0",
+     "img": "https://i.ytimg.com/vi/EJgJEAXA5C0/hqdefault.jpg"
+    },
+    {
+     "t": "SHER - FULL MOVIE",
+     "sub": "ARY Films · 2:26:39",
+     "type": "v",
+     "v": "509LVFrT0cY",
+     "img": "https://i.ytimg.com/vi/509LVFrT0cY/hqdefault.jpg"
+    },
+    {
+     "t": "AYE ISHQ E JUNOON - FULL MOVIE",
+     "sub": "ARY Films · 2:34:47",
+     "type": "v",
+     "v": "WlGizHJVxws",
+     "img": "https://i.ytimg.com/vi/WlGizHJVxws/hqdefault.jpg"
+    },
+    {
+     "t": "DUSRI BIWI - FULL MOVIE",
+     "sub": "ARY Films · 2:33:37",
+     "type": "v",
+     "v": "wkp6wxlPI3U",
+     "img": "https://i.ytimg.com/vi/wkp6wxlPI3U/hqdefault.jpg"
+    },
+    {
+     "t": "DIL LAGI - FULL MOVIE",
+     "sub": "ARY Films · 2:25:21",
+     "type": "v",
+     "v": "VMhPE9PVeKU",
+     "img": "https://i.ytimg.com/vi/VMhPE9PVeKU/hqdefault.jpg"
+    },
+    {
+     "t": "Kuch Ankahi",
+     "sub": "ARY Films · 2:21:23",
+     "type": "v",
+     "v": "L6sa0uWjrLA",
+     "img": "https://i.ytimg.com/vi/L6sa0uWjrLA/hqdefault.jpg"
+    },
+    {
+     "t": "QURBAN - MOVIE (4K)",
+     "sub": "ARY Films · 2:28:04",
+     "type": "v",
+     "v": "ZvFLL7Bf9zA",
+     "img": "https://i.ytimg.com/vi/ZvFLL7Bf9zA/hqdefault.jpg"
+    },
+    {
+     "t": "RADD - FULL MOVIE",
+     "sub": "ARY Films · 2:37:13",
+     "type": "v",
+     "v": "qcgpME7M4As",
+     "img": "https://i.ytimg.com/vi/qcgpME7M4As/hqdefault.jpg"
+    },
+    {
+     "t": "Tere Ishq Ke Naam",
+     "sub": "ARY Films · 2:27:17",
+     "type": "v",
+     "v": "6-QO01SqHbk",
+     "img": "https://i.ytimg.com/vi/6-QO01SqHbk/hqdefault.jpg"
+    },
+    {
+     "t": "MAYI RI - FULL MOVIE",
+     "sub": "ARY Films · 2:35:20",
+     "type": "v",
+     "v": "ukUnXKT9JlE",
+     "img": "https://i.ytimg.com/vi/ukUnXKT9JlE/hqdefault.jpg"
+    },
+    {
+     "t": "MAIN MANTO NAHI HOON - FULL MOVIE",
+     "sub": "ARY Films · 2:32:45",
+     "type": "v",
+     "v": "rQlXffmfNVA",
+     "img": "https://i.ytimg.com/vi/rQlXffmfNVA/hqdefault.jpg"
+    },
+    {
+     "t": "PYARE AFZAL",
+     "sub": "ARY Films · 2:28:19",
+     "type": "v",
+     "v": "QsSaoP8rqX4",
+     "img": "https://i.ytimg.com/vi/QsSaoP8rqX4/hqdefault.jpg"
+    },
+    {
+     "t": "CHEEKH - FULL MOVIE",
+     "sub": "ARY Films · 2:29:31",
+     "type": "v",
+     "v": "9ulJKKnVyYA",
+     "img": "https://i.ytimg.com/vi/9ulJKKnVyYA/hqdefault.jpg"
+    },
+    {
+     "t": "JALAN - MOVIE (4K)",
+     "sub": "ARY Films · 2:30:27",
+     "type": "v",
+     "v": "u-y9R68O_pU",
+     "img": "https://i.ytimg.com/vi/u-y9R68O_pU/hqdefault.jpg"
+    },
+    {
+     "t": "NEELI ZINDA HAI - FULL MOVIE",
+     "sub": "ARY Films · 2:26:41",
+     "type": "v",
+     "v": "qHaUmAGJl0s",
+     "img": "https://i.ytimg.com/vi/qHaUmAGJl0s/hqdefault.jpg"
+    },
+    {
+     "t": "Rishta Baraye Farokht",
+     "sub": "HUM Telefilms · 1:13:13",
+     "type": "v",
+     "v": "LpXBW23at8o",
+     "img": "https://i.ytimg.com/vi/LpXBW23at8o/hqdefault.jpg"
+    },
+    {
+     "t": "Dil Diyan Gallan",
+     "sub": "HUM Telefilms · 1:38:56",
+     "type": "v",
+     "v": "m00PglahyUk",
+     "img": "https://i.ytimg.com/vi/m00PglahyUk/hqdefault.jpg"
+    },
+    {
+     "t": "Tum Se Na Ho Paye Ga",
+     "sub": "HUM Telefilms · 1:11:09",
+     "type": "v",
+     "v": "OU5I-8OvSDI",
+     "img": "https://i.ytimg.com/vi/OU5I-8OvSDI/hqdefault.jpg"
+    },
+    {
+     "t": "2 Batta 8",
+     "sub": "HUM TV · 1:15:02",
+     "type": "v",
+     "v": "Egi161V2N2M",
+     "img": "https://i.ytimg.com/vi/Egi161V2N2M/hqdefault.jpg"
+    },
+    {
+     "t": "Glass Tora Bara Aana",
+     "sub": "HUM Telefilms · 1:08:16",
+     "type": "v",
+     "v": "SW-jXMawBnM",
+     "img": "https://i.ytimg.com/vi/SW-jXMawBnM/hqdefault.jpg"
+    },
+    {
+     "t": "Eid Mein Tarka Pyaar Ka || Love Story || Aiman Khan",
+     "sub": "HUM Telefilms · 1:17:20",
+     "type": "v",
+     "v": "cJYCEkX1X4o",
+     "img": "https://i.ytimg.com/vi/cJYCEkX1X4o/hqdefault.jpg"
+    },
+    {
+     "t": "Dil Ke Chor",
+     "sub": "HUM Telefilms · 1:13:53",
+     "type": "v",
+     "v": "rsLvZpGGXOo",
+     "img": "https://i.ytimg.com/vi/rsLvZpGGXOo/hqdefault.jpg"
+    },
+    {
+     "t": "Baar-e-Wafa 🇵🇰  Special Telefilm  [Hadiqa Kiani, Sidra Niazi",
+     "sub": "HUM TV · 1:08:06",
+     "type": "v",
+     "v": "oJYP2YgUqV0",
+     "img": "https://i.ytimg.com/vi/oJYP2YgUqV0/hqdefault.jpg"
+    },
+    {
+     "t": "Mano Aur Mani Ki Love Story - Eid Special - Telefilm - 3rd D",
+     "sub": "HUM TV · 1:15:30",
+     "type": "v",
+     "v": "8K7fgLPfVao",
+     "img": "https://i.ytimg.com/vi/8K7fgLPfVao/hqdefault.jpg"
+    },
+    {
+     "t": "Princpal Nadra 19 Grade",
+     "sub": "HUM Telefilms · 1:05:55",
+     "type": "v",
+     "v": "4zOo0YuYMDY",
+     "img": "https://i.ytimg.com/vi/4zOo0YuYMDY/hqdefault.jpg"
+    },
+    {
+     "t": "Kya Pyar Hogaya? 💖",
+     "sub": "HUM Telefilms · 1:05:58",
+     "type": "v",
+     "v": "D4ibb_yahHI",
+     "img": "https://i.ytimg.com/vi/D4ibb_yahHI/hqdefault.jpg"
+    },
+    {
+     "t": "Pyar Kahani",
+     "sub": "HUM TV · 1:29:46",
+     "type": "v",
+     "v": "MYr6wINK8nQ",
+     "img": "https://i.ytimg.com/vi/MYr6wINK8nQ/hqdefault.jpg"
+    },
+    {
+     "t": "Dilnaz Naseeb Wali",
+     "sub": "HUM TV · 1:18:49",
+     "type": "v",
+     "v": "i_Ce2U5HeUE",
+     "img": "https://i.ytimg.com/vi/i_Ce2U5HeUE/hqdefault.jpg"
+    },
+    {
+     "t": "Sheikh Sahab Chal Basay",
+     "sub": "HUM Telefilms · 1:21:37",
+     "type": "v",
+     "v": "VgsZ4jqD86o",
+     "img": "https://i.ytimg.com/vi/VgsZ4jqD86o/hqdefault.jpg"
+    },
+    {
+     "t": "Teri Meri Kahani",
+     "sub": "HAR PAL GEO · 1:42:06",
+     "type": "v",
+     "v": "irZPTn1wuAU",
+     "img": "https://i.ytimg.com/vi/irZPTn1wuAU/hqdefault.jpg"
+    },
+    {
+     "t": "Jodi Ban Gayi",
+     "sub": "HAR PAL GEO · 1:42:32",
+     "type": "v",
+     "v": "BTTEpDitPgQ",
+     "img": "https://i.ytimg.com/vi/BTTEpDitPgQ/hqdefault.jpg"
+    },
+    {
+     "t": "Dil Tera Hogaya || Telefilm || Eid Day 2 Special || Har Pal ",
+     "sub": "HAR PAL GEO · 1:25:46",
+     "type": "v",
+     "v": "_y7DX30nH6k",
+     "img": "https://i.ytimg.com/vi/_y7DX30nH6k/hqdefault.jpg"
+    },
+    {
+     "t": "Mast Mohabbat",
+     "sub": "HAR PAL GEO · 1:20:44",
+     "type": "v",
+     "v": "tgzPLTrNe40",
+     "img": "https://i.ytimg.com/vi/tgzPLTrNe40/hqdefault.jpg"
+    },
+    {
+     "t": "Aap Kay Ajanay Say",
+     "sub": "HAR PAL GEO · 1:13:22",
+     "type": "v",
+     "v": "gl66oG5yi5g",
+     "img": "https://i.ytimg.com/vi/gl66oG5yi5g/hqdefault.jpg"
+    },
+    {
+     "t": "Meri Uraan",
+     "sub": "HAR PAL GEO · 1:53:35",
+     "type": "v",
+     "v": "U1PMejqRvWc",
+     "img": "https://i.ytimg.com/vi/U1PMejqRvWc/hqdefault.jpg"
+    },
+    {
+     "t": "Telefilm - Jodi Ban Gayi",
+     "sub": "HAR PAL GEO · 1:42:22",
+     "type": "v",
+     "v": "e6CQFAlVZzQ",
+     "img": "https://i.ytimg.com/vi/e6CQFAlVZzQ/hqdefault.jpg"
+    },
+    {
+     "t": "RUPOSH",
+     "sub": "HAR PAL GEO · 2:21:54",
+     "type": "v",
+     "v": "ZN2OmChtHJM",
+     "img": "https://i.ytimg.com/vi/ZN2OmChtHJM/hqdefault.jpg"
+    },
+    {
+     "t": "Mast Mohabbat Telefilm",
+     "sub": "HAR PAL GEO · 1:20:44",
+     "type": "v",
+     "v": "UPsbT3Xi3YM",
+     "img": "https://i.ytimg.com/vi/UPsbT3Xi3YM/hqdefault.jpg"
+    },
+    {
+     "t": "Telefilm - Love Siyappa",
+     "sub": "HAR PAL GEO · 1:21:09",
+     "type": "v",
+     "v": "sSr2fO1b7HA",
+     "img": "https://i.ytimg.com/vi/sSr2fO1b7HA/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "id": "bollywood",
+   "name": "Bollywood",
+   "icon": "🎬",
+   "items": [
+    {
+     "t": "Bulandi Full Hindi Movie 4K",
+     "sub": "Rajshri · 2:18:21",
+     "type": "v",
+     "v": "pzbhMgQCwOE",
+     "img": "https://i.ytimg.com/vi/pzbhMgQCwOE/hqdefault.jpg"
+    },
+    {
+     "t": "Express Khiladi Full Movie 4K",
+     "sub": "Rajshri · 2:30:26",
+     "type": "v",
+     "v": "e2eLLgccg0M",
+     "img": "https://i.ytimg.com/vi/e2eLLgccg0M/hqdefault.jpg"
+    },
+    {
+     "t": "Taqdeerwala Full Hindi Comedy Movie (HD)",
+     "sub": "Rajshri · 2:15:01",
+     "type": "v",
+     "v": "b4guz55IK-0",
+     "img": "https://i.ytimg.com/vi/b4guz55IK-0/hqdefault.jpg"
+    },
+    {
+     "t": "Pocket Maar Superhit Hindi Movie",
+     "sub": "Rajshri · 2:13:53",
+     "type": "v",
+     "v": "maxerDfNLv4",
+     "img": "https://i.ytimg.com/vi/maxerDfNLv4/hqdefault.jpg"
+    },
+    {
+     "t": "Jiyo To Aise Jiyo",
+     "sub": "Rajshri · 2:40:54",
+     "type": "v",
+     "v": "OjwUjpOy_vc",
+     "img": "https://i.ytimg.com/vi/OjwUjpOy_vc/hqdefault.jpg"
+    },
+    {
+     "t": "Do Phool - Superhit Hindi Comedy Film - Ashhok Kumar , Vinod",
+     "sub": "Rajshri · 2:19:16",
+     "type": "v",
+     "v": "N4wv_GrlCGY",
+     "img": "https://i.ytimg.com/vi/N4wv_GrlCGY/hqdefault.jpg"
+    },
+    {
+     "t": "Prem Nagar Full Movie",
+     "sub": "Rajshri · 2:17:13",
+     "type": "v",
+     "v": "jLHMMPLg8K8",
+     "img": "https://i.ytimg.com/vi/jLHMMPLg8K8/hqdefault.jpg"
+    },
+    {
+     "t": "Taqdeer - Full Length Hindi Movie - Bharat Bhooshan & Shalin",
+     "sub": "Rajshri · 2:16:46",
+     "type": "v",
+     "v": "5q1HXbQRxW4",
+     "img": "https://i.ytimg.com/vi/5q1HXbQRxW4/hqdefault.jpg"
+    },
+    {
+     "t": "बुलंदी फिल्म",
+     "sub": "Rajshri · 2:42:13",
+     "type": "v",
+     "v": "YLCLdJV3xRs",
+     "img": "https://i.ytimg.com/vi/YLCLdJV3xRs/hqdefault.jpg"
+    },
+    {
+     "t": "Maryada Superhit Movie",
+     "sub": "Rajshri · 2:21:58",
+     "type": "v",
+     "v": "L4qgTcloPAA",
+     "img": "https://i.ytimg.com/vi/L4qgTcloPAA/hqdefault.jpg"
+    },
+    {
+     "t": "Anari (1993) Full Hindi Movie",
+     "sub": "Rajshri · 2:14:43",
+     "type": "v",
+     "v": "ijgfFkM9r-Q",
+     "img": "https://i.ytimg.com/vi/ijgfFkM9r-Q/hqdefault.jpg"
+    },
+    {
+     "t": "सलमान खान और काजोल की सुपरहिट रोमांटिक मूवी - Pyaar Kiya To ",
+     "sub": "Shemaroo Movies · 2:26:51",
+     "type": "v",
+     "v": "D5I0PPfMw3A",
+     "img": "https://i.ytimg.com/vi/D5I0PPfMw3A/hqdefault.jpg"
+    },
+    {
+     "t": "Maine Dil Tujhko Diya (Eng Subs) Hindi Full Movie - Sohail K",
+     "sub": "Shemaroo Movies · 2:44:26",
+     "type": "v",
+     "v": "KXUZUkxuza0",
+     "img": "https://i.ytimg.com/vi/KXUZUkxuza0/hqdefault.jpg"
+    },
+    {
+     "t": "Pyaar Kiya To Darna Kya - Salman Khan, Kajol, Dharmendra, Ar",
+     "sub": "Shemaroo Movies · 2:26:56",
+     "type": "v",
+     "v": "BNLgC815k-U",
+     "img": "https://i.ytimg.com/vi/BNLgC815k-U/hqdefault.jpg"
+    },
+    {
+     "t": "Deewaar (1975) Full Movie - Amitabh Bachchan, Shashi Kapoor ",
+     "sub": "Shemaroo Movies · 2:45:59",
+     "type": "v",
+     "v": "xuOQqWU2UQA",
+     "img": "https://i.ytimg.com/vi/xuOQqWU2UQA/hqdefault.jpg"
+    },
+    {
+     "t": "Johny Mera Naam - देव आनंद, हेमा मालिनी की सुपरहिट फिल्म!  I",
+     "sub": "Shemaroo Movies · 2:46:54",
+     "type": "v",
+     "v": "fB58AYwjuXQ",
+     "img": "https://i.ytimg.com/vi/fB58AYwjuXQ/hqdefault.jpg"
+    },
+    {
+     "t": "Ghar Sansar {HD} - Jeetendra - Sridevi - Kader Khan - Superh",
+     "sub": "Shemaroo · 2:23:42",
+     "type": "v",
+     "v": "6la8e5NXCKg",
+     "img": "https://i.ytimg.com/vi/6la8e5NXCKg/hqdefault.jpg"
+    },
+    {
+     "t": "Griha Pravesh (HD & Eng Subs) - Hindi Full Movie - Sanjeev K",
+     "sub": "Shemaroo Movies · 2:14:19",
+     "type": "v",
+     "v": "i-qb9TUlSRk",
+     "img": "https://i.ytimg.com/vi/i-qb9TUlSRk/hqdefault.jpg"
+    },
+    {
+     "t": "BOLLYWOOD BLOCKBUSTER HINDI MOVIE - राजेश खन्ना ,शबाना आजमी ",
+     "sub": "Shemaroo Movies · 2:31:20",
+     "type": "v",
+     "v": "w8PmrLG6v5I",
+     "img": "https://i.ytimg.com/vi/w8PmrLG6v5I/hqdefault.jpg"
+    },
+    {
+     "t": "TEEN BAHURANIYAN - तीन बहुरानियां (1968)",
+     "sub": "Ultra Movie World · 2:27:49",
+     "type": "v",
+     "v": "XS0YcO3YAj4",
+     "img": "https://i.ytimg.com/vi/XS0YcO3YAj4/hqdefault.jpg"
+    },
+    {
+     "t": "Karisma Kapoor's Superhit Full Romantic Hindi Movie - Zubeid",
+     "sub": "Shemaroo Movies · 2:15:16",
+     "type": "v",
+     "v": "Ny9GQPRIh2A",
+     "img": "https://i.ytimg.com/vi/Ny9GQPRIh2A/hqdefault.jpg"
+    },
+    {
+     "t": "Charitraheen (HD & Eng Subs) Sanjeev Kumar, Sharmila Tagore,",
+     "sub": "Shemaroo · 2:28:01",
+     "type": "v",
+     "v": "7U3I7bmI_aE",
+     "img": "https://i.ytimg.com/vi/7U3I7bmI_aE/hqdefault.jpg"
+    },
+    {
+     "t": "Vidya Balan & Ali Fazal's Superhit Detective Comedy Film",
+     "sub": "Shemaroo · 1:56:44",
+     "type": "v",
+     "v": "asx5cHuMJBw",
+     "img": "https://i.ytimg.com/vi/asx5cHuMJBw/hqdefault.jpg"
+    },
+    {
+     "t": "Pakeezah (HD)",
+     "sub": "Shemaroo Movies · 2:27:37",
+     "type": "v",
+     "v": "HSSkoxv239s",
+     "img": "https://i.ytimg.com/vi/HSSkoxv239s/hqdefault.jpg"
+    },
+    {
+     "t": "Akshay Kumar's FUNNIEST Movie Ever! KHATTA MEETHA - Best Hin",
+     "sub": "Shemaroo Movies · 2:31:30",
+     "type": "v",
+     "v": "3RxIqTUbkj8",
+     "img": "https://i.ytimg.com/vi/3RxIqTUbkj8/hqdefault.jpg"
+    },
+    {
+     "t": "Aitraaz (4K) Hindi Full Movie",
+     "sub": "Ultra Movie Parlour · 2:46:24",
+     "type": "v",
+     "v": "hIF4fjtdDGA",
+     "img": "https://i.ytimg.com/vi/hIF4fjtdDGA/hqdefault.jpg"
+    },
+    {
+     "t": "Kanjoos Makhichoos Full Hindi Movie (4K) Kunal Khemu & Shwet",
+     "sub": "Ultra Movie Parlour · 2:03:39",
+     "type": "v",
+     "v": "tHvbPAtDM40",
+     "img": "https://i.ytimg.com/vi/tHvbPAtDM40/hqdefault.jpg"
+    },
+    {
+     "t": "Suspense Thriller Movies - Raat Baaki Hai Full Hindi Movie (",
+     "sub": "Ultra Movie Parlour · 1:35:21",
+     "type": "v",
+     "v": "2gmlrD1shAA",
+     "img": "https://i.ytimg.com/vi/2gmlrD1shAA/hqdefault.jpg"
+    },
+    {
+     "t": "Blank (2019) Action Thriller Hindi (4K) Hindi Full Movie",
+     "sub": "Ultra Movie Parlour · 1:51:43",
+     "type": "v",
+     "v": "FJNU3foSHEE",
+     "img": "https://i.ytimg.com/vi/FJNU3foSHEE/hqdefault.jpg"
+    },
+    {
+     "t": "Aap Ki Kasam (1974) Hindi (4K) Full Movie",
+     "sub": "Ultra Movie Parlour · 2:33:33",
+     "type": "v",
+     "v": "PmVitbHhir4",
+     "img": "https://i.ytimg.com/vi/PmVitbHhir4/hqdefault.jpg"
+    },
+    {
+     "t": "Dishoom (2016) Full Movie (4K) John Abraham & Varun Dhawan",
+     "sub": "Ultra Movie Parlour · 2:08:07",
+     "type": "v",
+     "v": "Wveec92HXg0",
+     "img": "https://i.ytimg.com/vi/Wveec92HXg0/hqdefault.jpg"
+    },
+    {
+     "t": "Ram Pothineni & Raashii Khanna's Romantic Action Comedy Film",
+     "sub": "Shemaroo · 2:36:31",
+     "type": "v",
+     "v": "4-iweTvwPTA",
+     "img": "https://i.ytimg.com/vi/4-iweTvwPTA/hqdefault.jpg"
+    },
+    {
+     "t": "Jab We Met",
+     "sub": "Shemaroo · 2:18:29",
+     "type": "v",
+     "v": "jf2gOSORoqU",
+     "img": "https://i.ytimg.com/vi/jf2gOSORoqU/hqdefault.jpg"
+    },
+    {
+     "t": "Vidyut Jamwal Ki Action Thriller",
+     "sub": "Shemaroo · 2:07:15",
+     "type": "v",
+     "v": "3lBF_i_qnwI",
+     "img": "https://i.ytimg.com/vi/3lBF_i_qnwI/hqdefault.jpg"
+    },
+    {
+     "t": "Rohit Shetty Ki Superhit COMEDY MOVIE",
+     "sub": "Shemaroo Movies · 2:23:21",
+     "type": "v",
+     "v": "BfRJF1X2EdE",
+     "img": "https://i.ytimg.com/vi/BfRJF1X2EdE/hqdefault.jpg"
+    },
+    {
+     "t": "Bollywood COMEDY Movie",
+     "sub": "Shemaroo Movies · 2:18:04",
+     "type": "v",
+     "v": "dqDjZgwt9SQ",
+     "img": "https://i.ytimg.com/vi/dqDjZgwt9SQ/hqdefault.jpg"
+    },
+    {
+     "t": "Ajay Devgn, Arshad Warsi & Paresh Rawal's Superhit Cult Come",
+     "sub": "Shemaroo · 2:23:17",
+     "type": "v",
+     "v": "nIOIOaZYtS0",
+     "img": "https://i.ytimg.com/vi/nIOIOaZYtS0/hqdefault.jpg"
+    },
+    {
+     "t": "Power Unlimited (HD) (Power) -Ravi Teja Blockbuster Action M",
+     "sub": "Goldmines · 1:59:18",
+     "type": "v",
+     "v": "lm-AkrPC8G8",
+     "img": "https://i.ytimg.com/vi/lm-AkrPC8G8/hqdefault.jpg"
+    },
+    {
+     "t": "Mersal (2026) (4K) New Released Hindi Dubbed Movie",
+     "sub": "Goldmines · 2:15:34",
+     "type": "v",
+     "v": "0DLIN6uYdLA",
+     "img": "https://i.ytimg.com/vi/0DLIN6uYdLA/hqdefault.jpg"
+    },
+    {
+     "t": "Bheeshma (2026) New Released Hindi Dubbed Movie",
+     "sub": "Goldmines · 1:59:09",
+     "type": "v",
+     "v": "tAD0VYWEWZk",
+     "img": "https://i.ytimg.com/vi/tAD0VYWEWZk/hqdefault.jpg"
+    }
+   ]
+  },
+  {
+   "id": "hollywood",
+   "name": "Hollywood",
+   "icon": "🎬",
+   "items": [
+    {
+     "t": "Miracle Dogs",
+     "sub": "FilmRise Movies · 1:34:06",
+     "type": "v",
+     "v": "hZf6pQbm028",
+     "img": "https://i.ytimg.com/vi/hZf6pQbm028/hqdefault.jpg"
+    },
+    {
+     "t": "The Long Walk Home",
+     "sub": "FilmRise Movies · 1:36:05",
+     "type": "v",
+     "v": "OsuY1bDCMe8",
+     "img": "https://i.ytimg.com/vi/OsuY1bDCMe8/hqdefault.jpg"
+    },
+    {
+     "t": "A Christmas Karen",
+     "sub": "FilmRise Movies · 1:37:57",
+     "type": "v",
+     "v": "6nJ8n3MIiZY",
+     "img": "https://i.ytimg.com/vi/6nJ8n3MIiZY/hqdefault.jpg"
+    },
+    {
+     "t": "The Santa Trap",
+     "sub": "FilmRise Movies · 1:29:18",
+     "type": "v",
+     "v": "GJytAtSuEew",
+     "img": "https://i.ytimg.com/vi/GJytAtSuEew/hqdefault.jpg"
+    },
+    {
+     "t": "Firepower - Full Movie",
+     "sub": "FilmRise Movies · 1:35:48",
+     "type": "v",
+     "v": "-DUc8N5-ASo",
+     "img": "https://i.ytimg.com/vi/-DUc8N5-ASo/hqdefault.jpg"
+    },
+    {
+     "t": "Popstar",
+     "sub": "FilmRise Movies · 1:34:35",
+     "type": "v",
+     "v": "6xbAYTgIqwg",
+     "img": "https://i.ytimg.com/vi/6xbAYTgIqwg/hqdefault.jpg"
+    },
+    {
+     "t": "Hard Time: Hostage Hotel",
+     "sub": "Popcornflix · 1:29:14",
+     "type": "v",
+     "v": "IYfyNDY45h4",
+     "img": "https://i.ytimg.com/vi/IYfyNDY45h4/hqdefault.jpg"
+    },
+    {
+     "t": "Sea Wolf",
+     "sub": "Popcornflix · 1:32:14",
+     "type": "v",
+     "v": "XH-BKGkGCu0",
+     "img": "https://i.ytimg.com/vi/XH-BKGkGCu0/hqdefault.jpg"
+    },
+    {
+     "t": "Hard Time",
+     "sub": "Popcornflix · 1:30:48",
+     "type": "v",
+     "v": "zVZIvwqguj8",
+     "img": "https://i.ytimg.com/vi/zVZIvwqguj8/hqdefault.jpg"
+    },
+    {
+     "t": "Exploding Sun",
+     "sub": "Popcornflix · 1:28:16",
+     "type": "v",
+     "v": "vGHIiUc_r4Y",
+     "img": "https://i.ytimg.com/vi/vGHIiUc_r4Y/hqdefault.jpg"
+    },
+    {
+     "t": "Hijack (1998)",
+     "sub": "Popcornflix · 1:30:31",
+     "type": "v",
+     "v": "oOzODYq1i1A",
+     "img": "https://i.ytimg.com/vi/oOzODYq1i1A/hqdefault.jpg"
+    },
+    {
+     "t": "Henry's Crime",
+     "sub": "Popcornflix · 1:47:48",
+     "type": "v",
+     "v": "Doo3UivJhtc",
+     "img": "https://i.ytimg.com/vi/Doo3UivJhtc/hqdefault.jpg"
+    },
+    {
+     "t": "Gold",
+     "sub": "Popcornflix · 1:38:17",
+     "type": "v",
+     "v": "GVSwxNw40Bs",
+     "img": "https://i.ytimg.com/vi/GVSwxNw40Bs/hqdefault.jpg"
+    },
+    {
+     "t": "In Her Defense (Full Movie) Thrilling Courtroom Drama",
+     "sub": "Popcornflix · 1:37:03",
+     "type": "v",
+     "v": "eZWCI-db99s",
+     "img": "https://i.ytimg.com/vi/eZWCI-db99s/hqdefault.jpg"
+    },
+    {
+     "t": "Personal Effects (Free Full Movie) Drama",
+     "sub": "Popcornflix · 1:50:07",
+     "type": "v",
+     "v": "iiBk6wleCjI",
+     "img": "https://i.ytimg.com/vi/iiBk6wleCjI/hqdefault.jpg"
+    },
+    {
+     "t": "Meteor",
+     "sub": "Popcornflix · 1:34:19",
+     "type": "v",
+     "v": "8hejdE7K-KY",
+     "img": "https://i.ytimg.com/vi/8hejdE7K-KY/hqdefault.jpg"
+    },
+    {
+     "t": "Ring of Fire",
+     "sub": "Popcornflix · 1:28:10",
+     "type": "v",
+     "v": "jrnRramlYFc",
+     "img": "https://i.ytimg.com/vi/jrnRramlYFc/hqdefault.jpg"
+    },
+    {
+     "t": "Prophet",
+     "sub": "Popcornflix · 1:23:12",
+     "type": "v",
+     "v": "TThpB6rsELc",
+     "img": "https://i.ytimg.com/vi/TThpB6rsELc/hqdefault.jpg"
+    },
+    {
+     "t": "Beyond the Trek (Free Full Movie) Sci Fi",
+     "sub": "Popcornflix · 1:30:07",
+     "type": "v",
+     "v": "2xL-zwKVr80",
+     "img": "https://i.ytimg.com/vi/2xL-zwKVr80/hqdefault.jpg"
+    },
+    {
+     "t": "Deep Dark Canyon (Free Full Movie) Drama, Action, Thriller",
+     "sub": "Popcornflix · 1:29:37",
+     "type": "v",
+     "v": "zb1zD5YrF04",
+     "img": "https://i.ytimg.com/vi/zb1zD5YrF04/hqdefault.jpg"
+    },
+    {
+     "t": "We've Forgotten More Than We Ever Knew",
+     "sub": "Popcornflix · 1:24:46",
+     "type": "v",
+     "v": "73X2Dru7cWU",
+     "img": "https://i.ytimg.com/vi/73X2Dru7cWU/hqdefault.jpg"
+    },
+    {
+     "t": "Sugar Mountain (Free Full Movie)  Jason Momoa",
+     "sub": "Popcornflix · 1:45:44",
+     "type": "v",
+     "v": "GXF2zw2UOe8",
+     "img": "https://i.ytimg.com/vi/GXF2zw2UOe8/hqdefault.jpg"
+    },
+    {
+     "t": "Operation Neighborhood Watch (Full Movie) Adventure, Comedy,",
+     "sub": "Popcornflix · 1:30:20",
+     "type": "v",
+     "v": "4z7iUWs-Ox4",
+     "img": "https://i.ytimg.com/vi/4z7iUWs-Ox4/hqdefault.jpg"
+    },
+    {
+     "t": "Country Remedy (Free Full Movie) Family Drama Comedy",
+     "sub": "Popcornflix · 1:42:31",
+     "type": "v",
+     "v": "MJtHaJfDdKM",
+     "img": "https://i.ytimg.com/vi/MJtHaJfDdKM/hqdefault.jpg"
+    },
+    {
+     "t": "Good Enough (Free Full Movie) Comedy Drama ❤",
+     "sub": "Popcornflix · 1:19:58",
+     "type": "v",
+     "v": "0SQApNrajjM",
+     "img": "https://i.ytimg.com/vi/0SQApNrajjM/hqdefault.jpg"
+    },
+    {
+     "t": "Alice in Wonderland",
+     "sub": "Popcornflix · 2:13:41",
+     "type": "v",
+     "v": "76aSjLj_Qqc",
+     "img": "https://i.ytimg.com/vi/76aSjLj_Qqc/hqdefault.jpg"
+    },
+    {
+     "t": "Stone of Destiny",
+     "sub": "Popcornflix · 1:36:12",
+     "type": "v",
+     "v": "RhnJ-TsMaWw",
+     "img": "https://i.ytimg.com/vi/RhnJ-TsMaWw/hqdefault.jpg"
+    },
+    {
+     "t": "The Way Home",
+     "sub": "Popcornflix · 1:30:20",
+     "type": "v",
+     "v": "sJKquAZISZI",
+     "img": "https://i.ytimg.com/vi/sJKquAZISZI/hqdefault.jpg"
+    },
+    {
+     "t": "The Canterville Ghost (1996)",
+     "sub": "Popcornflix · 1:31:44",
+     "type": "v",
+     "v": "oWMJSl_ARSA",
+     "img": "https://i.ytimg.com/vi/oWMJSl_ARSA/hqdefault.jpg"
+    },
+    {
+     "t": "Red Dirt Rising",
+     "sub": "Popcornflix · 1:33:01",
+     "type": "v",
+     "v": "-arEWlUVkJo",
+     "img": "https://i.ytimg.com/vi/-arEWlUVkJo/hqdefault.jpg"
+    },
+    {
+     "t": "Call of the Wild (1994)",
+     "sub": "Popcornflix · 1:37:18",
+     "type": "v",
+     "v": "qDd3Wuliw3E",
+     "img": "https://i.ytimg.com/vi/qDd3Wuliw3E/hqdefault.jpg"
+    },
+    {
+     "t": "Who's Your Monkey (Free Full Movie) Comedy",
+     "sub": "Popcornflix · 1:21:11",
+     "type": "v",
+     "v": "zvzLtrYuy0s",
+     "img": "https://i.ytimg.com/vi/zvzLtrYuy0s/hqdefault.jpg"
+    },
+    {
+     "t": "The Deported",
+     "sub": "Popcornflix · 1:20:32",
+     "type": "v",
+     "v": "Wi6Sd0H9fPk",
+     "img": "https://i.ytimg.com/vi/Wi6Sd0H9fPk/hqdefault.jpg"
+    },
+    {
+     "t": "The Ranger, The Cook and a Hole in the Sky",
+     "sub": "Popcornflix · 1:32:56",
+     "type": "v",
+     "v": "3sZpzJLmtFs",
+     "img": "https://i.ytimg.com/vi/3sZpzJLmtFs/hqdefault.jpg"
+    },
+    {
+     "t": "Point of Entry",
+     "sub": "FilmRise Movies · 1:29:09",
+     "type": "v",
+     "v": "cx3RQg32Vhk",
+     "img": "https://i.ytimg.com/vi/cx3RQg32Vhk/hqdefault.jpg"
+    },
+    {
+     "t": "The Runner (1999)",
+     "sub": "FilmRise Movies · 1:34:07",
+     "type": "v",
+     "v": "yNB3YmKJh54",
+     "img": "https://i.ytimg.com/vi/yNB3YmKJh54/hqdefault.jpg"
+    },
+    {
+     "t": "Northern Borders",
+     "sub": "FilmRise Movies · 1:49:11",
+     "type": "v",
+     "v": "b5DaNJQBOKI",
+     "img": "https://i.ytimg.com/vi/b5DaNJQBOKI/hqdefault.jpg"
+    },
+    {
+     "t": "THRILLER! The Cleaner",
+     "sub": "Popcornflix · 1:28:09",
+     "type": "v",
+     "v": "OIG-xG6VC2Y",
+     "img": "https://i.ytimg.com/vi/OIG-xG6VC2Y/hqdefault.jpg"
+    },
+    {
+     "t": "Love Again",
+     "sub": "Popcornflix · 1:42:44",
+     "type": "v",
+     "v": "9QL07ep7HA0",
+     "img": "https://i.ytimg.com/vi/9QL07ep7HA0/hqdefault.jpg"
+    },
+    {
+     "t": "Canopy",
+     "sub": "Popcornflix · 1:23:00",
+     "type": "v",
+     "v": "cYFSdMa_aCY",
+     "img": "https://i.ytimg.com/vi/cYFSdMa_aCY/hqdefault.jpg"
+    }
+   ]
+  }
+ ]
+}
