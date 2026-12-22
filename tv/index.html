@@ -122,6 +122,9 @@ document.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,
  for(const x of els){if(x===a)continue;const q=x.getBoundingClientRect(),dx=q.left+q.width/2-cx,dy=q.top+q.height/2-cy;
   const along=dx*d[0]+dy*d[1];if(along<=4)continue;const side=Math.abs(dx*d[1]+dy*d[0]);const s=along+side*2.5;if(s<bd){bd=s;best=x}}
  if(best){e.preventDefault();best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'})}});
+// app wapas khulte hi (background se) nayi list le aao, taake naye drame foran nazar aayein
+let lastLoad=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||Date.now()-lastLoad<60000||$('#player').classList.contains('on'))return;lastLoad=Date.now();
+ fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{CAT=d;CAT.cats.forEach(c=>c.items.forEach(i=>i.icon=c.icon));if(cur!=='all'&&!CAT.cats.find(c=>c.id===cur))cur='all';nav();render()}).catch(()=>{})});
 fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{CAT=d;CAT.cats.forEach(c=>c.items.forEach(i=>i.icon=c.icon));if(cur!=='all'&&!CAT.cats.find(c=>c.id===cur))cur='all';nav();render();
  const f=document.querySelector('.tile');f&&matchMedia('(pointer:fine),(hover:none) and (min-width:900px)').matches&&f.focus()})
  .catch(()=>{$('#main').innerHTML='<p class="empty">Internet check karein, phir dobara kholein.</p>'});
