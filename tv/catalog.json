@@ -860,92 +860,127 @@
   },
   {
    "id": "tvch",
-   "name": "TV Channels (Naye episodes)",
+   "name": "TV Channels: Poore Episodes",
    "icon": "📡",
    "items": [
     {
-     "t": "StarPlus",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UC-LPIU24bQXVljUXivKEeRQ",
-     "img": "https://yt3.googleusercontent.com/oaxPuONLWfMg8t4OWUOoLjjrz4nRkZFz5bm69M4oRI2JOa0JH152cwxNR17mYoE4cbFYK81xgQ=s240-c-k-c0x00ffffff-no-rj"
+     "t": "Lagan Lagi",
+     "sub": "ARY Digital · Poore episodes",
+     "type": "pl",
+     "pl": "PLNAD5uagGaoY",
+     "img": "https://i.ytimg.com/vi/agl5o1AuVCY/hqdefault.jpg"
     },
     {
-     "t": "StarPlus Classics",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UC-0Rh4XQdw2jV8N7rqDJj0Q",
-     "img": "https://yt3.googleusercontent.com/WaraD_ZMgrJhrCqOtwLimVsIECB3upOh1FXbN7wwVslx1bz6SBRDs-8hKmZZTgzQRGItv7J4BA=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "StarPlus Thriller",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UC3E2Z2S-4eBGQE1UMDswplg",
-     "img": "https://yt3.googleusercontent.com/Ex2ABxOZVZ_OjQHTXrE4Mi6FAPiHmHRdtFXm7PVy2Pt0ApbSqE79F9ATtZVFsqrSFMnx7aVB6A=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "Star Bharat",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UCCy2rLnGdwoJcSAtixNdsPQ",
-     "img": "https://yt3.googleusercontent.com/JfcP1XW02QYjf9sUDmYo0sygYsjoHu41MKSZSzTDxphpnlPczVa1kTyI821CePGIHHVDxOYH=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "Sony SAB",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UC6-F5tO8uklgE9Zy8IvbdFw",
-     "img": "https://yt3.googleusercontent.com/W6hlyHF8FP_YVLnkzBGQYtdpf0hB8pILZvQYw4jMYIqgcGeS1RBTvk9VHUXGk3mDZhhv-26o-zc=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "Sony (SET India)",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UCpEhnqL0y41EpW2TvWAHD7Q",
-     "img": "https://yt3.googleusercontent.com/vmmZsYmryt238vqck4KAYf69gOSu22ZfqVE3rwT1tYz4hr68xl7crIUK7kghQgR6RiB9IlQ5mQ=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "Sony PAL",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UCw7xjxzbMwgBSmbeYwqYRMg",
-     "img": "https://yt3.googleusercontent.com/AU6M16mvllbIJosxdTX_DA8LDrrKIGsGdx1bjfYhUNSx8_UdWiVCWAvx90pXprSpWYEhxTyB=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "Zee TV",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UCppHT7SZKKvar4Oc9J4oljQ",
-     "img": "https://yt3.googleusercontent.com/azn2b7O1Xx3JXUYAQ3XqdFl3bvhrcVhumeccIFs6N-VxhrUdhachSlZFCZlM26NEdEvU06mpS2U=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "HUM TV",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UCEeEQxm6qc_qaTE7qTV5aLQ",
-     "img": "https://yt3.googleusercontent.com/zA-EJBUBG8nI8atakCCYgxw6c42fzoxDgIK_3bao7CRZaOR3aBc02VciNymKFMJxYPmQKnnL=s240-c-k-c0x00ffffff-no-rj"
-    },
-    {
-     "t": "ARY Digital",
-     "sub": "Naye episodes aur clips",
-     "type": "uploads",
-     "c": "UC4JCksJF76g_MdzPVBJoC3Q",
-     "img": "https://yt3.googleusercontent.com/PAv0BKK9dpn11mR17lPYAbQ0bawSxYcj3rRHKDFVgUs7XehkhgrfDqCy2W9hS7PPsDZaSuJDEQ=s240-c-k-c0x00ffffff-no-rj"
+     "t": "Rutba",
+     "sub": "ARY Digital · Poore episodes",
+     "type": "pl",
+     "pl": "PLCDbS1y6I26Q",
+     "img": "https://i.ytimg.com/vi/DZ-ZJgR2l7k/hqdefault.jpg"
     },
     {
      "t": "Har Pal Geo",
-     "sub": "Naye episodes aur clips",
+     "sub": "Taaza qistein (naye episodes)",
      "type": "uploads",
      "c": "UCe9JSDmyqNgA_l2BzGHq1Ug",
      "img": "https://yt3.googleusercontent.com/gmRmvRYUHVbi2YnWiM_RbJtwPMkKK_WJfsWYINioLLVutKiQ5_Yf1xbGY57qGJydAY7zNuRp6Q=s240-c-k-c0x00ffffff-no-rj"
     },
     {
+     "t": "HUM TV",
+     "sub": "Taaza qistein (naye episodes)",
+     "type": "uploads",
+     "c": "UCEeEQxm6qc_qaTE7qTV5aLQ",
+     "img": "https://yt3.googleusercontent.com/zA-EJBUBG8nI8atakCCYgxw6c42fzoxDgIK_3bao7CRZaOR3aBc02VciNymKFMJxYPmQKnnL=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
      "t": "tabii Urdu",
-     "sub": "Naye episodes aur clips",
+     "sub": "Taaza qistein (naye episodes)",
      "type": "uploads",
      "c": "UCfiM9_Me5QJBEr0PItkbXgw",
      "img": "https://yt3.googleusercontent.com/zJjNARPDlnUEevhpULwhvCKxwIbMt2u3Ow-dVV83mVjJjPf56tkduiEoU0VVQ-PjoqlFTH6Wfg=s240-c-k-c0x00ffffff-no-rj"
+    },
+    {
+     "t": "Anupama (Episode 1 se)",
+     "sub": "StarPlus · Poore episodes",
+     "type": "pl",
+     "pl": "PLAM7IOZnvD2EC1Gc0_QU4VqWZRePW2UUT",
+     "img": "https://i.ytimg.com/vi/VYWvpyRtJdc/hqdefault.jpg"
+    },
+    {
+     "t": "Sairaab",
+     "sub": "StarPlus · Poore episodes",
+     "type": "pl",
+     "pl": "PLHO4m4Nah5OQ",
+     "img": "https://i.ytimg.com/vi/8xHUhboEUKM/hqdefault.jpg"
+    },
+    {
+     "t": "Ghum Hai Kisikey Pyaar Meiin",
+     "sub": "StarPlus · Poore episodes",
+     "type": "pl",
+     "pl": "PLTX0uH3Hxgls",
+     "img": "https://i.ytimg.com/vi/XTCK_U-wqyA/hqdefault.jpg"
+    },
+    {
+     "t": "Pandya Store",
+     "sub": "StarPlus · Poore episodes",
+     "type": "pl",
+     "pl": "PLecI03LYb-FM",
+     "img": "https://i.ytimg.com/vi/n4TcnnsfZmQ/hqdefault.jpg"
+    },
+    {
+     "t": "Yeh Hai Mohabbatein",
+     "sub": "StarPlus Classics · Poore episodes",
+     "type": "pl",
+     "pl": "PLcPX5JAZj9tk",
+     "img": "https://i.ytimg.com/vi/Iki6RPEmz0w/hqdefault.jpg"
+    },
+    {
+     "t": "Nazar",
+     "sub": "StarPlus Thriller · Poore episodes",
+     "type": "pl",
+     "pl": "PLOwYYOewguaM",
+     "img": "https://i.ytimg.com/vi/gRottIMI3bw/hqdefault.jpg"
+    },
+    {
+     "t": "Vikraal Aur Gabraal",
+     "sub": "StarPlus Thriller · Poore episodes",
+     "type": "pl",
+     "pl": "PLAQ-zJzdW59Q",
+     "img": "https://i.ytimg.com/vi/xo2PiMyxIwY/hqdefault.jpg"
+    },
+    {
+     "t": "Jiji Maa",
+     "sub": "Star Bharat · Poore episodes",
+     "type": "pl",
+     "pl": "PLeawI1yFqQzM",
+     "img": "https://i.ytimg.com/vi/oisRNc8Rulk/hqdefault.jpg"
+    },
+    {
+     "t": "Barsatein - Mausam Pyaar Ka",
+     "sub": "Sony PAL · Poore episodes",
+     "type": "pl",
+     "pl": "PLcLz5U_of6vE",
+     "img": "https://i.ytimg.com/vi/ZsjxUmpj54E/hqdefault.jpg"
+    },
+    {
+     "t": "Tumm Se Tumm Tak",
+     "sub": "Zee TV · Poore episodes",
+     "type": "pl",
+     "pl": "PLVqBLRhC9UzE2r0msYFjrr1UwJR9QKxz6",
+     "img": "https://i.ytimg.com/vi/tGavS_MqLxQ/hqdefault.jpg"
+    },
+    {
+     "t": "Lakshmi Nivas",
+     "sub": "Zee TV · Poore episodes",
+     "type": "pl",
+     "pl": "PLVqBLRhC9UzFZpEzwkqAX5f-Isb8m_Ggx",
+     "img": "https://i.ytimg.com/vi/mfvaA_D8lho/hqdefault.jpg"
+    },
+    {
+     "t": "Sony SAB",
+     "sub": "Taaza qistein (naye episodes)",
+     "type": "uploads",
+     "c": "UC6-F5tO8uklgE9Zy8IvbdFw",
+     "img": "https://yt3.googleusercontent.com/W6hlyHF8FP_YVLnkzBGQYtdpf0hB8pILZvQYw4jMYIqgcGeS1RBTvk9VHUXGk3mDZhhv-26o-zc=s240-c-k-c0x00ffffff-no-rj"
     }
    ]
   },
