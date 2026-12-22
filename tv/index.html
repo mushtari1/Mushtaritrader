@@ -76,7 +76,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function key(it){return it.v||it.pl||it.c}
 function tile(it){const ch=it.type==='live'||it.type==='uploads';
  const b=it.type==='live'?'<span class="badge">LIVE</span>':it.yt?'<span class="badge g">▶ YouTube</span>':it.type==='pl'?'<span class="badge g">QISTEIN</span>':'';
- const img=it.img&&!PROMO?`<img loading="lazy" alt="" src="${esc(it.img)}" onerror="this.remove()">`:'';
+ const img=it.img&&(!PROMO||(/[?&]pics=1/.test(location.search)&&it.icon!=='🕋'))?`<img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(it.img)}" onerror="this.remove()">`:'';
  const short=it.t.replace(/\s*\(.*$/,'').split(/[:\-–]/)[0].trim();
  return `<button class="tile${ch?' ch':''}" data-k="${esc(key(it))}"><span class="im"><b>${esc(short)}</b><i>${it.icon||''}</i>${img}</span>${b}<span class="t">${esc(it.t)}</span><span class="s">${esc(it.sub||'')}</span></button>`}
 function all(){const m=new Map();CAT.cats.forEach(c=>c.items.forEach(i=>m.set(key(i),i)));return m}
