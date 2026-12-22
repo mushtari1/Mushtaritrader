@@ -651,6 +651,22 @@
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">DEKHEIN →</span>
           </a>
+          <!-- MUSHTARI TV: promo video + direct download -->
+          <div id="tv-row" style="display:flex;gap:8px;max-width:560px">
+            <button type="button" onclick="window.openTvPromo()" class="font-hud" style="flex:1;background:#0b0b0b;color:#d4af37;border:2px solid #d4af37;border-radius:12px;padding:9px 10px;font-weight:900;font-size:13px;cursor:pointer">▶ TV PROMO DEKHEIN</button>
+            <a href="/tv/Mushtari-TV.apk" onclick="return window.getTvApp(event,'tv_download_btn')" class="font-hud" style="flex:1;text-align:center;text-decoration:none;background:#d4af37;color:#0b0b0b;border-radius:12px;padding:9px 10px;font-weight:900;font-size:13px">⬇ APP DOWNLOAD (FREE)</a>
+          </div>
+          <div id="tv-promo" onclick="if(event.target===this)window.closeTvPromo()" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px">
+            <div style="position:relative;width:min(380px,100%)">
+              <button type="button" onclick="window.closeTvPromo()" aria-label="Band karein" style="position:absolute;top:-14px;right:-6px;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid #d4af37;background:#0b0b0b;color:#d4af37;font-size:18px;font-weight:900;cursor:pointer">✕</button>
+              <video id="tv-promo-v" src="/tv/promo.mp4" controls playsinline preload="none" style="width:100%;max-height:78vh;border-radius:14px;border:2px solid #d4af37;background:#000"></video>
+              <a href="/tv/Mushtari-TV.apk" onclick="return window.getTvApp(event,'tv_download_promo')" class="font-hud" style="display:block;margin-top:10px;text-align:center;text-decoration:none;background:#d4af37;color:#0b0b0b;border-radius:12px;padding:10px;font-weight:900">⬇ MUSHTARI TV DOWNLOAD (FREE)</a>
+            </div>
+          </div>
+          <script>
+            window.openTvPromo=function(){try{gtag('event','tv_promo')}catch(e){}var m=document.getElementById('tv-promo'),v=document.getElementById('tv-promo-v');m.style.display='flex';try{v.play()}catch(e){}};
+            window.closeTvPromo=function(){var v=document.getElementById('tv-promo-v');try{v.pause()}catch(e){}document.getElementById('tv-promo').style.display='none'};
+          </script>
 
           <!-- DEMO TRADING SIMULATOR BANNER (/simulator/) -->
           <a href="/simulator/" id="demo-banner" onclick="try{gtag('event','demo_banner')}catch(e){}"
@@ -4120,7 +4136,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       var ua=navigator.userAgent;
       if(!/Android/i.test(ua)) return true;
       if(e) e.preventDefault();
-      var apk='https://raw.githubusercontent.com/mushtari1/mushtari-videos/main/apps/tv/Mushtari-TV.apk', body=document.getElementById('acc-help-body');
+      var apk='/tv/Mushtari-TV.apk', body=document.getElementById('acc-help-body');
       document.getElementById('acc-help-title').textContent='MUSHTARI TV';
       document.getElementById('acc-help-web').href='/tv/';
       if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua)){
