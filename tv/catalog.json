@@ -213,11 +213,12 @@
     },
     {
      "t": "CNBC Television",
-     "sub": "Taaza videos",
-     "type": "uploads",
+     "sub": "LIVE",
+     "type": "live",
      "c": "UCrp_UI8XtuYfpiqluWLD7Lw",
      "img": "https://yt3.googleusercontent.com/m5dRXUmCucfjKzBPXgu_Rztfe2glZ3Otj22pX3hoRkzMYY9A7YcW3CZI-3VMa-KVBQPXE3eQLA=s240-c-k-c0x00ffffff-no-rj",
-     "livech": true
+     "livech": true,
+     "v": "gJJI_aFYOy8"
     },
     {
      "t": "CNBC International Live",
