@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "cats": [
   {
    "id": "mushtari",
@@ -213,20 +213,20 @@
     },
     {
      "t": "CNBC Television",
-     "sub": "LIVE",
-     "type": "live",
+     "sub": "Taaza videos",
+     "type": "uploads",
      "c": "UCrp_UI8XtuYfpiqluWLD7Lw",
      "img": "https://yt3.googleusercontent.com/m5dRXUmCucfjKzBPXgu_Rztfe2glZ3Otj22pX3hoRkzMYY9A7YcW3CZI-3VMa-KVBQPXE3eQLA=s240-c-k-c0x00ffffff-no-rj",
-     "livech": true,
-     "v": "gJJI_aFYOy8"
+     "livech": true
     },
     {
      "t": "CNBC International Live",
-     "sub": "Taaza videos",
-     "type": "uploads",
+     "sub": "LIVE",
+     "type": "live",
      "c": "UCF8HUTbUwPKh2Q-KpGOCVGw",
      "img": "https://yt3.googleusercontent.com/reAoyh6sprn7BR-YSWCOc0MHmvvey_tx_NeCZ5jKZw6ezRsVrRA_HMTu3E0rCp9ip37TptDJWw=s240-c-k-c0x00ffffff-no-rj",
-     "livech": true
+     "livech": true,
+     "v": "FW0xoGJAP2c"
     },
     {
      "t": "CNBC-TV18",
