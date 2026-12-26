@@ -644,13 +644,9 @@
             <!-- 2027 USD NEWS CALENDAR MINI CARD (user 2026-12-27: "Mushtari Accounts ke barabar mein jagah khaali hai, wahan calendar laga do") -->
             <a href="#calendar" id="cal-banner" onclick="window.switchView('FOREX_FACTORY');setTimeout(()=>document.getElementById('view-forex-factory')?.scrollIntoView({behavior:'smooth'}),150);return false;"
               style="display:flex;align-items:center;gap:10px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);min-width:180px;flex:1 1 180px">
-              <span style="flex:none;width:44px;height:50px;border-radius:10px;background:#d4af37;color:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1">
-                <span style="font-size:10px;font-weight:900;background:#e0312b;color:#fff;width:100%;text-align:center;border-radius:8px 8px 0 0;padding:2px 0">2027</span>
-                <span style="font-size:24px;padding-top:4px">📅</span>
-              </span>
               <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-                <span class="font-hud" style="font-weight:900;font-size:14px;color:#d4af37;text-transform:uppercase">Calendar 2027</span>
-                <span class="font-mono" id="cal-banner-next" style="font-size:11px;color:#fff;font-weight:700">US news · PKT</span>
+                <span class="font-hud" id="cal-banner-title" style="font-weight:900;font-size:14px;color:#d4af37;text-transform:uppercase">Calendar 2027</span>
+                <span class="font-mono" id="cal-banner-next" style="font-size:11px;color:#fff;font-weight:700;display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:1px 8px;margin-top:2px">US news · PKT</span>
               </span>
               </a>
           </div>
@@ -4580,6 +4576,12 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
   </script>
   <!-- ===== /MUSHTARI ALPHA ENGINE script ===== -->
 <script>window.addEventListener("load",()=>{const m={"#calendar":"FOREX_FACTORY"};const k=m[(location.hash||"").toLowerCase()];if(k&&window.switchView)setTimeout(()=>{window.switchView(k);document.getElementById("view-forex-factory")?.scrollIntoView();},400);});</script>
-<script>window.addEventListener("load",()=>{try{const L=window.USD_SCHED_LIST||[],N={NFP:"NFP",CPI:"CPI",PPI:"PPI",PCE:"PCE",RATE:"FOMC"},now=Date.now(),e=L.find(x=>new Date(x[1]).getTime()>now);if(!e)return;const d=new Date(e[1]),f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}).format(d),days=Math.ceil((d-now)/864e5);document.getElementById("cal-banner-next").textContent="Agli: "+N[e[0]]+" · "+new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",day:"numeric",month:"short"}).format(d)+" ("+days+" din)";}catch(_){}});</script>
+<script>window.addEventListener("load",()=>{try{const L=window.USD_SCHED_LIST||[],N={NFP:"NFP",CPI:"CPI",PPI:"PPI",PCE:"PCE",RATE:"FOMC"},now=Date.now(),e=L.find(x=>new Date(x[1]).getTime()>now);if(!e)return;
+const ym=s=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit"}).format(new Date(s)),dd=s=>new Intl.DateTimeFormat("en-GB",{timeZone:"America/New_York",day:"numeric"}).format(new Date(s)),m=ym(e[1]);
+const mon=new Intl.DateTimeFormat("en-GB",{timeZone:"America/New_York",month:"long"}).format(new Date(e[1]));
+const evs=L.filter(x=>ym(x[1])===m).sort((a,b)=>new Date(a[1])-new Date(b[1]));
+document.getElementById("cal-banner-title").textContent="📅 "+mon+" News";
+document.getElementById("cal-banner-next").innerHTML=evs.map(x=>{const past=new Date(x[1]).getTime()<now,nx=x===e;return '<span style="white-space:nowrap;'+(past?'opacity:.45;text-decoration:line-through;':'')+(nx?'color:#d4af37;':'')+'"><span style="color:#e0312b">■</span> '+N[x[0]]+' '+dd(x[1])+'</span>'}).join("");
+}catch(_){}});</script>
 </body>
   </html>
