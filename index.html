@@ -1073,21 +1073,23 @@
   <main id="view-forex-factory" class="w-full px-3 sm:px-6 py-3 space-y-4 flex-1 hidden font-hud">
     <div class="glass-panel rounded-xl p-3.5 border border-orange-500/50">
       <h2 class="font-cinzel text-lg font-black text-orange-300 uppercase">📅 Dollar ki badi news (USD high impact)</h2>
-      <p class="text-xs font-mono text-amber-200 mt-1">Sirf wo 4 news jo Dollar aur Gold ko sab se zyada hilati hain. Waqt Pakistan time (PKT) mein. Baqi news yahan nahi.</p>
+      <p class="text-xs font-mono text-amber-200 mt-1">Sirf wo 5 news jo Dollar aur Gold ko sab se zyada hilati hain. Waqt Pakistan time (PKT) mein. Baqi news yahan nahi.</p>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-8 space-y-3">
         <div id="usd-next" class="radar-card p-4 border-2 border-amber-400/70"></div>
         <div id="usd-cal-list" class="space-y-2"></div>
         <p id="usd-cal-src" class="text-[10px] font-mono text-gray-400"></p>
+        <div id="usd-year" class="radar-card p-4 border-2 border-amber-400/60"></div>
       </div>
       <aside class="lg:col-span-4 space-y-3 text-xs font-mono">
         <div class="radar-card p-4 border border-cyan-500/40 space-y-3">
-          <span class="font-hud font-black text-cyan-300 text-sm block">💵 Dollar ko hilane wali 4 main news</span>
+          <span class="font-hud font-black text-cyan-300 text-sm block">💵 Dollar ko hilane wali 5 main news</span>
           <div><b class="text-amber-300">🏦 1. Interest Rate (Fed / FOMC)</b><br>Fed rate barhaye ya "aage barhayenge" kahe → Dollar ⬆ → <b class="text-rose-400">Gold ⬇</b>. Rate ghataye ya ghatane ka ishara de → Dollar ⬇ → <b class="text-emerald-400">Gold ⬆</b>. Saal mein 8 meeting.</div>
           <div><b class="text-amber-300">🔥 2. CPI (mehngai, har mahine)</b><br>Forecast se zyada → Fed rate kam nahi karega → Dollar ⬆ → <b class="text-rose-400">Gold ⬇</b>. Forecast se kam → Dollar ⬇ → <b class="text-emerald-400">Gold ⬆</b>.</div>
           <div><b class="text-amber-300">🏭 3. PPI (factory / thok mehngai)</b><br>CPI se ek din pehle ya baad. Wahi asar, thora kam: zyada aaye to <b class="text-rose-400">Gold ⬇</b>, kam aaye to <b class="text-emerald-400">Gold ⬆</b>.</div>
           <div><b class="text-amber-300">📊 4. PCE Inflation (Fed ka pasandeeda number)</b><br>Mahine ke aakhir mein. Zyada aaye → <b class="text-rose-400">Gold ⬇</b>, kam aaye → <b class="text-emerald-400">Gold ⬆</b>.</div>
+          <div><b class="text-amber-300">👷 5. NFP (Amriki naukriyan, har mahine ka pehla Friday)</b><br>Forecast se zyada naukriyan → economy mazboot → Dollar ⬆ → <b class="text-rose-400">Gold ⬇</b>. Kam naukriyan → Dollar ⬇ → <b class="text-emerald-400">Gold ⬆</b>.</div>
           <div class="bg-black/60 p-2 rounded border-l-2 border-amber-400">💡 <b>Yaad rakhein:</b> news ka pehla jhatka aam taur par upar wala hota hai. Lekin agar mehngai lambe waqt tak barhti rahe aur Fed rate na barhaye, to Gold mehngai se bachao ke liye <b class="text-emerald-400">upar</b> ja sakta hai.</div>
           <div class="text-[10px] text-gray-400">⚠️ Ye aam taur par hota hai, guarantee nahi. News ke pehle 5-15 minute mein ulta jhatka (fakeout) aa sakta hai. Sirf taleem ke liye, financial advice nahi.</div>
         </div>
@@ -3395,12 +3397,13 @@
     };
 
     // ===== USD high-impact calendar (official dates + live forecast feed) =====
-    const USD_SCHED = window.USD_SCHED_LIST = [["PCE","2026-12-23T13:30Z","Nov 2026"],["CPI","2027-01-13T13:30Z","Dec 2026"],["PPI","2027-01-14T13:30Z","Dec 2026"],["RATE","2027-01-27T19:00Z",""],["PCE","2027-01-28T13:30Z","Dec 2026"],["CPI","2027-02-11T13:30Z","Jan"],["PPI","2027-02-12T13:30Z","Jan"],["PCE","2027-02-25T13:30Z","Jan"],["CPI","2027-03-10T13:30Z","Feb"],["PPI","2027-03-12T13:30Z","Feb"],["RATE","2027-03-17T18:00Z","SEP"],["PCE","2027-03-31T12:30Z","Feb"],["CPI","2027-04-13T12:30Z","Mar"],["PPI","2027-04-14T12:30Z","Mar"],["RATE","2027-04-28T18:00Z",""],["PCE","2027-04-29T12:30Z","Mar"],["CPI","2027-05-12T12:30Z","Apr"],["PPI","2027-05-13T12:30Z","Apr"],["PCE","2027-05-27T12:30Z","Apr"],["RATE","2027-06-09T18:00Z","SEP"],["CPI","2027-06-10T12:30Z","May"],["PPI","2027-06-11T12:30Z","May"],["PCE","2027-06-25T12:30Z","May"],["CPI","2027-07-14T12:30Z","Jun"],["PPI","2027-07-15T12:30Z","Jun"],["RATE","2027-07-28T18:00Z",""],["PCE","2027-07-29T12:30Z","Jun"],["PPI","2027-08-10T12:30Z","Jul"],["CPI","2027-08-11T12:30Z","Jul"],["PCE","2027-08-25T12:30Z","Jul"],["PPI","2027-09-10T12:30Z","Aug"],["CPI","2027-09-14T12:30Z","Aug"],["RATE","2027-09-15T18:00Z","SEP"],["PCE","2027-09-30T12:30Z","Aug"],["CPI","2027-10-14T12:30Z","Sep"],["PPI","2027-10-15T12:30Z","Sep"],["PCE","2027-10-28T12:30Z","Sep"],["CPI","2027-11-10T13:30Z","Oct"],["PPI","2027-11-12T13:30Z","Oct"],["RATE","2027-11-17T19:00Z","SEP"],["PCE","2027-11-24T13:30Z","Oct"],["CPI","2027-12-10T13:30Z","Nov"],["PPI","2027-12-15T13:30Z","Nov"],["PCE","2027-12-22T13:30Z","Nov"]];
+    const USD_SCHED = window.USD_SCHED_LIST = [["PCE","2026-12-23T13:30Z","Nov 2026"],["NFP","2027-01-08T13:30Z","Dec 2026"],["CPI","2027-01-13T13:30Z","Dec 2026"],["PPI","2027-01-14T13:30Z","Dec 2026"],["RATE","2027-01-27T19:00Z",""],["PCE","2027-01-28T13:30Z","Dec 2026"],["NFP","2027-02-05T13:30Z","Jan"],["CPI","2027-02-11T13:30Z","Jan"],["PPI","2027-02-12T13:30Z","Jan"],["PCE","2027-02-25T13:30Z","Jan"],["NFP","2027-03-05T13:30Z","Feb"],["CPI","2027-03-10T13:30Z","Feb"],["PPI","2027-03-12T13:30Z","Feb"],["RATE","2027-03-17T18:00Z","SEP"],["PCE","2027-03-31T12:30Z","Feb"],["NFP","2027-04-02T12:30Z","Mar"],["CPI","2027-04-13T12:30Z","Mar"],["PPI","2027-04-14T12:30Z","Mar"],["RATE","2027-04-28T18:00Z",""],["PCE","2027-04-29T12:30Z","Mar"],["NFP","2027-05-07T12:30Z","Apr"],["CPI","2027-05-12T12:30Z","Apr"],["PPI","2027-05-13T12:30Z","Apr"],["PCE","2027-05-27T12:30Z","Apr"],["NFP","2027-06-04T12:30Z","May"],["RATE","2027-06-09T18:00Z","SEP"],["CPI","2027-06-10T12:30Z","May"],["PPI","2027-06-11T12:30Z","May"],["PCE","2027-06-25T12:30Z","May"],["NFP","2027-07-02T12:30Z","Jun"],["CPI","2027-07-14T12:30Z","Jun"],["PPI","2027-07-15T12:30Z","Jun"],["RATE","2027-07-28T18:00Z",""],["PCE","2027-07-29T12:30Z","Jun"],["NFP","2027-08-06T12:30Z","Jul"],["PPI","2027-08-10T12:30Z","Jul"],["CPI","2027-08-11T12:30Z","Jul"],["PCE","2027-08-25T12:30Z","Jul"],["NFP","2027-09-03T12:30Z","Aug"],["PPI","2027-09-10T12:30Z","Aug"],["CPI","2027-09-14T12:30Z","Aug"],["RATE","2027-09-15T18:00Z","SEP"],["PCE","2027-09-30T12:30Z","Aug"],["NFP","2027-10-08T12:30Z","Sep"],["CPI","2027-10-14T12:30Z","Sep"],["PPI","2027-10-15T12:30Z","Sep"],["PCE","2027-10-28T12:30Z","Sep"],["NFP","2027-11-05T12:30Z","Oct"],["CPI","2027-11-10T13:30Z","Oct"],["PPI","2027-11-12T13:30Z","Oct"],["RATE","2027-11-17T19:00Z","SEP"],["PCE","2027-11-24T13:30Z","Oct"],["NFP","2027-12-03T13:30Z","Nov"],["CPI","2027-12-10T13:30Z","Nov"],["PPI","2027-12-15T13:30Z","Nov"],["PCE","2027-12-22T13:30Z","Nov"]];
     const USD_INFO = {
       RATE: { icon: '🏦', name: 'Interest Rate faisla (Fed / FOMC)', ff: /federal funds rate/i, ai: 'FED_FOMC',
         up: 'Rate barhaya ya sakht lehja → Dollar ⬆ → Gold ⬇', down: 'Rate ghataya ya naram lehja → Dollar ⬇ → Gold ⬆' },
       CPI: { icon: '🔥', name: 'CPI — mehngai', ff: /^cpi m\/m/i, ai: 'CPI', up: 'Forecast se zyada → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam → Dollar ⬇ → Gold ⬆' },
       PPI: { icon: '🏭', name: 'PPI — thok / factory mehngai', ff: /^ppi m\/m/i, ai: 'PPI', up: 'Forecast se zyada → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam → Dollar ⬇ → Gold ⬆' },
+      NFP: { icon: '👷', name: 'NFP — Amriki naukriyan (Non-Farm Payrolls)', ff: /non-farm employment change/i, ai: 'NFP_JOBS', up: 'Forecast se zyada naukriyan → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam naukriyan → Dollar ⬇ → Gold ⬆' },
       PCE: { icon: '📊', name: 'PCE Inflation (Fed ka pasandeeda)', ff: /core pce price index m\/m/i, ai: 'PCE', up: 'Forecast se zyada → Dollar ⬆ → Gold ⬇', down: 'Forecast se kam → Dollar ⬇ → Gold ⬆' }
     };
     let usdFF = [];
@@ -3426,9 +3429,23 @@
       list.innerHTML = `<span class="text-[11px] font-hud font-black text-orange-300 uppercase block">📋 Aage aane wali news</span>` + evs.filter(e => e !== next).map(e => card(e, false)).join('');
       document.getElementById('usd-cal-src').textContent = 'Tareekhein: Federal Reserve, BLS (CPI, PPI), BEA (PCE) ke sarkari schedule. Forecast/Pichla: ForexFactory feed' + (usdFF.length ? ' (live).' : ' (is hafte ka data aate hi dikhega).') + ' Sarkar kabhi tareekh badal bhi sakti hai.';
     };
+    window.renderUSDYear = function() {
+      const box = document.getElementById('usd-year'); if (!box || box.dataset.done) return; box.dataset.done = 1;
+      const M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const ORDER = ['NFP','CPI','PPI','PCE','RATE'], LBL = { NFP: 'NFP', CPI: 'CPI', PPI: 'PPI', PCE: 'PCE', RATE: 'FOMC' };
+      const now = Date.now();
+      const cells = M.map((mn, mi) => {
+        const evs = USD_SCHED.filter(([k, d]) => d.startsWith('2027-' + String(mi + 1).padStart(2, '0'))).sort((a, b) => ORDER.indexOf(a[0]) - ORDER.indexOf(b[0]));
+        const rows = evs.map(([k, d]) => { const dt = new Date(d), past = dt.getTime() < now, day = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: 'numeric', month: 'short' }).format(dt);
+          return `<div class="flex justify-between gap-2 ${past ? 'opacity-50 line-through' : ''}"><span><span class="text-red-500">■</span> <b>${LBL[k]}</b></span><span class="text-amber-200">${day} · ${pkt(dt).split(', ').pop()}</span></div>`; }).join('');
+        return `<div class="bg-black/50 border border-white/15 rounded-lg p-2.5"><div class="font-hud font-black text-amber-300 text-sm mb-1 uppercase">${mn}</div><div class="space-y-0.5 text-[11px] font-mono">${rows}</div></div>`; }).join('');
+      box.innerHTML = `<div class="flex items-center gap-3 mb-3"><img src="/dp-trader.jpg" alt="Mushtari Trader" class="w-12 h-12 rounded-full border-2 border-amber-400"><div><div class="font-cinzel text-lg font-black text-amber-300">📅 2027: Dollar ki badi news, poora saal</div><div class="text-[11px] font-mono text-gray-300">Mushtari Trader · waqt Pakistan time (PKT) mein · NFP, CPI, PPI, PCE aur Fed (FOMC)</div></div></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${cells}</div>
+        <p class="text-[10px] font-mono text-gray-400 mt-2">FOMC ki tareekh = faisle ka din (raat 11 ya 12 baje PKT). Sarkar kabhi tareekh badal bhi sakti hai. Sirf taleem ke liye, financial advice nahi.</p>`;
+    };
     let usdCalStarted = false;
     function mountUSDCalendar() {
-      window.renderUSDCalendar();
+      window.renderUSDCalendar(); window.renderUSDYear();
       if (usdCalStarted) return; usdCalStarted = true;
       fetch('/calendar/usd-high.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : []).then(d => { usdFF = Array.isArray(d) ? d : (d.events || []); window.renderUSDCalendar(); }).catch(() => {});
       setInterval(() => { if (!document.getElementById('view-forex-factory')?.classList.contains('hidden')) window.renderUSDCalendar(); }, 60000);
