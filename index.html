@@ -1263,14 +1263,8 @@
             <button type="button" data-ch="UCF8HUTbUwPKh2Q-KpGOCVGw" class="px-2.5 py-1 rounded bg-white/10 text-white cursor-pointer">CNBC International</button>
           </div>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
-          <div class="lg:col-span-2" style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden">
-            <div id="live-tv-frame" style="position:absolute;inset:0"></div>
-          </div>
-          <div class="bg-black/50 rounded-lg border border-amber-500/30 flex flex-col" style="min-height:430px">
-            <div class="text-[11px] font-hud font-black text-amber-300 px-2 pt-2">📈 NEWS KE WAQT MARKET · live up / down</div>
-            <div id="live-tv-quotes" class="flex-1" style="min-height:400px"></div>
-          </div>
+        <div style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden">
+          <div id="live-tv-frame" style="position:absolute;inset:0"></div>
         </div>
         <p class="text-[10px] font-mono text-gray-400 mt-1.5">Bloomberg aur Yahoo Finance din raat (24/7) live chalte hain. CNBC sirf US market ke dino (Pir se Jumma) mein live hota hai. Har channel apne official YouTube live se chalta hai. Video na chale to <a id="live-tv-yt" href="https://www.youtube.com/channel/UCIALMKvObZNtJ6AmdCLP7Lg/live" target="_blank" rel="noopener" class="underline text-red-300">YouTube par kholein</a>.</p>
       </div>
@@ -1280,7 +1274,7 @@
       <div class="ae-head">
         <div class="ae-brand">
           <svg class="ae-logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#e8b931" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="#e8b931"/><ellipse cx="20" cy="20" rx="19" ry="6" fill="none" stroke="#e8b931" stroke-width="1.4" transform="rotate(-20 20 20)"/></svg>
-          <div><b>MUSHTARI ALPHA ENGINE</b><small>LIVE CRYPTO + GOLD SIGNAL TRACKER · 15M CANDLES</small></div>
+          <div><b>MUSHTARI ALPHA ENGINE</b><small>LIVE BTC · GOLD · OIL · INDICES SIGNAL TRACKER · 15M CANDLES</small></div>
         </div>
         <div class="ae-stats">
           <div><small>ASSETS</small><b id="ae-n-assets">8</b></div>
@@ -1294,7 +1288,7 @@
         <div class="ae-card ae-globe-wrap">
           <h4>MARKET GLOBE <span>· node size = bias strength · lines = correlation</span></h4>
           <canvas id="ae-globe" width="520" height="520" aria-label="Rotating market globe"></canvas>
-          <div id="ae-globe-info" class="ae-info">Kisi bhi coin ke gol nishaan par tap karein.</div>
+          <div id="ae-globe-info" class="ae-info">Kisi bhi market ke gol nishaan par tap karein.</div>
         </div>
         <div class="ae-card">
           <h4>LIVE MARKET TAPE <span id="ae-upd">· --:--</span></h4>
@@ -1304,7 +1298,7 @@
               <tbody id="ae-tape"><tr><td colspan="6" class="ae-dim">Live data aa raha hai…</td></tr></tbody>
             </table>
           </div>
-          <p class="ae-mini">GOLD = PAXG token (1 token = 1 troy ounce sona), is liye 24/7 chalta hai.</p>
+          <p class="ae-mini">BTC: Binance (har second live). Gold, Silver, Oil, DXY, Nasdaq 100, S&amp;P 500 (Mini ES futures), Dow: futures ki 15m candles, har minute update. Asli volume sirf BTC aur Gold (PAXG) ka milta hai; baaki ka volume data source nahi deta. Weekend par futures band rehte hain.</p>
         </div>
       </div>
 
@@ -3533,19 +3527,6 @@
       if (!btns[0].dataset.bound) btns.forEach(b => { b.dataset.bound = 1; b.addEventListener('click', () => window.mountLiveTV(b.dataset.ch)); });
     };
 
-    /* Market board beside the live TV: BTC, Gold, Silver, Oil, DXY, Nasdaq, S&P 500, Mini S&P, Dow (user 2026-12-27) */
-    window.mountLiveQuotes = function() {
-      const box = document.getElementById('live-tv-quotes'); if (!box || box.dataset.on) return; box.dataset.on = 1;
-      injectTVWidget('live-tv-quotes', 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js', {
-        width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, locale: "en", showSymbolLogo: true,
-        symbolsGroups: [{ name: "News watch", symbols: [
-          { name: "COINBASE:BTCUSD", displayName: "Bitcoin" }, { name: "OANDA:XAUUSD", displayName: "Gold" }, { name: "OANDA:XAGUSD", displayName: "Silver" },
-          { name: "TVC:USOIL", displayName: "Crude Oil (WTI)" }, { name: "CAPITALCOM:DXY", displayName: "Dollar Index (DXY)" },
-          { name: "FOREXCOM:NSXUSD", displayName: "Nasdaq 100" }, { name: "FOREXCOM:SPXUSD", displayName: "S&P 500" },
-          { name: "CME_MINI:ES1!", displayName: "Mini S&P 500 (ES)" }, { name: "FOREXCOM:DJI", displayName: "Dow Jones" }
-        ] }]
-      });
-    };
     let usdCalStarted = false;
     function mountUSDCalendar() {
       window.renderUSDCalendar(); window.renderUSDYear(); window.renderUSDData();
@@ -4064,7 +4045,7 @@
       else if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
       else if (tabKey === 'BIO_SPIRITUAL') { views.biospiritual.classList.remove('hidden'); views.biospiritual.classList.add('block'); window.renderBioConsole(); }
       else if (tabKey === 'VIP_TWEETS') { views.viptweets.classList.remove('hidden'); views.viptweets.classList.add('block'); window.renderVIPTweets(); }
-      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.mountLiveTV(); window.mountLiveQuotes(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
+      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.mountLiveTV(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
       else if (tabKey === 'QUANT_DESK') {
         views.quant.classList.remove('hidden');
         setTimeout(() => { initThreeReactor(); calculatePlanetaryHours(); computeMoonPhases(); mountTVBenchmarks(); updateQuantHeatmapsAndSideZones(Math.floor(Date.now() / 1000)); }, 60);
@@ -4351,19 +4332,22 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
   </style>
   <script>
   (function () {
-    const SYMS = [['BTC', 'BTCUSDT'], ['ETH', 'ETHUSDT'], ['SOL', 'SOLUSDT'], ['BNB', 'BNBUSDT'], ['XRP', 'XRPUSDT'], ['DOGE', 'DOGEUSDT'], ['LINK', 'LINKUSDT'], ['GOLD', 'PAXGUSDT']];
+    const SYMS = [['BTC', 'BTCUSDT'], ['GOLD', 'w:gold'], ['SILVER', 'w:silver'], ['OIL', 'w:oil'], ['DXY', 'w:dxy'], ['NASDAQ', 'w:ndx'], ['S&P500', 'w:spx'], ['DOW', 'w:dji']];
+    const NOUSD = { DXY: 1, NASDAQ: 1, 'S&P500': 1, DOW: 1 };
     const HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
     const WS_HOSTS = ['wss://stream.binance.com:9443', 'wss://data-stream.binance.vision'];
     const TK = 'mushtari-alpha-signals-v1';
     const A = {}; SYMS.forEach(([k, s]) => { A[k] = { k, s, price: null, open24: null, ok: false }; });
     let corr = null, lastOk = 0, hostIdx = 0, wsIdx = 0, ws = null;
-    let sigs = []; try { sigs = JSON.parse(localStorage.getItem(TK) || '[]'); } catch (e) { sigs = []; }
+    let sigs = []; try { sigs = JSON.parse(localStorage.getItem(TK) || '[]').filter(s => A[s.k]); } catch (e) { sigs = []; }
     const $ = id => document.getElementById(id);
     const save = () => { try { localStorage.setItem(TK, JSON.stringify(sigs.slice(-120))); } catch (e) {} };
     const pkt = t => new Date(t).toLocaleTimeString('en-GB', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' });
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
     const fmt = v => v == null ? '--' : '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: v >= 1000 ? 2 : v >= 1 ? 3 : 5 });
     const pct = v => (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+    const fmtK = (k, v) => NOUSD[k] && v != null ? fmt(v).slice(1) : fmt(v);
+    const esc = s => String(s).replace(/&/g, '&amp;');
 
     function log(msg, cls) {
       const el = $('ae-log'); if (!el) return;
@@ -4414,7 +4398,8 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       a.trend = last > E20 && E20 > E50 ? 1 : (last < E20 && E20 < E50 ? -1 : 0);
       a.rsi = rsi(c);
       const lc = C[C.length - 1];
-      a.volRatio = lc.v / (avg(C.slice(-21, -1).map(x => x.v)) || 1);
+      const vAvg = avg(C.slice(-21, -1).map(x => x.v || 0));
+      a.volRatio = vAvg > 0 ? (lc.v || 0) / vAvg : 0;
       a.volDir = lc.c >= lc.o ? 1 : -1;
       const prev = C.slice(-49, -1);
       const hh = Math.max(...prev.map(x => x.h)), ll = Math.min(...prev.map(x => x.l));
@@ -4424,8 +4409,10 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       const roll = []; for (let i = 14; i <= trp.length; i++) roll.push(avg(trp.slice(i - 14, i)));
       a.atrPct = roll[roll.length - 1] * 100;
       a.atrRatio = roll[roll.length - 1] / (median(roll.slice(-150)) || 1);
+      a.ts = C.map(x => x.t); a.cs = c;
       a.ret = c.slice(-97).map((v, i, arr) => i ? Math.log(v / arr[i - 1]) : 0).slice(1);
-      if (a.price == null) a.price = K[K.length - 1].c;
+      if (a.price == null || a.s.startsWith('w:')) a.price = K[K.length - 1].c;
+      if (a.s.startsWith('w:')) { const lt = K[K.length - 1].t, ref = K.filter(x => x.t <= lt - 864e5).pop(); a.open24 = ref ? ref.c : K[0].o; }
       a.ok = true;
     }
     function chg24(a) { return a.price && a.open24 ? (a.price - a.open24) / a.open24 * 100 : null; }
@@ -4456,7 +4443,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
           const prev = sigs.filter(s => s.k + ':' + s.d === key).pop();
           if (prev && prev.dir === dir && now - prev.t < 2 * 3600e3) return;
           sigs.push({ t: now, k: a.k, d: d.id, dir, p: a.price });
-          log(a.k + ' · ' + d.name + ' · ' + (dir > 0 ? 'UP' : 'DOWN') + ' @ ' + fmt(a.price), 'g');
+          log(a.k + ' · ' + d.name + ' · ' + (dir > 0 ? 'UP' : 'DOWN') + ' @ ' + fmtK(a.k, a.price), 'g');
         });
       });
       sigs = sigs.filter(s => now - s.t < 7 * 864e5);
@@ -4471,7 +4458,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
         const tr = !a.ok ? '<span class="ae-dim">--</span>' : a.trend > 0 ? '<span class="ae-up">▲ UP</span>' : a.trend < 0 ? '<span class="ae-dn">▼ DOWN</span>' : '<span class="ae-dim">◆ FLAT</span>';
         const w = Math.abs(b) / 2, col = b > 15 ? '#34d399' : b < -15 ? '#f87171' : '#e8b931';
         const bar = '<i style="background:' + col + ';width:' + w + '%;' + (b >= 0 ? 'left:50%' : 'right:50%') + '"></i>';
-        return '<tr><td>' + a.k + '</td><td>' + fmt(a.price) + '</td><td class="' + (ch == null ? 'ae-dim' : ch >= 0 ? 'ae-up' : 'ae-dn') + '">' + (ch == null ? '--' : pct(ch)) + '</td><td>' + tr + '</td><td>' + (a.ok ? a.rsi.toFixed(0) : '--') +
+        return '<tr><td>' + esc(a.k) + '</td><td>' + fmtK(a.k, a.price) + '</td><td class="' + (ch == null ? 'ae-dim' : ch >= 0 ? 'ae-up' : 'ae-dn') + '">' + (ch == null ? '--' : pct(ch)) + '</td><td>' + tr + '</td><td>' + (a.ok ? a.rsi.toFixed(0) : '--') +
           '</td><td><div class="ae-bias"><div class="ae-bar">' + bar + '</div><span style="color:' + col + '">' + (a.ok ? (b > 0 ? '+' : '') + b : '--') + '</span></div></td></tr>';
       }).join('');
     }
@@ -4479,7 +4466,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       const el = $('ae-detectors'); if (!el) return;
       el.innerHTML = DET.map(d => {
         const hits = Object.values(A).filter(a => a.ok && d.test(a));
-        const tags = hits.map(a => { const v = d.test(a); return '<span class="ae-tag ' + (v === 2 ? 'w' : v > 0 ? 'up' : 'dn') + '">' + a.k + (v === 2 ? ' ⚠' : v > 0 ? ' ▲' : ' ▼') + '</span>'; }).join('');
+        const tags = hits.map(a => { const v = d.test(a); return '<span class="ae-tag ' + (v === 2 ? 'w' : v > 0 ? 'up' : 'dn') + '">' + esc(a.k) + (v === 2 ? ' ⚠' : v > 0 ? ' ▲' : ' ▼') + '</span>'; }).join('');
         return '<div class="ae-det' + (hits.length ? ' on' : '') + '"><b>' + d.name + '</b><p>' + d.desc + '</p><div class="tags">' + (tags || '<span class="ae-dim" style="font-size:10px">Abhi koi nahi</span>') + '</div></div>';
       }).join('');
     }
@@ -4488,13 +4475,16 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       const L = Object.values(A).filter(a => a.ok);
       if (L.length < 2) { el.innerHTML = '<span class="ae-dim">Data aa raha hai…</span>'; return; }
       corr = {};
-      L.forEach(a => L.forEach(b => { corr[a.k + b.k] = a === b ? 1 : pearson(a.ret, b.ret); }));
+      const pc = (a, b) => { const mb = new Map(b.ts.map((t, i) => [t, b.cs[i]])), xa = [], xb = []; a.ts.forEach((t, i) => { if (mb.has(t)) { xa.push(a.cs[i]); xb.push(mb.get(t)); } });
+        if (xa.length < 20) return null; const ra = xa.slice(-97).map((v, i, r) => i ? Math.log(v / r[i - 1]) : 0).slice(1), rb = xb.slice(-97).map((v, i, r) => i ? Math.log(v / r[i - 1]) : 0).slice(1); return pearson(ra, rb); };
+      L.forEach(a => L.forEach(b => { corr[a.k + b.k] = a === b ? 1 : pc(a, b); }));
       el.style.gridTemplateColumns = 'repeat(' + (L.length + 1) + ', minmax(34px, 1fr))';
-      let h = '<div class="h"></div>' + L.map(a => '<div class="h">' + a.k + '</div>').join('');
+      let h = '<div class="h"></div>' + L.map(a => '<div class="h">' + esc(a.k) + '</div>').join('');
       L.forEach(a => {
-        h += '<div class="h">' + a.k + '</div>';
+        h += '<div class="h">' + esc(a.k) + '</div>';
         L.forEach(b => {
-          const r = corr[a.k + b.k], al = (0.15 + Math.abs(r) * 0.85).toFixed(2);
+          const r = corr[a.k + b.k]; if (r == null) { h += '<div style="background:rgba(255,255,255,.04);color:#6b7280" title="Dono ka ek waqt ka data kam hai">--</div>'; return; }
+          const al = (0.15 + Math.abs(r) * 0.85).toFixed(2);
           const bg = r >= 0 ? 'rgba(201,154,30,' + al + ')' : 'rgba(224,70,63,' + al + ')';
           h += '<div style="background:' + bg + '" title="' + a.k + ' / ' + b.k + '">' + r.toFixed(2) + '</div>';
         });
@@ -4517,8 +4507,8 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       el.innerHTML = '<table class="ae-tr"><thead><tr><th>TIME</th><th>ASSET</th><th>SIGNAL</th><th>ENTRY</th><th>NOW</th><th>RESULT</th></tr></thead><tbody>' + rows.map(s => {
         const p = A[s.k] && A[s.k].price, mv = p ? (p - s.p) / s.p * 100 * s.dir : null;
         const d = new Date(s.t), today = new Date().toDateString() === d.toDateString();
-        return '<tr><td>' + (today ? '' : d.toLocaleDateString('en-GB', { timeZone: 'Asia/Karachi', day: '2-digit', month: 'short' }) + ' ') + pkt(s.t) + '</td><td style="color:#f5d061">' + s.k + '</td><td>' + DETNAME[s.d] + (s.dir > 0 ? ' <span class="ae-up">▲</span>' : ' <span class="ae-dn">▼</span>') +
-          '</td><td>' + fmt(s.p) + '</td><td>' + fmt(p) + '</td><td class="' + (mv == null ? 'ae-dim' : mv >= 0 ? 'ae-up' : 'ae-dn') + '">' + (mv == null ? '--' : pct(mv)) + '</td></tr>';
+        return '<tr><td>' + (today ? '' : d.toLocaleDateString('en-GB', { timeZone: 'Asia/Karachi', day: '2-digit', month: 'short' }) + ' ') + pkt(s.t) + '</td><td style="color:#f5d061">' + esc(s.k) + '</td><td>' + DETNAME[s.d] + (s.dir > 0 ? ' <span class="ae-up">▲</span>' : ' <span class="ae-dn">▼</span>') +
+          '</td><td>' + fmtK(s.k, s.p) + '</td><td>' + fmtK(s.k, p) + '</td><td class="' + (mv == null ? 'ae-dim' : mv >= 0 ? 'ae-up' : 'ae-dn') + '">' + (mv == null ? '--' : pct(mv)) + '</td></tr>';
       }).join('') + '</tbody></table>';
     }
     function renderAll() {
@@ -4537,9 +4527,9 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
     async function refresh() {
       if (busy) return; busy = true;
       try {
-        const res = await Promise.allSettled(SYMS.map(([k, s]) => getJSON('/api/v3/klines?symbol=' + s + '&interval=15m&limit=200').then(rows => analyse(A[k], rows))));
+        const res = await Promise.allSettled(SYMS.map(([k, s]) => (s.startsWith('w:') ? workerRows(s.slice(2)) : getJSON('/api/v3/klines?symbol=' + s + '&interval=15m&limit=500')).then(rows => analyse(A[k], rows))));
         try {
-          const t = await getJSON('/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(SYMS.map(x => x[1]))));
+          const t = await getJSON('/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(SYMS.filter(x => !x[1].startsWith('w:')).map(x => x[1]))));
           t.forEach(x => { const a = Object.values(A).find(a => a.s === x.symbol); if (a) { a.open24 = +x.openPrice; if (!ws || ws.readyState !== 1) a.price = +x.lastPrice; } });
         } catch (e) {}
         const okN = res.filter(r => r.status === 'fulfilled').length;
@@ -4550,9 +4540,18 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
         } else log('Market data nahi mila, 1 minute baad dobara koshish…', 'ae-bad');
       } finally { busy = false; renderAll(); }
     }
+    // Gold, Silver, Oil, DXY, Nasdaq, S&P, Dow: 15m futures candles from our Worker (Yahoo). Gold volume from PAXG (1 token = 1 oz).
+    async function workerRows(key) {
+      const base = (window.AI_WORKER_URL || 'https://mushtari-ai.mushtritrader.workers.dev').replace(/\/+$/, '');
+      const r = await fetch(base + '/candles?asset=' + key + '&tf=15M', { cache: 'no-store' }); const j = await r.json();
+      if (!r.ok || j.error || !j.candles || j.candles.length < 60) throw new Error(j.error || 'no candles');
+      const rows = j.candles.slice(-200).map(k => [k.t * 1000, k.o, k.h, k.l, k.c, k.v || 0]);
+      if (key === 'gold') { try { const px = await getJSON('/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=200'); const m = {}; px.forEach(x => m[x[0]] = +x[5]); rows.forEach(x => { if (m[x[0]] != null) x[5] = m[x[0]]; }); } catch (e) {} }
+      return rows;
+    }
     function connectWS() {
       try {
-        ws = new WebSocket(WS_HOSTS[wsIdx % WS_HOSTS.length] + '/stream?streams=' + SYMS.map(x => x[1].toLowerCase() + '@miniTicker').join('/'));
+        ws = new WebSocket(WS_HOSTS[wsIdx % WS_HOSTS.length] + '/stream?streams=' + SYMS.filter(x => !x[1].startsWith('w:')).map(x => x[1].toLowerCase() + '@miniTicker').join('/'));
         ws.onmessage = ev => {
           try {
             const d = JSON.parse(ev.data).data; if (!d || !d.s) return;
@@ -4644,7 +4643,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
         const a = A[h.k];
         if (!a.ok) { info.textContent = h.k + ': data abhi aa raha hai.'; return; }
         const ch = chg24(a), on = DET.filter(d => d.test(a)).map(d => d.name).join(', ') || 'koi detector on nahi';
-        info.innerHTML = '<b style="color:#f5d061">' + h.k + '</b> ' + fmt(a.price) + ' · 24h ' + (ch == null ? '--' : pct(ch)) + ' · RSI ' + a.rsi.toFixed(0) + ' · ATR ' + a.atrPct.toFixed(2) + '% · Bias ' + bias(a) + '<br><span class="ae-dim">12h range ' + fmt(a.ll) + ' – ' + fmt(a.hh) + ' · ' + on + '</span>';
+        info.innerHTML = '<b style="color:#f5d061">' + esc(h.k) + '</b> ' + fmtK(h.k, a.price) + ' · 24h ' + (ch == null ? '--' : pct(ch)) + ' · RSI ' + a.rsi.toFixed(0) + ' · ATR ' + a.atrPct.toFixed(2) + '% · Bias ' + bias(a) + '<br><span class="ae-dim">12h range ' + fmtK(h.k, a.ll) + ' – ' + fmtK(h.k, a.hh) + ' · ' + on + '</span>';
       });
     }
 
@@ -4678,6 +4677,6 @@ document.getElementById("cal-banner-title").textContent="📅 "+mon+" News";
 document.getElementById("cal-banner-next").innerHTML=evs.map(x=>{const past=new Date(x[1]).getTime()<now,nx=x===e;return '<span style="white-space:nowrap;'+(past?'opacity:.45;text-decoration:line-through;':'')+(nx?'color:#d4af37;':'')+'"><span style="color:#e0312b">■</span> '+N[x[0]]+' '+dd(x[1])+'</span>'}).join("");
 }catch(_){}});</script>
 <script>window.addEventListener("load",()=>{try{window.renderUSDData&&window.renderUSDData();}catch(_){}});</script>
-<script>window.addEventListener("load",()=>{try{const v=document.getElementById("view-money-flow");if(v&&!v.classList.contains("hidden")){window.mountLiveTV();window.mountLiveQuotes();}}catch(_){}});</script>
+<script>window.addEventListener("load",()=>{try{const v=document.getElementById("view-money-flow");if(v&&!v.classList.contains("hidden"))window.mountLiveTV();}catch(_){}});</script>
 </body>
   </html>
