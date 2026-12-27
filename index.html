@@ -1298,7 +1298,7 @@
               <tbody id="ae-tape"><tr><td colspan="6" class="ae-dim">Live data aa raha hai…</td></tr></tbody>
             </table>
           </div>
-          <p class="ae-mini">BTC: Binance (har second live). Gold, Silver, Oil, DXY, Nasdaq 100, S&amp;P 500 (Mini ES futures), Dow: futures ki 15m candles, har minute update. Asli volume sirf BTC aur Gold (PAXG) ka milta hai; baaki ka volume data source nahi deta. Weekend par futures band rehte hain.</p>
+          <p class="ae-mini" id="ae-src">Data: BTC kai exchanges se, baaki futures exchanges se. Har minute update.</p>
         </div>
       </div>
 
@@ -1321,7 +1321,7 @@
         <h4>ENGINE LOG</h4>
         <div id="ae-log" class="ae-log" role="log" aria-live="polite"></div>
       </div>
-      <p class="ae-note">⚠️ Ye engine Binance ke live market data se signals khud hisaab karta hai aur unka nateeja track karta hai. Ye financial advice nahi hai; sirf seekhne aur market par nazar rakhne ke liye hai. Trade apni zimmedari par karein.</p>
+      <p class="ae-note">⚠️ Ye engine crypto exchanges (Binance, Coinbase, OKX, Kraken) aur futures exchanges (COMEX, NYMEX, CME, CBOT) ke market data se signals khud hisaab karta hai aur unka nateeja track karta hai. Ye financial advice nahi hai; sirf seekhne aur market par nazar rakhne ke liye hai. Trade apni zimmedari par karein.</p>
     </section>
     <!-- ===== /MUSHTARI ALPHA ENGINE ===== -->
     <div class="max-w-[1750px] mx-auto grid grid-cols-1 xl:grid-cols-12 border-b border-white/10">
@@ -4332,7 +4332,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
   </style>
   <script>
   (function () {
-    const SYMS = [['BTC', 'BTCUSDT'], ['GOLD', 'w:gold'], ['SILVER', 'w:silver'], ['OIL', 'w:oil'], ['DXY', 'w:dxy'], ['NASDAQ', 'w:ndx'], ['S&P500', 'w:spx'], ['DOW', 'w:dji']];
+    const SYMS = [['BTC', 'BTCUSDT', 'btc'], ['GOLD', 'w:gold'], ['SILVER', 'w:silver'], ['OIL', 'w:oil'], ['DXY', 'w:dxy'], ['NASDAQ', 'w:ndx'], ['S&P500', 'w:spx'], ['DOW', 'w:dji']];
     const NOUSD = { DXY: 1, NASDAQ: 1, 'S&P500': 1, DOW: 1 };
     const HOSTS = ['https://data-api.binance.vision', 'https://api.binance.com'];
     const WS_HOSTS = ['wss://stream.binance.com:9443', 'wss://data-stream.binance.vision'];
@@ -4513,6 +4513,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
     }
     function renderAll() {
       renderTape(); renderDetectors(); renderCorr(); renderTracker();
+      const sl = $('ae-src'); if (sl) { const vx = k => SRC[k] ? SRC[k] : ''; sl.textContent = 'Data · BTC: ' + (vx('btc').includes('+') ? vx('btc') + ' (volume jod kar)' : (vx('btc') || 'Binance')) + ' · Gold, Silver: ' + (vx('gold') && vx('gold') !== 'PAXG volume' ? vx('gold') : 'futures price' + (vx('gold') ? ' + PAXG volume' : '')) + ' · Oil: ' + (vx('oil') || 'futures') + ' · Nasdaq, S&P 500 (Mini ES): ' + (vx('spx') || 'futures') + ' · Dow: ' + (vx('dji') || 'futures') + ' · DXY: index (volume nahi hota). Weekend par futures band.'; }
       const st = $('ae-status');
       if (st) {
         const live = Date.now() - lastOk < 3 * 60e3;
@@ -4527,7 +4528,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
     async function refresh() {
       if (busy) return; busy = true;
       try {
-        const res = await Promise.allSettled(SYMS.map(([k, s]) => (s.startsWith('w:') ? workerRows(s.slice(2)) : getJSON('/api/v3/klines?symbol=' + s + '&interval=15m&limit=500')).then(rows => analyse(A[k], rows))));
+        const res = await Promise.allSettled(SYMS.map(([k, s, dk]) => (s.startsWith('w:') ? workerRows(s.slice(2)) : (dk ? dataRows(dk).catch(() => getJSON('/api/v3/klines?symbol=' + s + '&interval=15m&limit=500')) : getJSON('/api/v3/klines?symbol=' + s + '&interval=15m&limit=500'))).then(rows => analyse(A[k], rows))));
         try {
           const t = await getJSON('/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(SYMS.filter(x => !x[1].startsWith('w:')).map(x => x[1]))));
           t.forEach(x => { const a = Object.values(A).find(a => a.s === x.symbol); if (a) { a.open24 = +x.openPrice; if (!ws || ws.readyState !== 1) a.price = +x.lastPrice; } });
@@ -4541,12 +4542,23 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
       } finally { busy = false; renderAll(); }
     }
     // Gold, Silver, Oil, DXY, Nasdaq, S&P, Dow: 15m futures candles from our Worker (Yahoo). Gold volume from PAXG (1 token = 1 oz).
+    // New "mushtari-data" Worker: real exchange volume (COMEX, NYMEX, CME, CBOT; BTC from Binance + Coinbase + OKX + Kraken + Bybit).
+    // Until it is deployed, the old mushtari-ai Worker (price only) and Binance are used.
+    const DATA_URL = 'https://mushtari-data.mushtritrader.workers.dev';
+    const SRC = {};
+    async function dataRows(key) {
+      const r = await fetch(DATA_URL + '/candles?asset=' + key + '&tf=15M', { cache: 'no-store' }); const j = await r.json();
+      if (!r.ok || j.error || !j.candles || j.candles.length < 60) throw new Error(j.error || 'no candles');
+      SRC[key] = (j.exchanges || []).join(' + ');
+      return j.candles.slice(-300).map(k => [k.t * 1000, k.o, k.h, k.l, k.c, k.v || 0]);
+    }
     async function workerRows(key) {
+      try { return await dataRows(key); } catch (e) {}
       const base = (window.AI_WORKER_URL || 'https://mushtari-ai.mushtritrader.workers.dev').replace(/\/+$/, '');
       const r = await fetch(base + '/candles?asset=' + key + '&tf=15M', { cache: 'no-store' }); const j = await r.json();
       if (!r.ok || j.error || !j.candles || j.candles.length < 60) throw new Error(j.error || 'no candles');
       const rows = j.candles.slice(-200).map(k => [k.t * 1000, k.o, k.h, k.l, k.c, k.v || 0]);
-      if (key === 'gold') { try { const px = await getJSON('/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=200'); const m = {}; px.forEach(x => m[x[0]] = +x[5]); rows.forEach(x => { if (m[x[0]] != null) x[5] = m[x[0]]; }); } catch (e) {} }
+      if (key === 'gold' && !rows.some(x => x[5] > 0)) { try { const px = await getJSON('/api/v3/klines?symbol=PAXGUSDT&interval=15m&limit=200'); const m = {}; px.forEach(x => m[x[0]] = +x[5]); rows.forEach(x => { if (m[x[0]] != null) x[5] = m[x[0]]; }); SRC.gold = 'PAXG volume'; } catch (e) {} }
       return rows;
     }
     function connectWS() {
