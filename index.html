@@ -1088,6 +1088,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-8 space-y-3">
         <div id="usd-next" class="radar-card p-4 border-2 border-amber-400/70"></div>
+        <div id="usd-data-cal" class="usd-data"></div>
         <div id="usd-cal-list" class="space-y-2"></div>
         <p id="usd-cal-src" class="text-[10px] font-mono text-gray-400"></p>
         <div id="usd-year" class="radar-card p-4 border-2 border-amber-400/60"></div>
@@ -1248,6 +1249,8 @@
        TAB 15 (DEFAULT LANDING TAB!): 🏛️ INSTITUTIONAL MONEY FLOW MAP + REAL-TIME DYNAMIC CME COT + CENTRAL BANK GOLD
        ======================================================== -->
   <main id="view-money-flow" class="w-full bg-[#05070c] text-gray-200 flex-1 block pb-6">
+    <!-- ===== US DATA: pichla mahina + forecast + asar (user 2026-12-27) ===== -->
+    <section class="px-3 sm:px-6 pt-3"><div id="usd-data-mf" class="usd-data"></div></section>
     <!-- ===== MUSHTARI ALPHA ENGINE (live signal tracker, added 2026-12-19) ===== -->
     <section id="alpha-engine" class="ae" aria-label="Mushtari Alpha Engine">
       <div class="ae-head">
@@ -3453,9 +3456,49 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${cells}</div>
         <p class="text-[10px] font-mono text-gray-400 mt-2">FOMC ki tareekh = faisle ka din (raat 11 ya 12 baje PKT). Sarkar kabhi tareekh badal bhi sakti hai. Sirf taleem ke liye, financial advice nahi.</p>`;
     };
+
+    /* ===== US DATA PANEL: last month actual (FRED) + next forecast (ForexFactory) + effect on Dollar, Gold, Silver, BTC (user 2026-12-27) ===== */
+    let usdLast = null, usdDataLoading = false;
+    const USD_DATA_KEYS = [['NFP', 'NFP · Amriki naukriyan', /non-farm employment change/i], ['CPI', 'CPI · mehngai', /^cpi m\/m/i], ['PPI', 'PPI · factory mehngai', /^ppi m\/m/i], ['PCE', 'Core PCE · Fed ka pasandeeda', /core pce price index m\/m/i]];
+    window.renderUSDData = function() {
+      const boxes = ['usd-data-mf', 'usd-data-cal'].map(id => document.getElementById(id)).filter(Boolean); if (!boxes.length) return;
+      if (!usdLast && !usdDataLoading) {
+        usdDataLoading = true;
+        Promise.all([
+          fetch('/calendar/usd-last.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : null).catch(() => null),
+          usdFF.length ? Promise.resolve(null) : fetch('/calendar/usd-high.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : []).then(d => { usdFF = Array.isArray(d) ? d : (d.events || []); }).catch(() => {})
+        ]).then(([l]) => { usdLast = l || {}; window.renderUSDData(); });
+        return;
+      }
+      if (!usdLast) return;
+      const now = Date.now(), arrow = v => v > 0 ? '<b class="text-emerald-400 text-sm">▲ UP</b>' : '<b class="text-rose-400 text-sm">▼ DOWN</b>';
+      const effect = (hot) => { const r = hot ? { usd: 1, gold: -1, silver: -1, btc: -1 } : { usd: -1, gold: 1, silver: 1, btc: 1 };
+        return `<div class="grid grid-cols-4 gap-1 text-center mt-1"><div>💵 Dollar<br>${arrow(r.usd)}</div><div>🥇 Gold<br>${arrow(r.gold)}</div><div>🥈 Silver<br>${arrow(r.silver)}</div><div>₿ BTC<br>${arrow(r.btc)}</div></div>`; };
+      const cards = USD_DATA_KEYS.map(([k, name, re]) => {
+        const L = usdLast[k] || {}, nx = USD_SCHED.find(([kk, d]) => kk === k && new Date(d).getTime() > now - 3 * 3600e3);
+        const nd = nx ? new Date(nx[1]) : null;
+        const ff = nd ? usdFF.find(x => re.test(x.title || '') && Math.abs(new Date(x.date) - nd) < 36 * 3600e3) : null;
+        const fc = ff && ff.forecast ? ff.forecast : '';
+        const actual = ff && ff.actual ? ff.actual : '';
+        const hotTxt = k === 'NFP' ? 'zyada naukriyan' : 'zyada mehngai', softTxt = k === 'NFP' ? 'kam naukriyan' : 'kam mehngai';
+        return `<div class="radar-card p-3 border border-amber-500/40 text-[11px] font-mono">
+          <div class="text-sm font-hud font-black text-amber-200">${name}</div>
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            <div class="bg-black/50 rounded p-2"><div class="text-gray-400">Pichla (${escHTML(L.period || '—')})</div><div class="text-lg font-black text-white">${escHTML(L.value || '—')}</div>${L.yoy ? `<div class="text-gray-400">Saal ka: ${escHTML(L.yoy)}</div>` : ''}${L.prev ? `<div class="text-gray-500">Us se pehle: ${escHTML(L.prev)}</div>` : ''}</div>
+            <div class="bg-black/50 rounded p-2"><div class="text-gray-400">Agla${nd ? ': ' + pkt(nd) : ''}</div>${actual ? `<div class="text-lg font-black text-cyan-300">Asal: ${escHTML(actual)}</div>` : ''}<div class="${fc ? 'text-lg font-black text-amber-300' : 'text-amber-200'}">${fc ? 'Forecast: ' + escHTML(fc) : 'Forecast release wale hafte aayega'}</div></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">
+            <div class="bg-rose-950/40 border border-rose-500/40 rounded p-2"><b>Agar ${fc ? escHTML(fc) + ' se ZYADA' : 'forecast se ZYADA'}</b> (${hotTxt}):${effect(true)}</div>
+            <div class="bg-emerald-950/40 border border-emerald-500/40 rounded p-2"><b>Agar ${fc ? escHTML(fc) + ' se KAM' : 'forecast se KAM'}</b> (${softTxt}):${effect(false)}</div>
+          </div></div>`; }).join('');
+      const html = `<div class="glass-panel rounded-xl p-3 border border-amber-500/50 mb-2"><div class="font-cinzel text-base font-black text-amber-300">📊 US data: pichla mahina, agla forecast, aur Gold / Silver / BTC par asar</div>
+        <div class="text-[10px] font-mono text-gray-400 mt-1">Pichla: FRED (BLS, BEA) · Forecast: ForexFactory (release wale hafte) · Aam taur par aisa hota hai, guarantee nahi. Pehle 5-15 minute mein ulta jhatka aa sakta hai. Sirf taleem ke liye.</div></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${cards}</div>`;
+      boxes.forEach(b => b.innerHTML = html);
+    };
     let usdCalStarted = false;
     function mountUSDCalendar() {
-      window.renderUSDCalendar(); window.renderUSDYear();
+      window.renderUSDCalendar(); window.renderUSDYear(); window.renderUSDData();
       if (usdCalStarted) return; usdCalStarted = true;
       fetch('/calendar/usd-high.json?t=' + Math.floor(Date.now() / 600000)).then(r => r.ok ? r.json() : []).then(d => { usdFF = Array.isArray(d) ? d : (d.events || []); window.renderUSDCalendar(); }).catch(() => {});
       setInterval(() => { if (!document.getElementById('view-forex-factory')?.classList.contains('hidden')) window.renderUSDCalendar(); }, 60000);
@@ -3970,7 +4013,7 @@
       else if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
       else if (tabKey === 'BIO_SPIRITUAL') { views.biospiritual.classList.remove('hidden'); views.biospiritual.classList.add('block'); window.renderBioConsole(); }
       else if (tabKey === 'VIP_TWEETS') { views.viptweets.classList.remove('hidden'); views.viptweets.classList.add('block'); window.renderVIPTweets(); }
-      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
+      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
       else if (tabKey === 'QUANT_DESK') {
         views.quant.classList.remove('hidden');
         setTimeout(() => { initThreeReactor(); calculatePlanetaryHours(); computeMoonPhases(); mountTVBenchmarks(); updateQuantHeatmapsAndSideZones(Math.floor(Date.now() / 1000)); }, 60);
@@ -4583,5 +4626,6 @@ const evs=L.filter(x=>ym(x[1])===m).sort((a,b)=>new Date(a[1])-new Date(b[1]));
 document.getElementById("cal-banner-title").textContent="📅 "+mon+" News";
 document.getElementById("cal-banner-next").innerHTML=evs.map(x=>{const past=new Date(x[1]).getTime()<now,nx=x===e;return '<span style="white-space:nowrap;'+(past?'opacity:.45;text-decoration:line-through;':'')+(nx?'color:#d4af37;':'')+'"><span style="color:#e0312b">■</span> '+N[x[0]]+' '+dd(x[1])+'</span>'}).join("");
 }catch(_){}});</script>
+<script>window.addEventListener("load",()=>{try{window.renderUSDData&&window.renderUSDData();}catch(_){}});</script>
 </body>
   </html>

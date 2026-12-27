@@ -1,0 +1,29 @@
+{
+ "updated": "2026-12-27T00:14Z",
+ "source": "FRED (BLS, BEA)",
+ "CPI": {
+  "period": "Nov 2026",
+  "value": "-0.1%",
+  "yoy": "+3.7%",
+  "core": "+0.2%",
+  "prev": "+0.4%"
+ },
+ "PPI": {
+  "period": "Nov 2026",
+  "value": "-0.5%",
+  "yoy": "+5.7%",
+  "prev": "+0.2%"
+ },
+ "NFP": {
+  "period": "Nov 2026",
+  "value": "-6K",
+  "prev": "+144K"
+ },
+ "PCE": {
+  "period": "Nov 2026",
+  "value": "+0.2%",
+  "yoy": "+3.4%",
+  "prev": "+0.3%",
+  "note": "Core PCE"
+ }
+}
