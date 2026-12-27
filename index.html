@@ -1263,8 +1263,14 @@
             <button type="button" data-ch="UCF8HUTbUwPKh2Q-KpGOCVGw" class="px-2.5 py-1 rounded bg-white/10 text-white cursor-pointer">CNBC International</button>
           </div>
         </div>
-        <div style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden">
-          <div id="live-tv-frame" style="position:absolute;inset:0"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-2">
+          <div class="lg:col-span-2" style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden">
+            <div id="live-tv-frame" style="position:absolute;inset:0"></div>
+          </div>
+          <div class="bg-black/50 rounded-lg border border-amber-500/30 flex flex-col" style="min-height:430px">
+            <div class="text-[11px] font-hud font-black text-amber-300 px-2 pt-2">📈 NEWS KE WAQT MARKET · live up / down</div>
+            <div id="live-tv-quotes" class="flex-1" style="min-height:400px"></div>
+          </div>
         </div>
         <p class="text-[10px] font-mono text-gray-400 mt-1.5">Bloomberg aur Yahoo Finance din raat (24/7) live chalte hain. CNBC sirf US market ke dino (Pir se Jumma) mein live hota hai. Har channel apne official YouTube live se chalta hai. Video na chale to <a id="live-tv-yt" href="https://www.youtube.com/channel/UCIALMKvObZNtJ6AmdCLP7Lg/live" target="_blank" rel="noopener" class="underline text-red-300">YouTube par kholein</a>.</p>
       </div>
@@ -3526,6 +3532,20 @@
       btns.forEach(b => { const on = b.dataset.ch === ch; b.classList.toggle('bg-red-600', on); b.classList.toggle('bg-white/10', !on); });
       if (!btns[0].dataset.bound) btns.forEach(b => { b.dataset.bound = 1; b.addEventListener('click', () => window.mountLiveTV(b.dataset.ch)); });
     };
+
+    /* Market board beside the live TV: BTC, Gold, Silver, Oil, DXY, Nasdaq, S&P 500, Mini S&P, Dow (user 2026-12-27) */
+    window.mountLiveQuotes = function() {
+      const box = document.getElementById('live-tv-quotes'); if (!box || box.dataset.on) return; box.dataset.on = 1;
+      injectTVWidget('live-tv-quotes', 'https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js', {
+        width: "100%", height: "100%", colorTheme: "dark", isTransparent: true, locale: "en", showSymbolLogo: true,
+        symbolsGroups: [{ name: "News watch", symbols: [
+          { name: "COINBASE:BTCUSD", displayName: "Bitcoin" }, { name: "OANDA:XAUUSD", displayName: "Gold" }, { name: "OANDA:XAGUSD", displayName: "Silver" },
+          { name: "TVC:USOIL", displayName: "Crude Oil (WTI)" }, { name: "CAPITALCOM:DXY", displayName: "Dollar Index (DXY)" },
+          { name: "FOREXCOM:NSXUSD", displayName: "Nasdaq 100" }, { name: "FOREXCOM:SPXUSD", displayName: "S&P 500" },
+          { name: "CME_MINI:ES1!", displayName: "Mini S&P 500 (ES)" }, { name: "FOREXCOM:DJI", displayName: "Dow Jones" }
+        ] }]
+      });
+    };
     let usdCalStarted = false;
     function mountUSDCalendar() {
       window.renderUSDCalendar(); window.renderUSDYear(); window.renderUSDData();
@@ -4044,7 +4064,7 @@
       else if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
       else if (tabKey === 'BIO_SPIRITUAL') { views.biospiritual.classList.remove('hidden'); views.biospiritual.classList.add('block'); window.renderBioConsole(); }
       else if (tabKey === 'VIP_TWEETS') { views.viptweets.classList.remove('hidden'); views.viptweets.classList.add('block'); window.renderVIPTweets(); }
-      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.mountLiveTV(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
+      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.mountLiveTV(); window.mountLiveQuotes(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
       else if (tabKey === 'QUANT_DESK') {
         views.quant.classList.remove('hidden');
         setTimeout(() => { initThreeReactor(); calculatePlanetaryHours(); computeMoonPhases(); mountTVBenchmarks(); updateQuantHeatmapsAndSideZones(Math.floor(Date.now() / 1000)); }, 60);
@@ -4658,6 +4678,6 @@ document.getElementById("cal-banner-title").textContent="📅 "+mon+" News";
 document.getElementById("cal-banner-next").innerHTML=evs.map(x=>{const past=new Date(x[1]).getTime()<now,nx=x===e;return '<span style="white-space:nowrap;'+(past?'opacity:.45;text-decoration:line-through;':'')+(nx?'color:#d4af37;':'')+'"><span style="color:#e0312b">■</span> '+N[x[0]]+' '+dd(x[1])+'</span>'}).join("");
 }catch(_){}});</script>
 <script>window.addEventListener("load",()=>{try{window.renderUSDData&&window.renderUSDData();}catch(_){}});</script>
-<script>window.addEventListener("load",()=>{try{const v=document.getElementById("view-money-flow");if(v&&!v.classList.contains("hidden"))window.mountLiveTV();}catch(_){}});</script>
+<script>window.addEventListener("load",()=>{try{const v=document.getElementById("view-money-flow");if(v&&!v.classList.contains("hidden")){window.mountLiveTV();window.mountLiveQuotes();}}catch(_){}});</script>
 </body>
   </html>
