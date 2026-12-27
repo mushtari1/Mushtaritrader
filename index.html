@@ -1251,6 +1251,24 @@
   <main id="view-money-flow" class="w-full bg-[#05070c] text-gray-200 flex-1 block pb-6">
     <!-- ===== US DATA: pichla mahina + forecast + asar (user 2026-12-27) ===== -->
     <section class="px-3 sm:px-6 pt-3"><div id="usd-data-mf" class="usd-data"></div></section>
+    <!-- ===== LIVE CNBC (official YouTube channels, user 2026-12-27) ===== -->
+    <section class="px-3 sm:px-6 pt-3">
+      <div class="glass-panel rounded-xl p-3 border border-red-500/50">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="font-cinzel text-base font-black text-red-300">🔴 LIVE business news TV</div>
+          <div class="flex flex-wrap gap-1.5 text-[11px] font-hud font-black" id="live-tv-btns">
+            <button type="button" data-ch="UCIALMKvObZNtJ6AmdCLP7Lg" class="px-2.5 py-1 rounded bg-red-600 text-white cursor-pointer">Bloomberg · 24/7</button>
+            <button type="button" data-ch="UCEAZeUIeJs0IjQiqTCdVSIg" class="px-2.5 py-1 rounded bg-white/10 text-white cursor-pointer">Yahoo Finance · 24/7</button>
+            <button type="button" data-ch="UCrp_UI8XtuYfpiqluWLD7Lw" class="px-2.5 py-1 rounded bg-white/10 text-white cursor-pointer">CNBC TV · market ke din</button>
+            <button type="button" data-ch="UCF8HUTbUwPKh2Q-KpGOCVGw" class="px-2.5 py-1 rounded bg-white/10 text-white cursor-pointer">CNBC International</button>
+          </div>
+        </div>
+        <div style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:10px;overflow:hidden">
+          <div id="live-tv-frame" style="position:absolute;inset:0"></div>
+        </div>
+        <p class="text-[10px] font-mono text-gray-400 mt-1.5">Bloomberg aur Yahoo Finance din raat (24/7) live chalte hain. CNBC sirf US market ke dino (Pir se Jumma) mein live hota hai. Har channel apne official YouTube live se chalta hai. Video na chale to <a id="live-tv-yt" href="https://www.youtube.com/channel/UCIALMKvObZNtJ6AmdCLP7Lg/live" target="_blank" rel="noopener" class="underline text-red-300">YouTube par kholein</a>.</p>
+      </div>
+    </section>
     <!-- ===== MUSHTARI ALPHA ENGINE (live signal tracker, added 2026-12-19) ===== -->
     <section id="alpha-engine" class="ae" aria-label="Mushtari Alpha Engine">
       <div class="ae-head">
@@ -3496,6 +3514,18 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-2">${cards}</div>`;
       boxes.forEach(b => b.innerHTML = html);
     };
+
+    /* LIVE CNBC player: iframe made only when the Money Flow page is open, muted autoplay */
+    window.mountLiveTV = function(ch) {
+      const box = document.getElementById('live-tv-frame'); if (!box) return;
+      const btns = document.querySelectorAll('#live-tv-btns button');
+      ch = ch || localStorage.getItem('liveTvCh2') || 'UCIALMKvObZNtJ6AmdCLP7Lg';
+      if (box.dataset.ch === ch) return; box.dataset.ch = ch; try { localStorage.setItem('liveTvCh2', ch); } catch (_) {}
+      box.innerHTML = '<iframe src="https://www.youtube.com/embed/live_stream?channel=' + ch + '&autoplay=1&mute=1&playsinline=1" title="Live business news" style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>';
+      const yt = document.getElementById('live-tv-yt'); if (yt) yt.href = 'https://www.youtube.com/channel/' + ch + '/live';
+      btns.forEach(b => { const on = b.dataset.ch === ch; b.classList.toggle('bg-red-600', on); b.classList.toggle('bg-white/10', !on); });
+      if (!btns[0].dataset.bound) btns.forEach(b => { b.dataset.bound = 1; b.addEventListener('click', () => window.mountLiveTV(b.dataset.ch)); });
+    };
     let usdCalStarted = false;
     function mountUSDCalendar() {
       window.renderUSDCalendar(); window.renderUSDYear(); window.renderUSDData();
@@ -4007,13 +4037,14 @@
         biospiritual: document.getElementById('view-bio-spiritual'), ictcourse: document.getElementById('view-ict-course'), agentdesk: document.getElementById('view-agent-desk'), psxdesk: document.getElementById('view-psx-desk')
       };
       Object.values(views).forEach(v => { if (v) { v.classList.add('hidden'); v.classList.remove('block'); } });
+      if (tabKey !== 'MONEY_FLOW_MAP') { const lf = document.getElementById('live-tv-frame'); if (lf && lf.dataset.ch) { lf.innerHTML = ''; delete lf.dataset.ch; } }
 
       if (tabKey === 'PSX_DESK') { views.psxdesk.classList.remove('hidden'); views.psxdesk.classList.add('block'); window.psxDeskOpen(); }
       else if (tabKey === 'AGENT_DESK') { views.agentdesk.classList.remove('hidden'); views.agentdesk.classList.add('block'); window.agentOpen(); }
       else if (tabKey === 'ICT_COURSE') { views.ictcourse.classList.remove('hidden'); views.ictcourse.classList.add('block'); window.renderICTCourse(); }
       else if (tabKey === 'BIO_SPIRITUAL') { views.biospiritual.classList.remove('hidden'); views.biospiritual.classList.add('block'); window.renderBioConsole(); }
       else if (tabKey === 'VIP_TWEETS') { views.viptweets.classList.remove('hidden'); views.viptweets.classList.add('block'); window.renderVIPTweets(); }
-      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
+      else if (tabKey === 'MONEY_FLOW_MAP') { views.moneyflow.classList.remove('hidden'); views.moneyflow.classList.add('block'); drawMoneyFlowCanvas(); window.renderUSDData(); window.mountLiveTV(); window.renderCOTPanel(); window.renderSovereignGoldPanel(); }
       else if (tabKey === 'QUANT_DESK') {
         views.quant.classList.remove('hidden');
         setTimeout(() => { initThreeReactor(); calculatePlanetaryHours(); computeMoonPhases(); mountTVBenchmarks(); updateQuantHeatmapsAndSideZones(Math.floor(Date.now() / 1000)); }, 60);
@@ -4627,5 +4658,6 @@ document.getElementById("cal-banner-title").textContent="📅 "+mon+" News";
 document.getElementById("cal-banner-next").innerHTML=evs.map(x=>{const past=new Date(x[1]).getTime()<now,nx=x===e;return '<span style="white-space:nowrap;'+(past?'opacity:.45;text-decoration:line-through;':'')+(nx?'color:#d4af37;':'')+'"><span style="color:#e0312b">■</span> '+N[x[0]]+' '+dd(x[1])+'</span>'}).join("");
 }catch(_){}});</script>
 <script>window.addEventListener("load",()=>{try{window.renderUSDData&&window.renderUSDData();}catch(_){}});</script>
+<script>window.addEventListener("load",()=>{try{const v=document.getElementById("view-money-flow");if(v&&!v.classList.contains("hidden"))window.mountLiveTV();}catch(_){}});</script>
 </body>
   </html>
