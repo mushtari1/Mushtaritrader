@@ -1,5 +1,6 @@
 // Mushtari Data Worker: real exchange candles WITH volume for the Alpha Engine on mushtaritrader.com
 // Paste this whole file into a NEW Cloudflare Worker named "mushtari-data" and press Deploy.
+// Live at https://mushtari-data.mushtaritrader.workers.dev (Binance, OKX and Bybit refuse Cloudflare servers; the site adds Binance from the browser).
 // No keys or secrets are needed. It does not touch the "mushtari-ai" Worker.
 //
 // GET /candles?asset=<key>&tf=<5M|15M|1H|4H|1D>

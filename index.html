@@ -4544,13 +4544,22 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
     // Gold, Silver, Oil, DXY, Nasdaq, S&P, Dow: 15m futures candles from our Worker (Yahoo). Gold volume from PAXG (1 token = 1 oz).
     // New "mushtari-data" Worker: real exchange volume (COMEX, NYMEX, CME, CBOT; BTC from Binance + Coinbase + OKX + Kraken + Bybit).
     // Until it is deployed, the old mushtari-ai Worker (price only) and Binance are used.
-    const DATA_URL = 'https://mushtari-data.mushtritrader.workers.dev';
+    const DATA_URL = 'https://mushtari-data.mushtaritrader.workers.dev';
     const SRC = {};
     async function dataRows(key) {
       const r = await fetch(DATA_URL + '/candles?asset=' + key + '&tf=15M', { cache: 'no-store' }); const j = await r.json();
       if (!r.ok || j.error || !j.candles || j.candles.length < 60) throw new Error(j.error || 'no candles');
-      SRC[key] = (j.exchanges || []).join(' + ');
-      return j.candles.slice(-300).map(k => [k.t * 1000, k.o, k.h, k.l, k.c, k.v || 0]);
+      let ex = j.exchanges || [], rows = j.candles.slice(-300).map(k => [k.t * 1000, k.o, k.h, k.l, k.c, k.v || 0]);
+      // BTC: Binance blocks Cloudflare servers, so the browser adds Binance itself (price averaged, volume added)
+      if (key === 'btc' && !ex.includes('Binance')) {
+        try {
+          const b = await getJSON('/api/v3/klines?symbol=BTCUSDT&interval=15m&limit=500'), m = new Map(b.map(k => [k[0], k])), n = ex.length;
+          const mr = rows.filter(r => m.has(r[0])).map(r => { const k = m.get(r[0]); return [r[0], (r[1] * n + +k[1]) / (n + 1), (r[2] * n + +k[2]) / (n + 1), (r[3] * n + +k[3]) / (n + 1), (r[4] * n + +k[4]) / (n + 1), r[5] + +k[5]]; });
+          if (mr.length > 60) { rows = mr; ex = ['Binance', ...ex]; }
+        } catch (e) {}
+      }
+      SRC[key] = ex.join(' + ');
+      return rows;
     }
     async function workerRows(key) {
       try { return await dataRows(key); } catch (e) {}
