@@ -1,0 +1,13 @@
+
+# security audit 2026-12-28: never commit secrets or signing keys
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+PASSWORDS.txt
+PASSWORD.txt
+credentials.json
+key.properties
