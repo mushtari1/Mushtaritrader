@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mushtari Karachi</title>
-<meta name="claude:search" content="Mushtari Karachi is an original 3D open-world city game in the browser, set in a hand-made Karachi-inspired city. The player walks along a seafront with a sandy beach, palm trees, food stalls and camels, through a dense grid of apartment blocks with balconies, water tanks and colourful signboards, a market with awnings, glass towers, a park, a stadium ground, a mosque, a big roundabout with a monument and a flyover. The player can take any car, rickshaw, motorbike or bus from its driver, who jumps out and runs away shouting, then drive with arcade physics, drift, honk and bump into things. There are light fist fights with punches and kicks where people fall down and get up dizzy, AI traffic that stops at traffic lights, friendly 3D cartoon pedestrians in shalwar kameez, waistcoats, topis, jeans and dupatta, a mini-map with area names like Sea View, Clifton Block 5, Saddar Market and Teen Talwar Chowk, gold Mushtari coins to collect, a bike parcel delivery and a rickshaw race, a story mode with six missions about Faraz, who arrives at the port to work for his uncle's transport company (cutscenes with letterbox bars and Roman Urdu subtitles, a timed delivery, a bike chase, a rickshaw race, an escape from a rival gang and a final fist fight on the beach), realistic graphics with a gradient sky and sun, drifting clouds, haze, a wave-shader sea with sun glitter and foam, soft sun shadows, glossy cars with turning wheels and glowing lights, bloom and film-like colour grading with a HIGH/LOW quality switch, day and evening lighting with street lights, original music made in the page, and touch controls with a joystick and buttons.">
+<meta name="claude:search" content="Mushtari Karachi is an original 3D open-world city game in the browser, set on Karachi's real road map (roads, coast and place names from OpenStreetMap, © OpenStreetMap contributors, ODbL), with a full-screen city map, realistic generic cars (sedans, a long luxury sedan, taxis, hatchbacks, a jeep, a pickup, a sports car, vans, rickshaws, buses) and friendly 3D cartoon people. The player walks along a seafront with a sandy beach, palm trees, food stalls and camels, through a dense grid of apartment blocks with balconies, water tanks and colourful signboards, a market with awnings, glass towers, a park, a stadium ground, a mosque, a big roundabout with a monument and a flyover. The player can take any car, rickshaw, motorbike or bus from its driver, who jumps out and runs away shouting, then drive with arcade physics, drift, honk and bump into things. There are light fist fights with punches and kicks where people fall down and get up dizzy, AI traffic that stops at traffic lights, friendly 3D cartoon pedestrians in shalwar kameez, waistcoats, topis, jeans and dupatta, a mini-map with area names like Sea View, Clifton Block 5, Saddar Market and Teen Talwar Chowk, gold Mushtari coins to collect, a bike parcel delivery and a rickshaw race, a story mode with six missions about Faraz, who arrives at the port to work for his uncle's transport company (cutscenes with letterbox bars and Roman Urdu subtitles, a timed delivery, a bike chase, a rickshaw race, an escape from a rival gang and a final fist fight on the beach), realistic graphics with a gradient sky and sun, drifting clouds, haze, a wave-shader sea with sun glitter and foam, soft sun shadows, glossy cars with turning wheels and glowing lights, bloom and film-like colour grading with a HIGH/LOW quality switch, day and evening lighting with street lights, original music made in the page, and touch controls with a joystick and buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -116,6 +116,18 @@ body.cut #cut{display:block}
 #tmr.low{color:#ff6a5a}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:700 20px Rajdhani,sans-serif;background:#10151b;text-align:center;padding:20px}
 .hide{display:none!important}
+#mapw{cursor:pointer;pointer-events:auto}#mapw::after{content:'\2922';position:absolute;left:5px;top:3px;font:700 13px Arial,sans-serif;color:#fff;text-shadow:0 1px 2px #000;opacity:.85}
+#fmap{position:fixed;inset:0;z-index:9;display:none;background:#1b2024;touch-action:none;user-select:none;-webkit-user-select:none}
+#fmc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#fmap .fmtop{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:linear-gradient(#000c,#0000);pointer-events:none}
+#fmap .fmtop b{font:20px 'Russo One',sans-serif;color:var(--gold);text-shadow:0 2px 4px #000}
+#fmap .fmtop button{pointer-events:auto}
+#fmap .fmz{position:absolute;right:10px;bottom:calc(46px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
+#fmap .fmz button{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#0e141be6;color:#fff;font:700 22px Arial,sans-serif;padding:0}
+#fmap .fmbot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:#000a;font:600 12px Rajdhani,Arial,sans-serif;color:#dfe6ea;pointer-events:none}
+#fmap .fmbot .osm{color:#fff;font-weight:700}
+#fmap .lg{display:inline-flex;align-items:center;gap:4px;margin-right:8px}#fmap .lg i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.osmc{margin-top:6px;font:600 12px Rajdhani,Arial,sans-serif;color:#cfd6da;text-align:center}
 @media (max-width:420px){#money{font-size:22px}#area{font-size:16px}#mapw{width:118px;height:118px}.togs{top:calc(134px + env(safe-area-inset-top))}.tl{max-width:calc(100% - 150px)}}
 @media (max-height:500px){#mapw{width:112px;height:112px}.togs{top:auto;bottom:auto;right:132px;top:calc(10px + env(safe-area-inset-top))}#spd{bottom:auto;top:132px}
  .pad.foot{grid-template-columns:60px 70px}.btn{width:60px;height:60px}#bP{width:70px;height:70px}#bB{height:84px}#bA{height:100px}#stick{width:126px;height:126px}
@@ -135,6 +147,11 @@ body.cut #cut{display:block}
 <div class="lb" id="lbT"></div><div class="lb" id="lbB"></div>
 <div id="cut"><button id="skip" type="button">Skip ⏭</button><div id="say"><div id="sayN"></div><div id="sayT"></div><div id="sayH">tap: aage</div></div></div>
 <div id="res"><div class="box"><div id="resK"></div><div id="resT"></div><div id="resS"></div><div id="resM"></div><div class="row"><button class="go" id="resOk" type="button">Aage barho</button><button class="go" id="resRe" type="button" style="background:#2b3440;color:#fff">Dobara koshish</button></div></div></div>
+<div id="fmap"><canvas id="fmc"></canvas>
+  <div class="fmtop"><b>Karachi ka naqsha</b><button class="tog" id="fmClose" type="button">Band karo ✕</button></div>
+  <div class="fmz"><button id="fmIn" type="button" aria-label="Zoom in">+</button><button id="fmOut" type="button" aria-label="Zoom out">−</button><button id="fmMe" type="button" aria-label="Meri jagah">◎</button></div>
+  <div class="fmbot"><span><span class="lg"><i style="background:#fff;border:2px solid #c8302a"></i>Aap</span><span class="lg"><i style="background:#ff6ab4"></i>Mission</span><span class="lg"><i style="background:#ffd24a"></i>Sikka</span><span class="lg"><i style="background:#ffb020"></i>Parcel</span><span class="lg"><i style="background:#4ab8ff"></i>Race</span></span><span class="osm">Naqsha: © OpenStreetMap contributors (ODbL)</span></div>
+</div>
 <div id="mlist"><div class="box"><h2>Kahani: Faraz ka Karachi</h2><div id="mrows"></div><div class="row" style="display:flex;justify-content:flex-end;margin-top:8px"><button class="tog" id="mClose" type="button">Band karo</button></div></div></div>
 <div id="stick"><div id="knob"></div></div>
 <div id="hud">
@@ -182,6 +199,7 @@ body.cut #cut{display:block}
     <div class="opts"><button class="tog" id="mMusic" type="button">Music: On</button><button class="tog" id="mSound" type="button">Awaaz: On</button><button class="tog" id="mQ" type="button">Graphics: HIGH</button></div>
     <div class="gorow"><button class="go" id="go" type="button">Khelna shuru karo</button><button class="go" id="story" type="button">Kahani mode (6 missions)</button></div>
     <div><a class="dl" id="dl" href="/games/karachi/Mushtari-Karachi.apk">Android app download karein (APK)</a></div>
+    <div class="osmc">Karachi ki asli sarkein: © OpenStreetMap contributors (ODbL)</div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -203,86 +221,76 @@ const lin = hex => new T.Color(hex).convertSRGBToLinear();
 
 /* =====================================================================================
    CITY: the whole map as data (metres; x = east, z = south, the sea is to the south).
-   This is a hand-made, Karachi-INSPIRED layout, not a real map. Every road, building,
-   park and the coast of the 3D world is built from this one object, so real
-   OpenStreetMap data can replace it later: convert OSM ways (highway=*) into `roads`
-   polylines in metres around a local origin (crossings are split automatically, shared
-   end points become junctions), building=* outlines into `buildings` ({fp:[[x,z]...], h,
-   kind}), leisure=park into `parks` and the coastline into `water[0].shore`, then skip
-   makeBuildings(). When OSM data is used, the menu and README must show
-   "© OpenStreetMap contributors (ODbL)". No OSM data is used in this version.
+   The street layout is REAL Karachi from OpenStreetMap (© OpenStreetMap contributors, ODbL
+   licence, https://www.openstreetmap.org/copyright): motorway, trunk, primary and secondary
+   roads of greater Karachi, rotated by 35 degrees so the Clifton / DHA beach runs west-east,
+   shrunk 6x (1 game metre = about 6 real metres) so the city stays playable, with twin
+   carriageways merged, dense side streets thinned and crossings turned into junctions.
+   The beach, the sea road, buildings, trees and all props are made by the game itself.
+   Road classes: t = trunk / motorway, p = primary, s = secondary (side street).
    ===================================================================================== */
-const PROM = [[-700, 451], [-500, 446], [-250, 440], [0, 440], [250, 446], [500, 452], [700, 451]];
+const OSM_ROADS = [["Shahrah-e-Bhutto","t",[1112,-1126,1063,-1090,1008,-1034,899,-922,788,-775,754,-733,722,-704,654,-656,629,-635,473,-475,460,-460,447,-438,440,-414,437,-386,438,-368,443,-343,482,-254,525,-156,529,-139,533,-125,540,-27,550,10,572,48,602,82,602,93,579,135,557,177]],["Lyari Expressway","t",[-345,-1250,-360,-1222,-366,-1206,-370,-1185,-368,-1165,-363,-1148,-311,-1045,-303,-1030,-299,-1014,-298,-998,-301,-982,-310,-965,-393,-862,-401,-847,-408,-827,-410,-807,-408,-791,-403,-766,-381,-658,-382,-632,-392,-605,-402,-588,-471,-502,-529,-391,-541,-370,-554,-359,-583,-345,-594,-340,-612,-325,-627,-302,-643,-255,-650,-243,-675,-214,-697,-189,-710,-170,-717,-154,-722,-136,-723,-124,-726,-66,-738,-14,-767,72,-774,84,-783,100,-805,122,-832,138,-849,143,-863,147,-917,153,-930,158,-945,168,-975,193,-1026,237,-1046,257,-1060,278,-1111,369]],["Lyari Expressway","t",[-1111,296,-1081,244,-1063,224,-958,144,-942,137,-930,158]],["Lyari Expressway","t",[-774,84,-774,19,-774,10,-763,-26,-760,-36,-754,-64,-747,-125,-723,-124]],["Estate Avenue","t",[-1109,-374,-1079,-393,-1039,-418,-1028,-425]],["M.T. Khan Road","t",[-759,781,-736,779,-725,781,-721,776,-712,765,-697,753,-540,686,-492,663,-402,597,-388,581,-362,541,-387,582,-400,598,-488,663,-540,686,-697,756,-721,776,-733,792,-759,781]],["Mauripur Road","t",[-1108,567,-1041,568,-1029,571,-1002,582,-982,597,-966,614,-926,672,-886,699,-884,701,-871,729,-864,737,-767,782,-759,781,-721,776]],["Muhammad Ali Jinnah Road","t",[-653,550,-632,500,-627,485,-518,213,-512,199,-450,32,-440,6]],["SM Taufiq Road","t",[-541,-370,-557,-394,-607,-490,-610,-501,-623,-641,-632,-666,-675,-784,-675,-829,-674,-838,-669,-874,-666,-901,-655,-932]],["Shahrah-e-Faisal (Drigh Road)","t",[200,-307,180,-275,149,-217,100,-153,64,-105,8,-44,0,-38,-58,3,-89,35]],["Habib Ibrahim Rahimtoola Road ","t",[-12,-730,13,-735,83,-709,242,-644,322,-608,323,-584]],["Shahrah-e-Faisal (Drigh Road)","t",[322,-608,323,-584,313,-563,307,-533,256,-401,240,-368,200,-307,180,-275]],["Shahrah-e-Faisal","t",[520,-947,507,-925,488,-888,421,-737,392,-681,385,-666,367,-648]],["Shahrah-e-Faisal (Drigh Road)","t",[-58,3,-89,35,-106,62,-136,107,-148,120,-176,141,-224,209,-235,221,-257,245,-256,269]],["Club Road","t",[-303,360,-283,374,-292,394,-313,452,-325,470,-344,491,-325,470,-315,454,-294,397,-283,374,-303,360]],["Sir Shah Muhammad Suleman Road","t",[-632,-666,-612,-679,-539,-722,-461,-763,-447,-766,-430,-766,-403,-766]],["Jehangir Sethna Road","t",[-541,-370,-533,-343,-520,-298,-481,-164,-505,-154]],["Shahrah-e-Faisal","t",[715,-1136,650,-1085,603,-1048,585,-1034,552,-992,520,-947,507,-925]],["Shahrah-e-Faisal","t",[895,-1251,833,-1208,806,-1189,784,-1178]],["M.A. Jinnah Road","t",[-632,500,-653,550,-683,623,-696,652,-719,701,-731,724]],["M.A. Jinnah Road","t",[-481,-164,-468,-141,-457,-95,-443,-27,-442,-15,-440,6,-450,32]],["Sir Shah Muhammad Suleman Road","t",[-228,-790,-229,-764,-111,-759,-66,-732,-46,-719]],["M.A. Jinnah Road","t",[-740,753,-734,737,-731,724]],["M.A. Jinnah Road","t",[-731,724,-732,737,-740,753]],["Shahrah-e-Pakistan","t",[-619,-1081,-616,-1107,-594,-1195,-581,-1248]],["Natha Khan Bridge","t",[650,-1085,673,-1107,705,-1130,715,-1136,784,-1178,833,-1208]],["Sir Shah Muhammad Suleman Raod","t",[-403,-766,-376,-765,-345,-765,-261,-765,-246,-743]],["Shahrah-e-Hakim Ibn Sina","t",[-922,-497,-943,-481,-951,-476,-1028,-425,-1039,-418,-1059,-405,-1079,-393]],["Shahrah-e-Pakistan","t",[-628,-1044,-634,-1020,-655,-932,-669,-874]],["Nazimabad Underpass","t",[-951,-476,-922,-497,-907,-508,-893,-516,-840,-546,-816,-558]],["Khayaban-e-Hakeem Ajmal","t",[-632,-666,-670,-643,-758,-592,-781,-578]],["Shahrae Pakistan","t",[-616,-1107,-619,-1081,-623,-1065,-628,-1044,-634,-1020]],["Shahrah-e-Hakim Ibn Sina","t",[-758,-592,-781,-578,-816,-558,-840,-546]],["Shahrah-e-Faisal (Drigh Road)","t",[322,-608,346,-621,367,-648,392,-681]],["","t",[13,-735,-12,-730,-27,-724,-37,-720,-46,-719,-66,-732]],["Shahrah-e-Faisal","t",[-257,245,-256,269,-255,293,-259,301,-268,318,-224,320]],["University Road","p",[-266,-377,-292,-384,-291,-449,-290,-507,-286,-535,-280,-637,-246,-743,-261,-765]],["University Road","p",[-229,-764,-228,-790,-205,-871,-125,-1112,-92,-1229,-86,-1250]],["Landhi Road","p",[1050,128,1073,131,1075,128,1087,116,1110,90]],["Rashid Minhas Road","p",[352,-1150,331,-1162,318,-1167,262,-1187,230,-1199,-67,-1226,-92,-1229]],["Rashid Minhas Road","p",[-92,-1229,-116,-1237,-163,-1251]],["Stadium Road","p",[318,-1167,310,-1144,280,-1130,263,-1116,215,-1045,204,-1015,197,-1002,139,-926,102,-887,92,-874,53,-835,-4,-756,-27,-724]],["Stadium Road","p",[-12,-730,-42,-692,-50,-682,-152,-593,-266,-475,-291,-449]],["Nishtar Road","p",[-755,500,-732,508,-721,470,-710,393,-692,289,-687,253,-681,162,-672,116,-672,86,-673,73,-677,36,-678,-1,-668,-33,-662,-71,-631,-195,-630,-198,-607,-274,-604,-284,-572,-323,-583,-345]],["Khayaban-e-Sher Shah Suri","p",[-1056,-728,-1028,-726,-1028,-761,-1020,-876,-1002,-1132,-994,-1250]],["Manghopir Road","p",[-1031,-305,-1017,-296,-1000,-282,-872,-184,-832,-128,-783,-66,-760,-36]],["Manghopir Road","p",[-760,-36,-779,-59,-817,-109,-833,-124,-846,-147,-872,-182,-1000,-282,-1017,-296,-1031,-305]],["Korangi Shahfaisal Road","p",[1112,-950,1100,-950,1088,-956,1025,-1018,1008,-1034]],["Korangi Shahfaisal Road","p",[1008,-1034,990,-1051,970,-1072,945,-1112,925,-1143,916,-1157,899,-1187]],["Shaheed e Millat","p",[240,-368,272,-358,301,-348,372,-324,404,-311,433,-284,458,-248,482,-254]],["Shaheed e Millat","p",[529,-139,511,-88,499,-55,496,-31,497,-19,547,126,557,177,560,191,558,199,552,203,526,204,452,206]],["Zulfiqar Street 1","p",[1108,751,1049,754,935,739,856,661,826,657,824,657,821,628]],["Khayaban e Ittehad","p",[407,209,432,204,452,206,452,206,482,237,583,351,792,585,814,609,819,616,821,628,824,657]],["Nawab Siddique Ali Khan Road","p",[-675,-214,-695,-232,-710,-246,-813,-377,-829,-415,-880,-495,-893,-516]],["Nawab Siddique Ali Khan Road","p",[-893,-516,-907,-537,-951,-601,-966,-624,-998,-677,-1008,-692,-1028,-726]],["Shahrah-e-Qaideen","p",[0,-38,-23,-54,-36,-63,-79,-79,-104,-80,-170,-83,-254,-87,-286,-79,-350,-63,-419,-27,-442,-15]],["Khayaban-e-Hafiz","p",[246,648,293,653,365,661,484,673,549,680,812,708,810,734]],["Korangi Road","p",[452,206,407,209,345,215,210,228,187,230,153,230,130,225,116,218,53,177,10,148,-7,133]],["Manghopir Road","p",[-1017,-296,-1031,-305,-1053,-320,-1098,-350,-1109,-374]],["Creek Avenue","p",[792,585,810,569,786,491,760,327,736,248,726,233,690,198,676,197,654,195,624,195]],["Mai Kolachi Road","p",[-103,734,-119,753,-124,757,-132,763,-150,772,-165,780,-199,781,-426,724,-502,699,-540,686]],["Shahrah-e-Liaquat (Frere Road)","p",[-653,550,-627,559,-588,483,-563,434,-551,421,-470,288,-474,278,-449,259,-436,244,-435,243,-416,203,-408,186,-396,165]],["Khayaban-e-Rumi","p",[-150,772,-103,734,-1,652,88,579,112,560,134,535,192,479,209,462]],["Korangi Creek Road","p",[676,197,713,185,742,176,936,137,971,127,981,127,1050,128,1075,128]],["Khayaban-e-Ittehad","p",[812,708,810,734,802,806,791,910,784,974,776,1050,768,1126]],["Dr. Ziauddin Road (Katchery Ro","p",[-161,482,-196,480,-298,473,-325,470]],["Dr. Ziauddin Road (Katchery Ro","p",[-325,470,-357,468,-418,467,-444,467,-450,468,-560,480,-588,483]],["I.I. Chundrigar Road","p",[-450,468,-481,495,-673,663,-696,652]],["Sunset Boulevard","p",[345,215,338,241,315,328,310,345,209,462,192,479]],["Khaleeq-uz-Zaman Road (Gizri R","p",[-196,480,-173,478,-161,482,9,537,63,564,88,579]],["Shaheed e Millat Road","p",[14,-383,-12,-379,-160,-378,-178,-378,-266,-377,-292,-384]],["Korangi Road","p",[-106,62,-73,87,-7,133,10,148]],["Rashid Minhas Road","p",[331,-1162,352,-1150,576,-1059,603,-1048]],["Main Korangi Road","p",[790,-48,817,-83,1022,-306,1039,-318]],["EBM Causeway","p",[648,-171,629,-189,623,-194,576,-231,514,-243,482,-254]],["Professor Ghafoor Ahmed Road","p",[291,-1250,272,-1209,262,-1187]],["New M.A. Jinnah Road","p",[-350,-63,-330,-42,-325,-35,-327,-18,-333,11,-348,60,-368,112,-396,165,-416,203]],["SM Muneer Road","p",[772,-59,790,-48,839,-3,957,105,981,127]],["Shaheed e Millat Road","p",[-12,-379,14,-383,93,-399,95,-399,124,-402,138,-401,147,-398,201,-380,240,-368]],["New M A Jinnah Road","p",[-425,-116,-387,-154,-380,-161,-303,-357,-292,-384]],["Napier Road","p",[-627,559,-653,550,-673,537,-709,521,-732,508]],["Napier Road","p",[-732,508,-755,500,-782,485,-800,480,-824,462]],["Chakiwara Road","p",[-1046,257,-1027,275,-874,406,-866,413,-850,433]],["Khayaban-e-Iqbal","p",[-100,554,-78,571,-19,633,-1,652]],["Khayaban-e-Iqbal","p",[-1,652,16,669,31,684,41,699,56,746,57,775]],["Gizri Road","p",[293,653,264,652,246,648,197,627,157,613,115,593,88,579]],["","p",[790,-48,772,-59,648,-171,623,-194]],["Khayaban-e-Saadi","p",[-63,981,-70,957,-109,776,-124,757]],["Abdullah Haroon Road (Victoria","p",[-333,345,-352,331,-355,323,-374,306,-426,271,-449,259]],["Main Korangi Road","p",[1111,-395,1039,-318,1022,-306]],["Jam Sadiq Ali Bridge","p",[579,135,603,148,637,108,739,0,790,-48]],["Business Recorder Road","p",[-481,-164,-505,-154,-607,-190,-630,-198]],["Marine Promenade","p",[-49,1043,-40,1067,-3,1060,7,1091]],["Shahrah-e-Firdousi","p",[128,931,105,932,82,929,64,932,51,929,42,927,27,928,7,934,-15,950,-45,958,-70,957]],["Mubarak Shaheed Road","p",[-260,125,-254,102,-240,94,-233,92,-162,70,-146,57,-132,58,-106,62]],["Khayaban-e-Chisti","p",[-1028,-726,-1056,-728,-1112,-730]],["Malir Road","p",[-233,92,-260,125,-300,174,-319,224,-321,234,-320,242,-338,264]],["Embankment Road","p",[-800,480,-781,514,-757,572,-759,592,-773,620,-776,627,-789,655,-805,687]],["Ghulam Ali Allana Road","p",[-884,701,-862,690,-826,676,-805,687,-799,691,-784,696,-764,698,-752,708,-731,724]],["Shahrah-e-Iran","p",[56,746,57,775,57,844,53,904,51,929]],["Abdullah Haroon Road","p",[-283,374,-258,387,-185,455,-161,482]],["Shaheed e Millat Road","p",[-303,-357,-335,-378,-365,-377,-395,-377,-403,-382,-365,-377,-365,-377,-379,-339]],["","p",[-529,-391,-502,-377,-403,-418,-403,-382]],["Shah Faisal Colony Flyover","p",[944,-1249,948,-1243,954,-1234,947,-1222,937,-1228,913,-1220]],["Khayaban-e-Saadi","p",[-35,1105,-49,1043,-63,981,-70,957]],["","p",[-350,-63,-363,-87,-380,-128,-404,-130]],["","p",[948,-1243,913,-1220,889,-1204,899,-1187,925,-1143]],["Zaibunnisa Street (Elphinstone","p",[-512,199,-487,213,-456,232,-435,243]],["Chakiwara Main Road","p",[-800,480,-824,462,-850,433,-874,406]],["New M A Jinnah Road","p",[-380,-128,-404,-130,-425,-116,-434,-110,-457,-95]],["Khayban-e-Iqbal","p",[-78,571,-100,554,-134,516,-161,482]],["Inverarity Road","p",[-320,242,-338,264,-359,289,-374,306]],["Shahrah-e-Millat","p",[558,199,585,196,624,195,654,195]],["Icon Flyover","p",[225,921,207,921,168,927,128,931,105,932]],["Abdullah Haroon Road","p",[-352,331,-333,345,-303,360,-283,374]],["Saba Avenue","s",[531,1023,739,1045,776,1050]],["Saba Avenue","s",[776,1050,815,1054,1109,1085]],["Altaf Ali Barelvi Road","s",[-1000,-282,-959,-304,-848,-360,-813,-377]],["Altaf Ali Barelvi Road","s",[-813,-377,-778,-398,-644,-471,-607,-490]],["Altaf Ali Barelvi Road","s",[-607,-490,-572,-511,-493,-555,-458,-580]],["Altaf Ali Barelvi Road","s",[-458,-580,-493,-553,-573,-509,-607,-490]],["Altaf Ali Barelvi Road","s",[-607,-490,-643,-470,-777,-396,-813,-377]],["Khayaban-e-Shujaat","s",[1072,941,830,915,791,910]],["Khayaban-e-Shujaat","s",[791,910,754,906,174,845,168,840,158,825,127,757,124,750,127,757]],["Azeempura Road","s",[945,-1112,973,-1140,994,-1156,1039,-1187,1072,-1201,1111,-1210]],["Azeempura Road","s",[1111,-1210,1073,-1199,1039,-1185,994,-1156,976,-1138,945,-1112]],["Street 26","s",[207,921,225,921,299,922,744,970,784,974]],["Street 26","s",[784,974,823,978,997,997]],["Khayaban e Shaheen","s",[317,755,761,802,802,806]],["Khayaban e Shaheen","s",[802,806,841,811,1033,832]],["Khayaban-e-Shahbaz","s",[549,680,553,641,565,525,578,403,583,351]],["Khayaban-e-Bahria","s",[484,673,488,633,500,521,519,341]],["Commercial Avenue","s",[500,521,462,515,248,479,247,479,192,479]],["Shah Muhammad Road","s",[839,-3,865,-32,894,-63,1111,-299]],["Khayaban-e-Faisal","s",[1112,1163,1107,1207]],["Siddiq Akbar Road","s",[880,-438,791,-519,699,-424,655,-300,636,-233,623,-194]],["Azeempura Road","s",[945,-1112,920,-1078,785,-928,918,-1081,945,-1112]],["Atmaram Pritamdas Road","s",[-1111,469,-888,539,-871,540,-861,544,-802,595,-773,620]],["Khayaban-e-Jami","s",[247,479,287,442,391,343,454,269,482,237]],["Napier Mole Road","s",[-741,879,-743,899,-722,1112,-720,1150]],["Shahrah-e-Ghalib","s",[-272,1072,-350,1110]],["Shahrah-e-Ghalib","s",[-350,1110,-350,1110,-272,1072]],["Mehmoodabad Main Road","s",[107,146,142,127,151,94,198,63,204,56,199,63,151,94,147,122,96,153,53,177]],["","s",[1109,-519,932,-683]],["Ameer Khusro Road","s",[95,-399,82,-439,71,-481,66,-542,67,-562,73,-596,90,-648,88,-666,83,-709]],["South Circular Avenue","s",[210,228,249,264,284,298,315,328]],["South Circular Avenue","s",[315,328,284,299,246,263,210,228]],["Mehmoodabad Main Road","s",[234,-63,304,-167,321,-201,356,-288,372,-324]],["Moin Ud Din Road","s",[272,-358,253,-317,205,-213,249,-310,272,-358]],["Dr Mahmood Hussain Road","s",[100,-153,69,-179,-40,-272,-81,-287,-122,-305]],["Shahrah-e-Ismail Shaheed","s",[-845,-864,-838,-860,-825,-855,-740,-851,-712,-846,-674,-838]],["Allah Wala Town Road","s",[1087,116,1058,89,1007,42,924,-35,894,-63]],["Kashmir Road","s",[-280,-310,-268,-145,-272,-130,-286,-79]],["Hospital Road","s",[-235,221,-187,221,-144,221,-98,224,-69,239]],["Jamaluddin Afghani Road","s",[-178,-378,-180,-417,-181,-510,-178,-422,-178,-378]],["Allama Rasheed Turabi Road","s",[-845,-864,-840,-904,-834,-955,-831,-1010,-833,-1033,-841,-1082]],["Badshah Road","s",[-774,10,-802,45,-841,94,-849,143]],["Jamshed Road","s",[-365,-377,-379,-339,-410,-252,-447,-182,-468,-141]],["","s",[1111,-71,1034,13,1007,42]],["Tariq Road","s",[-104,-80,-107,-118,-119,-260]],["Moin Akhtar Road","s",[-1031,-305,-1059,-276,-1110,-223]],["Shahrah-e-Ziauddin Abbasi Shah","s",[-655,-932,-692,-945,-739,-957,-759,-988,-734,-1090]],["Shahrah-e-Ziauddin Abbasi Shah","s",[-725,-1126,-707,-1197,-676,-1214,-634,-1204,-594,-1195]],["","s",[932,-683,904,-652,813,-551]],["Shahrah-e-Babur","s",[-1020,-876,-1059,-877,-1110,-880]],["Saba Avenue","s",[-345,-765,-318,-803,-298,-831,-290,-862,-248,-950]],["Gizri Boulevard","s",[192,479,221,506,314,590,335,619,365,661]],["Shah Waliullah Road","s",[-965,558,-820,638,-789,655]],["Shahrah-e-General Bakhi Khan","s",[-540,-1113,-500,-1138,-472,-1251]],["Khalid Bin Waleed Road - PECHS","s",[-170,-83,-173,-121,-185,-263]],["Allama Shabbir Ahmed Usmani Ro","s",[-284,-1077,-242,-1236]],["Shahrah Khafi Khan Aali","s",[-956,-1241,-859,-1234,-814,-1231]],["Agha Khan III Road (Garden Roa","s",[-512,199,-546,183,-576,168,-614,138,-622,125,-625,105,-631,101,-673,73]],["Shahrah-e-Humayun","s",[-1020,-876,-978,-874,-880,-866,-845,-864]],["Shahrah-e-Dara Shikoh","s",[-998,-677,-960,-689,-848,-724]],["Cumming Road","s",[-379,-339,-426,-326,-483,-309,-520,-298]],["Essa Khan Mehrab Street","s",[-975,193,-934,206,-884,222,-855,242,-837,249,-800,263]],["Aiwan-e-Saddar (Havelock Road)","s",[-352,331,-369,365,-399,428,-418,467]],["Tabish Dehlavi Road","s",[-1098,-623,-1039,-627,-1011,-626,-966,-624]],["Allama Rasheed Turabi Road","s",[-848,-724,-850,-765,-851,-825,-845,-864]],["Shahrah-e-Akbar","s",[-1002,-1132,-1042,-1134,-1108,-1138]]];
+const PROM = [[-1120,1148],[-1040,1149],[-960,1149],[-880,1149],[-800,1150],[-720,1150],[-640,1150],[-560,1150],[-480,1151],[-400,1151],[-320,1147],[-240,1144],[-160,1140],[-80,1120],[0,1093],[80,1066],[160,1046],[240,1044],[320,1041],[400,1038],[480,1052],[560,1068],[640,1084],[720,1107],[800,1139],[880,1171],[960,1202],[1040,1226],[1120,1250]];
+// real places (game metres), used for labels, missions and props
+const PLACE = {saddar: [-424, 240], empress: [-419, 200], mazar: [-430, -30], lyari: [-853, 444], kharadar: [-762, 704], tariq: [-145, -235], pechs: [24, -192], bahadurabad: [-102, -428], gulshan: [-90, -1171], stadium: [-25, -737], faisal: [351, -400], karsaz: [296, -620], clifton: [14, 809], teentalwar: [-77, 574], seaview: [456, 1017], dodarya: [802, 948], dha: [680, 774], dha8: [1179, 641], korangi: [921, -150], mahmudabad: [300, -135], frere: [-224, 381], portgrand: [-734, 806], garden: [-697, 75], jamshed: [-376, -171], gizri: [431, 560], airport: [1022, -1643], keamari: [-709, 1347], civil: [-474, 394]};
+const OSM_FLY = [[-627,485],[-617.7,461.8],[-591.7,396.8],[-553.3,301.2],[-527.3,236.2],[-518,213]];
+const RCLASS = { t: { kind: 'main', w: 28, lane: 8 }, p: { kind: 'main', w: 20, lane: 3.2 }, s: { kind: 'side', w: 11, lane: 2.5 } };
 const CITY = {
-  bounds: { x0: -700, x1: 700, z0: -640, z1: 600 },
+  bounds: { x0: -1120, x1: 1120, z0: -1260, z1: 1250 },
   roads: [
     { name: 'Sea View Road', kind: 'coast', w: 17, lane: 4, pts: PROM },
-    { name: 'Shahrah-e-Faisal', kind: 'main', w: 30, lane: 9.5, pts: [[-700, -100], [700, -100]] },
-    { name: 'Clifton Road', kind: 'main', w: 22, lane: 3.2, pts: [[-700, 150], [700, 150]] },
-    { name: 'University Road', kind: 'main', w: 22, lane: 3.2, pts: [[-700, -600], [700, -600]] },
-    { name: 'Saddar Road', kind: 'main', w: 22, lane: 3.2, pts: [[-500, -600], [-500, 445]] },
-    { name: 'Teen Talwar Road', kind: 'main', w: 22, lane: 3.2, pts: [[0, -600], [0, 445]] },
-    { name: 'Tariq Avenue', kind: 'main', w: 22, lane: 3.2, pts: [[500, -600], [500, 445]] },
-    { name: 'Gali 1', kind: 'side', w: 10, lane: 2.4, pts: [[-625, -600], [-625, 445]] },
-    { name: 'Gali 2', kind: 'side', w: 10, lane: 2.4, pts: [[-375, -350], [-375, 445]] },
-    { name: 'Gali 3', kind: 'side', w: 10, lane: 2.4, pts: [[-250, -600], [-250, 445]] },
-    { name: 'Gali 4', kind: 'side', w: 10, lane: 2.4, pts: [[-125, -600], [-125, 445]] },
-    { name: 'Gali 5', kind: 'side', w: 10, lane: 2.4, pts: [[125, -600], [125, 445]] },
-    { name: 'Gali 6', kind: 'side', w: 10, lane: 2.4, pts: [[250, -600], [250, 445]] },
-    { name: 'Gali 7', kind: 'side', w: 10, lane: 2.4, pts: [[375, -475], [375, 445]] },
-    { name: 'Gali 8', kind: 'side', w: 10, lane: 2.4, pts: [[625, -600], [625, 445]] },
-    { name: 'Gulshan Street', kind: 'side', w: 10, lane: 2.4, pts: [[-700, -475], [-500, -475]] },
-    { name: 'Gulshan Street', kind: 'side', w: 10, lane: 2.4, pts: [[-250, -475], [700, -475]] },
-    { name: 'Market Street', kind: 'side', w: 10, lane: 2.4, pts: [[-700, -350], [700, -350]] },
-    { name: 'Bazaar Street', kind: 'side', w: 10, lane: 2.4, pts: [[-700, -225], [700, -225]] },
-    { name: 'Masjid Street', kind: 'side', w: 10, lane: 2.4, pts: [[-700, 25], [700, 25]] },
-    { name: 'Block Street', kind: 'side', w: 10, lane: 2.4, pts: [[-700, 275], [700, 275]] },
-    { name: 'Khayaban-e-Saahil', kind: 'side', w: 12, lane: 2.8, pts: [[0, 150], [-375, 445]] },
-    { name: 'Faisal Flyover', kind: 'fly', w: 10, lane: 2.5, pts: [[-250, -100], [-210, -100], [-130, -100], [130, -100], [210, -100], [250, -100]], hs: [0, 0, 7, 7, 0, 0] }
+    ...OSM_ROADS.map(r => { const c = RCLASS[r[1]], p = []; for (let i = 0; i < r[2].length; i += 2) p.push([r[2][i], r[2][i + 1]]); return { name: r[0] || (r[1] === 's' ? 'Gali' : 'Sarak'), kind: c.kind, w: c.w, lane: c.lane, cls: r[1], pts: p }; }),
+    { name: 'M.A. Jinnah Flyover', kind: 'fly', w: 10, lane: 2.5, pts: OSM_FLY, hs: [0, 0, 7, 7, 0, 0] }
   ],
   roundabouts: [
-    { name: 'Teen Talwar Chowk', x: 0, z: 150, rIn: 13, rOut: 23, monument: 'pillars' },
-    { name: 'Gol Chakkar', x: 500, z: -350, rIn: 8, rOut: 17, monument: 'fountain' }
+    { name: 'Teen Talwar Chowk', x: 88, z: 579, rIn: 13, rOut: 23, monument: 'pillars' },
+    { name: 'Gol Chakkar', x: -104, z: -80, rIn: 8, rOut: 17, monument: 'fountain' }
   ],
   areas: [
-    { name: 'Teen Talwar Chowk', c: [0, 150], r: 62 },
-    { name: 'Gol Chakkar', c: [500, -350], r: 45 },
-    { name: 'Faisal Flyover', rect: [-260, -118, 260, -82] },
-    { name: 'Sea View', rect: [-250, 430, 800, 800] },
-    { name: 'Bandargah (Port)', rect: [-800, 462, -565, 800] },
-    { name: 'Do Darya', rect: [-800, 430, -250, 800] },
-    { name: 'Masjid Chowk', rect: [100, 10, 270, 165] },
-    { name: 'Clifton Park', rect: [250, 150, 375, 275] },
-    { name: 'Clifton Block 5', rect: [0, 150, 800, 430] },
-    { name: 'Clifton Block 2', rect: [-800, 150, 0, 430] },
-    { name: 'Civil Lines', rect: [-500, 25, 100, 150] },
-    { name: 'Saddar Market', rect: [-500, -350, -125, -100] },
-    { name: 'Tariq Road', rect: [125, -475, 500, -225] },
-    { name: 'Stadium Ground', rect: [-500, -600, -250, -350] },
-    { name: 'Railway Colony', rect: [-800, -800, 800, -610] },
-    { name: 'Shahrah-e-Faisal', rect: [-125, -225, 500, 25] },
-    { name: 'Gulshan', rect: [-800, -610, 800, -350] },
-    { name: 'PECHS', rect: [-800, -350, 800, 150] }
+    { name: 'Bandargah (Keamari)', rect: [-1200, 1100, -560, 1600] },
+    { name: 'Sea View', rect: [-560, 1100, 1300, 1600] },
+    { name: "Teen Talwar Chowk", c: [88, 579], r: 60 },
+    { name: "Gol Chakkar", c: [-104, -80], r: 45 },
+    { name: "Mazar-e-Quaid", c: [-430, -30], r: 80 },
+    { name: "Empress Market", c: [-419, 200], r: 45 },
+    { name: "Frere Hall", c: [-224, 381], r: 55 },
+    { name: "Port Grand", c: [-734, 806], r: 90 },
+    { name: "National Stadium", c: [-57, -913], r: 130 },
+    { name: "Saddar", c: [-424, 240], r: 150 },
+    { name: "Kharadar", c: [-762, 704], r: 110 },
+    { name: "Lyari", c: [-853, 444], r: 200 },
+    { name: "Garden", c: [-697, 75], r: 140 },
+    { name: "Jamshed Road", c: [-376, -171], r: 120 },
+    { name: "Tariq Road", c: [-145, -235], r: 110 },
+    { name: "Bahadurabad", c: [-102, -428], r: 120 },
+    { name: "PECHS", c: [24, -192], r: 170 },
+    { name: "Karsaz", c: [296, -620], r: 130 },
+    { name: "Shahrah-e-Faisal", c: [351, -400], r: 140 },
+    { name: "Mahmudabad", c: [300, -135], r: 150 },
+    { name: "Gulshan-e-Iqbal", c: [-90, -1120], r: 260 },
+    { name: "Airport ki taraf", c: [900, -1150], r: 230 },
+    { name: "Korangi", c: [921, -150], r: 320 },
+    { name: "Gizri", c: [431, 560], r: 160 },
+    { name: "Civil Lines", c: [-474, 394], r: 110 },
+    { name: "Clifton", c: [14, 809], r: 240 },
+    { name: "Do Darya", c: [802, 1130], r: 170 },
+    { name: "DHA", c: [680, 774], r: 260 },
+    { name: "DHA Phase 8", c: [1179, 641], r: 240 }
   ],
-  // building style per area of the hand-made map (only used by makeBuildings)
-  grid: { xs: [-700, -625, -500, -375, -250, -125, 0, 125, 250, 375, 500, 625, 700], zs: [-600, -475, -350, -225, -100, 25, 150, 275, 446] },
+  // building style by area (circles; the first that contains a lot wins, else 'apartment')
   zones: [
-    { kind: 'seafront', r: [-700, 275, 700, 460] },
-    { kind: 'bungalow', r: [-700, 150, 700, 275] },
-    { kind: 'market', r: [-500, -350, -125, -100] },
-    { kind: 'shops', r: [125, -475, 500, -225] },
-    { kind: 'tower', r: [-125, -225, 500, 25] },
-    { kind: 'apartment', r: [-700, -700, 700, 460] }
+    { kind: 'market', c: PLACE.saddar, r: 170 }, { kind: 'market', c: PLACE.kharadar, r: 140 }, { kind: 'market', c: PLACE.lyari, r: 220 },
+    { kind: 'market', c: PLACE.jamshed, r: 120 }, { kind: 'market', c: PLACE.garden, r: 120 },
+    { kind: 'shops', c: PLACE.tariq, r: 130 }, { kind: 'shops', c: PLACE.bahadurabad, r: 120 },
+    { kind: 'tower', c: PLACE.faisal, r: 170 }, { kind: 'tower', c: PLACE.karsaz, r: 120 }, { kind: 'tower', c: PLACE.frere, r: 110 }, { kind: 'tower', c: [88, 579], r: 130 },
+    { kind: 'bungalow', c: PLACE.dha, r: 300 }, { kind: 'bungalow', c: PLACE.dha8, r: 260 }, { kind: 'bungalow', c: PLACE.pechs, r: 150 }, { kind: 'bungalow', c: PLACE.clifton, r: 170 }, { kind: 'bungalow', c: PLACE.gizri, r: 140 },
+    { kind: 'low', c: PLACE.korangi, r: 340 }
   ],
-  special: [
-    { kind: 'stadium', r: [-500, -600, -250, -350] },
-    { kind: 'mosque', r: [125, 25, 250, 150] },
-    { kind: 'park', r: [250, 150, 375, 275] }
-  ],
+  special: [{kind: 'stadium', r: [-141, -997, 27, -829]}, {kind: 'mosque', r: [-339, 517, -229, 627]}, {kind: 'park', r: [-240, 807, -120, 927]}],
   parks: [],      // [{fp:[[x,z]...]}] grass areas
-  water: [{ type: 'sea', level: -0.55, shore: [[-900, 560], [-500, 548], [-250, 536], [0, 542], [250, 555], [500, 566], [900, 560]] }],
-  rail: { pts: [[-1100, -668], [1100, -668]] },
-  buildings: []   // filled by makeBuildings() for the hand-made map, or by converted OSM data
+  water: [{ type: 'sea', level: -0.55, shore: [[-1500,1246],[-1227,1246],[-955,1247],[-682,1248],[-409,1249],[-136,1237],[136,1145],[409,1136],[682,1190],[955,1299],[1227,1380],[1500,1406]] }],
+  rail: { pts: [[-1700, -1286], [1700, -1286]] },
+  buildings: []   // filled by makeBuildings() along the roads
 };
 const SW = 3.5;  // footpath width
 
@@ -361,6 +369,25 @@ NODES.forEach((n, i) => {
   n.off = 0;
 });
 const other = (e, nid) => e.a === nid ? e.b : e.a;
+// nearest point on a ground road (optionally only some kinds); used to put props and story spots on real streets
+function nearestEdge(x, z, kinds) {
+  let best = null;
+  for (const e of EDGES) {
+    if (e.fly || (kinds && !kinds.includes(e.r.kind))) continue; const A = NODES[e.a], B = NODES[e.b], q = closestOnSeg(x, z, A.x, A.z, B.x, B.z);
+    if (!best || q.d < best.d) best = { e, d: q.d, t: q.t * e.len, x: q.x, z: q.z, side: ((x - A.x) * e.uz - (z - A.z) * e.ux) >= 0 ? 1 : -1 };
+  }
+  return best;
+}
+// a frame on a street near (x,z): origin on the road centre, u along the road, n = (uz,-ux) towards the side (x,z) is on
+function streetFrame(x, z, kinds, slide) {
+  const q = nearestEdge(x, z, kinds), e = q.e, A = NODES[e.a];
+  let t = clamp(q.t + (slide || 0), Math.min(e.len / 2, 30), Math.max(e.len / 2, e.len - 30));
+  const s = q.side;   // flip u so that the chosen side is +n
+  const ux = e.ux * s, uz = e.uz * s;
+  return { x: A.x + e.ux * t, z: A.z + e.uz * t, ux, uz, nx: uz, nz: -ux, hw: e.hw, lane: e.lane, e, h: Math.atan2(ux, uz) };
+}
+const fpt = (f, a, b) => [f.x + f.nx * a + f.ux * b, f.z + f.nz * a + f.uz * b];   // a across (to the side), b along
+const onWalk = (x, z, kinds) => { const f = streetFrame(x, z, kinds); return fpt(f, f.hw + SW * .5, 0); };
 // how far from a node centre the junction area reaches for an edge (markings, stop lines, medians stop here)
 function trimAt(n, e) {
   if (n.round) return n.round.rOut + 1;
@@ -919,91 +946,116 @@ function clearOf(x0, z0, x1, z1, pad) {
 
 /* ---------- fill the hand-made blocks with buildings (skipped when real outline data is supplied) ---------- */
 const PASTEL = ['#efe6d2', '#f3d9b8', '#e8d0c0', '#d8e4e8', '#dfe8d2', '#f2e2a8', '#e8c8c8', '#f4f0e6', '#d6d0e4', '#ecd2a6', '#cfe0d6', '#f0c9a0'];
-const zoneOf = (x, z) => { for (const zn of CITY.zones) if (x >= zn.r[0] && x <= zn.r[2] && z >= zn.r[1] && z <= zn.r[3]) return zn.kind; return 'apartment'; };
-const specialOf = (x, z) => CITY.special.find(s => x > s.r[0] && x < s.r[2] && z > s.r[1] && z < s.r[3]);
-const lineHW = (ax, v) => { let m = 0; for (const r of CITY.roads) { if (r.kind === 'fly') continue; if (r.pts.every(p => Math.abs(p[ax] - v) < 1)) m = Math.max(m, r.w / 2); } return m; };
+const zoneOf = (x, z) => { if (z > promZ(x) - 110) return 'seafront'; for (const zn of CITY.zones) if (Math.hypot(x - zn.c[0], z - zn.c[1]) < zn.r) return zn.kind; return 'apartment'; };
+const specialOf = (x, z, m = 0) => CITY.special.find(s => x > s.r[0] - m && x < s.r[2] + m && z > s.r[1] - m && z < s.r[3] + m);
+const lineHW = () => 0;
 const TREESPOTS = [], PALMSPOTS = [];
+// road edges in a coarse grid, for clearance tests of rotated building lots
+const EG = 64, egrid = new Map();
+for (const e of EDGES) {
+  if (e.fly) continue; const A = NODES[e.a], B = NODES[e.b], m = e.hw + 12;
+  for (let i = Math.floor((Math.min(A.x, B.x) - m) / EG); i <= Math.floor((Math.max(A.x, B.x) + m) / EG); i++)
+    for (let j = Math.floor((Math.min(A.z, B.z) - m) / EG); j <= Math.floor((Math.max(A.z, B.z) + m) / EG); j++) { const k = i * 4096 + j; let a = egrid.get(k); if (!a) egrid.set(k, a = []); a.push(e); }
+}
+function segDist(ax, az, bx, bz, cx, cz, dx, dz) {   // distance between two segments
+  const r = segX([ax, az], [bx, bz], [cx, cz], [dx, dz]); if (r && r[0] >= 0 && r[0] <= 1 && r[1] >= 0 && r[1] <= 1) return 0;
+  return Math.min(closestOnSeg(ax, az, cx, cz, dx, dz).d, closestOnSeg(bx, bz, cx, cz, dx, dz).d, closestOnSeg(cx, cz, ax, az, bx, bz).d, closestOnSeg(dx, dz, ax, az, bx, bz).d);
+}
+function lotClear(fp, pad) {
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of fp) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); }
+  if (x0 < CITY.bounds.x0 + 4 || x1 > CITY.bounds.x1 - 4 || z0 < CITY.bounds.z0 + 4) return false;
+  for (const p of fp) if (p[1] > promZ(p[0]) - coastRoad.w / 2 - SW - 2 || specialOf(p[0], p[1], 4)) return false;
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; if (specialOf(cx, cz, 4)) return false;
+  const seen = new Set();
+  for (let i = Math.floor(x0 / EG); i <= Math.floor(x1 / EG); i++) for (let j = Math.floor(z0 / EG); j <= Math.floor(z1 / EG); j++) {
+    const a = egrid.get(i * 4096 + j); if (!a) continue;
+    for (const e of a) {
+      if (seen.has(e)) continue; seen.add(e); const A = NODES[e.a], B = NODES[e.b], m = e.hw + pad;
+      if (inPoly(A.x, A.z, fp) || inPoly(B.x, B.z, fp)) return false;
+      for (let k = 0; k < 4; k++) { const p = fp[k], q = fp[(k + 1) % 4]; if (segDist(p[0], p[1], q[0], q[1], A.x, A.z, B.x, B.z) < m) return false; }
+    }
+  }
+  for (const rb of CITY.roundabouts) for (const p of fp.concat([[cx, cz]])) if (Math.hypot(p[0] - rb.x, p[1] - rb.z) < rb.rOut + pad + 2) return false;
+  return true;
+}
+// placed lots (oriented rectangles) for overlap tests (separating axis test)
+const LOTG = new Map(), LG = 40;
+function obbHit(a, b) {
+  for (const o of [a, b]) for (const [ux, uz] of [[o.ux, o.uz], [-o.uz, o.ux]]) {
+    let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (const p of a.fp) { const d = p[0] * ux + p[1] * uz; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const p of b.fp) { const d = p[0] * ux + p[1] * uz; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    if (a1 <= b0 + .3 || b1 <= a0 + .3) return false;
+  }
+  return true;
+}
+function lotFree(L) {
+  const i0 = Math.floor((L.cx - 40) / LG), i1 = Math.floor((L.cx + 40) / LG), j0 = Math.floor((L.cz - 40) / LG), j1 = Math.floor((L.cz + 40) / LG);
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const a = LOTG.get(i * 4096 + j); if (a) for (const o of a) if (obbHit(L, o)) return false; }
+  return true;
+}
+function lotAdd(L) { const k = Math.floor(L.cx / LG) * 4096 + Math.floor(L.cz / LG); let a = LOTG.get(k); if (!a) LOTG.set(k, a = []); a.push(L); }
+function oLot(cx, cz, ux, uz, w, d) {   // rectangle w along (ux,uz), d across
+  const nx = -uz, nz = ux, hw = w / 2, hd = d / 2;
+  return { cx, cz, ux, uz, fp: [[cx - ux * hw - nx * hd, cz - uz * hw - nz * hd], [cx + ux * hw - nx * hd, cz + uz * hw - nz * hd], [cx + ux * hw + nx * hd, cz + uz * hw + nz * hd], [cx - ux * hw + nx * hd, cz - uz * hw + nz * hd]] };
+}
+const LOW_CITY = !QHIGH;
 function makeBuildings() {
-  const xs = CITY.grid.xs, zs = CITY.grid.zs, out = CITY.buildings;
-  const put = (x0, z0, x1, z1, o, depth = 0) => {
-    if (clearOf(x0, z0, x1, z1, SW + 1.2)) { out.push(Object.assign({ fp: rectFP(x0, z0, x1, z1) }, o)); return true; }
-    // something (a diagonal road, a roundabout) cuts this lot: split it and fill the parts that are free
-    if (depth < 3 && o.kind !== 'tower' && o.kind !== 'podium' && (x1 - x0 > 14 || z1 - z0 > 14)) {
-      const o2 = Object.assign({}, o, { bill: false, h: Math.min(o.h, 3.6 + 4 * 3.1) }), sx = x1 - x0 >= z1 - z0;
-      const m = sx ? (x0 + x1) / 2 : (z0 + z1) / 2; let any = false;
-      if (sx) { any = put(x0, z0, m - .5, z1, o2, depth + 1) | any; any = put(m + .5, z0, x1, z1, o2, depth + 1) | any; }
-      else { any = put(x0, z0, x1, m - .5, o2, depth + 1) | any; any = put(x0, m + .5, x1, z1, o2, depth + 1) | any; }
-      return !!any;
-    }
-    for (let k = 0; k < 3; k++) {
-      x0 += 2; z0 += 2; x1 -= 2; z1 -= 2;
-      if (x1 - x0 > 5 && z1 - z0 > 5 && clearOf(x0, z0, x1, z1, SW + 1.2)) { out.push(Object.assign({ fp: rectFP(x0, z0, x1, z1) }, o)); return true; }
-    }
-    if (srnd() < .7) TREESPOTS.push([(x0 + x1) / 2, (z0 + z1) / 2]);
-    return false;
+  const out = CITY.buildings;
+  const tryLot = (cx, cz, ux, uz, w, d, o) => {
+    const L = oLot(cx, cz, ux, uz, w, d);
+    if (!lotFree(L) || !lotClear(L.fp, SW + 1.2)) return false;
+    lotAdd(L); out.push(Object.assign({ fp: L.fp }, o)); return true;
   };
-  for (let i = 0; i < xs.length - 1; i++) for (let j = 0; j < zs.length - 1; j++) {
-    const cx = (xs[i] + xs[i + 1]) / 2, cz = (zs[j] + zs[j + 1]) / 2;
-    if (specialOf(cx, cz)) continue;
-    const kind = zoneOf(cx, cz);
-    const ix0 = xs[i] + (lineHW(0, xs[i]) || 1) + SW + 1.2, ix1 = xs[i + 1] - (lineHW(0, xs[i + 1]) || 1) - SW - 1.2;
-    const iz0 = zs[j] + (lineHW(1, zs[j]) || 1) + SW + 1.2, iz1 = zs[j + 1] - (lineHW(1, zs[j + 1]) || 9.5) - SW - 1.2;
-    const W = ix1 - ix0, D = iz1 - iz0; if (W < 10 || D < 10) continue;
-    if (kind === 'bungalow') {
-      const nx = Math.max(1, Math.round(W / 30)), nz = Math.max(2, Math.round(D / 30)), lw = W / nx, ld = D / nz;
-      for (let a = 0; a < nx; a++) for (let b = 0; b < nz; b++) {
-        const lx0 = ix0 + a * lw, lz0 = iz0 + b * ld, hw = Math.min(lw - 7, sr(15, 21)), hd = Math.min(ld - 9, sr(12, 17));
-        const front = b === nz - 1 ? 1 : -1, hx = lx0 + lw / 2 + sr(-2, 2), hz = front < 0 ? lz0 + 4 + hd / 2 : lz0 + ld - 4 - hd / 2;
-        if (put(hx - hw / 2, hz - hd / 2, hx + hw / 2, hz + hd / 2, { h: 6.8, kind: 'bungalow', tile: 7, col: spick(['#f4f0e6', '#efe6d2', '#e6d8c0', '#dfe8e0', '#f2e2c8']), floors: 2, tanks: 1, wall: [lx0 + .5, lz0 + .5, lx0 + lw - .5, lz0 + ld - .5, front] })) TREESPOTS.push([hx + sr(-4, 4), front < 0 ? lz0 + ld - 4 : lz0 + 4]);
-      }
-      continue;
-    }
-    if (kind === 'tower') {
-      const n = W > 90 && srnd() < .6 ? 2 : 1;
-      for (let a = 0; a < n; a++) {
-        const sx = ix0 + (a + .5) * W / n, tw = Math.min(W / n - 14, sr(24, 34)), td = Math.min(D - 30, sr(24, 34));
-        const fl = sri(14, 30), cz2 = cz + sr(-6, 6);
-        put(sx - tw / 2 - 6, cz2 - td / 2 - 8, sx + tw / 2 + 6, cz2 + td / 2 + 8, { h: 7.4, kind: 'podium', tile: 1, shop: 1, col: '#d8d4cc', floors: 2, signs: 2 });
-        put(sx - tw / 2, cz2 - td / 2, sx + tw / 2, cz2 + td / 2, { h: 7.4 + fl * 3.4, kind: 'tower', tile: srnd() < .5 ? 2 : 3, col: '#ffffff', floors: fl, crown: true });
-      }
-      for (const zz of [iz0 + 5, iz1 - 5]) PALMSPOTS.push([ix0 + 4, zz], [ix1 - 4, zz]);
-      continue;
-    }
-    // apartment rows facing the two streets (north and south of the block)
-    const rows = D > 46 ? 2 : 1;
-    for (let rr = 0; rr < rows; rr++) {
-      const faceS = rows === 1 ? kind === 'seafront' : rr === 1;
-      let x = ix0;
-      while (x < ix1 - 6) {
-        const isM = kind === 'market';
-        let bw = isM ? sr(7, 12) : kind === 'seafront' ? sr(22, 36) : sr(15, 28);
-        if (ix1 - (x + bw) < (isM ? 7 : 12)) bw = ix1 - x;
-        const dep = Math.min(rows === 2 ? D / 2 - 2 : D, isM ? sr(12, 18) : kind === 'seafront' ? sr(16, 24) : sr(14, 22));
-        const z0 = faceS ? iz1 - dep : iz0, z1 = faceS ? iz1 : iz0 + dep;
-        const fl = isM ? sri(2, 4) : kind === 'seafront' ? sri(7, 14) : kind === 'shops' ? sri(3, 6) : sri(4, 8);
-        const shop = isM || kind === 'shops' || srnd() < .45 ? sri(0, 3) : -1;
-        const tile = isM ? (srnd() < .6 ? 6 : 0) : srnd() < .5 ? 0 : 1;
-        put(x + .4, z0, x + bw - .4, z1, {
-          h: (shop >= 0 ? 3.6 : 0) + fl * 3.1 + (shop >= 0 ? -3.1 : 0) + 3.1, kind, tile, shop, shopTile: srnd() < .5 ? 4 : 5, col: spick(PASTEL), floors: fl,
-          balc: !isM && srnd() < .75, tanks: sri(1, 3), signs: shop >= 0 ? sri(1, 3) : 0, awn: isM || (kind === 'shops' && srnd() < .5), bill: !isM && fl >= 5 && srnd() < .22, faceS
-        });
-        x += bw + (isM ? sr(0, 1.2) : sr(2.5, 6));
-      }
-    }
-    // the middle of the block: more buildings with small lanes between them
-    const mz0 = iz0 + 24 + 5, mz1 = rows === 2 ? iz1 - 24 - 5 : iz1, isM = kind === 'market';
-    if (mz1 - mz0 > 12) {
-      let zz = mz0;
-      while (zz < mz1 - 10) {
-        let bd = Math.min(mz1 - zz, sr(14, 24)); if (mz1 - (zz + bd) < 12) bd = mz1 - zz;
-        let x = ix0 + sr(0, 4);
-        while (x < ix1 - 10) {
-          let bw = sr(14, 26); if (ix1 - (x + bw) < 12) bw = ix1 - x;
-          const fl = isM ? sri(3, 5) : kind === 'seafront' ? sri(6, 12) : kind === 'shops' ? sri(3, 6) : sri(4, 9);
-          put(x, zz, x + bw, zz + bd, { h: fl * 3.1 + 3.1, kind, tile: isM ? 0 : srnd() < .5 ? 0 : 1, shop: -1, col: spick(PASTEL), floors: fl, balc: srnd() < .5, tanks: sri(1, 3), signs: 0, awn: false, bill: false, faceS: srnd() < .5 });
-          x += bw + sr(5, 8);
+  for (const e of EDGES) {
+    if (e.fly) continue;
+    const A = NODES[e.a], B = NODES[e.b], main = e.r.kind !== 'side';
+    for (const sd of [1, -1]) {
+      if (e.r.kind === 'coast' && sd < 0) continue;   // the beach side of the sea road stays open
+      const nx = e.uz * sd, nz = -e.ux * sd;            // away from the road
+      const end0 = A.round ? A.round.rOut + 8 : A.g.length >= 3 ? A.hw + SW + 3 : A.g.length === 1 ? 0 : 1;
+      const end1 = B.round ? B.round.rOut + 8 : B.g.length >= 3 ? B.hw + SW + 3 : B.g.length === 1 ? 0 : 1;
+      let d = end0 + sr(0, 3);
+      while (d < e.len - end1 - 6) {
+        const px = A.x + e.ux * d, pz = A.z + e.uz * d, kind = zoneOf(px, pz);
+        const isM = kind === 'market', far = Math.hypot(px, pz) > 900;
+        let w = isM ? sr(8, 13) : kind === 'shops' ? sr(10, 16) : kind === 'bungalow' ? sr(18, 24) : kind === 'tower' ? sr(38, 50) : kind === 'low' ? sr(24, 40) : kind === 'seafront' ? sr(22, 34) : sr(16, 28);
+        w = Math.min(w, e.len - end1 - d); if (w < 7) break;
+        const ux = e.ux * sd, uz = e.uz * sd;   // facade runs along the road
+        const fx = A.x + e.ux * (d + w / 2), fz = A.z + e.uz * (d + w / 2), off = e.hw + SW + 1.2;
+        const fn = [-nx, -nz], col = spick(PASTEL);
+        let placed = false;
+        if (kind === 'low' && srnd() < .45) { if (srnd() < .6) TREESPOTS.push([fx + nx * (off + 8), fz + nz * (off + 8)]); d += w + sr(4, 12); continue; }
+        if (kind === 'tower') {
+          const dep = sr(30, 38), cx = fx + nx * (off + dep / 2), cz = fz + nz * (off + dep / 2), fl = sri(12, 26);
+          if (tryLot(cx, cz, ux, uz, w, dep, { h: 7.4, kind: 'podium', tile: 1, shop: 1, col: '#d8d4cc', floors: 2, signs: 2, fn })) {
+            const L = oLot(cx, cz, ux, uz, w - 14, dep - 14);
+            out.push({ fp: L.fp, h: 7.4 + fl * 3.4, kind: 'tower', tile: srnd() < .5 ? 2 : 3, col: '#ffffff', floors: fl, crown: true, fn });
+            PALMSPOTS.push([fx + nx * (off - .8) - ux * (w / 2 - 3), fz + nz * (off - .8) - uz * (w / 2 - 3)]);
+            placed = true;
+          }
+        } else if (kind === 'bungalow') {
+          const dep = sr(14, 18), cx = fx + nx * (off + 4 + dep / 2), cz = fz + nz * (off + 4 + dep / 2);
+          placed = tryLot(cx, cz, ux, uz, w - 5, dep, { h: 6.8, kind: 'bungalow', tile: 7, col: spick(['#f4f0e6', '#efe6d2', '#e6d8c0', '#dfe8e0', '#f2e2c8']), floors: 2, tanks: 1, fn });
+          if (placed && srnd() < .7) TREESPOTS.push([fx + nx * (off + 2) + ux * (w / 2 - 2), fz + nz * (off + 2) + uz * (w / 2 - 2), .8]);
+        } else {
+          const dep = isM ? sr(12, 17) : kind === 'seafront' ? sr(16, 24) : sr(14, 21);
+          const fl = isM ? sri(2, 4) : kind === 'seafront' ? sri(7, 14) : kind === 'shops' ? sri(3, 6) : kind === 'low' ? sri(1, 2) : far ? sri(3, 6) : sri(4, 8);
+          const shop = isM || kind === 'shops' || (main && srnd() < .5) ? sri(0, 3) : -1;
+          const tile = isM ? (srnd() < .6 ? 6 : 0) : srnd() < .5 ? 0 : 1;
+          const cx = fx + nx * (off + dep / 2), cz = fz + nz * (off + dep / 2);
+          placed = tryLot(cx, cz, ux, uz, w - .8, dep, {
+            h: (shop >= 0 ? 3.6 : 0) + fl * 3.1 + (shop >= 0 ? -3.1 : 0) + 3.1, kind, tile, shop, shopTile: srnd() < .5 ? 4 : 5, col, floors: fl,
+            balc: !isM && srnd() < .75, tanks: sri(1, 3), signs: shop >= 0 ? sri(1, 3) : 0, awn: isM || (kind === 'shops' && srnd() < .5), bill: !isM && fl >= 5 && srnd() < .2, fn
+          });
+          // a second, taller row behind the first one (not on LOW, not far out)
+          if (placed && !LOW_CITY && !far && kind !== 'seafront' && srnd() < (isM ? .8 : .55)) {
+            const dep2 = sr(14, 20), o2 = off + dep + sr(3, 6) + dep2 / 2, fl2 = isM ? sri(3, 5) : sri(4, 9);
+            tryLot(fx + nx * o2, fz + nz * o2, ux, uz, Math.min(w + sr(-2, 6), 30), dep2, { h: fl2 * 3.1 + 3.1, kind, tile: isM ? 0 : srnd() < .5 ? 0 : 1, shop: -1, col: spick(PASTEL), floors: fl2, balc: srnd() < .5, tanks: sri(1, 3), signs: 0, awn: false, bill: false, fn });
+          }
         }
-        zz += bd + sr(5, 8);
+        if (!placed && srnd() < .6) TREESPOTS.push([fx + nx * (off + 5), fz + nz * (off + 5)]);
+        d += w + (isM ? sr(0, 1.2) : kind === 'bungalow' ? sr(1, 3) : sr(2.5, 6));
       }
     }
   }
@@ -1047,7 +1099,7 @@ function buildBuilding(b) {
     if (((c[1] - a[1]) * mx - (c[0] - a[0]) * mz) > 0) { const t = a; a = c; c = t; }   // make the wall face outwards
     const ux = (c[0] - a[0]) / L, uz = (c[1] - a[1]) / L, nx = -uz, nz = ux;
     // which walls face a street (shops, signs, balconies go there)
-    const front = b.faceS === undefined ? true : (b.faceS ? nz > .7 : nz < -.7) || Math.abs(nx) > .7 && srnd() < .25;
+    const front = b.fn ? nx * b.fn[0] + nz * b.fn[1] > .7 : b.faceS === undefined ? true : (b.faceS ? nz > .7 : nz < -.7) || Math.abs(nx) > .7 && srnd() < .25;
     let yw = 0;
     if (b.shop >= 0 && front) { facade(gb, a[0], a[1], c[0], c[1], 0, 3.6, b.shopTile || 4, col, uoff, 0, [(b.shop % 4) / 4, (b.shop % 4 + 1) / 4]); yw = 3.6; }
     if (b.kind === 'podium') { facade(gb, a[0], a[1], c[0], c[1], 0, 3.6, 5, col, uoff, 0, [(i % 4) / 4, (i % 4 + 1) / 4]); yw = 3.6; }
@@ -1137,6 +1189,7 @@ function disc(gb, cx, cz, r0, r1, y, seg, uvf, col) {
   }
 }
 const FLY = ROADS.find(r => r.kind === 'fly');
+const FLYBB = FLY ? [Math.min(...FLY.pts.map(p => p[0])) - 12, Math.min(...FLY.pts.map(p => p[1])) - 12, Math.max(...FLY.pts.map(p => p[0])) + 12, Math.max(...FLY.pts.map(p => p[1])) + 12] : null;
 function flyInfo(x, z) {   // height of the flyover deck above (x,z), if inside its outline
   for (const e of EDGES) {
     if (!e.fly) continue; const A = NODES[e.a];
@@ -1226,9 +1279,9 @@ for (const n of NODES) {
 // ground under the city: ends at the sea road, the beach takes over from there
 {
   const g = new GB();
-  for (let x = -1500; x < 1500; x += 25) {
+  for (let x = -1900; x < 1900; x += 25) {
     const zA = promZ(x), zB = promZ(x + 25);
-    g.quadUp([x, 0, -1500], [x + 25, 0, -1500], [x + 25, 0, zB + 2], [x, 0, zA + 2], wuv(20));
+    g.quadUp([x, 0, -1900], [x + 25, 0, -1900], [x + 25, 0, zB + 2], [x, 0, zA + 2], wuv(20));
   }
   const m = new T.Mesh(g.build(), matGround); m.frustumCulled = false; scene.add(m);
 }
@@ -1257,12 +1310,12 @@ const SHORE = CITY.water[0].shore.map(p => new T.Vector2(p[0], p[1]));
 const waterMat = new T.ShaderMaterial({
   uniforms: { t: { value: 0 }, sun: { value: SUN }, hor: { value: HOR }, zen: { value: ZEN }, sunc: { value: SUNC }, glow: { value: 1 }, deep: { value: new T.Color('#0a3442') }, shal: { value: new T.Color('#2f8a86') }, fogC: { value: scene.fog.color }, fogN: { value: 110 }, fogF: { value: 640 }, night: { value: 0 }, shore: { value: SHORE }, fsc: FOGU.fogSunCol },
   vertexShader: 'uniform float t;varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-  fragmentShader: `uniform float t,fogN,fogF,night,glow;uniform vec3 sun,hor,zen,sunc,deep,shal,fogC,fsc;uniform vec2 shore[7];varying vec3 vW;
+  fragmentShader: `uniform float t,fogN,fogF,night,glow;uniform vec3 sun,hor,zen,sunc,deep,shal,fogC,fsc;uniform vec2 shore[${CITY.water[0].shore.length}];varying vec3 vW;
 ${SKYFN}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float vnoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 vec2 wave(vec2 p,vec2 d,float f,float a,float s){return d*cos(dot(p,d)*f+t*s)*a*f;}
-float shoreZ(float x){float z=shore[0].y;for(int i=0;i<6;i++){if(x>shore[i].x)z=mix(shore[i].y,shore[i+1].y,clamp((x-shore[i].x)/(shore[i+1].x-shore[i].x),0.,1.));}return z;}
+float shoreZ(float x){float z=shore[0].y;for(int i=0;i<${CITY.water[0].shore.length}-1;i++){if(x>shore[i].x)z=mix(shore[i].y,shore[i+1].y,clamp((x-shore[i].x)/(shore[i+1].x-shore[i].x),0.,1.));}return z;}
 void main(){vec2 p=vW.xz;vec2 g=vec2(0.);
 vec3 v=normalize(cameraPosition-vW);float dist=length(cameraPosition-vW);
 float lod=clamp(dist/350.,0.,1.);
@@ -1292,7 +1345,7 @@ float fd=max(dist-fogN,0.)/max(fogF-fogN,1.);float ff=1.-exp(-fd*fd*3.2);vec3 fc
 c=mix(c,fc,ff);` + OUT
 });
 const water = new T.Mesh(new T.PlaneGeometry(3400, 1700, 1, 1), waterMat);
-water.rotation.x = -Math.PI / 2; water.position.set(0, SEA, 520 + 850); water.frustumCulled = false; scene.add(water);
+water.rotation.x = -Math.PI / 2; water.position.set(0, SEA, CITY.water[0].shore.reduce((m, p) => Math.min(m, p[1]), 1e9) - 60 + 850); water.frustumCulled = false; scene.add(water);
 // foam where the waves wash the sand, plus a breaking wave further out
 const foamMat = new T.MeshBasicMaterial({ map: foamTex, transparent: true, depthWrite: false, opacity: .8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
 const foam2Mat = foamMat.clone();
@@ -1500,10 +1553,12 @@ CITY.roundabouts.forEach(buildRoundabout);
 
 
 /* ---------- Bandargah: a small port at the west end of the beach (concrete yard, pier, cargo ship, cranes, containers) ---------- */
-const PORT = { x0: -692, x1: -566, z0: 463, z1: 542, px0: -652, px1: -636, pz1: 588 };
+// moved to the west end of the new beach (it was built for x -692..-566, z 463..588)
+const PORT_DX = -150, PORT_DZ = 701;   // story coordinates made for the old port move by this much
+const PORT = { x0: -842, x1: -716, z0: 1164, z1: 1243, px0: -802, px1: -786, pz1: 1289 };
 const inPort = (x, z) => (x > PORT.x0 && x < PORT.x1 && z > PORT.z0 - 1 && z < PORT.z1) || (x > PORT.px0 && x < PORT.px1 && z >= PORT.z1 - 1 && z < PORT.pz1);
 {
-  const g = cgb(-630, 520), conc = L3('#b9b4aa'), concD = L3('#8d8880'), pu = () => [UVROOF[0] + .01, UVROOF[1] + .01];
+  const g = cgb(-780, 1221), conc = L3('#b9b4aa'), concD = L3('#8d8880'), pu = () => [UVROOF[0] + .01, UVROOF[1] + .01];
   const slab = (x0, z0, x1, z1, y) => { g.quadUp([x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1], (x, z) => [UVROOF[0] + (UVROOF[2] - UVROOF[0]) * (((x - x0) / 9) % 1), UVROOF[1] + (UVROOF[3] - UVROOF[1]) * (((z - z0) / 9) % 1)], conc); };
   for (let x = PORT.x0; x < PORT.x1; x += 9) for (let z = PORT.z0; z < PORT.z1; z += 9) slab(x, z, Math.min(PORT.x1, x + 9), Math.min(PORT.z1, z + 9), .07);
   // yard edge walls down into the water and the pier on piles
@@ -1516,7 +1571,7 @@ const inPort = (x, z) => (x > PORT.x0 && x < PORT.x1 && z > PORT.z0 - 1 && z < P
   for (const [x0, z0, x1, z1] of [[PORT.px0 - .3, PORT.z1, PORT.px0, PORT.pz1], [PORT.px1, PORT.z1, PORT.px1 + .3, PORT.pz1], [PORT.px0, PORT.pz1, PORT.px1, PORT.pz1 + .3]]) addColl(rectFP(x0, z0, x1, z1), 1, 'wall');
   addColl(rectFP(PORT.x0, PORT.z1, PORT.px0, PORT.z1 + .3), 1, 'wall'); addColl(rectFP(PORT.px1, PORT.z1, PORT.x1, PORT.z1 + .3), 1, 'wall');
   // cargo ship moored along the pier
-  const sx = -650, sz = 600, hullR = L3('#8e2a22'), hullB = L3('#1e2226'), deck = L3('#6a6f72'), white = L3('#f2f0ea');
+  const sx = -800, sz = 1301, hullR = L3('#8e2a22'), hullB = L3('#1e2226'), deck = L3('#6a6f72'), white = L3('#f2f0ea');
   g.add(BOX, M4(sx - 5, 3.2, sz, 86, 7.6, 15), hullB, UVW); g.add(BOX, M4(sx - 5, -1.6, sz, 86.2, 2.4, 15.2), hullR, UVW);
   g.add(BOX, M4(sx + 38, 3.2, sz, 10.6, 7.6, 10.6, Math.PI / 4), hullB, UVW); g.add(BOX, M4(sx + 38, -1.6, sz, 10.8, 2.4, 10.8, Math.PI / 4), hullR, UVW);
   g.add(BOX, M4(sx - 2, 7.05, sz, 88, .2, 14), deck, UVW);
@@ -1524,34 +1579,40 @@ const inPort = (x, z) => (x > PORT.x0 && x < PORT.x1 && z > PORT.z0 - 1 && z < P
   g.add(BOX, M4(sx - 38, 17.6, sz, 13, .6, 14), white, UVW); g.add(BOX, M4(sx - 40, 20.5, sz, 2.2, 5.5, 2.2), L3('#c8302a'), UVW);
   const CC = ['#c8302a', '#1f5fa8', '#2f8a4a', '#e08a1a', '#7a7a7a', '#d8c020', '#5a3a8a'];
   for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 2 + ((i + j) % 2); k++) g.add(BOX, M4(sx - 26 + i * 7, 8.4 + k * 2.6, sz - 5.25 + j * 3.5, 6.1, 2.5, 3.3), L3(spick(CC)), CORR);
-  g.add(BOX, M4(PORT.px0 - 2, 3.6, 591.5, 1.4, .15, 9, 0, .78), L3('#9a9ea2'), UVW);   // gangway
+  g.add(BOX, M4(PORT.px0 - 2, 3.6, 1292.5, 1.4, .15, 9, 0, .78), L3('#9a9ea2'), UVW);   // gangway
   addColl(rectFP(sx - 50, sz - 7.6, sx + 48, sz + 7.6), 30, 'ship');
   // container stacks and two cranes on the yard
-  for (const [cx, cz, nx, nz] of [[-684, 470, 2, 4], [-678, 505, 3, 3], [-600, 470, 2, 3], [-592, 510, 2, 3]]) {
+  for (const [cx, cz, nx, nz] of [[-834, 1170, 2, 2], [-828, 1206, 3, 3], [-750, 1171, 2, 3], [-742, 1211, 2, 3]]) {
     for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
       const h = 1 + Math.floor(srnd() * 3), x = cx + i * 3.2, z = cz + j * 6.6;
       for (let k = 0; k < h; k++) g.add(BOX, M4(x, 1.32 + k * 2.6, z, 2.5, 2.55, 6.1), L3(spick(CC)), CORR);
       addColl(rectFP(x - 1.3, z - 3.1, x + 1.3, z + 3.1), h * 2.6, 'container');
     }
   }
-  for (const cx of [-668, -622]) {
+  for (const cx of [-818, -772]) {
     const yel = L3('#e8b820');
-    for (const [lx, lz] of [[-5, 528], [5, 528], [-5, 538], [5, 538]]) { g.add(BOX, M4(cx + lx, 13, lz, .9, 26, .9), yel, UVW); addColl(rectFP(cx + lx - .5, lz - .5, cx + lx + .5, lz + .5), 26, 'crane'); }
-    g.add(BOX, M4(cx, 26.5, 548, 1.6, 1.8, 46), yel, UVW); g.add(BOX, M4(cx, 26.5, 533, 11, 1.4, 1.4), yel, UVW);
-    g.add(BOX, M4(cx, 28, 532, 3.5, 2.5, 4), L3('#d8d4c8'), UVW); g.add(BOX, M4(cx, 24.2, 560, .1, 4.4, .1), L3('#222222'), UVW);
+    for (const [lx, lz] of [[-5, 1229], [5, 1229], [-5, 1239], [5, 1239]]) { g.add(BOX, M4(cx + lx, 13, lz, .9, 26, .9), yel, UVW); addColl(rectFP(cx + lx - .5, lz - .5, cx + lx + .5, lz + .5), 26, 'crane'); }
+    g.add(BOX, M4(cx, 26.5, 1249, 1.6, 1.8, 46), yel, UVW); g.add(BOX, M4(cx, 26.5, 1234, 11, 1.4, 1.4), yel, UVW);
+    g.add(BOX, M4(cx, 28, 1233, 3.5, 2.5, 4), L3('#d8d4c8'), UVW); g.add(BOX, M4(cx, 24.2, 1261, .1, 4.4, .1), L3('#222222'), UVW);
   }
   // port gate on the sea road and a customs office
-  for (const x of [-596, -584]) { g.add(BOX, M4(x, 2, 463.4, 1.2, 4, 1.2), L3('#e8e2d4'), UVW); addColl(rectFP(x - .6, 462.8, x + .6, 464), 4, 'gate'); }
-  g.add(BOX, M4(-590, 4.3, 463.4, 13.5, 1.1, 1.3), L3('#1f5fa8'), UVW);
-  g.add(BOX, M4(-680, 2, 492, 10, 4, 7), L3('#ece6d8'), UVW, f => f === 0 ? tileUV(7) : null); g.add(BOX, M4(-680, 4.15, 492, 10.6, .3, 7.6), L3('#9a948a'), UVW);
-  addColl(rectFP(-685, 488.5, -675, 495.5), 4.2, 'office');
+  for (const x of [-746, -734]) { g.add(BOX, M4(x, 2, 1164.4, 1.2, 4, 1.2), L3('#e8e2d4'), UVW); addColl(rectFP(x - .6, 1163.8, x + .6, 1165), 4, 'gate'); }
+  g.add(BOX, M4(-740, 4.3, 1164.4, 13.5, 1.1, 1.3), L3('#1f5fa8'), UVW);
+  g.add(BOX, M4(-830, 2, 1193, 10, 4, 7), L3('#ece6d8'), UVW, f => f === 0 ? tileUV(7) : null); g.add(BOX, M4(-830, 4.15, 1193, 10.6, .3, 7.6), L3('#9a948a'), UVW);
+  addColl(rectFP(-835, 1189.5, -825, 1196.5), 4.2, 'office');
 }
 /* ---------- seafront: food stalls, umbrellas, parking ---------- */
+// the old hand-made seafront content moves to the flat stretch of the real Sea View beach
+const OLDPROM = [[-700, 451], [-500, 446], [-250, 440], [0, 440], [250, 446], [500, 452], [700, 451]];
+const SEAV_DX = 250, SEAV = (x, z) => [x + SEAV_DX, promZ(x + SEAV_DX) + z - zOnLine(OLDPROM, x)];
+const promAng = x => Math.atan2(4, promZ(x + 2) - promZ(x - 2));   // heading of a car driving east on the sea road
+const BEACH_X0 = PORT.x1 + 8, BEACH_X1 = CITY.bounds.x1 - 40;
+const PARCEL_START = SEAV(-40, 450.5);
 const STALLS = [];
 {
   const cols = ['#c8302a', '#1f8a5a', '#2a5ac8', '#f2a21a', '#b83ac8', '#e8e0d0'];
-  for (let x = -640; x < 650; x += sr(48, 70)) {
-    if (Math.abs(x + 40) < 14 || x < PORT.x1 + 8) continue;
+  for (let x = BEACH_X0; x < BEACH_X1; x += sr(48, 70)) {
+    if (Math.abs(x - PARCEL_START[0]) < 14) continue;
     const z = beachZ0(x) + 3.2, gp = cgp(x, z), c = L3(spick(cols)), y0 = sandH(x, z);
     const ang = Math.PI, P = (lx, ly, lz) => [x - lx, y0 + ly, z - lz];
     let p = P(0, .8, 0); gp.add(BOX, M4(p[0], p[1], p[2], 2.6, .9, 1.3, ang), c, PW);
@@ -1566,14 +1627,14 @@ const STALLS = [];
     STALLS.push([x, z]);
     if (srnd() < .6) PALMSPOTS.push([x + sr(3, 6), z + sr(1, 4)]);
   }
-  for (let k = 0; k < 18; k++) {
-    const x = sr(PORT.x1 + 10, 640), z = lerp(beachZ0(x) + 14, shoreZ(x) - 12, srnd()), y0 = sandH(x, z), gp = cgp(x, z);
+  for (let k = 0; k < 30; k++) {
+    const x = sr(BEACH_X0, BEACH_X1), z = lerp(beachZ0(x) + 14, shoreZ(x) - 12, srnd()), y0 = sandH(x, z), gp = cgp(x, z);
     gp.add(CYL6, M4(x, y0 + 1.2, z, .04, 2.4, .04), L3('#ddd'), PW);
     gp.add(CONE8, M4(x, y0 + 2.45, z, 1.6, .5, 1.6, srnd() * 6), WHITE, ptileUV(11));
     for (let c = 0; c < 2; c++) { const a = srnd() * 6, px = x + Math.cos(a) * 1.4, pz = z + Math.sin(a) * 1.4; gp.add(BOX, M4(px, y0 + .25, pz, .5, .5, .5, a), L3('#f0f0ea'), PW); }
   }
-  for (let x = -640; x < 650; x += 24) { if (x < PORT.x1 + 4 && x > PORT.x0 - 4) continue; const z = promZ(x) + coastRoad.w / 2 + SW - .9; if (!STALLS.some(s => Math.abs(s[0] - x) < 4)) PALMSPOTS.push([x + sr(-2, 2), z]); }
-  WANDER.push({ beach: true, n: 22 });
+  for (let x = CITY.bounds.x0 + 20; x < CITY.bounds.x1 - 10; x += 24) { if (x < PORT.x1 + 4 && x > PORT.x0 - 4) continue; const z = promZ(x) + coastRoad.w / 2 + SW - .9; if (!STALLS.some(s => Math.abs(s[0] - x) < 4)) PALMSPOTS.push([x + sr(-2, 2), z]); }
+  WANDER.push({ beach: true, n: 26 });
 }
 
 /* ---------- railway, boundary walls, far city ---------- */
@@ -1585,10 +1646,11 @@ const STALLS = [];
   const m = new T.Mesh(g.build(), matRail); m.frustumCulled = false; scene.add(m);
   for (let x = ra; x < rb; x += 100) for (const o of [-.75, .75]) { const gg = cgb(x + 50, rz); gg.add(BOX, M4(x + 50, .14, rz + o, 100, .14, .12), L3('#77706a'), UVW); }
   const wc = L3('#cfc6b4');
-  for (let x = -700; x < 700; x += 50) { const gg = cgb(x + 25, -640); wallSeg(gg, x, -640, x + 50, -640, 2.6, .5, wc); gg.add(BOX, M4(x + 25, 2.7, -640, 50, .2, .7), L3('#b5ac9a'), UVW); }
-  for (const sx of [-700, 700]) {
+  const BW = CITY.bounds, wz = BW.z0;
+  for (let x = BW.x0; x < BW.x1; x += 50) { const x2 = Math.min(BW.x1, x + 50), gg = cgb((x + x2) / 2, wz); wallSeg(gg, x, wz, x2, wz, 2.6, .5, wc); gg.add(BOX, M4((x + x2) / 2, 2.7, wz, x2 - x, .2, .7), L3('#b5ac9a'), UVW); }
+  for (const sx of [BW.x0, BW.x1]) {
     const zEnd = promZ(sx) - coastRoad.w / 2 - SW;
-    for (let z = -640; z < zEnd - 1; z += 60) { const z2 = Math.min(zEnd, z + 60), gg = cgb(sx, z + 30); wallSeg(gg, sx, z, sx, z2, 3, .6, wc); }
+    for (let z = wz; z < zEnd - 1; z += 60) { const z2 = Math.min(zEnd, z + 60), gg = cgb(sx, z + 30); wallSeg(gg, sx, z, sx, z2, 3, .6, wc); }
     const pz = promZ(sx); for (let o = -8; o <= 8; o += 2.2) { const gg = cgb(sx, pz); gg.add(BOX, M4(sx - Math.sign(sx) * .5, .45, pz + o, .7, .9, 1.9), L3('#d8d0c0'), UVW); gg.add(BOX, M4(sx - Math.sign(sx) * .5, .2, pz + o, .72, .14, 1.92), L3('#c8302a'), UVW); }
     addColl(rectFP(sx - Math.sign(sx) * .9 - .4, pz - 9, sx - Math.sign(sx) * .9 + .4, pz + 9), 1, 'barrier');
   }
@@ -1598,7 +1660,7 @@ const STALLS = [];
       buildBuilding({ fp: rectFP(x - w / 2, z - d / 2, x + w / 2, z + d / 2), h: fl * 3.1 + 3.1, kind: 'far', tile: srnd() < .5 ? 0 : 1, col: spick(PASTEL), floors: fl, tanks: 1 });
     }
   };
-  far(-1150, -760, -900, 380, 40); far(760, 1150, -900, 380, 40); far(-1150, 1150, -1100, -720, 60);
+  far(BW.x0 - 420, BW.x0 - 40, BW.z0, 900, 70); far(BW.x1 + 40, BW.x1 + 420, BW.z0, 1000, 70); far(BW.x0 - 420, BW.x1 + 420, BW.z0 - 460, BW.z0 - 60, 110);
 }
 
 /* ---------- chunk meshes ---------- */
@@ -1693,6 +1755,7 @@ for (let ax = 0; ax < 2; ax++) for (let k = 0; k < 3; k++) {
 const SIGCOL = [[new T.Color('#ff2a1a'), new T.Color('#3a0806')], [new T.Color('#ffb020'), new T.Color('#3a2806')], [new T.Color('#2aff6a'), new T.Color('#06301a')]];
 
 /* =================== vehicles: rounded bodies (extruded side profiles), glossy paint, separate turning wheels =================== */
+const PQ = QHIGH ? 1 : 0, PS = PQ ? 12 : 8;   // LOW quality uses fewer segments (cars and people)
 const GLASS = ptileUV(1), HEAD = ptileUV(2), TAIL = ptileUV(3), TYRE = ptileUV(10);
 const GLASSC = [GLASS[0] + (GLASS[2] - GLASS[0]) * .42, GLASS[1] + (GLASS[3] - GLASS[1]) * .55, GLASS[0] + (GLASS[2] - GLASS[0]) * .42, GLASS[1] + (GLASS[3] - GLASS[1]) * .55];
 const DK = L3('#1b1c1e'), CHR = L3('#c8c8c8'), GREY = L3('#5a5c60'), PLATE = L3('#f0ede0');
@@ -1722,37 +1785,136 @@ function profileX(pts, width, bev = .07, x0 = 0) {
 const rrect = (z0, y0, z1, y1, r) => { const p = []; const c = [[z1 - r, y0 + r, -Math.PI / 2], [z1 - r, y1 - r, 0], [z0 + r, y1 - r, Math.PI / 2], [z0 + r, y0 + r, Math.PI]]; for (const [cz, cy, a0] of c) for (let k = 0; k <= 3; k++) { const a = a0 + k / 3 * Math.PI / 2; p.push([cz + Math.cos(a) * r, cy + Math.sin(a) * r]); } return p; };
 const roundBox = (w, h, l, r, bev) => profileX(rrect(-l / 2, -h / 2, l / 2, h / 2, r), w, bev);
 const ID4 = new T.Matrix4();
-// car profiles: length L, wheel base, heights. Front is +z.
+// ---- realistic cars: the body is lofted through cross-sections (rounded sides, tumblehome, sloped bonnet and windscreen,
+// wheel arches cut into the sills), tinted glass is part of the body mesh (near-black vertex colour under the clear-coat
+// paint), lights / chrome / rubber are in the trim mesh. All shapes are generic: no real model, brand, badge or logo.
+const CARSPEC = {
+  //          L     W     H     clr   R     zf     zr     hood   belt  deck  ws0    rf0    rf1    bw0    roof  rcF  rcR  style
+  sedan:  { L: 4.5, W: 1.76, H: 1.44, clr: .17, R: .31, zf: 1.36, zr: -1.3, hood: .76, belt: .92, deck: .9, ws0: .78, rf0: .05, rf1: -.95, bw0: -1.55, roofW: .76, rcF: .5, rcR: .42, bpil: -.42 },
+  taxi:   { L: 4.45, W: 1.74, H: 1.45, clr: .17, R: .31, zf: 1.34, zr: -1.28, hood: .76, belt: .92, deck: .9, ws0: .76, rf0: .04, rf1: -.95, bw0: -1.52, roofW: .76, rcF: .5, rcR: .42, bpil: -.42, roofDark: true, sign: true },
+  lsedan: { L: 5.15, W: 1.88, H: 1.47, clr: .16, R: .34, zf: 1.62, zr: -1.45, hood: .8, belt: .96, deck: .95, ws0: .9, rf0: .12, rf1: -1.05, bw0: -1.72, roofW: .76, rcF: .55, rcR: .48, bpil: -.45, chrome: true },
+  hatch:  { L: 3.9, W: 1.7, H: 1.5, clr: .17, R: .3, zf: 1.22, zr: -1.22, hood: .78, belt: .93, deck: .93, ws0: .72, rf0: .02, rf1: -1.5, bw0: -1.9, roofW: .77, rcF: .48, rcR: .32, bpil: -.35, hatch: true },
+  hatch2: { L: 3.45, W: 1.6, H: 1.58, clr: .16, R: .28, zf: 1.12, zr: -1.08, hood: .8, belt: .95, deck: .95, ws0: .68, rf0: .12, rf1: -1.42, bw0: -1.7, roofW: .8, rcF: .45, rcR: .28, bpil: -.25, hatch: true },
+  suv:    { L: 4.65, W: 1.88, H: 1.8, clr: .27, R: .38, zf: 1.42, zr: -1.38, hood: 1.02, belt: 1.12, deck: 1.1, ws0: .88, rf0: .25, rf1: -2.05, bw0: -2.3, roofW: .82, rcF: .4, rcR: .25, bpil: -.32, hatch: true, box: true, clad: true },
+  pickup: { L: 5.1, W: 1.82, H: 1.76, clr: .25, R: .36, zf: 1.68, zr: -1.45, hood: .98, belt: 1.08, deck: 1.06, ws0: 1.08, rf0: .42, rf1: -.42, bw0: -.5, roofW: .8, rcF: .42, rcR: .12, bpil: -.05, box: true, bed: true, clad: true },
+  sports: { L: 4.4, W: 1.92, H: 1.2, clr: .12, R: .34, zf: 1.36, zr: -1.3, hood: .66, belt: .78, deck: .82, ws0: .42, rf0: -.35, rf1: -.95, bw0: -1.75, roofW: .7, rcF: .55, rcR: .45, bpil: -9, spoiler: true },
+  van:    { L: 4.35, W: 1.74, H: 1.98, clr: .2, R: .32, zf: 1.42, zr: -1.3, hood: .95, belt: 1.05, deck: 1.05, ws0: 1.78, rf0: 1.3, rf1: -2.08, bw0: -2.17, roofW: .85, rcF: .3, rcR: .2, bpil: .45, hatch: true, box: true, slideDoor: true }
+};
 function carParts(kind) {
-  const body = new GB(), trim = new GB();
-  const L = kind === 'hatch' ? 3.7 : kind === 'van' ? 4.1 : 4.4, W = kind === 'hatch' ? 1.66 : kind === 'van' ? 1.7 : 1.76, h = L / 2, wb = kind === 'hatch' ? 1.2 : kind === 'van' ? 1.3 : 1.42, R0 = kind === 'van' ? .4 : .42;
-  const arches = [[-h, .3], [-wb - R0 - .02, .3], [-wb, .34, R0], [wb - R0, .3], [wb, .34, R0], [h - .12, .3]];
-  if (kind === 'van') {
-    body.add(profileX([...arches, [h + .02, .45], [h + .05, .82], [h - .12, 1.05], [h - .45, 1.82], [h - .7, 1.96], [-h + .08, 1.96], [-h - .02, 1.8], [-h - .04, .45]], W, .09), ID4, WHITE, PW);
-    // windows as glass panels on the body
-    trim.add(profileX([[h - .2, 1.12], [h - .5, 1.78], [h - .68, 1.86], [h - .78, 1.12]], W + .02, .02), ID4, WHITE, GLASSC);
-    for (const sx of [-1, 1]) trim.add(BOX, M4(sx * (W / 2 + .01), 1.47, -.45, .02, .62, 2.6), WHITE, GLASSC);
-    trim.add(BOX, M4(0, 1.45, -h - .04, W * .8, .6, .03), WHITE, GLASSC);
-  } else {
-    const hood = kind === 'hatch' ? .86 : .9, tail = kind === 'hatch' ? -h + .05 : -h + .12;
-    body.add(profileX([...arches, [h + .02, .42], [h + .06, .62], [h - .06, .8], [h * .4, hood], [kind === 'hatch' ? -h + .3 : -h * .7, .96], [tail, .93], [-h - .03, .7], [-h - .04, .42]], W, .1), ID4, WHITE, PW);
-    // greenhouse: glass all round, narrower than the body, with a painted roof on top
-    const wf = kind === 'hatch' ? h * .3 : h * .36, rf = kind === 'hatch' ? h * .02 : -h * .02, rr = kind === 'hatch' ? -h + .32 : -h * .5, wr = kind === 'hatch' ? -h + .12 : -h * .74;
-    trim.add(profileX([[wf + .05, .92], [rf + .05, 1.36], [rr, 1.38], [wr, .94]], W * .82, .06), ID4, WHITE, GLASSC);
-    body.add(profileX([[rf + .02, 1.33], [rf - .02, 1.41], [rr + .03, 1.43], [rr - .02, 1.35]], W * .85, .05), ID4, WHITE, PW);
-    for (const sx of [-1, 1]) { const bz = (rf + rr) / 2 - .05; trim.add(BOX, M4(sx * W * .4, 1.15, bz, .05, .48, .12, 0, 0, sx * .12), DK, PW); }
+  const S = CARSPEC[kind], body = new GB(), trim = new GB(), L = S.L, h = L / 2, W2 = S.W / 2, R = S.R;
+  const PAINT = WHITE, GLS = L3('#0b0e12'), BLK = L3('#16171a'), BED = L3('#2b2a28'), SEAM = L3('#3a3c40');
+  const wz = [S.zf, S.zr], Ra = R + .07;
+  const hwAt = z => {
+    let k = 1;
+    if (z > h - S.rcF) { const t = (z - (h - S.rcF)) / S.rcF; k = 1 - (S.box ? .1 : .2) * Math.pow(t, 2.2); }
+    if (z < -h + S.rcR) { const t = (-h + S.rcR - z) / S.rcR; k = 1 - (S.box ? .08 : .16) * Math.pow(t, 2.2); }
+    return W2 * k;
+  };
+  const ybot = z => {
+    let y = S.clr + (z > h - .5 ? .12 * ((z - h + .5) / .5) ** 2 : 0) + (z < -h + .45 ? .1 * ((-h + .45 - z) / .45) ** 2 : 0);
+    for (const c of wz) { const d = Math.abs(z - c); if (d < Ra) y = Math.max(y, R + Math.sqrt(Ra * Ra - d * d)); }
+    return y;
+  };
+  const lerpPts = (pts, z) => { if (z >= pts[0][0]) return pts[0][1]; for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], b = pts[i + 1]; if (z >= b[0]) return lerp(b[1], a[1], (z - b[0]) / (a[0] - b[0])); } return pts[pts.length - 1][1]; };
+  const TOP = [[h, S.hood - .05], [h - .25, S.hood], [S.ws0, S.belt - .02], [S.bw0, S.belt]].concat(-h + .25 < S.bw0 - .05 ? [[-h + .25, S.deck]] : [], [[-h, S.deck - .06]]);
+  const ytop = z => lerpPts(TOP, z);
+  const sect = z => {   // half cross-section, bottom to top centre
+    const hw = hwAt(z), yb = ybot(z), yt = ytop(z), ys = yt - .03, sp = Math.max(.08, ys - yb), bx = S.box ? .99 : .97;
+    if (!PQ) return [[hw * .86, yb], [hw * .975, yb + Math.min(.05, sp * .12)], [hw, yb + sp * .3], [hw, yb + sp * .62], [hw * bx, ys - Math.min(.1, sp * .2)], [hw * (S.box ? .965 : .93), ys - .012], [hw * .6, yt - .004], [0, yt]];
+    return [[hw * .86, yb], [hw * .975, yb + Math.min(.05, sp * .12)], [hw, yb + sp * .26], [hw, yb + sp * .5], [hw * .996, yb + sp * .7], [hw * bx, ys - Math.min(.1, sp * .2)], [hw * (S.box ? .98 : .955), ys - .022], [hw * (S.box ? .93 : .86), ys - .003], [hw * .5, yt - .003], [0, yt]];
+  };
+  // stations: denser at the ends and around the wheels
+  const ZS = new Set(); const NS = PQ ? 22 : 13;
+  for (let i = 0; i <= NS; i++) ZS.add(+(-h + L * (.5 - .5 * Math.cos(Math.PI * i / NS))).toFixed(3));
+  for (const c of wz) for (const k of (PQ ? [-1, -.8, -.5, -.2, .2, .5, .8, 1] : [-1, -.6, 0, .6, 1])) ZS.add(+(c + k * Ra).toFixed(3));
+  ZS.add(+S.ws0.toFixed(3)); ZS.add(+S.bw0.toFixed(3));
+  const Z = [...ZS].filter(z => z >= -h && z <= h).sort((a, b) => b - a);
+  const ring = z => { const s = sect(z), r = s.map(p => [p[0], p[1], z]); for (let i = s.length - 2; i >= 0; i--) r.push([-s[i][0], s[i][1], z]); return r; };
+  const RINGS = Z.map(ring);
+  const away = (gb, a, b, c, d, col, rx, ry, rz) => gb.quadToward(a, b, c, d, PW, col, 2 * a[0] - rx, 2 * a[1] - ry, 2 * a[2] - rz);
+  for (let i = 0; i < Z.length - 1; i++) {
+    const A = RINGS[i], B = RINGS[i + 1], zc = (Z[i] + Z[i + 1]) / 2, yc = (ybot(zc) + ytop(zc)) / 2;
+    for (let j = 0; j < A.length - 1; j++) {
+      const K = (A.length + 1) / 2, ym = (A[j][1] + A[j + 1][1]) / 2, top = j >= K - 3 && j <= K;
+      let col = PAINT;
+      if (S.bed && top && zc < S.bw0 && zc > -h + .12) col = BED;
+      if (S.clad && ym < ybot(zc) + .16 && !top) col = BLK;
+      if ((zc > h - .1 || zc < -h + .1) && ym < ybot(zc) + .07) col = BLK;
+      away(body, A[j], A[j + 1], B[j + 1], B[j], col, 0, yc, zc);
+    }
+    const a = A[0], b = A[A.length - 1], c = B[B.length - 1], d = B[0];   // underside
+    body.quadToward(a, b, c, d, PW, BLK, 0, -5, zc);
   }
-  // lights, grille, bumpers, plates, mirrors, under-tray
+  // end caps (front fascia and tail panel)
+  for (const [k, sg] of [[0, 1], [Z.length - 1, -1]]) {
+    const r = RINGS[k], z = Z[k], cy = r.reduce((s, p) => s + p[1], 0) / r.length;
+    for (let j = 0; j < r.length - 1; j++) { const p = r[j], q = r[j + 1]; body.quadToward(p, q, [0, cy, z], [0, cy, z], PW, PAINT, 0, cy, z + sg * 5); }
+    { const p = r[r.length - 1], q = r[0]; if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3) body.quadToward(p, q, [0, cy, z], [0, cy, z], PW, PAINT, 0, cy, z + sg * 5); }   // close the bottom edge of the cap
+  }
+  // greenhouse: windscreen, side windows, rear window; roof and pillars painted
+  const GZ = Z.filter(z => z <= S.ws0 && z >= S.bw0);
+  if (GZ[0] !== S.ws0) GZ.unshift(S.ws0); if (GZ[GZ.length - 1] !== S.bw0) GZ.push(S.bw0);
+  for (const z of [S.rf0, S.rf1, S.bpil - .06, S.bpil + .06]) if (z < S.ws0 && z > S.bw0 && !GZ.includes(z)) GZ.push(z);
+  GZ.sort((a, b) => b - a);
+  const GT = [[S.ws0, S.belt], [S.rf0, S.H], [S.rf1, S.H], [S.bw0, S.hatch ? S.belt + .02 : S.belt]];
+  const gsect = z => {
+    const hw = hwAt(z), yb = S.belt - .015, yt = Math.max(yb, lerpPts(GT, z) - (z < S.rf0 && z > S.rf1 ? 0 : 0)), hb = hw * (S.box ? .965 : .93), hr = hw * S.roofW * (S.box ? 1.05 : 1);
+    const t = clamp((yt - yb) / Math.max(.01, S.H - S.belt), 0, 1), hr2 = lerp(hb, hr, t);
+    return [[hb, yb], [lerp(hb, hr2, .5), yb + (yt - yb) * .55], [hr2 * 1.0, yt - .045 * t], [hr2 * .72, yt], [0, yt + .02 * t]];
+  };
+  const gring = z => { const s = gsect(z), r = s.map(p => [p[0], p[1], z]); for (let i = s.length - 2; i >= 0; i--) r.push([-s[i][0], s[i][1], z]); return r; };
+  const GR = GZ.map(gring);
+  for (let i = 0; i < GZ.length - 1; i++) {
+    const A = GR[i], B = GR[i + 1], zc = (GZ[i] + GZ[i + 1]) / 2;
+    const roof = zc < S.rf0 && zc > S.rf1, front = zc >= S.rf0, back = zc <= S.rf1, bp = Math.abs(zc - S.bpil) < .06;
+    for (let j = 0; j < A.length - 1; j++) {
+      const side = j <= 1 || j >= 6, band = j === 2 || j === 5, topc = j === 3 || j === 4;
+      let col = GLS;
+      if (roof && (topc || band)) col = S.roofDark ? BLK : PAINT;
+      if ((front || back) && band) col = PAINT;                    // A / C pillars
+      if (side && (bp || (back && !S.hatch) || (front && zc > S.ws0 - .12))) col = PAINT;
+      if (side && back && S.hatch && zc < S.bw0 + .12) col = PAINT;
+      away(body, A[j], A[j + 1], B[j + 1], B[j], col, 0, S.belt - .3, zc);
+    }
+  }
+  { const r = GR[GR.length - 1], z = GZ[GZ.length - 1]; for (let j = 0; j < r.length - 1; j++) body.quadToward(r[j], r[j + 1], [0, S.belt, z], [0, S.belt, z], PW, S.bed ? GLS : PAINT, 0, S.belt + .2, z - 5); }
+  // wheel wells (dark, inside the arches), door seams, mirrors
+  for (const c of wz) for (const sx of [-1, 1]) {
+    const n = PQ ? 9 : 6, x0 = sx * (hwAt(c) - .02), x1 = sx * (hwAt(c) * .55);
+    for (let k = 0; k < n; k++) {
+      const a0 = Math.PI * k / n, a1 = Math.PI * (k + 1) / n, p = (a, x) => [x, R + Math.sin(a) * Ra, c + Math.cos(a) * Ra];
+      body.quadToward(p(a0, x0), p(a1, x0), p(a1, x1), p(a0, x1), PW, BLK, x0 * .7, R, c);
+    }
+  }
+  const seam = z => { const s = sect(z); for (const sx of [-1, 1]) for (let k = 1; k < 4; k++) { const a = s[k], b = s[k + 1], o = .006; const P = (p, dz) => [sx * (p[0] + o), p[1], z + dz]; body.quadToward(P(a, -.012), P(a, .012), P(b, .012), P(b, -.012), PW, SEAM, sx * 9, (a[1] + b[1]) / 2, z); } };
+  if (S.bpil > -h) seam(S.bpil); seam(S.ws0 - .04); if (!S.bed && S.bpil > -h) seam(Math.max(S.bw0 + .02, S.zr + Ra + .05)); if (S.bed) seam(S.bw0 - .02);
+  for (const sx of [-1, 1]) {   // mirrors, painted caps on black stalks
+    const x = sx * (hwAt(S.ws0) + .09), y = S.belt + .08, z = S.ws0 - .16;
+    body.add(SPH, M4(x, y, z, .075, .06, .1), PAINT, PW); trim.add(BOX, M4(x - sx * .06, y - .03, z, .1, .03, .06), DK, PW);
+  }
+  // lights, grille, bumpers, plates, handles, extras
+  const fy = lerp(ybot(h), ytop(h), .62), ry = lerp(ybot(-h), ytop(-h), .66), hwF = hwAt(h), hwR = hwAt(-h);
   for (const sx of [-1, 1]) {
-    trim.add(BOX, M4(sx * W * .33, kind === 'van' ? .78 : .66, h + .05, .38, .13, .06), WHITE, HEAD);
-    trim.add(BOX, M4(sx * W * .37, kind === 'van' ? .9 : .76, -h - .05, .3, .14, .06), WHITE, TAIL);
-    trim.add(SPH, M4(sx * (W / 2 + .1), kind === 'van' ? 1.2 : 1.0, kind === 'van' ? h - .5 : h * .32, .07, .06, .1), DK, PW);
+    trim.add(BOX, M4(sx * hwF * .66, fy, h + .012, hwF * .52, kind === 'sports' ? .08 : .12, .05, 0, 0, sx * -.06), WHITE, HEAD);
+    trim.add(BOX, M4(sx * hwR * .7, ry, -h - .012, hwR * .48, .13, .05), WHITE, TAIL);
+    trim.add(BOX, M4(sx * hwF * .62, ybot(h) + .1, h + .03, .16, .05, .04), L3('#d8d8d0'), PW);   // fog lamps / DRL
+    for (const z of [S.ws0 - .55, S.bpil - .5]) if (z > S.bw0 && z < S.ws0) trim.add(BOX, M4(sx * (hwAt(z) + .004), S.belt - .1, z, .02, .035, .13), CHR, PW);
   }
-  trim.add(BOX, M4(0, kind === 'van' ? .7 : .6, h + .06, W * .38, .14, .04), GREY, PW);
-  trim.add(BOX, M4(0, .36, h + .06, W * .98, .14, .1), DK, PW); trim.add(BOX, M4(0, .36, -h - .06, W * .98, .14, .1), DK, PW);
-  trim.add(BOX, M4(0, .46, h + .1, .5, .11, .02), PLATE, PW); trim.add(BOX, M4(0, .5, -h - .1, .5, .11, .02), PLATE, PW);
-  trim.add(BOX, M4(0, .3, 0, W * .92, .08, L * .9), DK, PW);
-  return { body: body.build(), trim: trim.build(), wheels: [[W / 2 - .17, wb, R0 - .09, .22, 1], [-(W / 2 - .17), wb, R0 - .09, .22, 1], [W / 2 - .17, -wb, R0 - .09, .22, 0], [-(W / 2 - .17), -wb, R0 - .09, .22, 0]] };
+  trim.add(BOX, M4(0, fy - .02, h + .02, hwF * .62, S.chrome ? .26 : .14, .03), S.chrome ? CHR : L3('#26282c'), PW);
+  if (S.chrome) for (let k = -2; k <= 2; k++) trim.add(BOX, M4(k * hwF * .12, fy - .02, h + .036, .02, .24, .01), L3('#5a5c60'), PW);
+  trim.add(BOX, M4(0, ybot(h) + .2, h + .035, .52, .12, .02), PLATE, PW); trim.add(BOX, M4(0, ry - .2, -h - .035, .52, .12, .02), PLATE, PW);
+  trim.add(BOX, M4(0, ybot(h) + .05, h + .02, hwF * 1.6, .07, .06), BLK, PW);
+  trim.add(BOX, M4(0, S.clr + .05, 0, S.W * .86, .07, L * .8), DK, PW);
+  trim.add(CYL6, M4(-hwR * .55, S.clr + .08, -h + .02, .04, .14, .04, 0, Math.PI / 2), CHR, PW);   // exhaust
+  if (S.sign) { trim.add(BOX, M4(0, S.H + .1, -.4, .5, .16, .22), L3('#f2f0e6'), PW); trim.add(BOX, M4(0, S.H + .02, -.4, .52, .04, .24), L3('#e8c020'), PW); }
+  if (S.box && !S.bed && !S.slideDoor) for (const sx of [-1, 1]) trim.add(BOX, M4(sx * hwAt(-.5) * S.roofW * .9, S.H + .04, (S.rf0 + S.rf1) / 2, .04, .04, (S.rf0 - S.rf1) * .9), L3('#2a2a2c'), PW);
+  if (S.spoiler) { trim.add(BOX, M4(0, S.deck + .17, -h + .14, S.W * .82, .03, .2), BLK, PW); for (const sx of [-1, 1]) trim.add(BOX, M4(sx * .55, S.deck + .08, -h + .16, .04, .15, .08), BLK, PW); }
+  if (kind === 'suv') { const g = new T.CylinderGeometry(.34, .34, .22, PQ ? 16 : 10); body.add(g, M4(0, S.belt - .05, -h - .12, 1, 1, 1, 0, Math.PI / 2), BLK, PW); trim.add(CYL12, M4(0, S.belt - .05, -h - .235, .18, .02, .18, 0, Math.PI / 2), CHR, PW); }
+  if (S.slideDoor) for (const sx of [-1, 1]) trim.add(BOX, M4(sx * (hwAt(-.7) + .004), S.belt + .02, -.7, .02, .03, 1.1), DK, PW);
+  for (const sx of [-1, 1]) { const zm = (S.ws0 + S.bw0) / 2, ln = S.ws0 - S.bw0 - .1; trim.add(BOX, M4(sx * (hwAt(zm) * (S.box ? .965 : .93) + .01), S.belt - .012, zm, .025, .025, ln), S.chrome ? CHR : BLK, PW); }
+  const bodyG = smoothN(body.build(), .6);
+  const wx = W2 - .14;
+  return { body: bodyG, trim: trim.build(), wheels: [[wx, S.zf, R, .22, 1], [-wx, S.zf, R, .22, 1], [wx, S.zr, R, .22, 0], [-wx, S.zr, R, .22, 0]] };
 }
 function rickParts() {
   const body = new GB(), trim = new GB(), blk = L3('#151515'), maroon = L3('#7a1e1e');
@@ -1805,14 +1967,21 @@ function bikeParts() {
   return { body: body.build(), trim: trim.build(), wheels: [[0, .66, .31, .1, 1], [0, -.62, .31, .1, 0]] };
 }
 // wheel: unit radius along X: tyre tread + sidewalls with the rim picture (spins visibly)
-const wheelGeo = (() => {
-  const g = new GB();
-  g.add(new T.CylinderGeometry(1, 1, 1, 18, 1, true), M4(0, 0, 0, 1, 1, 1, 0, 0, Math.PI / 2), L3('#202022'), PW);
-  for (const sx of [-1, 1]) { const c = new T.CircleGeometry(.98, 18); g.add(c, M4(sx * .5, 0, 0, 1, 1, 1, sx * Math.PI / 2), WHITE, TYRE); }
+const wheelGeo = (() => {   // unit wheel along X: rounded rubber tyre with tread band, alloy rim with five spokes on both faces
+  const g = new GB(), n = PQ ? 16 : 10, rub = L3('#141416'), side = L3('#222326'), alloy = L3('#dfe2e6'), dark = L3('#0c0c0e');
+  const prof = [[.64, -.5], [.84, -.5], [.95, -.45], [1, -.32], [1, .32], [.95, .45], [.84, .5], [.64, .5]];
+  const lg = new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1])), n); lg.rotateZ(-Math.PI / 2);
+  g.add(lg, ID4, rub, PW);
+  for (const sx of [-1, 1]) {
+    const ring = new T.RingGeometry(.5, .66, n, 1); g.add(ring, M4(sx * .47, 0, 0, 1, 1, 1, sx * Math.PI / 2), alloy, PW);
+    const back = new T.CircleGeometry(.52, n); g.add(back, M4(sx * .3, 0, 0, 1, 1, 1, sx * Math.PI / 2), dark, PW);
+    const hub = new T.CircleGeometry(.14, 8); g.add(hub, M4(sx * .45, 0, 0, 1, 1, 1, sx * Math.PI / 2), alloy, PW);
+    for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2; g.add(new T.PlaneGeometry(.15, .44), M4(sx * .43, Math.cos(a) * .32, Math.sin(a) * .32, 1, 1, 1, sx * Math.PI / 2, 0, 0).multiply(new T.Matrix4().makeRotationZ(a - Math.PI / 2)), alloy, PW); }
+  }
   return g.build();
 })();
 /* ---- people: friendly 3D cartoon look (round shapes, big head, big eyes, soft toon shading). Pivots: hip y=.92, shoulder y=1.48, neck y=1.52 ---- */
-const PQ = QHIGH ? 1 : 0, PS = PQ ? 12 : 8;   // LOW quality uses fewer segments
+// (PQ / PS: LOW quality uses fewer segments, defined at the top of this part)
 const lathe = (pts, seg = PS, p0 = 0, pl = Math.PI * 2) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), seg, p0, pl);
 function capsule(r0, r1, len, seg = PS) {   // rounded limb along -y: radius r0 at y=0, r1 at y=-len, round ends
   const pts = [], n = PQ ? 4 : 3;
@@ -1835,15 +2004,66 @@ function toonMat(rim = .32, gm = TOONG) {
   m.customProgramCacheKey = () => 'toon' + rim + (gm === TOONE ? 'e' : ''); return m;
 }
 const pedMat = toonMat(), eyeMat = toonMat(.05, TOONE), plMat = toonMat(), plEyeMat = toonMat(.05, TOONE);
-// legs: rounded trouser leg and a round shoe
-const LEG = gbOf(g => { g.add(capsule(.09, .068, .78), M4(0, -.02, 0), WHITE, PW); g.add(SP_M, M4(0, -.868, .05, .08, .058, .135), L3('#3a2c24'), PW); });
-// soft rounded torso with a collar ring
-const TORSO_PTS = [[0, -.04], [.15, -.03], [.188, .06], [.202, .22], [.215, .4], [.2, .5], [.15, .57], [.07, .605], [0, .612]];
-const TORSO = gbOf(g => { g.add(lathe(TORSO_PTS), M4(0, 0, 0, 1, 1, .72), WHITE, PW); g.add(new T.TorusGeometry(.068, .02, 5, PS), M4(0, .585, .008, 1, 1, .9, 0, Math.PI / 2), tint(WHITE, .88), PW); });
-// kameez tail (outside + darker inside)
-const SKIRT = gbOf(g => { const o = [[.275, -.55], [.255, -.4], [.225, -.2], [.203, -.02], [.193, .04]]; g.add(lathe(o), M4(0, 0, 0, 1, 1, .74), WHITE, PW); g.add(lathe(o.map(p => [p[0] * .97, p[1]]).reverse()), M4(0, 0, 0, 1, 1, .74), tint(WHITE, .68), PW); });
-const ARM = gbOf(g => g.add(capsule(.068, .052, .5), M4(0, 0, 0), WHITE, PW));
-const HAND = gbOf(g => { g.add(SP_M, M4(0, -.612, 0, .056, .066, .046), WHITE, PW); g.add(SP_S, M4(0, -.592, .043, .02, .032, .022, 0, -.25), WHITE, PW); });   // mitten + thumb
+// fuller cartoon bodies: shaped limbs (sleeves, elbows, gathered shalwar with folds), mitten hands with fingers, shoes
+// bend everything below y0 forward (towards +z) by angle a, softly over a few cm: gives the arms a relaxed elbow
+function bendGeo(geo, y0, a) {
+  const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) {
+    const y = P.getY(i), z = P.getZ(i), w = sstep(y0 + .03, y0 - .04, y); if (w <= 0) continue;
+    const t = a * w, dy = y - y0, c = Math.cos(t), sn = Math.sin(t);
+    P.setY(i, y0 + dy * c + z * sn); P.setZ(i, -dy * sn + z * c);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+// pleats / folds: radial waves on a lathe (stronger towards the bottom)
+function pleat(geo, n, amp, yTop, yBot) {
+  const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) {
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), r = Math.hypot(x, z); if (r < 1e-4) continue;
+    const k = 1 + amp * clamp((yTop - y) / (yTop - yBot), 0, 1) * Math.sin(Math.atan2(z, x) * n); P.setX(i, x * k); P.setZ(i, z * k);
+  }
+  geo.computeVertexNormals(); return geo;
+}
+// shalwar leg: roomy at the thigh, loose folds that gather at the ankle, a darker ankle band; a rounded shoe with a sole
+const LEG_PTS = [[0, .03], [.1, .02], [.112, -.08], [.114, -.25], [.108, -.42], [.1, -.55], [.094, -.6], [.088, -.63], [.092, -.655], [.08, -.68], [.084, -.70], [.07, -.725], [.072, -.745], [.062, -.77], [.058, -.79], [.055, -.815], [0, -.835]];
+const LEG = gbOf(g => {
+  g.add(pleat(lathe(LEG_PTS, PQ ? 14 : 9), 5, .07, -.45, -.75), ID4, WHITE, PW);
+  g.add(new T.TorusGeometry(.059, .011, 4, PS), M4(0, -.79, 0, 1, 1, 1, 0, Math.PI / 2), tint(WHITE, .8), PW);
+  const shoe = L3('#3a2a20'), sole = L3('#1e1916');
+  g.add(SP_M, M4(0, -.867, .045, .066, .052, .128), shoe, PW);              // upper
+  g.add(SP_S, M4(0, -.877, .13, .05, .04, .055), tint(shoe, 1.12), PW);     // toe cap
+  g.add(roundBox(.13, .03, .28, .012, .008), M4(0, -.911, .05), sole, PW); // sole
+});
+// torso: shoulders broader than the waist, a soft chest, a collar band and a placket line; shoulder caps join the sleeves
+const TORSO_PTS = [[0, -.04], [.168, -.035], [.192, .05], [.188, .16], [.196, .28], [.212, .4], [.214, .47], [.19, .54], [.14, .585], [.07, .61], [0, .615]];
+const TORSO = gbOf(g => {
+  g.add(lathe(TORSO_PTS, PQ ? 14 : 9), M4(0, 0, 0, 1, 1, .74), WHITE, PW);
+  g.add(SP_M, M4(0, .36, .045, .17, .13, .11), WHITE, PW);                               // chest
+  for (const sx of [-1, 1]) g.add(SP_M, M4(sx * .19, .485, 0, .07, .065, .068), WHITE, PW);   // shoulder caps
+  g.add(new T.TorusGeometry(.07, .02, 5, PS), M4(0, .585, .008, 1, 1, .9, 0, Math.PI / 2), tint(WHITE, .86), PW);
+  g.add(BOX, M4(0, .47, .158, .03, .2, .01, 0, -.18), tint(WHITE, .8), PW);                      // placket
+  for (let k = 0; k < 3; k++) g.add(SP_S, M4(0, .52 - k * .06, .158 - k * .006, .009, .009, .006), tint(WHITE, .6), PW);   // buttons
+});
+// kameez tail with soft pleats (outside + darker inside)
+const SKIRT = gbOf(g => {
+  const o = [[.28, -.56], [.26, -.4], [.23, -.2], [.205, -.02], [.195, .04]];
+  g.add(pleat(lathe(o, PQ ? 16 : 10), 7, .06, -.1, -.56), M4(0, 0, 0, 1, 1, .74), WHITE, PW);
+  g.add(pleat(lathe(o.map(p => [p[0] * .97, p[1]]).reverse(), PQ ? 16 : 10), 7, .06, -.1, -.56), M4(0, 0, 0, 1, 1, .74), tint(WHITE, .66), PW);
+});
+// sleeve: round shoulder, upper arm, a slightly narrower elbow, forearm, a cuff that opens a little at the wrist
+const ARM_PTS = [[0, .07], [.06, .06], [.082, .02], [.084, -.05], [.078, -.15], [.072, -.24], [.066, -.27], [.068, -.3], [.066, -.38], [.064, -.44], [.07, -.48], [.072, -.5], [.06, -.505], [.045, -.5]];
+const ARM = bendGeo(gbOf(g => {
+  g.add(lathe(ARM_PTS, PQ ? 12 : 8), ID4, WHITE, PW);
+  g.add(new T.TorusGeometry(.068, .008, 3, PQ ? 12 : 8), M4(0, -.488, 0, 1, 1, 1, 0, Math.PI / 2), tint(WHITE, .78), PW);   // cuff seam
+  g.add(new T.CylinderGeometry(.046, .046, .05, 8, 1), M4(0, -.505, 0), tint(WHITE, .55), PW);                             // dark inside the cuff
+}), -.27, .2);
+// mitten hand with three finger pads and a thumb, wrist inside the cuff
+const HAND = bendGeo(gbOf(g => {
+  g.add(capsule(.036, .034, .05, 8), M4(0, -.5, 0), WHITE, PW);                                          // wrist
+  g.add(SP_M, M4(0, -.585, .004, .052, .056, .036), WHITE, PW);                                         // palm
+  for (const [fx, fy, sc] of [[-.026, -.632, .95], [0, -.64, 1], [.026, -.634, .95]]) g.add(PQ ? SP_M : SP_S, M4(fx, fy, .006, .017 * sc, .034 * sc, .02), WHITE, PW);   // fingers
+  g.add(PQ ? SP_M : SP_S, M4(0, -.58, .042, .018, .03, .02, 0, -.35), WHITE, PW);                        // thumb
+}), -.27, .2);
 // head: big round head, full cheeks, button nose, ears, small mouth, little brows (skin colour comes per person)
 const SPL_H = new T.SphereGeometry(1, 10, 8);
 const headOf = lo => gbOf(g => {
@@ -1871,8 +2091,8 @@ const hairOf = lo => gbOf(g => {
 const hairGeo = hairOf(!PQ);
 // dupatta: a hood that covers ALL the hair (crown cap + hood round the sides and back + neck drape), face open, rounded ends over the shoulders
 const COVER = gbOf(g => {
-  g.add(new T.SphereGeometry(1, PQ ? 14 : 10, PQ ? 9 : 7, Math.PI / 2 + .9, Math.PI * 2 - 1.8, 0, Math.PI * .8), M4(0, HEADY, -.004, .178, .188, .176), WHITE, PW);
-  g.add(new T.SphereGeometry(1, PQ ? 14 : 10, 4, 0, Math.PI * 2, 0, Math.PI * .3), M4(0, HEADY + .002, -.004, .18, .19, .178), WHITE, PW);
+  g.add(new T.SphereGeometry(1, PQ ? 14 : 10, PQ ? 9 : 7, Math.PI / 2 + .9, Math.PI * 2 - 1.8, 0, Math.PI * .8), M4(0, HEADY, -.004, .19, .19, .178), WHITE, PW);
+  g.add(new T.SphereGeometry(1, PQ ? 14 : 10, 4, 0, Math.PI * 2, 0, Math.PI * .3), M4(0, HEADY + .002, -.004, .192, .192, .18), WHITE, PW);
   const dr = [[.275, -.12], [.215, -.03], [.15, .07], [.13, .12]];
   g.add(lathe(dr), M4(0, 0, -.01, 1, 1, .64), WHITE, PW); g.add(lathe(dr.map(p => [p[0] * .96, p[1]]).reverse()), M4(0, 0, -.01, 1, 1, .62), tint(WHITE, .72), PW);
   for (const sx of [-1, 1]) g.add(capsule(.055, .065, .46, 7), M4(sx * .14, -.08, .115, 1, 1, .4, 0, .05, sx * .06), WHITE, PW);
@@ -1899,35 +2119,50 @@ const driverBodyGeo = gbOf(g => {
   }
 });
 
+const carVT = (kind, o) => { const S = CARSPEC[kind]; return Object.assign({ parts: carParts(kind), len: S.L, wid: S.W, seat: [-S.W * .215, S.belt - .4, (S.ws0 + Math.max(S.bpil, S.bw0 + .3)) / 2 - .1], kind: 'car', cam: 7.5, mass: 1.2, cruise: 1 }, o); };
+// each drivable type feels different: top speed, pull, brakes, steering, grip, weight
 const VT = {
-  sedan: { parts: carParts('sedan'), len: 4.4, wid: 1.76, max: 31, acc: 9, brk: 17, turn: 1.75, grip: 7, cam: 7.5, mass: 1.2, seat: [-.38, .55, -.15], kind: 'car', cruise: 1 },
-  hatch: { parts: carParts('hatch'), len: 3.7, wid: 1.66, max: 28, acc: 8.5, brk: 17, turn: 1.9, grip: 7, cam: 7, mass: 1, seat: [-.36, .55, -.35], kind: 'car', cruise: .95 },
-  van: { parts: carParts('van'), len: 4.1, wid: 1.7, max: 25, acc: 7, brk: 15, turn: 1.7, grip: 6.5, cam: 7.5, mass: 1.3, seat: [-.36, .72, .75], kind: 'car', cruise: .9 },
+  sedan: carVT('sedan', { max: 31, acc: 9, brk: 17, turn: 1.75, grip: 7 }),
+  taxi: carVT('taxi', { max: 29, acc: 8.5, brk: 16, turn: 1.8, grip: 6.8, cruise: 1.05 }),
+  lsedan: carVT('lsedan', { max: 36, acc: 9.5, brk: 18, turn: 1.45, grip: 7.6, cam: 8.3, mass: 1.6, cruise: .95 }),
+  hatch: carVT('hatch', { max: 28, acc: 8.5, brk: 17, turn: 1.95, grip: 7, cam: 7, mass: 1, cruise: .95 }),
+  hatch2: carVT('hatch2', { max: 24, acc: 7.6, brk: 16, turn: 2.15, grip: 6.8, cam: 6.8, mass: .85, cruise: .9 }),
+  suv: carVT('suv', { max: 30, acc: 8.2, brk: 15, turn: 1.5, grip: 6.2, cam: 8.4, mass: 1.8, cruise: .95 }),
+  pickup: carVT('pickup', { max: 27, acc: 7.4, brk: 14, turn: 1.45, grip: 6, cam: 8.6, mass: 1.6, cruise: .9 }),
+  sports: carVT('sports', { max: 45, acc: 13.5, brk: 21, turn: 2.05, grip: 9.2, cam: 7, mass: 1.1, cruise: 1.1 }),
+  van: carVT('van', { max: 25, acc: 7, brk: 15, turn: 1.7, grip: 6.5, cam: 8, mass: 1.3, cruise: .9 }),
   rick: { parts: rickParts(), len: 2.7, wid: 1.3, max: 17, acc: 5.5, brk: 12, turn: 2.1, grip: 6, cam: 6.2, mass: .6, seat: [0, .62, .45], kind: 'rickshaw', cruise: .7 },
   busA: { parts: busParts(false), len: 10.6, wid: 2.5, max: 21, acc: 3.4, brk: 9, turn: .85, grip: 9, cam: 14, mass: 4, seat: [-.75, 1.35, 4.35], kind: 'bus', cruise: .75 },
   busB: { parts: busParts(true), len: 10.6, wid: 2.5, max: 21, acc: 3.4, brk: 9, turn: .85, grip: 9, cam: 14, mass: 4, seat: [-.75, 1.35, 4.35], kind: 'bus', cruise: .75 },
   bike: { parts: bikeParts(), len: 1.9, wid: .7, max: 37, acc: 12, brk: 18, turn: 2.5, grip: 10, cam: 6, mass: .35, seat: [0, .96, -.22], kind: 'bike', cruise: 1.05 }
 };
-const CARCOL = ['#f2f2f0', '#e8e8e8', '#c8c8c8', '#9a9ea4', '#2a2c30', '#b82a24', '#1f4f9a', '#d8c8a0', '#e8d23a', '#3f6f4a', '#7a2a4a', '#f2f2f0', '#bcc4c8'];
+// names shown when you get in (generic, no brands)
+const VNAME = { sedan: 'Sedan', taxi: 'Peeli Taxi', lsedan: 'Lambi Sedan', hatch: 'Hatchback', hatch2: 'Chhoti Gaari', suv: 'Jeep (SUV)', pickup: 'Pickup Dala', sports: 'Sports Gaari', van: 'Van', rick: 'Rickshaw', busA: 'Bus', busB: 'Bus', bike: 'Motorcycle' };
+const CARCOL = ['#f4f4f2', '#ecebe6', '#c9ccd0', '#a4a8ae', '#6e7378', '#1c1d20', '#0f1012', '#8e1c1c', '#b0201e', '#1d3f78', '#2a5a9a', '#cfc3a4', '#3a5240', '#5a1f2e', '#f4f4f2', '#d9dadc', '#7b5a3a', '#2c3e50'];
+const SPORTCOL = ['#c8141a', '#e8b010', '#1c1d20', '#f4f4f2', '#1d4fb8', '#e05a10'];
 const RICKCOL = ['#2f9a4a', '#e8c020', '#2a6ad0', '#1f8a5a', '#d83a2a'];
 const BIKECOL = ['#c8201a', '#b01818', '#1a1a1a', '#2050a8', '#c8201a', '#e0e0e0'];
 const SHIRTS = ['#f2f0ea', '#e8e2d0', '#9ab8d8', '#a0a0a0', '#6a7a4a', '#7a2a2a', '#2a2a2a', '#b8d8b8', '#d8c8a0', '#4a6a9a', '#e0d0b0', '#5a4a3a'];
 const SKINS = ['#c99a7a', '#b8865f', '#d6a684', '#a97a5a', '#e0b494', '#8f664c', '#c4936f'];
 const VEH = [];
-const PLAN = [['sedan', 13], ['hatch', 15], ['van', 7], ['rick', 15], ['busA', 4], ['busB', 4], ['bike', 17]];
-const PARKED = [   // [type, x, z, heading]
-  ['bike', -46, 450.6, Math.PI / 2], ['sedan', -150, promZ(-150) - 7, Math.PI / 2], ['hatch', 130, promZ(130) - 7, Math.PI / 2], ['sedan', 200, promZ(200) + 7, -Math.PI / 2],
-  ['van', 300, promZ(300) - 7, Math.PI / 2], ['hatch', 40, promZ(40) + 7, -Math.PI / 2], ['bike', 70, promZ(70) + 7.4, -Math.PI / 2],
-  ['rick', -312, -86.6, -Math.PI / 2], ['rick', -305, -86.6, -Math.PI / 2], ['rick', -298, -86.6, -Math.PI / 2],
-  ['sedan', 9.6, 330, 0], ['hatch', -9.6, 360, Math.PI], ['bike', 490.4, 300, Math.PI], ['sedan', -490.4, -150, 0],
-  ['hatch', 9.6, -40, 0], ['bike', -2.5, 452, Math.PI / 2], ['busA', -490.6, 400, 0]
-];
+const PLAN = [['sedan', 9], ['hatch', 9], ['hatch2', 6], ['lsedan', 5], ['suv', 6], ['pickup', 5], ['taxi', 6], ['sports', 3], ['van', 5], ['rick', 14], ['busA', 4], ['busB', 3], ['bike', 16]];
+const PARKED = [];   // [type, x, z, heading]
+{
+  const sea = (t, x, dz, east) => { const q = SEAV(x, 0), h = promAng(q[0]) + (east ? 0 : Math.PI), z = promZ(q[0]) + dz; PARKED.push([t, q[0], z, h]); };
+  sea('bike', -46, -.4, true); sea('sedan', -150, -7, true); sea('hatch', 130, -7, true); sea('lsedan', 200, 7, false); sea('suv', 300, -7, true);
+  sea('hatch', 40, 7, false); sea('bike', 70, 7.4, false); sea('sports', -95, -7, true); sea('taxi', 245, 7, false); sea('pickup', 360, -7, true); sea('bike', -2.5, 1, true);
+  const kerb = (t, pl, slide, k) => { const f = streetFrame(pl[0], pl[1], ['main'], slide); for (let i = 0; i < (k || 1); i++) { const p = fpt(f, f.hw - 1.7, i * 7); PARKED.push([t, p[0], p[1], f.h]); } };
+  kerb('rick', PLACE.faisal, 0, 3); kerb('lsedan', PLACE.clifton, 0); kerb('hatch', PLACE.saddar, 20); kerb('bike', PLACE.tariq, 0); kerb('sedan', PLACE.pechs, 0);
+  kerb('suv', PLACE.dha, 0); kerb('taxi', PLACE.empress, 10); kerb('busA', PLACE.civil, 0); kerb('pickup', PLACE.lyari, 0); kerb('sports', PLACE.gizri, 0); kerb('van', PLACE.korangi, 0);
+}
 const STORYV = ['van', 'sedan', 'sedan', 'sedan', 'sedan', 'bike', 'rick', 'rick', 'bike'];   // reserved for the story missions
 const vCount = {}; for (const [t, n] of PLAN) vCount[t] = (vCount[t] || 0) + n; for (const p of PARKED) vCount[p[0]] = (vCount[p[0]] || 0) + 1; for (const t of STORYV) vCount[t] = (vCount[t] || 0) + 1; vCount.rick += 1;
 const _c0 = new T.Color();
 const VMESH = {};
 // glossy car paint (instance colour) + a trim mesh (glass, lights, rubber, chrome from the props atlas) per vehicle type
-const matPaint = new T.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: .24, metalness: .5, envMapIntensity: 1.35 });
+const matPaintH = new T.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: .34, metalness: .45, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 1.6 });
+const matPaintL = new T.MeshStandardMaterial({ color: '#ffffff', vertexColors: true, roughness: .3, metalness: .4, envMapIntensity: 1.25 });
+let matPaint = QHIGH ? matPaintH : matPaintL;
 for (const t in VT) {
   const n = vCount[t] || 0, m = new T.InstancedMesh(VT[t].parts.body, matPaint, n), m2 = new T.InstancedMesh(VT[t].parts.trim, matP, n);
   m.frustumCulled = m2.frustumCulled = false; m.castShadow = m2.castShadow = true; m.receiveShadow = true; scene.add(m, m2); VMESH[t] = { m, m2, n: 0 };
@@ -1945,10 +2180,10 @@ function newVeh(type) {
   const P = VT[type], vm = VMESH[type], v = { id: VEH.length, type, P, mesh: vm.m, mesh2: vm.m2, idx: vm.n++, w0: wheelN, spin: 0, x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, spd: 0, ai: false, driver: false, player: false,
     steer: 0, lean: 0, roll: 0, pitch: 0, dmg: 0, shake: 0, bx: 0, bz: 0, stopT: 0, blockT: 0, shiftT: 0, honkT: 0, e: -1, from: -1, d: 0, mode: 'edge', path: null, ps: 0, next: -1, commit: false, sleep: false, wob: Math.random() * 6 };
   wheelN += P.parts.wheels.length;
-  const col = type === 'rick' ? pick(RICKCOL) : type === 'bike' ? pick(BIKECOL) : type.startsWith('bus') ? '#ffffff' : pick(CARCOL);
-  v.mesh.setColorAt(v.idx, _c.set(col).convertSRGBToLinear());
+  const col = type === 'rick' ? pick(RICKCOL) : type === 'bike' ? pick(BIKECOL) : type.startsWith('bus') ? '#ffffff' : type === 'taxi' ? '#e8b818' : type === 'sports' ? pick(SPORTCOL) : pick(CARCOL);
+  v.colL = new T.Color(col).convertSRGBToLinear(); v.mesh.setColorAt(v.idx, v.colL);
   v.shirt = pick(SHIRTS); v.skin = pick(SKINS);
-  drvBody.setColorAt(v.id, _c.set(v.shirt).convertSRGBToLinear()); drvHead.setColorAt(v.id, _c.set(v.skin).convertSRGBToLinear());
+  v.shirtL = new T.Color(v.shirt).convertSRGBToLinear(); v.skinL = new T.Color(v.skin).convertSRGBToLinear(); drvBody.setColorAt(v.id, v.shirtL); drvHead.setColorAt(v.id, v.skinL);
   VEH.push(v); return v;
 }
 const vFwd = v => [Math.sin(v.h), Math.cos(v.h)];
@@ -2010,9 +2245,18 @@ function aiPlace(v, eId, from, d) {
   v.next = chooseNext(v, eId, from);
   const p = lanePos(EDGES[eId], from, d, v.lane(EDGES[eId])); v.x = p[0]; v.z = p[1]; v.y = p[2]; v.h = Math.atan2(p[3], p[4]);
 }
+// with a 'near' point only roads that pass within reach of it are tried, so traffic gathers round the player quickly
+const _spC = []; let _spK = '';
+function spawnCands(near) {
+  const k = Math.round(near.x / 40) + ',' + Math.round(near.z / 40); if (k === _spK) return _spC.length ? _spC : EDGES; _spK = k;
+  _spC.length = 0;
+  for (const e of EDGES) { const a = NODES[e.a], b = NODES[e.b], dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = clamp(((near.x - a.x) * dx + (near.z - a.z) * dz) / L2, 0, 1); if (Math.hypot(a.x + dx * t - near.x, a.z + dz * t - near.z) < 380) _spC.push(e); }
+  return _spC.length ? _spC : EDGES;
+}
 function spawnAI(v, near) {
+  const C = near ? spawnCands(near) : EDGES;
   for (let tries = 0; tries < 60; tries++) {
-    const e = EDGES[Math.floor(Math.random() * EDGES.length)];
+    const e = C[Math.floor(Math.random() * C.length)];
     if (e.len < 30 || (e.fly && Math.random() < .5)) continue;
     const from = Math.random() < .5 ? e.a : e.b, d = rnd(e.ta + 6, e.len - e.tb - 6); if (d < 0) continue;
     const p = lanePos(e, from, d, e.lane);
@@ -2023,7 +2267,7 @@ function spawnAI(v, near) {
   }
   return false;
 }
-for (const [t, n] of PLAN) for (let i = 0; i < n; i++) { const v = newVeh(t); spawnAI(v, null); }
+{ const s0 = SEAV(60, 451), near0 = { x: s0[0], z: s0[1] }; for (const [t, n] of PLAN) for (let i = 0; i < n; i++) { const v = newVeh(t); if (!(i % 2 === 0 && spawnAI(v, near0))) spawnAI(v, null); } }
 for (const [t, x, z, h] of PARKED) { const v = newVeh(t); v.x = x; v.z = z; v.h = h; v.sleep = true; v.parked0 = true; }
 const RIVAL = newVeh('rick'); RIVAL.hidden = true; RIVAL.driver = true;
 const SVEH = STORYV.map(t => { const v = newVeh(t); v.hidden = true; v.story = true; v.x = 3000; v.z = 3000; return v; });
@@ -2069,14 +2313,14 @@ function spawnPedStreet(p, near) {
 }
 function wanderTarget(p) {
   const r = p.region;
-  if (r.beach) { for (let k = 0; k < 10; k++) { const x = rnd(-650, 650), z = lerp(beachZ0(x) + 7, shoreZ(x) - 2, Math.random()); if (!STALLS.some(s => Math.abs(s[0] - x) < 3 && Math.abs(s[1] - z) < 2.5)) return [x, z]; } return [p.x, p.z]; }
+  if (r.beach) { for (let k = 0; k < 10; k++) { const x = rnd(BEACH_X0, BEACH_X1), z = lerp(beachZ0(x) + 7, shoreZ(x) - 2, Math.random()); if (!STALLS.some(s => Math.abs(s[0] - x) < 3 && Math.abs(s[1] - z) < 2.5)) return [x, z]; } return [p.x, p.z]; }
   for (let k = 0; k < 10; k++) { const x = rnd(r.x0, r.x1), z = rnd(r.z0, r.z1); if (!r.avoid || ((x - r.avoid.cx) / (r.avoid.rx + 3)) ** 2 + ((z - r.avoid.cz) / (r.avoid.rz + 3)) ** 2 > 1) return [x, z]; }
   return [p.x, p.z];
 }
 function spawnPedWander(p, region, near) {
   p.region = region; p.mode = 'wander'; p.wp.length = 0; p.e = -1;
   let q = wanderTarget(p);
-  if (near && region.beach) { const x = clamp(near.x + rnd(-150, 150), -650, 650); q = [x, lerp(beachZ0(x) + 7, shoreZ(x) - 2, Math.random())]; }
+  if (near && region.beach) { const x = clamp(near.x + rnd(-150, 150), BEACH_X0, BEACH_X1); q = [x, lerp(beachZ0(x) + 7, shoreZ(x) - 2, Math.random())]; }
   p.x = q[0]; p.z = q[1]; p.tgt = wanderTarget(p); p.t = 0; p.hp = 2;
 }
 for (let i = 0; i < 100; i++) spawnPedStreet(newPed(), null);
@@ -2102,7 +2346,7 @@ function makeCamel(x) {
   const c = { g, legs, x, z: 0, dir: Math.random() < .5 ? 1 : -1, x0: x - 90, x1: x + 90, ph: 0 };
   CAMELS.push(c); return c;
 }
-for (const x of [-420, 150, 470]) makeCamel(x);
+for (const x of [-150, 400, 800]) makeCamel(x);
 const TRAIN = new T.Group();
 {
   const coachG = (() => { const g = new GB(); g.add(BOX, M4(0, 2.3, 0, 3, 2.9, 19.5), L3('#2f6a3a'), PW, f => f < 2 ? ptileUV(14) : null); g.add(BOX, M4(0, 3.85, 0, 2.8, .25, 19.3), L3('#8a8a86'), PW); for (const z of [-7, 7]) g.add(BOX, M4(0, .55, z, 2.4, .7, 2.6), DK, PW); return g.build(); })();
@@ -2132,7 +2376,7 @@ const plHead = mk(headGeo, PLC.skin, 0, 1.49, 0); mk(hairGeo, PLC.hair, 0, 0, 0,
 const plEyes = mk(EYES, null, 0, EYEY, 0, plHead); plEyes.material = plEyeMat;
 mk(HAND, PLC.skin, 0, 0, 0, plArmL); mk(HAND, PLC.skin, 0, 0, 0, plArmR);
 PLG.traverse(o => { if (o.isMesh) o.castShadow = o !== plEyes; });
-const PL = { x: 60, z: 451, y: 0, vy: 0, h: Math.PI / 2, vx: 0, vz: 0, mode: 'foot', veh: null, hp: 100, atk: null, combo: 0, comboT: 0, downT: 0, hurtT: 0, onG: true, ph: 0, spd: 0, queued: null };
+const PL = { x: SEAV(60, 451)[0], z: SEAV(60, 451)[1], y: 0, vy: 0, h: Math.PI / 2, vx: 0, vz: 0, mode: 'foot', veh: null, hp: 100, atk: null, combo: 0, comboT: 0, downT: 0, hurtT: 0, onG: true, ph: 0, spd: 0, queued: null };
 const STATS = { hits: 0, knockdowns: 0, taken: 0 };
 
 /* =================== world queries =================== */
@@ -2143,17 +2387,18 @@ function groundAt(x, z, y) {
   return g;
 }
 function areaAt(x, z) {
+  if (z > promZ(x) - 14) return x < PORT.x1 + 60 ? 'Bandargah (Keamari)' : 'Sea View';
   for (const a of CITY.areas) { if (a.c ? Math.hypot(x - a.c[0], z - a.c[1]) < a.r : x >= a.rect[0] && x <= a.rect[2] && z >= a.rect[1] && z <= a.rect[3]) return a.name; }
   return 'Karachi';
 }
 // keeps a round body out of the flyover ramps, the sea and the edge of the map
 function worldLimit(o, r, y, prev) {
-  if (Math.abs(o.z + 100) < 8 && Math.abs(o.x) < 255) {
+  if (FLYBB && o.x > FLYBB[0] && o.x < FLYBB[2] && o.z > FLYBB[1] && o.z < FLYBB[3]) {
     const f = flyInfo(o.x, o.z);
     if (f && f.ramp && f.h > .7 && y < f.h - .9) { const s = Math.sign(f.lat) || 1, want = s * (f.e.hw + .5 + r), push = want - f.lat; o.x += f.e.uz * push; o.z -= f.e.ux * push; return true; }
   }
   if (o.z > shoreZ(o.x) - 40 && !inPort(o.x, o.z) && sandH(o.x, o.z) < SEA - (r > .6 ? .12 : .75)) { o.x = prev[0]; o.z = prev[1]; return true; }
-  if (o.x < -694) { o.x = -694; return true; } if (o.x > 694) { o.x = 694; return true; } if (o.z < -634) { o.z = -634; return true; }
+  const B = CITY.bounds; if (o.x < B.x0 + 6) { o.x = B.x0 + 6; return true; } if (o.x > B.x1 - 6) { o.x = B.x1 - 6; return true; } if (o.z < B.z0 + 6) { o.z = B.z0 + 6; return true; }
   return false;
 }
 
@@ -2339,7 +2584,7 @@ function ejectDriver(v) {
   const k = v.P.kind; say(p, pick(k === 'rickshaw' ? LINES.rick : k === 'bike' ? LINES.bike : k === 'bus' ? LINES.bus : LINES.car), 2.8);
   p.jumpT = .5; window.__lastDriver = p.idx;
 }
-function setDriverColor(v, shirt, skin) { drvBody.setColorAt(v.id, _c.set(shirt).convertSRGBToLinear()); drvHead.setColorAt(v.id, _c.set(skin).convertSRGBToLinear()); drvBody.instanceColor.needsUpdate = drvHead.instanceColor.needsUpdate = true; }
+function setDriverColor(v, shirt, skin) { v.shirtL = new T.Color(shirt).convertSRGBToLinear(); v.skinL = new T.Color(skin).convertSRGBToLinear(); drvBody.setColorAt(v.id, _c.set(shirt).convertSRGBToLinear()); drvHead.setColorAt(v.id, _c.set(skin).convertSRGBToLinear()); drvBody.instanceColor.needsUpdate = drvHead.instanceColor.needsUpdate = true; }
 function enterVehicle(v) {
   if (v === RIVAL) return;
   const wasAI = v.ai && v.driver;
@@ -2352,7 +2597,7 @@ function enterVehicle(v) {
   camDistT = v.P.cam; camManualT = 0; camYaw = v.h;
   document.body.classList.remove('foot'); document.body.classList.add('drive');
   doorSnd(); engineType(v.P.kind);
-  if (!wasAI) flash(v.P.kind === 'bike' ? 'Bike chalao!' : v.P.kind === 'rickshaw' ? 'Rickshaw chalao!' : v.P.kind === 'bus' ? 'Bus chalao!' : 'Gaari chalao!', 'GAS dabao, joystick se mor', 1100);
+  if (!wasAI) flash(v.P.kind === 'bike' ? 'Bike chalao!' : v.P.kind === 'rickshaw' ? 'Rickshaw chalao!' : v.P.kind === 'bus' ? 'Bus chalao!' : (VNAME[v.type] || 'Gaari') + ' chalao!', 'GAS dabao, joystick se mor', 1100);
 }
 function exitVehicle() {
   const v = PL.veh; if (!v) return;
@@ -2524,19 +2769,27 @@ function aiStep(v, dt) {
 const _mv = new T.Matrix4(), _md = new T.Matrix4(), _ms = new T.Matrix4(), ZERO = new T.Matrix4().makeScale(0, 0, 0);
 const _ew = new T.Euler(0, 0, 0, 'YXZ'), _qw = new T.Quaternion(), _pw = new T.Vector3(), _sw = new T.Vector3();
 const _qv = new T.Quaternion(), _ev = new T.Euler(0, 0, 0, 'YXZ'), _pv = new T.Vector3(), _sv = new T.Vector3(1, 1, 1);
+// visible vehicles are packed into the front of each instanced mesh every frame (count = what is near), so far or
+// parked-away cars cost nothing on the GPU
+const VPK = { w: 0, d: 0 };
+function vehBegin() { for (const k in VMESH) VMESH[k].c = 0; VPK.w = VPK.d = 0; }
+function vehEnd() {
+  for (const k in VMESH) { const m = VMESH[k]; m.m.count = m.m2.count = m.c; m.m.visible = m.m2.visible = m.c > 0; m.m.instanceMatrix.needsUpdate = m.m2.instanceMatrix.needsUpdate = true; if (m.m.instanceColor) m.m.instanceColor.needsUpdate = true; }
+  wheelM.count = VPK.w; wheelM.instanceMatrix.needsUpdate = true;
+  for (const m of [drvBody, drvHead, drvEyes]) { m.count = VPK.d; m.visible = VPK.d > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+}
 function writeVeh(v, near) {
-  if (v.hidden || !near) { v.mesh.setMatrixAt(v.idx, ZERO); v.mesh2.setMatrixAt(v.idx, ZERO); for (let k = 0; k < v.P.parts.wheels.length; k++) wheelM.setMatrixAt(v.w0 + k, ZERO); drvBody.setMatrixAt(v.id, ZERO); drvHead.setMatrixAt(v.id, ZERO); drvEyes.setMatrixAt(v.id, ZERO); blobs.setMatrixAt(v.id, ZERO); return; }
+  if (v.hidden || !near) { blobs.setMatrixAt(v.id, ZERO); return; }
   const sh = v.shake > 0 ? v.shake : 0, jit = sh ? (Math.random() - .5) * .08 * sh : 0;
   _ev.set(v.pitch + jit, v.h, (v.P.kind === 'bike' ? v.lean + (v.sleep && !v.player && !v.driver ? .18 : 0) : v.roll) + jit);
   _qv.setFromEuler(_ev); _sv.set(1, 1, 1); _mv.compose(_pv.set(v.x + v.bx, v.y + (sh ? Math.abs(jit) : 0), v.z + v.bz), _qv, _sv);
-  v.mesh.setMatrixAt(v.idx, _mv); v.mesh2.setMatrixAt(v.idx, _mv);
+  const vm = VMESH[v.type], vi = vm.c++; vm.m.setMatrixAt(vi, _mv); vm.m2.setMatrixAt(vi, _mv); vm.m.setColorAt(vi, v.colL);
   const WL = v.P.parts.wheels, st = v.player ? v.steer * .42 : 0;
   for (let k = 0; k < WL.length; k++) {
     const w = WL[k]; _ew.set(v.spin / w[2], w[4] ? st : 0, 0, 'YXZ'); _qw.setFromEuler(_ew);
-    _md.compose(_pw.set(w[0], w[2], w[1]), _qw, _sw.set(w[3], w[2], w[2])); _ms.multiplyMatrices(_mv, _md); wheelM.setMatrixAt(v.w0 + k, _ms);
+    _md.compose(_pw.set(w[0], w[2], w[1]), _qw, _sw.set(w[3], w[2], w[2])); _ms.multiplyMatrices(_mv, _md); wheelM.setMatrixAt(VPK.w++, _ms);
   }
-  if (v.driver) { const s = v.P.seat; _md.makeTranslation(s[0], s[1], s[2]); _ms.multiplyMatrices(_mv, _md); drvBody.setMatrixAt(v.id, _ms); _md.makeTranslation(s[0], s[1] + .56, s[2] - .02); _ms.multiplyMatrices(_mv, _md); drvHead.setMatrixAt(v.id, _ms); drvEyes.setMatrixAt(v.id, _ms); }
-  else { drvBody.setMatrixAt(v.id, ZERO); drvHead.setMatrixAt(v.id, ZERO); drvEyes.setMatrixAt(v.id, ZERO); }
+  if (v.driver) { const s = v.P.seat; _md.makeTranslation(s[0], s[1], s[2]); _ms.multiplyMatrices(_mv, _md); const di = VPK.d++; drvBody.setMatrixAt(di, _ms); drvBody.setColorAt(di, v.shirtL); _md.makeTranslation(s[0], s[1] + .56, s[2] - .02); _ms.multiplyMatrices(_mv, _md); drvHead.setMatrixAt(di, _ms); drvHead.setColorAt(di, v.skinL); drvEyes.setMatrixAt(di, _ms); }
   _ev.set(0, v.h, 0); _qv.setFromEuler(_ev); _mv.compose(_pv.set(v.x + v.bx, v.y + .06, v.z + v.bz), _qv, _sv.set(v.P.wid + .9, 1, v.P.len + .9)); blobs.setMatrixAt(v.id, _mv); _sv.set(1, 1, 1);
 }
 
@@ -2695,12 +2948,19 @@ function dodgeFrom(v) {   // people jump out of the way of a vehicle driven by t
 const coinGeo = new T.CylinderGeometry(.55, .55, .1, 24); coinGeo.rotateX(Math.PI / 2);
 { const uv = coinGeo.attributes.uv, r = ptileUV(9); for (let i = 0; i < uv.count; i++) uv.setXY(i, r[0] + (r[2] - r[0]) * uv.getX(i), r[1] + (r[3] - r[1]) * uv.getY(i)); }
 const coinMat = matP.clone(); coinMat.emissiveIntensity = .9; coinMat.vertexColors = false;
-const COINS = [[60, 505], [-520, 500], [9, 150], [0, -100], [-320, -218], [-380, -357], [290, 200], [440, -343], [200, -613], [632, -40]].map(c => ({ x: c[0], z: c[1], y: (c[0] === 0 && c[1] === -100 ? 7 : groundAt(c[0], c[1], 0) + (c[0] === 9 ? .33 : 0)) + 1.1, got: false }));
+// ten coins at real places: beach, port side, Teen Talwar, on the flyover, Mazar-e-Quaid, stadium, park, Gol Chakkar, Gulshan, Korangi
+const COINS = (() => {
+  const rb = CITY.roundabouts, sp = k => CITY.special.find(s => s.kind === k).r, fm = [(OSM_FLY[2][0] + OSM_FLY[3][0]) / 2, (OSM_FLY[2][1] + OSM_FLY[3][1]) / 2];
+  const st = sp('stadium'), pk = sp('park');
+  const L = [[...SEAV(60, 505), 0], [PORT.x1 + 40, promZ(PORT.x1 + 40) + 48, 0], [rb[0].x + 9, rb[0].z, .33], [fm[0], fm[1], 7], [...onWalk(...PLACE.mazar), 0],
+    [...onWalk(st[2] + 8, (st[1] + st[3]) / 2), 0], [(pk[0] + pk[2]) / 2 + 20, (pk[1] + pk[3]) / 2, 0], [...onWalk(rb[1].x - 60, rb[1].z), 0], [...onWalk(...PLACE.gulshan), 0], [...onWalk(...PLACE.korangi), 0]];
+  return L.map(c => ({ x: c[0], z: c[1], y: (c[2] === 7 ? 7 : groundAt(c[0], c[1], 0) + c[2]) + 1.1, got: false }));
+})();
 const coinM = new T.InstancedMesh(coinGeo, coinMat, COINS.length); coinM.frustumCulled = false; scene.add(coinM);
 const beamGeo = new T.CylinderGeometry(1.6, 1.6, 36, 20, 1, true); beamGeo.translate(0, 18, 0);
 function marker(col) { const m = new T.Mesh(beamGeo, new T.MeshBasicMaterial({ map: beamTex, color: col, transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, opacity: .8, fog: false })); m.visible = true; scene.add(m); return m; }
 const MK = { parcel: marker('#ffd24a'), race: marker('#4ab8ff'), target: marker('#5aff8a') }; MK.target.visible = false;
-const PARCEL_START = [-40, 450.5], RACE_START = [-300, -82];
+const RACE_START = onWalk(PLACE.karsaz[0], PLACE.karsaz[1], ['main']);
 MK.parcel.position.set(PARCEL_START[0], 0, PARCEL_START[1]); MK.race.position.set(RACE_START[0], 0, RACE_START[1]);
 const MIS = { kind: null, t: 0, target: null, cool: 0, reward: 0, rpath: null, rs: 0, cd: 0 };
 let money = 0;
@@ -2726,7 +2986,7 @@ function startParcel() {
   flash('Parcel mil gaya!', 'Hare nishaan tak pahunchao: ' + MIS.t + ' second', 2200); coinSnd();
 }
 function startRace() {
-  const a = nearestNode(PL.x, PL.z), b = nearestNode(250, 446);
+  const a = nearestNode(PL.x, PL.z), b = nearestNode(...SEAV(250, 446));
   const path = dijkstra(a.id, b.id); if (!path.length) return;
   const pts = [];
   for (const [e, from] of path) {
@@ -3020,26 +3280,32 @@ function writePlayer(dt) {
 }
 
 /* =================== HUD and mini-map =================== */
-const MAPS = .62, MX0 = -760, MZ0 = -700, mapPre = mkCanvas(Math.ceil(1520 * MAPS), Math.ceil(1450 * MAPS));
-{
-  const x = mapPre.getContext('2d'), P = (px, pz) => [(px - MX0) * MAPS, (pz - MZ0) * MAPS];
-  x.fillStyle = '#2f3336'; x.fillRect(0, 0, mapPre.width, mapPre.height);
-  let p;
-  x.fillStyle = '#1f5677'; x.beginPath(); p = P(-800, 900); x.moveTo(p[0], p[1]); for (let xx = -800; xx <= 800; xx += 20) { p = P(xx, shoreZ(xx)); x.lineTo(p[0], p[1]); } p = P(800, 900); x.lineTo(p[0], p[1]); x.fill();
-  x.fillStyle = '#b9a272'; x.beginPath(); p = P(-800, beachZ0(-800)); x.moveTo(p[0], p[1]); for (let xx = -800; xx <= 800; xx += 20) { p = P(xx, beachZ0(xx)); x.lineTo(p[0], p[1]); } for (let xx = 800; xx >= -800; xx -= 20) { p = P(xx, shoreZ(xx)); x.lineTo(p[0], p[1]); } x.fill();
+const MB = CITY.bounds, MAPS = .55, MX0 = MB.x0 - 100, MZ0 = MB.z0 - 50, MZ1 = CITY.water[0].shore.reduce((m, p) => Math.max(m, p[1]), 0) + 160;
+const mapPre = mkCanvas(Math.ceil((MB.x1 - MB.x0 + 200) * MAPS), Math.ceil((MZ1 - MZ0) * MAPS));
+// the whole map as vector drawing: used for the minimap picture and the full-screen map (P maps world -> canvas)
+const MAPLBL = CITY.areas.filter(a => a.c && !/ki taraf/.test(a.name)).map(a => [a.name, a.c[0], a.c[1], a.r]).concat([['Sea View', SEAV(150, 0)[0], promZ(SEAV(150, 0)[0]) + 60, 300], ['Bandargah', (PORT.x0 + PORT.x1) / 2, PORT.z0 + 40, 200], ['Airport ki taraf ↗', MB.x1 - 150, MB.z0 + 60, 200]]);
+function drawCity(x, P, s, o) {
+  const X0 = MB.x0 - 400, X1 = MB.x1 + 400; let p;
+  x.fillStyle = '#2f3336'; x.fillRect(0, 0, x.canvas.width, x.canvas.height);
+  x.fillStyle = '#1f5677'; x.beginPath(); p = P(X0, MZ1 + 600); x.moveTo(p[0], p[1]); for (let xx = X0; xx <= X1; xx += 20) { p = P(xx, shoreZ(xx)); x.lineTo(p[0], p[1]); } p = P(X1, MZ1 + 600); x.lineTo(p[0], p[1]); x.fill();
+  x.fillStyle = '#b9a272'; x.beginPath(); p = P(X0, beachZ0(X0)); x.moveTo(p[0], p[1]); for (let xx = X0; xx <= X1; xx += 20) { p = P(xx, beachZ0(xx)); x.lineTo(p[0], p[1]); } for (let xx = X1; xx >= X0; xx -= 20) { p = P(xx, shoreZ(xx)); x.lineTo(p[0], p[1]); } x.fill();
   x.fillStyle = '#3f6b36'; for (const pk of CITY.parks) { x.beginPath(); pk.fp.forEach((q, i) => { const r = P(q[0], q[1]); i ? x.lineTo(r[0], r[1]) : x.moveTo(r[0], r[1]); }); x.fill(); }
-  x.fillStyle = '#4d5157'; for (const b of COLL) { if (b.tag === 'lamp' || b.tag === 'palm' || b.tag === 'signal' || b.tag === 'wall' || b.tag === 'far' || b.tag === 'pillar') continue; x.beginPath(); b.fp.forEach((q, i) => { const r = P(q[0], q[1]); i ? x.lineTo(r[0], r[1]) : x.moveTo(r[0], r[1]); }); x.fill(); }
+  if (s > .3) { x.fillStyle = '#4d5157'; for (const b of COLL) { if (b.tag === 'lamp' || b.tag === 'palm' || b.tag === 'signal' || b.tag === 'wall' || b.tag === 'far' || b.tag === 'pillar') continue; if (o && o.cull && !o.cull(b)) continue; x.beginPath(); b.fp.forEach((q, i) => { const r = P(q[0], q[1]); i ? x.lineTo(r[0], r[1]) : x.moveTo(r[0], r[1]); }); x.fill(); } }
+  x.lineCap = 'round';
   for (const pass of [0, 1]) for (const e of EDGES) {
     const A = NODES[e.a], B = NODES[e.b], a = P(A.x, A.z), b = P(B.x, B.z);
-    x.strokeStyle = pass ? (e.fly ? '#e7b84a' : e.r.kind === 'side' ? '#bdb7aa' : '#ece2c4') : '#1c1e20'; x.lineWidth = (e.r.w * (e.fly ? .6 : 1) + (pass ? 0 : 3)) * MAPS; x.lineCap = 'round';
     if (e.fly && !pass) continue;
+    x.strokeStyle = pass ? (e.fly ? '#e7b84a' : e.r.kind === 'side' ? '#bdb7aa' : e.r.cls === 't' ? '#f2c66a' : '#ece2c4') : '#1c1e20';
+    x.lineWidth = Math.max(pass ? 1.2 : 2.4, (e.r.w * (e.fly ? .6 : 1) + (pass ? 0 : 3)) * s);
     x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
   }
-  for (const rb of CITY.roundabouts) { const c = P(rb.x, rb.z); x.fillStyle = '#3f6b36'; x.beginPath(); x.arc(c[0], c[1], rb.rIn * MAPS, 0, 7); x.fill(); }
-  x.font = 'bold 11px Rajdhani,Arial,sans-serif'; x.textAlign = 'center'; x.fillStyle = '#fff'; x.strokeStyle = '#000b'; x.lineWidth = 3;
-  const LBL = [['Sea View', 200, 505], ['Do Darya', -500, 505], ['Clifton Block 5', 250, 330], ['Clifton Block 2', -300, 300], ['Teen Talwar Chowk', 0, 182], ['Saddar Market', -310, -170], ['Tariq Road', 310, -300], ['Stadium Ground', -375, -470], ['Shahrah-e-Faisal', 190, -120], ['Masjid Chowk', 188, 88], ['Clifton Park', 312, 230], ['Gulshan', 150, -540], ['PECHS', -560, -40], ['Railway Colony', -100, -655], ['Gol Chakkar', 500, -322]];
-  for (const [t, lx, lz] of LBL) { const q = P(lx, lz); x.strokeText(t, q[0], q[1]); x.fillText(t, q[0], q[1]); }
+  for (const rb of CITY.roundabouts) { const c = P(rb.x, rb.z); x.fillStyle = '#3f6b36'; x.beginPath(); x.arc(c[0], c[1], Math.max(2, rb.rIn * s), 0, 7); x.fill(); }
+  // rail line along the north edge
+  { const a = P(MB.x0 - 300, CITY.rail.pts[0][1]), b = P(MB.x1 + 300, CITY.rail.pts[0][1]); x.strokeStyle = '#8a8070'; x.lineWidth = Math.max(1.5, 3 * s); x.setLineDash([6, 4]); x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); x.setLineDash([]); }
+  const fs = o && o.font || 11; x.font = 'bold ' + fs + 'px Rajdhani,Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.strokeStyle = '#000b'; x.lineWidth = 3;
+  for (const [t, lx, lz, r] of MAPLBL) { if (o && o.minR && r < o.minR) continue; const q = P(lx, lz); x.strokeText(t, q[0], q[1]); x.fillText(t, q[0], q[1]); }
 }
+drawCity(mapPre.getContext('2d'), (px, pz) => [(px - MX0) * MAPS, (pz - MZ0) * MAPS], MAPS, { font: 11 });
 const mapC = $('map'), mapX = mapC.getContext('2d'), MAPV = 135;
 function drawMap() {
   const w = mapC.width, h = mapC.height, s = w / (MAPV * 2);
@@ -3060,6 +3326,71 @@ function drawMap() {
   mapX.fillStyle = '#fff'; mapX.strokeStyle = '#c8302a'; mapX.lineWidth = 2; mapX.beginPath(); mapX.moveTo(0, -8); mapX.lineTo(6, 6); mapX.lineTo(0, 3); mapX.lineTo(-6, 6); mapX.closePath(); mapX.fill(); mapX.stroke(); mapX.restore();
   mapX.fillStyle = '#fff'; mapX.font = 'bold 11px Rajdhani,Arial,sans-serif'; mapX.textAlign = 'center'; mapX.fillText('N', w / 2, 11);
 }
+/* ---------- full-screen map: tap the minimap; drag to move, pinch / buttons to zoom; the game is paused while it is open ---------- */
+const FM = { open: false, cx: 0, cz: 0, s: .3, ptr: new Map(), last: null, dirty: true, raf: 0 };
+const fmC = $('fmc'), fmX = fmC.getContext('2d');
+function fmFit() { const w = fmC.width / FM.dpr, h = fmC.height / FM.dpr; return Math.min(w / (MB.x1 - MB.x0 + 120), h / (MZ1 - MB.z0 + 60)); }
+function fmResize() { FM.dpr = Math.min(2, devicePixelRatio || 1); fmC.width = Math.round(innerWidth * FM.dpr); fmC.height = Math.round(innerHeight * FM.dpr); FM.dirty = true; }
+function fmClamp() { const f = fmFit(); FM.s = clamp(FM.s, f * .9, 3); FM.cx = clamp(FM.cx, MB.x0 - 100, MB.x1 + 100); FM.cz = clamp(FM.cz, MB.z0 - 60, MZ1); }
+function fmOpen() {
+  if (FM.open || state !== 'play' || CUT.on) return;
+  FM.open = true; $('fmap').style.display = 'block'; fmResize(); FM.s = fmFit(); FM.cx = (MB.x0 + MB.x1) / 2; FM.cz = (MB.z0 + MZ1) / 2;
+  if (AC && AC.state === 'running') { AC.suspend(); FM.sus = true; }
+  for (const k in keys) delete keys[k]; fmLoop();
+}
+function fmClose() { if (!FM.open) return; FM.open = false; $('fmap').style.display = 'none'; FM.ptr.clear(); if (AC && FM.sus) { AC.resume(); FM.sus = false; } }
+function fmLoop() { if (!FM.open) return; requestAnimationFrame(fmLoop); if (FM.dirty) { FM.dirty = false; fmDraw(); } }
+function fmDraw() {
+  const d = FM.dpr, w = fmC.width / d, h = fmC.height / d, s = FM.s, x = fmX;
+  x.setTransform(d, 0, 0, d, 0, 0);
+  const P = (px, pz) => [w / 2 + (px - FM.cx) * s, h / 2 + (pz - FM.cz) * s];
+  const vx0 = FM.cx - w / 2 / s - 40, vx1 = FM.cx + w / 2 / s + 40, vz0 = FM.cz - h / 2 / s - 40, vz1 = FM.cz + h / 2 / s + 40;
+  drawCity(x, P, s, { font: s > 1 ? 15 : 12, minR: s < .45 ? 120 : 0, cull: b => b.x1 > vx0 && b.x0 < vx1 && b.z1 > vz0 && b.z0 < vz1 });
+  const dot = (px, pz, col, r, ring) => { const q = P(px, pz); x.fillStyle = col; x.beginPath(); x.arc(q[0], q[1], r, 0, 7); x.fill(); if (ring) { x.strokeStyle = '#000'; x.lineWidth = 1.5; x.stroke(); } return q; };
+  for (const c of COINS) if (!c.got) dot(c.x, c.z, '#ffd24a', 4.5, true);
+  if (!STORY.cur && !MIS.kind) { dot(PARCEL_START[0], PARCEL_START[1], '#ffb020', 6, true); dot(RACE_START[0], RACE_START[1], '#4ab8ff', 6, true); }
+  if (MIS.kind) dot(MIS.target[0], MIS.target[1], '#5aff8a', 7, true);
+  if (STORY.route && STORY.cur && STORY.route.length > 1) { x.strokeStyle = '#ff6ab4'; x.lineWidth = 4; x.lineJoin = x.lineCap = 'round'; x.beginPath(); STORY.route.forEach((q, i) => { const r = P(q[0], q[1]); i ? x.lineTo(r[0], r[1]) : x.moveTo(r[0], r[1]); }); x.stroke(); }
+  if (STORY.cur && STORY.tgt) dot(STORY.tgt[0], STORY.tgt[1], '#ff6ab4', 8, true);
+  x.font = 'bold 13px Rajdhani,Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  MISSIONS.forEach((m, i) => {
+    const n = i + 1, done = STORY.done >= n, next = !STORY.cur && STORY.done + 1 === n;
+    const q = dot(m.at[0], m.at[1], done ? '#8a7a82' : next ? '#ff6ab4' : '#7a4a62', next ? 11 : 8, true);
+    x.fillStyle = '#fff'; x.fillText(done ? '✓' : String(n), q[0], q[1] + 1);
+    if (next || s > .9) { x.strokeStyle = '#000c'; x.lineWidth = 3; const t = 'Mission ' + n + ': ' + m.title, tw = x.measureText(t).width / 2 + 6, tx = clamp(q[0], tw, w - tw); x.strokeText(t, tx, q[1] - 18); x.fillText(t, tx, q[1] - 18); }
+  });
+  const q = P(PL.x, PL.z); x.save(); x.translate(q[0], q[1]); x.rotate(Math.PI - PL.h); x.scale(1.5, 1.5);
+  x.fillStyle = '#fff'; x.strokeStyle = '#c8302a'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -8); x.lineTo(6, 6); x.lineTo(0, 3); x.lineTo(-6, 6); x.closePath(); x.fill(); x.stroke(); x.restore();
+  x.fillStyle = '#fff'; x.font = 'bold 14px Rajdhani,Arial,sans-serif'; x.textAlign = 'left'; x.fillText('N ↑', 12, h - 64);
+  { const m = 200 * s; x.fillRect(12, h - 50, m, 3); x.fillText(s * 200 > 40 ? '≈ 1.2 km asli' : '', 12 + m + 6, h - 49); }
+}
+function fmZoom(f, sx, sy) {
+  const d = FM.dpr, w = fmC.width / d, h = fmC.height / d, wx = FM.cx + (sx - w / 2) / FM.s, wz = FM.cz + (sy - h / 2) / FM.s;
+  FM.s *= f; fmClamp(); FM.cx = wx - (sx - w / 2) / FM.s; FM.cz = wz - (sy - h / 2) / FM.s; fmClamp(); FM.dirty = true;
+}
+$('mapw').addEventListener('click', e => { e.stopPropagation(); fmOpen(); });
+$('mapw').addEventListener('touchend', e => { e.preventDefault(); e.stopPropagation(); fmOpen(); }, { passive: false });
+$('fmClose').addEventListener('click', fmClose);
+$('fmIn').addEventListener('click', () => fmZoom(1.5, innerWidth / 2, innerHeight / 2));
+$('fmOut').addEventListener('click', () => fmZoom(1 / 1.5, innerWidth / 2, innerHeight / 2));
+$('fmMe').addEventListener('click', () => { FM.cx = PL.x; FM.cz = PL.z; FM.s = Math.max(FM.s, 1.2); fmClamp(); FM.dirty = true; });
+fmC.addEventListener('pointerdown', e => { fmC.setPointerCapture(e.pointerId); FM.ptr.set(e.pointerId, [e.clientX, e.clientY]); FM.last = null; });
+fmC.addEventListener('pointermove', e => {
+  if (!FM.ptr.has(e.pointerId)) return; FM.ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  const pts = [...FM.ptr.values()], cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  const sp = pts.length > 1 ? Math.hypot(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]) : 0;
+  if (FM.last && FM.last.n === pts.length) {
+    FM.cx -= (cx - FM.last.cx) / FM.s; FM.cz -= (cy - FM.last.cy) / FM.s; fmClamp();
+    if (pts.length > 1 && FM.last.sp > 10) fmZoom(sp / FM.last.sp, cx, cy);
+    FM.dirty = true;
+  }
+  FM.last = { n: pts.length, cx, cy, sp };
+});
+const fmUp = e => { FM.ptr.delete(e.pointerId); FM.last = null; };
+fmC.addEventListener('pointerup', fmUp); fmC.addEventListener('pointercancel', fmUp);
+fmC.addEventListener('wheel', e => { e.preventDefault(); fmZoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, e.clientX, e.clientY); }, { passive: false });
+addEventListener('resize', () => { if (FM.open) fmResize(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && FM.open) fmClose(); else if ((e.key === 'm' || e.key === 'M') && !e.repeat) FM.open ? fmClose() : fmOpen(); });
 let hudT = 0, lastArea = '';
 function hud(dt) {
   hudT -= dt; if (hudT > 0) return; hudT = .12;
@@ -3280,6 +3611,7 @@ function setQuality(high) {
   R.setPixelRatio(Math.min(devicePixelRatio || 1, high ? 1.35 : 1)); resize();
   cloudGeo.setDrawRange(0, (high ? NCL : NCL_LOW) * 6);
   blobMat.opacity = high ? .55 : 1;
+  matPaint = high ? matPaintH : matPaintL; for (const t in VMESH) VMESH[t].m.material = matPaint; hazeAll();
   scene.traverse(o => { if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { m.needsUpdate = true; }); });
   if (!high) for (const k of ['rt', 'a', 'b', 'c', 'd']) if (POST[k]) { POST[k].dispose(); POST[k] = null; }
   POST.w = 0;
@@ -3436,7 +3768,7 @@ function tpPlayer(x, z, h) {
 function placeVeh(v, x, z, h, col, shirt) {
   if (PL.veh === v) tpPlayer(x + 3, z, h);
   v.hidden = false; v.ai = false; v.driver = !!shirt; v.noEnter = !!shirt; v.player = false; v.chase = false; v.follow = null; v.x = x; v.z = z; v.h = h; v.y = groundAt(x, z, 2); v.vx = v.vz = 0; v.spd = 0; v.bx = v.bz = 0; v.sleep = true; v.parked0 = true; v.dmg = 0; v.lean = 0; v.steer = 0;
-  if (col) { v.mesh.setColorAt(v.idx, _c.set(col).convertSRGBToLinear()); v.mesh.instanceColor.needsUpdate = true; }
+  if (col) v.colL = new T.Color(col).convertSRGBToLinear();
   if (shirt) { v.shirt = shirt; setDriverColor(v, shirt, '#a8704a'); }
 }
 function hideVeh(v) { if (PL.veh === v) tpPlayer(v.x + 3, v.z, v.h); v.hidden = true; v.noEnter = false; v.chase = false; v.follow = null; v.x = 3000 + v.id * 10; v.z = 3000; v.vx = v.vz = 0; }
@@ -3487,14 +3819,29 @@ function chaseStep(v, dt) {
 }
 
 /* ---------- the six missions ---------- */
-const OFFICE = [-487.5, -152], OFFICE_LANE = [-496.6, -150];
+// The story was written on the old hand-made map; its spots are re-placed on real streets with local frames:
+// PP = port (moved with the port), OP/OH = Rafiq Transport office on a main road in Saddar, TP/THd = the street where the
+// thief strikes (near Empress Market), SEAV = the Sea View beach. A frame maps an old (x, z) into the new street.
+function edgeFrame(x, z, kinds, minLen, back, ahead) {
+  let best = null;
+  for (const e of EDGES) { if (e.fly || !kinds.includes(e.r.kind) || e.len < minLen) continue; const A = NODES[e.a], B = NODES[e.b], q = closestOnSeg(x, z, A.x, A.z, B.x, B.z); if (!best || q.d < best.d) best = { e, d: q.d, t: q.t * e.len, side: ((x - A.x) * e.uz - (z - A.z) * e.ux) >= 0 ? 1 : -1 }; }
+  const e = best.e, A = NODES[e.a], s = best.side, ux = e.ux * s, uz = e.uz * s;
+  const t = s > 0 ? clamp(best.t, back, e.len - ahead) : clamp(best.t, ahead, e.len - back);
+  return { x: A.x + e.ux * t, z: A.z + e.uz * t, ux, uz, nx: uz, nz: -ux, hw: e.hw, lane: e.lane, e, h: Math.atan2(ux, uz) };
+}
+const remap = (f, ox, oz, oux, ouz) => (x, z) => fpt(f, (x - ox) * ouz - (z - oz) * oux, (x - ox) * oux + (z - oz) * ouz);
+const OFR = edgeFrame(PLACE.saddar[0], PLACE.saddar[1], ['main'], 150, 62, 22), OP = remap(OFR, -500, -152, 0, 1), OH = h => h + OFR.h;
+const TFR = edgeFrame(PLACE.empress[0], PLACE.empress[1], ['side'], 110, 14, 40), TP = remap(TFR, -300, -225, 1, 0), THd = h => h - Math.PI / 2 + TFR.h;
+const RFR = edgeFrame(-60, 480, ['main'], 80, 20, 20);
+const PP = (x, z) => [x + PORT_DX, z + PORT_DZ], PP3 = (x, y, z) => [x + PORT_DX, y, z + PORT_DZ], SV3 = (x, y, z) => { const q = SEAV(x, z); return [q[0], y, q[1]]; };
+const OFFICE = OP(-487.5, -152), OFFICE_LANE = OP(-496.6, -150);
 const MISSIONS = [
-  { title: 'Bandargah par aamad', sub: 'Port se Chacha Rafiq ko office le jao', at: [-644, 556], reward: 500 },
-  { title: 'Maal ki delivery', sub: 'Tariq Road ki dukaan tak waqt par maal pahunchao', at: [OFFICE[0], OFFICE[1] + 6], reward: 800 },
-  { title: 'Chor ka peecha', sub: 'Bike par cash bag wale chor ko pakdo', at: [-300, -231], reward: 1000 },
-  { title: 'Rickshaw race', sub: 'Bilal ki rickshaw se Kaloo ko haraao', at: [-240, 163], reward: 1200 },
-  { title: 'Neela gang se farar', sub: 'Ghaffar ki gaariyon se bach kar Bilal ke garage pahuncho', at: [OFFICE[0], OFFICE[1] - 8], reward: 1500 },
-  { title: 'Aakhri muqabla', sub: 'Sea View par Zorawar Pehlwan se sirf mukkon ki ladai', at: [120, 492], reward: 5000 }
+  { title: 'Bandargah par aamad', sub: 'Port se Chacha Rafiq ko office le jao', at: PP(-644, 556), reward: 500 },
+  { title: 'Maal ki delivery', sub: 'Tariq Road ki dukaan tak waqt par maal pahunchao', at: OP(-487.5, -146), reward: 800 },
+  { title: 'Chor ka peecha', sub: 'Bike par cash bag wale chor ko pakdo', at: TP(-300, -231), reward: 1000 },
+  { title: 'Rickshaw race', sub: 'Bilal ki rickshaw se Kaloo ko haraao', at: fpt(RFR, RFR.hw + 2, 0), reward: 1200 },
+  { title: 'Neela gang se farar', sub: 'Ghaffar ki gaariyon se bach kar Bilal ke garage pahuncho', at: OP(-487.5, -160), reward: 1500 },
+  { title: 'Aakhri muqabla', sub: 'Sea View par Zorawar Pehlwan se sirf mukkon ki ladai', at: SEAV(120, 492), reward: 5000 }
 ];
 const SV = { van: SVEH[0], car: SVEH[1], g1: SVEH[2], g2: SVEH[3], g3: SVEH[4], bike: SVEH[5], brick: SVEH[6], krick: SVEH[7], tb: SVEH[8] };
 // office signboard (canvas text) with a small depot
@@ -3505,11 +3852,10 @@ const SV = { van: SVEH[0], car: SVEH[1], g1: SVEH[2], g2: SVEH[3], g3: SVEH[4], 
   x.fillStyle = '#fff'; x.font = 'bold 52px Arial,sans-serif'; x.textAlign = 'center'; x.fillText('RAFIQ TRANSPORT', 256, 66);
   x.fillStyle = '#e7b84a'; x.font = 'bold 22px Arial,sans-serif'; x.fillText('SADDAR · KARACHI · 1986', 256, 102);
   const sm = hazeMat(new T.MeshStandardMaterial({ map: tex(c), emissive: new T.Color('#ffffff'), emissiveMap: tex(c), emissiveIntensity: .15, roughness: .5 })); sm._hz = true;
-  const board = new T.Mesh(new T.PlaneGeometry(6, 1.5), sm); board.position.set(-486.2, 4.4, -152); board.rotation.y = -Math.PI / 2; board.castShadow = true; scene.add(board);
+  const board = new T.Mesh(new T.PlaneGeometry(6, 1.5), sm); { const q = OP(-486.2, -152); board.position.set(q[0], 4.4, q[1]); } board.rotation.y = OH(-Math.PI / 2); board.castShadow = true; scene.add(board);
   STORY.signMat = sm;
-  const gb = new GB(); for (const z of [-154.6, -149.4]) gb.add(CYL8, M4(-486.2, 2.4, z, .09, 4.8, .09), L3('#3a3d40'), PW);
+  const gb = new GB(); for (const z of [-154.6, -149.4]) { const q = OP(-486.2, z); gb.add(CYL8, M4(q[0], 2.4, q[1], .09, 4.8, .09), L3('#3a3d40'), PW); addColl(rectFP(q[0] - .2, q[1] - .2, q[0] + .2, q[1] + .2), 4, 'lamp'); }
   const pm = new T.Mesh(gb.build(), matP); pm.castShadow = true; scene.add(pm);
-  addColl(rectFP(-486.4, -154.8, -486, -154.4), 4, 'lamp'); addColl(rectFP(-486.4, -149.6, -486, -149.2), 4, 'lamp');
 }
 function bossHit(reach, fx, fz, a) {
   const b = STORY.boss; if (!b || b.state === 'out') return false;
@@ -3625,22 +3971,22 @@ $('story').addEventListener('click', () => { begin(); startMission(Math.min(6, S
 const MSTART = [
   // 1. Arrival at the port: Bilal meets Faraz, take the van, pick up Chacha at the customs office, drive him to Saddar
   quick => {
-    tpPlayer(-644, 560, Math.PI);
-    actorAt('bilal', -641, 553, 0); placeVeh(SV.brick, -634, 548, Math.PI, '#2f9a4a');
-    placeVeh(SV.van, -618, 520, Math.PI, '#2a5ab8'); actorAt('chacha', -680, 486.5, 0);
+    tpPlayer(...PP(-644, 560), Math.PI);
+    actorAt('bilal', ...PP(-641, 553), 0); placeVeh(SV.brick, ...PP(-634, 548), Math.PI, '#2f9a4a');
+    placeVeh(SV.van, ...PP(-618, 520), Math.PI, '#2a5ab8'); actorAt('chacha', ...PP(-680, 486.5), 0);
     setDay(.62);
     cutscene([
-      { cp: [-618, 6, 552], lk: [-648, 6, 596], dur: 2.6, t: '', w: '' },
+      { cp: PP3(-618, 6, 552), lk: PP3(-648, 6, 596), dur: 2.6, t: '', w: '' },
       { w: 'bilal', to: 'faraz', s: 'two', t: 'Faraz bhai! Karachi mein khush aamdeed! Main Bilal, aapke Chacha ka purana dost.' },
       { w: 'faraz', to: 'bilal', s: 'ots', t: 'Walaikum assalam Bilal bhai. Itna bara shehar! Chacha kahan hain?' },
       { w: 'bilal', to: 'faraz', s: 'close', t: 'Chacha customs office mein maal ke kaghaz bana rahe hain. Woh neeli van lo aur unhe utha lo.' },
       { w: 'bilal', to: 'faraz', s: 'close', side: -1, t: 'Phir seedha Saddar, Rafiq Transport ka office. Main rickshaw par peeche aata hoon!' }
-    ], () => { STORY.stage = 'van'; objective('Neeli van mein baitho', 'Van ke paas ja kar GAARI dabao'); setTarget(SV.van.x, SV.van.z); ACTORS.bilal.goto = [-636, 546]; });
+    ], () => { STORY.stage = 'van'; objective('Neeli van mein baitho', 'Van ke paas ja kar GAARI dabao'); setTarget(SV.van.x, SV.van.z); ACTORS.bilal.goto = PP(-636, 546); });
   },
   // 2. Delivery against the clock with fragile cargo
   quick => {
-    tpPlayer(OFFICE[0] - .5, OFFICE[1] + 5, Math.PI / 2 + .3); actorAt('chacha', -487, -156, 0);
-    placeVeh(SV.van, OFFICE_LANE[0], OFFICE_LANE[1] + 6, 0, '#2a5ab8');
+    tpPlayer(...OP(-488, -147), OH(Math.PI / 2 + .3)); actorAt('chacha', ...OP(-487, -156), OH(0));
+    placeVeh(SV.van, ...OP(-496.6, -144), OH(0), '#2a5ab8');
     setDay(.5);
     cutscene([
       { w: 'chacha', to: 'faraz', s: 'two', t: 'Faraz, Tariq Road ki dukaan ko yeh kapre ka maal aaj hi chahiye.' },
@@ -3650,22 +3996,22 @@ const MSTART = [
   },
   // 3. Bike chase: a thief snatches the office cash bag
   quick => {
-    tpPlayer(-300, -232, Math.PI / 2); actorAt('bilal', -297, -232.5, -Math.PI / 2);
-    placeVeh(SV.bike, -306, -228.2, Math.PI / 2, '#c8201a');
+    tpPlayer(...TP(-300, -232), THd(Math.PI / 2)); actorAt('bilal', ...TP(-297, -232.5), THd(-Math.PI / 2));
+    placeVeh(SV.bike, ...TP(-306, -228.2), THd(Math.PI / 2), '#c8201a');
     setDay(.55);
     cutscene([
       { w: 'bilal', to: 'faraz', s: 'two', t: 'Faraz! Ghaffar Seth ke aadmi ne office ka cash bag cheen liya!' },
       { w: 'bilal', to: 'faraz', s: 'close', t: 'Woh dekho, laal kapron wala, bike par! Is bike se uska peecha karo!' },
       { w: 'faraz', to: 'bilal', s: 'ots', t: 'Woh bach ke nahi jaayega. Sirf pakadna hai, maarna nahi!' }
     ], () => {
-      const tb = STORY.tbike; placeVeh(tb, -270, -227.4, Math.PI / 2, '#1a1a1a', '#b8302a');
-      tb.follow = roadRoute([[-270, -225], [125, -225], [125, -350], [500, -350], [500, 25], [250, 25], [250, 275]], tb); tb.follow.s = 0;
+      const tb = STORY.tbike; placeVeh(tb, ...TP(-270, -227.4), THd(Math.PI / 2), '#1a1a1a', '#b8302a');
+      tb.follow = roadRoute([TP(-230, -225), PLACE.empress, PLACE.jamshed, PLACE.tariq, PLACE.pechs, PLACE.mahmudabad], tb); tb.follow.s = 0;
       STORY.stage = 'chase'; STORY.t = 0; STORY.far = 0; objective('Bike par baitho aur chor ko pakdo!', 'Uske bilkul paas pahuncho'); clearTarget();
     });
   },
   // 4. Rickshaw race against Kaloo
   quick => {
-    const R0 = STORY.race = roadRoute([[-250, 150], [-250, -100], [0, -100], [0, -350], [500, -350]], SV.krick), p0 = R0.pts[1], p1 = R0.pts[3];
+    const R0 = STORY.race = roadRoute([[RFR.x, RFR.z], PLACE.frere, [CITY.roundabouts[1].x, CITY.roundabouts[1].z]], SV.krick), p0 = R0.pts[1], p1 = R0.pts[3];
     const h = Math.atan2(p1[0] - p0[0], p1[1] - p0[1]), fx = Math.sin(h), fz = Math.cos(h);
     let sd = 1; if (solidAt(p0[0] + fz * 3, p0[1] - fx * 3, .5)) sd = -1;
     const bx = p0[0] + fz * 2.7 * sd, bz = p0[1] - fx * 2.7 * sd;
@@ -3684,9 +4030,9 @@ const MSTART = [
   },
   // 5. Escape from Ghaffar's gang cars
   quick => {
-    tpPlayer(OFFICE[0] - 1, OFFICE[1] - 6, Math.PI); actorAt('chacha', -487, -149, Math.PI); actorAt('ghaffar', -490.5, -162, 0); actorAt('goon', -489, -164.5, 0);
-    placeVeh(SV.car, OFFICE_LANE[0], OFFICE_LANE[1] - 12, Math.PI, '#e8e8e8');
-    for (const [v, z] of [[SV.g1, -185], [SV.g2, -195], [SV.g3, -205]]) placeVeh(v, -503, z, Math.PI, '#1f3f7a', '#1f3f7a');
+    tpPlayer(...OP(-488.5, -158), OH(Math.PI)); actorAt('chacha', ...OP(-487, -149), OH(Math.PI)); actorAt('ghaffar', ...OP(-490.5, -162), OH(0)); actorAt('goon', ...OP(-489, -164.5), OH(0));
+    placeVeh(SV.car, ...OP(-496.6, -162), OH(Math.PI), '#e8e8e8');
+    for (const [v, z] of [[SV.g1, -185], [SV.g2, -195], [SV.g3, -205]]) placeVeh(v, ...OP(-503, z), OH(Math.PI), '#1f3f7a', '#1f3f7a');
     setDay(.74);
     cutscene([
       { w: 'ghaffar', to: 'chacha', s: 'two', t: 'Rafiq! Yeh ilaqa mera hai. Apna transport ka dhanda band karo.' },
@@ -3697,17 +4043,17 @@ const MSTART = [
   },
   // 6. Final fist fight on the beach at sunset
   quick => {
-    tpPlayer(120, 491, 0); actorAt('ghaffar', 116.5, 498, Math.PI); actorAt('zorawar', 120.5, 495.5, Math.PI); actorAt('chacha', 123.5, 488.5, 0); actorAt('bilal', 125.5, 489.5, 0);
+    tpPlayer(...SEAV(120, 491), 0); actorAt('ghaffar', ...SEAV(116.5, 498), Math.PI); actorAt('zorawar', ...SEAV(120.5, 495.5), Math.PI); actorAt('chacha', ...SEAV(123.5, 488.5), 0); actorAt('bilal', ...SEAV(125.5, 489.5), 0);
     ACTORS.chacha.goto = null; setDay(.72);
     cutscene([
-      { cp: [136, 4, 478], lk: [119, 1.2, 496], dur: 2.4, t: '', w: '' },
+      { cp: SV3(136, 4, 478), lk: SV3(119, 1.2, 496), dur: 2.4, t: '', w: '' },
       { w: 'ghaffar', to: 'faraz', s: 'two', t: 'Bahut ho gaya, Faraz. Mera pehlwan Zorawar aaj tak nahi haara.' },
       { w: 'zorawar', to: 'faraz', s: 'close', t: 'Aaja chhote! Dekhte hain kitna dum hai.' },
       { w: 'faraz', to: 'zorawar', s: 'ots', t: 'Theek hai. Sirf mukke, koi hathiyar nahi. Jo gira, woh haara.' },
       { w: 'bilal', to: 'faraz', s: 'close', t: 'Jab woh haath peeche le jaaye, ek qadam peeche hat jana!' }
     ], () => {
       STORY.stage = 'fight'; STORY.boss = { hp: 14, max: 14, since: 0, state: 'fight', cd: 1.2, wind: 0, block: 0, hurtT: 0, t: 0 };
-      const z = ACTORS.zorawar; z.pose = 'fight'; ACTORS.ghaffar.goto = [104, 512]; ACTORS.chacha.goto = [132, 478]; ACTORS.bilal.goto = [136, 480];
+      const z = ACTORS.zorawar; z.pose = 'fight'; ACTORS.ghaffar.goto = SEAV(104, 512); ACTORS.chacha.goto = SEAV(132, 478); ACTORS.bilal.goto = SEAV(136, 480);
       $('boss').style.display = 'block'; $('bossN').textContent = 'Zorawar Pehlwan';
       objective('Zorawar Pehlwan ko haraao!', 'PUNCH, KICK · jab haath peeche jaaye to hat jao');
     });
@@ -3735,10 +4081,10 @@ const stopNear = (x, z, r) => pdist(x, z) < r && PL.veh && Math.abs(PL.veh.spd) 
 const MUPD = [
   dt => {
     const s = STORY.stage, v = SV.van;
-    if (s === 'van' && inV(v)) { STORY.stage = 'pick'; objective('Chacha ko customs office se lo', 'Van office ke saamne roko'); setTarget(-676, 486); }
+    if (s === 'van' && inV(v)) { STORY.stage = 'pick'; objective('Chacha ko customs office se lo', 'Van office ke saamne roko'); setTarget(...PP(-676, 486)); }
     else if (s === 'pick') {
       if (!inV(v)) { hintText = 'Van mein wapas baitho'; return; }
-      if (stopNear(-676, 486, 9)) {
+      if (stopNear(...PP(-676, 486), 9)) {
         STORY.stage = 'cut';
         cutscene([
           { w: 'chacha', to: 'faraz', s: 'two', t: 'Faraz beta! Maa sha Allah, bilkul apne abba jaise lagte ho.' },
@@ -3749,7 +4095,7 @@ const MUPD = [
     } else if (s === 'drive') {
       if (!inV(v)) { hintText = 'Chacha van mein hain: van mein wapas baitho'; return; }
       if (stopNear(OFFICE_LANE[0], OFFICE_LANE[1], 10)) {
-        STORY.stage = 'cut'; actorAt('chacha', -488, -146, Math.PI); actorAt('bilal', -488, -157, 0);
+        STORY.stage = 'cut'; actorAt('chacha', ...OP(-488, -146), OH(Math.PI)); actorAt('bilal', ...OP(-488, -157), OH(0));
         cutscene([
           { w: 'chacha', to: 'faraz', s: 'two', t: 'Yeh hai Rafiq Transport. Chhota sa kaam hai, lekin imaandari ka.' },
           { w: 'bilal', to: 'faraz', s: 'close', t: 'Aur Ghaffar Seth ki Neela gang ko yahi imaandari pasand nahi!' },
@@ -3760,7 +4106,7 @@ const MUPD = [
   },
   dt => {
     const s = STORY.stage, v = SV.van;
-    if (s === 'van' && inV(v)) { STORY.stage = 'go'; STORY.timer = 105; v.dmg = 0; STORY.cargo = 100; STORY.shop = (n => [n.x + n.hw + 2, n.z - n.hw - 2])(nearestNode(300, -228)); objective('Tariq Road ki dukaan tak pahuncho!', '105 second · maal ko bachao'); setTarget(STORY.shop[0], STORY.shop[1]); $('tmr').style.display = 'block'; }
+    if (s === 'van' && inV(v)) { STORY.stage = 'go'; STORY.timer = 105; v.dmg = 0; STORY.cargo = 100; STORY.shop = (n => [n.x + n.hw + 2, n.z - n.hw - 2])(nearestNode(...PLACE.tariq)); objective('Tariq Road ki dukaan tak pahuncho!', '105 second · maal ko bachao'); setTarget(STORY.shop[0], STORY.shop[1]); $('tmr').style.display = 'block'; }
     else if (s === 'go') {
       STORY.timer -= dt; STORY.cargo = Math.max(0, 100 - v.dmg * 7);
       const t = Math.max(0, Math.ceil(STORY.timer)); $('tmr').textContent = Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); $('tmr').classList.toggle('low', t <= 15);
@@ -3808,7 +4154,7 @@ const MUPD = [
     }
   },
   dt => {
-    const s = STORY.stage, v = SV.car, G = [SV.g1, SV.g2, SV.g3], SAFE = STORY.safe || (STORY.safe = (n => [n.x + n.hw + 2, n.z + n.hw + 2])(nearestNode(372, 278)));
+    const s = STORY.stage, v = SV.car, G = [SV.g1, SV.g2, SV.g3], SAFE = STORY.safe || (STORY.safe = (n => [n.x + n.hw + 2, n.z + n.hw + 2])(nearestNode(...PLACE.dha)));
     if (s === 'getin' && inV(v)) { STORY.stage = 'run'; STORY.t = 0; STORY.caught = 0; STORY.lost = 0; for (const g of G) { g.chase = true; g.sleep = false; g.parked0 = true; g.dmg = 0; } objective('Bilal ke garage tak bhaago!', 'Ya Neela gang ko peeche chhor do'); setTarget(SAFE[0], SAFE[1]); $('tmr').style.display = 'block'; }
     else if (s === 'run') {
       for (const g of G) chaseStep(g, dt);
@@ -3869,7 +4215,7 @@ function step(dt) {
     else { playerStep(dt); missionStep(dt); }
     storyStep(dt);
   } else menuCam(dt);
-  const px = PL.x, pz = PL.z;
+  const px = PL.x, pz = PL.z; vehBegin();
   for (const v of VEH) {
     if (v.hidden) { writeVeh(v, false); continue; }
     const d = Math.hypot(v.x - px, v.z - pz);
@@ -3882,9 +4228,7 @@ function step(dt) {
     v.spin += (v.player || v.ai || v === RIVAL || v.chase ? v.spd : Math.hypot(v.vx, v.vz) * Math.sign(v.spd || 1)) * dt;
     writeVeh(v, d < 330);
   }
-  for (const k in VMESH) VMESH[k].m.instanceMatrix.needsUpdate = VMESH[k].m2.instanceMatrix.needsUpdate = true;
-  wheelM.instanceMatrix.needsUpdate = true;
-  drvBody.instanceMatrix.needsUpdate = drvHead.instanceMatrix.needsUpdate = drvEyes.instanceMatrix.needsUpdate = true;
+  vehEnd();
   let si = 0; pedBegin(); cam.getWorldDirection(_cf);
   const cx0 = cam.position.x, cz0 = cam.position.z, cfx = _cf.x, cfz = _cf.z, cfl = Math.hypot(cfx, cfz) || 1;
   for (const p of PEDS) {
@@ -3894,7 +4238,7 @@ function step(dt) {
       else if (!p.region) spawnPedStreet(p, { x: px, z: pz });
     }
     if (p.spare) { if (!p.hidden) { hidePed(p); p.hidden = true; } continue; }
-    if (d < 260) pedStep(p, dt);
+    if (d < 260 && !window.__freezePeds) pedStep(p, dt);
     const ex = p.x - cx0, ez = p.z - cz0, vis = d < 150 && (ex * ex + ez * ez < 225 || (ex * cfx + ez * cfz) / cfl > -4);   // only people in front of the camera (or very close) are drawn
     if (vis) { writePed(p); p.hidden = false; } else if (!p.hidden) { hidePed(p); p.hidden = true; }
     if (vis && p.dizzy > 0 && si < starSets.length) { const st = starSets[si++]; st.g.visible = true; st.g.position.set(p.x, p.y + 2.12 * p.sc, p.z); st.g.children.forEach((c, k) => { const a = time * 4 + k * 2.09; c.position.set(Math.cos(a) * .3, Math.sin(time * 3 + k) * .05, Math.sin(a) * .3); }); }
@@ -3911,7 +4255,7 @@ function step(dt) {
     c.g.position.set(c.x, sandH(c.x, c.z), c.z); c.g.rotation.y = c.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
     c.legs.forEach((l, i) => l.rotation.x = Math.sin(c.ph + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * .35);
   }
-  TRAIN.position.x += dt * 9; if (TRAIN.position.x > 1250) TRAIN.position.x = -1250;
+  TRAIN.position.x += dt * 9; if (TRAIN.position.x > 1650) TRAIN.position.x = -1650;
   JETS.forEach((j, i) => { _mv.compose(_pv.set(j[0], j[1], j[2]), _qv, _sv.set(1, j[3] * (1 + Math.sin(time * 3 + i) * .15), 1)); jetMesh.setMatrixAt(i, _mv); }); _sv.set(1, 1, 1); jetMesh.instanceMatrix.needsUpdate = true;
   COINS.forEach((c, i) => { if (c.got) { coinM.setMatrixAt(i, ZERO); return; } _ev.set(0, time * 2 + i, 0); _qv.setFromEuler(_ev); _mv.compose(_pv.set(c.x, c.y + Math.sin(time * 2 + i) * .15, c.z), _qv, _sv); coinM.setMatrixAt(i, _mv); });
   coinM.instanceMatrix.needsUpdate = true;
@@ -3932,8 +4276,9 @@ function applyDayAuto() { const t = .2 + .75 * (.5 - .5 * Math.cos(dayClock / CY
 let menuA = 0;
 function menuCam(dt) {
   menuA += dt * .05;
-  cam.position.set(40 + Math.sin(menuA) * 260, 95, 300 + Math.cos(menuA) * 260);
-  cam.lookAt(40, 10, 340);
+  const mc = SEAV(40, 300);
+  cam.position.set(mc[0] + Math.sin(menuA) * 260, 95, mc[1] + Math.cos(menuA) * 260);
+  cam.lookAt(mc[0], 10, mc[1] + 40);
   if (cam.fov !== 60) { cam.fov = 60; cam.updateProjectionMatrix(); }
 }
 function begin() {
@@ -3972,6 +4317,9 @@ window.__test = {
   dbg() { return { atk: PL.atk, q: PL.queued, combo: PL.combo, h: PL.h, x: PL.x, z: PL.z, hurt: PL.hurtT, down: PL.downT, mode: PL.mode }; },
   begin() { begin(); },
   startMission(n) { return startMission(n); }, quitMission() { return quitMission(); }, skipCutscene() { const was = CUT.on; skipCut(); return was; }, tapCutscene() { tapCut(); return CUT.on; },
+  mapOpen() { fmOpen(); return FM.open; }, mapClose() { fmClose(); return FM.open; }, mapZoom(f, x, y) { fmZoom(f, x, y); fmDraw(); return FM.s; },
+  info() { return { b: CITY.buildings.length, roads: ROADS.length, nodes: NODES.length, edges: EDGES.length, chunks: chunks.size, coll: COLL.length, trees: TREESPOTS.length, pl: [PL.x, PL.z], veh: VEH.length, place: PLACE, rb: CITY.roundabouts, sp: CITY.special, port: PORT, fly: OSM_FLY }; },
+  eval(src) { return eval(src); },
   setStory(n) { STORY.done = n; save(); return n; }, quality(h) { setQuality(!!h); return QHIGH; },
   storyVeh(k) { const v = SV[k]; return { id: v.id, x: v.x, z: v.z, h: v.h, hidden: v.hidden }; }, actor(k) { const a = ACTORS[k]; return { x: a.x, z: a.z, vis: a.g.visible, pose: a.pose }; },
   mapImg() { return mapPre.toDataURL(); },
@@ -3986,9 +4334,10 @@ function start(data) {
   let last = performance.now();
   const frame = now => {
     requestAnimationFrame(frame); window.__frames = (window.__frames || 0) + 1;
+    if (FM.open) { last = now; return; }   // paused while the full map is open
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     fpsAcc += dt; fpsN++; if (fpsAcc > 1) { fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
-    const t0 = performance.now(); step(dt); const t1 = performance.now(); renderFrame(); const t2 = performance.now();
+    const t0 = performance.now(); step(dt); const t1 = performance.now(); if (window.__camOv) { const o = window.__camOv; cam.position.set(o.p[0], o.p[1], o.p[2]); cam.lookAt(o.l[0], o.l[1], o.l[2]); } renderFrame(); const t2 = performance.now();
     msStep = msStep * .95 + (t1 - t0) * .05; msRender = msRender * .95 + (t2 - t1) * .05;
   };
   requestAnimationFrame(frame);
