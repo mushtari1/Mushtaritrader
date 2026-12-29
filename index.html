@@ -161,10 +161,10 @@
       .planet-stage { width: 136px; height: 136px; }
     }
 
-    /* top row: App Install + Telegram, half and half, pulsing glow */
+    /* top row: Telegram + WhatsApp Channel, half and half, pulsing glow */
     #social-row { width: 100%; flex: 1 1 100% !important; flex-wrap: nowrap !important; gap: 10px !important; }
     #social-row > * { flex: 1 1 0; min-width: 0; justify-content: center; padding: 10px 12px !important; border-radius: 14px !important; }
-    #social-row img[alt^="Telegram QR"] { width: 52px !important; height: 52px !important; }
+    #social-row img[alt^="Telegram QR"], #social-row img[alt^="WhatsApp Channel QR"] { width: 52px !important; height: 52px !important; }
     #social-row .tg-text > span:first-child { font-size: 14px !important; }
     #social-row .tg-text > span:nth-child(2) { font-size: 11px !important; }
     #social-row .tg-text > span:nth-child(3) { font-size: 10px !important; }
@@ -626,6 +626,34 @@
                   class="w-10 h-10 sm:w-11 sm:h-11 block rounded-sm"
                 />
               </button>
+            </div>
+
+            <!-- 3. WHATSAPP CHANNEL (user 2026-12-29: aadha Telegram, aadha WhatsApp channel) -->
+            <div id="wa-card" class="flex items-center gap-1.5 bg-gradient-to-r from-[#052e16] to-[#0f172a] border-2 border-green-400/80 hover:border-green-300 rounded-xl p-1.5 shadow-[0_0_16px_rgba(37,211,102,0.3)] transition">
+              <a
+                href="https://whatsapp.com/channel/0029Vb9LZrtJuyA6GVYKgL2X"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="try{gtag('event','wa_channel_click')}catch(e){}"
+                class="tg-text flex flex-col px-1.5 py-0.5 cursor-pointer text-left"
+              >
+                <span class="font-hud font-black text-[11px] text-green-300 flex items-center gap-1 uppercase">💬 WhatsApp ↗</span>
+                <span class="font-mono text-[9px] text-white font-bold">Mushtari Channel</span>
+                <span class="font-mono text-[8px] text-green-200/80">Tap to Follow</span>
+              </a>
+              <a
+                href="https://whatsapp.com/channel/0029Vb9LZrtJuyA6GVYKgL2X"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WhatsApp Channel QR"
+                class="bg-white p-1 rounded-lg shrink-0 cursor-pointer hover:scale-105 transition shadow"
+              >
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=2&data=https%3A%2F%2Fwhatsapp.com%2Fchannel%2F0029Vb9LZrtJuyA6GVYKgL2X"
+                  alt="WhatsApp Channel QR"
+                  class="w-10 h-10 sm:w-11 sm:h-11 block rounded-sm"
+                />
+              </a>
             </div>
 
 
