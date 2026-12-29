@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Mushtari Dangal</title>
-<meta name="claude:search" content="Mushtari Dangal is a 3D wrestling fighting game in the browser. The player's wrestler fights five original opponents one after another inside a ring with ropes, spotlights and a cheering crowd, using punch, kick, grab-and-slam and a special move, with health bars, rounds and a timer. It is an arcade wrestling brawler with an on-screen joystick and buttons.">
+<meta name="claude:search" content="Mushtari Dangal is a 3D wrestling fighting game in the browser. The player's muscular wrestler fights five original opponents in a stadium ring with ropes, a referee, a truss of spotlights, LED screens and a jumping crowd. Moves are punch, kick, lift-and-slam, a flying special and a pinfall the referee counts to three; it has hit-stop, slow-motion knockouts, combos, health bars, rounds and a timer, with an on-screen joystick and buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--gold:#e7b84a;--green:#0b6b45}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#07090c;color:#fff;overflow:hidden;font:16px/1.4 Rajdhani,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#05070a;color:#fff;overflow:hidden;font:16px/1.4 Rajdhani,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .3s}
 body.fighting #hud{opacity:1}
 .bars{position:absolute;top:10px;left:12px;right:12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;text-shadow:0 1px 2px #000,0 0 8px #000a}
 .side .nm{font:15px/1.1 'Russo One',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .side.r{text-align:right}
-.hp{height:16px;border:2px solid #fff;border-radius:4px;background:#3a0d0d;margin-top:4px;overflow:hidden;box-shadow:0 2px 8px #0008}
-.hp i{display:block;height:100%;width:100%;background:linear-gradient(#ffe27a,#e7b84a 50%,#c98a1c);transition:width .15s}
-.side.r .hp i{margin-left:auto}
+.hp{position:relative;height:16px;border:2px solid #fff;border-radius:4px;background:#3a0d0d;margin-top:4px;overflow:hidden;box-shadow:0 2px 8px #0008}
+.hp b{position:absolute;inset:0;width:100%;background:#fff6;transition:width .6s .25s}
+.hp i{position:absolute;inset:0;display:block;width:100%;background:linear-gradient(#ffe27a,#e7b84a 50%,#c98a1c);transition:width .12s}
+.side.r .hp i,.side.r .hp b{left:auto;right:0}
 .sp{height:6px;border-radius:3px;background:#ffffff30;margin-top:4px;overflow:hidden}
 .sp i{display:block;height:100%;width:0;background:#4fd1ff}
 .sp.full i{background:#ff5ad1;box-shadow:0 0 10px #ff5ad1}
@@ -27,9 +28,20 @@ body.fighting #hud{opacity:1}
 .mid{text-align:center}
 #timer{font:30px/1 'Russo One',sans-serif;min-width:56px}
 #rnd{font-size:13px;font-weight:700;opacity:.9}
-#banner{position:absolute;left:0;right:0;top:34%;text-align:center;font:clamp(40px,11vw,86px)/1 'Russo One',sans-serif;color:#fff;text-shadow:0 4px 0 #b5452e,0 0 30px #000;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}
+#banner{position:absolute;left:0;right:0;top:30%;text-align:center;font:clamp(40px,11vw,86px)/1 'Russo One',sans-serif;color:#fff;text-shadow:0 4px 0 #b5452e,0 0 30px #000;opacity:0;transform:scale(.7);transition:opacity .2s,transform .2s}
 #banner.on{opacity:1;transform:scale(1)}
 #banner small{display:block;font:700 22px Rajdhani,sans-serif;color:var(--gold);text-shadow:0 2px 6px #000;margin-top:8px}
+#count{position:absolute;left:0;right:0;top:18%;text-align:center;font:clamp(70px,22vw,160px)/1 'Russo One',sans-serif;color:#ffe27a;text-shadow:0 6px 0 #7a3412,0 0 40px #000;opacity:0;transform:scale(1.6);transition:opacity .12s,transform .25s}
+#count.on{opacity:1;transform:scale(1)}
+#combo{position:absolute;left:14px;top:84px;font:22px/1 'Russo One',sans-serif;color:#4fd1ff;text-shadow:0 3px 0 #0a2c3a,0 0 12px #000;opacity:0;transition:opacity .2s}
+#combo.on{opacity:1}
+#comm{position:absolute;left:50%;top:78px;transform:translateX(-50%);max-width:80vw;padding:6px 14px;border-radius:999px;background:#000b;border:1px solid #e7b84a66;font-size:15px;font-weight:700;color:#ffe2a0;text-align:center;opacity:0;transition:opacity .25s}
+#comm.on{opacity:1}
+#mash{position:absolute;left:50%;top:44%;transform:translateX(-50%);width:min(320px,80vw);text-align:center;display:none}
+#mash.on{display:block}
+#mash div{font:20px 'Russo One',sans-serif;text-shadow:0 2px 6px #000}
+#mash p{margin:6px 0 0;height:14px;border-radius:7px;border:2px solid #fff;background:#0008;overflow:hidden}
+#mash p i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4fd1ff,#ff5ad1)}
 .tog{position:absolute;right:12px;pointer-events:auto;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid #fff5;background:#0007;color:#fff;font:700 13px Rajdhani,sans-serif;cursor:pointer}
 #mute{top:76px}#music{top:122px}
 #stick{position:fixed;left:22px;bottom:22px;width:150px;height:150px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle,#0b3d2e99 0 52%,#0b3d2ecc 53% 64%,#00000066 65%);border:4px solid var(--gold);box-shadow:0 0 18px #e7b84a66,inset 0 0 22px #0008}
@@ -39,12 +51,16 @@ body.fighting #stick{opacity:1}
 #knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e7b84a 45%,#b5452e);box-shadow:0 4px 12px #000a,0 0 0 3px #fff6;transition:transform .08s}
 #stick.act #knob{transition:none}
 .pad{position:absolute;right:14px;bottom:16px;display:grid;grid-template-columns:repeat(2,74px);gap:10px;pointer-events:auto}
-.btn{width:74px;height:74px;border-radius:50%;border:2px solid #ffffff80;background:#000a;color:#fff;font:700 15px Rajdhani,sans-serif;touch-action:none;cursor:pointer}
+.btn{width:74px;height:74px;border-radius:50%;border:2px solid #ffffff80;background:#000a;color:#fff;font:700 15px Rajdhani,sans-serif;touch-action:none;cursor:pointer;line-height:1.05}
+.btn small{display:block;font-size:10px;opacity:.75}
 .btn.p{border-color:#ffd56a;background:#e7b84a40}.btn.k{border-color:#ff6a45;background:#ff5a3c40}.btn.g{border-color:#4fd1ff;background:#4fd1ff33}.btn.s{border-color:#ff5ad1;background:#ff5ad133}
 .btn.s.ready{box-shadow:0 0 18px #ff5ad1;background:#ff5ad180}
+.btn.g.pin{box-shadow:0 0 18px #4fd1ff;background:#4fd1ff80}
 .btn.on{transform:scale(.93);background:#ffffff40}
 .btn:focus-visible,.go:focus-visible,.tog:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font-size:12px;font-weight:700;opacity:.7;white-space:nowrap}
+#skip{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);font-size:14px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}
+body.entrance #skip{opacity:.8}
 .panel{position:fixed;inset:0;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 40%,#0000 20%,#000c 80%);overflow:auto}
 .card{max-width:580px;text-align:center;text-shadow:0 2px 14px #000c}
 .kicker{font:16px/1 'Russo One',sans-serif;color:var(--gold);margin-bottom:10px}
@@ -61,10 +77,10 @@ h2{font:clamp(30px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0}
 .ladder i.done{background:#0b6b45;opacity:1}.ladder i.now{border-color:var(--gold);color:var(--gold);opacity:1}
 .go{margin-top:16px;min-height:52px;padding:12px 42px;border:0;border-radius:999px;background:var(--gold);color:#1d1606;font:700 22px Rajdhani,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0008}
 .dl{display:inline-block;margin-top:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--gold);color:#ffe2a0;font-weight:700;text-decoration:none;background:#0008}
-#load{position:fixed;inset:0;display:grid;place-items:center;font:700 20px Rajdhani,sans-serif;background:#07090c}
+#load{position:fixed;inset:0;display:grid;place-items:center;font:700 20px Rajdhani,sans-serif;background:#05070a}
 .hide{display:none!important}
-@media (max-width:560px){.pad{grid-template-columns:repeat(2,66px)}.btn{width:66px;height:66px;font-size:14px}#stick{width:132px;height:132px;left:14px;bottom:16px}.side .nm{font-size:13px}#timer{font-size:24px}.hint{display:none}}
-@media (prefers-reduced-motion:reduce){#banner,#hud{transition:none}}
+@media (max-width:560px){.pad{grid-template-columns:repeat(2,66px)}.btn{width:66px;height:66px;font-size:14px}#stick{width:132px;height:132px;left:14px;bottom:16px}.side .nm{font-size:13px}#timer{font-size:24px}.hint{display:none}#comm{font-size:13px;top:74px}}
+@media (prefers-reduced-motion:reduce){#banner,#hud,#count{transition:none}}
 </style>
 </head>
 <body>
@@ -73,27 +89,32 @@ h2{font:clamp(30px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0}
 <div id="stick"><div id="knob"></div></div>
 <div id="hud">
   <div class="bars">
-    <div class="side"><div class="nm" id="n1">MUSHTARI CHAMP</div><div class="hp"><i id="h1"></i></div><div class="sp" id="sp1w"><i id="sp1"></i></div><div class="wins" id="w1"></div></div>
+    <div class="side"><div class="nm" id="n1">MUSHTARI CHAMP</div><div class="hp"><b id="g1"></b><i id="h1"></i></div><div class="sp" id="sp1w"><i id="sp1"></i></div><div class="wins" id="w1"></div></div>
     <div class="mid"><div id="timer">60</div><div id="rnd">Round 1</div></div>
-    <div class="side r"><div class="nm" id="n2">TEZ TOOFAN</div><div class="hp"><i id="h2"></i></div><div class="sp" id="sp2w"><i id="sp2"></i></div><div class="wins" id="w2"></div></div>
+    <div class="side r"><div class="nm" id="n2">TEZ TOOFAN</div><div class="hp"><b id="g2"></b><i id="h2"></i></div><div class="sp" id="sp2w"><i id="sp2"></i></div><div class="wins" id="w2"></div></div>
   </div>
+  <div id="comm"></div>
+  <div id="combo"></div>
   <button class="tog" id="mute" type="button">Awaaz: On</button>
   <button class="tog" id="music" type="button">Music: On</button>
   <div id="banner"></div>
+  <div id="count"></div>
+  <div id="mash"><div>JALDI BUTTON DABAO!</div><p><i id="mashBar"></i></p></div>
   <div class="pad">
-    <button class="btn g" id="bG" type="button">PAKAD</button>
+    <button class="btn g" id="bG" type="button">PAKAD<small>/ PIN</small></button>
     <button class="btn s" id="bS" type="button">SPECIAL</button>
     <button class="btn p" id="bP" type="button">PUNCH</button>
     <button class="btn k" id="bK" type="button">KICK</button>
   </div>
-  <div class="hint">Peeche khainchein = bachaao (block)</div>
+  <div class="hint">Peeche khainchein = block · Gire hue par PAKAD = PIN (1-2-3)</div>
+  <div id="skip">Tap karein: seedha muqabla</div>
 </div>
 <div class="panel" id="start">
   <div class="card">
     <div class="kicker">Mushtari Games</div>
     <h1>Mushtari Dangal</h1>
-    <p>Ring mein utro aur 5 pehalwanon ko ek ek kar ke haraao. Punch, kick, pakad kar zameen par patkho, aur special meter bhar jaye to SPECIAL chalao!</p>
-    <div class="keys"><div>Joystick: aage peeche chalo</div><div>Peeche khainchein: block</div><div>PAKAD: utha kar patkho</div><div>Computer: A/D chalo, S block, J punch, K kick, L pakad, Space special</div></div>
+    <p>Stadium ke ring mein utro aur 5 pehalwanon ko haraao. Maaro, utha kar patkho, gire hue ko <b>PIN</b> karo aur referee ki 1-2-3 ginti par jeeto!</p>
+    <div class="keys"><div>Joystick: aage peeche</div><div>Peeche khainchein: block</div><div>PAKAD: slam ya PIN</div><div>Computer: A/D, S block, J punch, K kick, L pakad, Space special</div></div>
     <div class="vs" id="vs1"></div>
     <div class="ladder" id="lad1"></div>
     <button class="go" id="go" type="button">Dangal shuru karo</button>
@@ -117,219 +138,378 @@ if (!window.THREE) { $('load').textContent = 'Game load nahi hui. Internet check
 const T = THREE;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rnd = (a, b) => a + Math.random() * (b - a), mix = (a, b, u) => a + (b - a) * u;
 const ss = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
+const pick = a => a[(Math.random() * a.length) | 0];
+const LOW = Math.min(innerWidth, innerHeight) < 500 || /Android|iPhone/i.test(navigator.userAgent);
 
 /* ---------- the five original opponents and the player ---------- */
-const PLAYER = { name: 'MUSHTARI CHAMP', skin: '#c58c5c', trunks: '#0b6b45', boots: '#d9a63a', band: '#d9a63a', hair: '#1a1410', mask: null, size: 1 };
+const PLAYER = { name: 'MUSHTARI CHAMP', skin: '#b97b4f', trunks: '#0b6b45', stripe: '#e7b84a', boots: '#d9a63a', pads: '#0b6b45', hair: 'short', hairCol: '#14100c', beard: 'full', beardCol: '#16110d', mask: null, size: 1, bulk: 1.05 };
 const FOES = [
-  { name: 'TEZ TOOFAN', skin: '#d39a6a', trunks: '#1f5fbf', boots: '#e8edf5', band: '#ffffff', hair: '#2a1d14', mask: null, size: .97, think: .5, block: .12, power: .8 },
-  { name: 'KAALA COBRA', skin: '#a8714a', trunks: '#111417', boots: '#2fbf5a', band: '#2fbf5a', hair: null, mask: '#16301f', size: 1, think: .4, block: .22, power: .9 },
-  { name: 'BIJLI KHAN', skin: '#c88c58', trunks: '#f2c230', boots: '#1d1d1d', band: '#f2c230', hair: '#140f0b', mask: null, size: 1.02, think: .32, block: .32, power: 1 },
-  { name: 'PAHAAR', skin: '#9a6440', trunks: '#6b3b1f', boots: '#3b2a1e', band: '#ff8a2a', hair: '#0e0b08', mask: null, size: 1.14, think: .3, block: .4, power: 1.15 },
-  { name: 'LAAL SHER', skin: '#b97a4c', trunks: '#c4161c', boots: '#f2c230', band: '#f2c230', hair: null, mask: '#c4161c', size: 1.06, think: .2, block: .55, power: 1.25 }
+  { name: 'TEZ TOOFAN', skin: '#d6a074', trunks: '#1f5fbf', stripe: '#ffffff', boots: '#e8edf5', pads: '#1f5fbf', hair: 'mohawk', hairCol: '#2a1d14', beard: 'stubble', beardCol: '#2a1d14', mask: null, size: .97, bulk: .92, think: .5, block: .12, power: .8, pin: .35 },
+  { name: 'KAALA COBRA', skin: '#9c6a46', trunks: '#111417', stripe: '#2fbf5a', boots: '#2fbf5a', pads: '#111417', hair: null, beard: null, mask: '#16301f', maskCol2: '#2fbf5a', size: 1, bulk: 1, think: .42, block: .22, power: .9, pin: .45 },
+  { name: 'BIJLI KHAN', skin: '#c88c58', trunks: '#f2c230', stripe: '#1d1d1d', boots: '#1d1d1d', pads: '#f2c230', hair: 'long', hairCol: '#120d0a', beard: 'goatee', beardCol: '#120d0a', mask: null, size: 1.02, bulk: 1.02, think: .34, block: .32, power: 1, pin: .55 },
+  { name: 'PAHAAR', skin: '#8f5d3c', trunks: '#5a2f17', stripe: '#ff8a2a', boots: '#3b2a1e', pads: '#ff8a2a', hair: 'bald', beard: 'full', beardCol: '#0e0b08', mask: null, size: 1.14, bulk: 1.3, think: .32, block: .4, power: 1.15, pin: .65 },
+  { name: 'LAAL SHER', skin: '#b97a4c', trunks: '#c4161c', stripe: '#f2c230', boots: '#f2c230', pads: '#c4161c', hair: null, beard: null, mask: '#c4161c', maskCol2: '#f2c230', size: 1.06, bulk: 1.12, think: .22, block: .55, power: 1.25, pin: .75 }
 ];
+const REF = { name: 'REFEREE', skin: '#c08a60', referee: true, hair: 'short', hairCol: '#1a1410', beard: 'stubble', beardCol: '#1a1410', size: .95, bulk: .8, boots: '#111', pads: '#111', trunks: '#111' };
 
-/* ---------- renderer and arena ---------- */
+/* ---------- renderer ---------- */
 const cv = $('c');
 const R = new T.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
-R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
-R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+R.setPixelRatio(Math.min(devicePixelRatio || 1, LOW ? 1.5 : 1.75));
+R.outputEncoding = T.sRGBEncoding; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0;
 R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
 const scene = new T.Scene();
-scene.background = new T.Color('#05070a');
-scene.fog = new T.Fog('#05070a', 16, 42);
-const cam = new T.PerspectiveCamera(42, 1, .1, 120);
-scene.add(new T.HemisphereLight('#8aa0c8', '#20160f', .45));
-const spot = new T.SpotLight('#fff3dc', 2.4, 40, .55, .45, 1.2);
-spot.position.set(0, 14, 5); spot.target.position.set(0, 1, 0); spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -.0004;
-scene.add(spot, spot.target);
-const rimG = new T.PointLight('#2fd37a', 1.3, 22); rimG.position.set(-7, 6, -4); scene.add(rimG);
-const rimY = new T.PointLight('#ffb340', 1.3, 22); rimY.position.set(7, 6, -4); scene.add(rimY);
+scene.background = new T.Color('#04060a');
+scene.fog = new T.FogExp2('#060a12', .028);
+const cam = new T.PerspectiveCamera(38, 1, .1, 160);
 
-function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
-const RING = .9, HALF = 5;
+function canvasTex(w, h, draw, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new T.CanvasTexture(c); if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
+
+/* environment map (soft studio lights) so skin, posts and boots get real reflections */
+{
+  const env = new T.Scene(), pm = new T.PMREMGenerator(R);
+  env.add(new T.Mesh(new T.SphereGeometry(30, 16, 8), new T.MeshBasicMaterial({ color: '#0b0d12', side: T.BackSide })));
+  const panel = (x, y, z, w, h, c) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: c, side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+  panel(0, 16, 0, 18, 18, '#fff6e6'); panel(-14, 6, 8, 8, 6, '#6fd8a0'); panel(14, 6, 8, 8, 6, '#ffc070'); panel(0, 5, -16, 20, 5, '#4a5c88'); panel(0, -10, 0, 30, 30, '#1a140e');
+  scene.environment = pm.fromScene(env, .04).texture; pm.dispose();
+}
+
+/* ---------- lights: a truss rig like a real arena ---------- */
+scene.add(new T.HemisphereLight('#8aa0c8', '#1a120c', .35));
+const key = new T.SpotLight('#fff1dc', 3.2, 46, .5, .55, 1.1);
+key.position.set(1.5, 15, 7); key.target.position.set(0, 1, 0); key.castShadow = true; key.shadow.mapSize.set(LOW ? 1024 : 2048, LOW ? 1024 : 2048); key.shadow.bias = -.0003; key.shadow.radius = 4;
+scene.add(key, key.target);
+const fill = new T.SpotLight('#cfe0ff', 1.3, 40, .6, .7, 1.2); fill.position.set(-6, 12, -6); fill.target.position.set(0, 1, 0); scene.add(fill, fill.target);
+const rimG = new T.PointLight('#2fd37a', 1.6, 26); rimG.position.set(-8, 6, -5); scene.add(rimG);
+const rimY = new T.PointLight('#ffb340', 1.6, 26); rimY.position.set(8, 6, -5); scene.add(rimY);
+const camLight = new T.PointLight('#ffe8cc', .55, 18); scene.add(camLight);
+
+const dotTex = canvasTex(128, 128, (x, w) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, '#fff'); g.addColorStop(.2, '#ffffffd0'); g.addColorStop(.5, '#ffffff40'); g.addColorStop(1, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+const halo = (pos, col, sz) => { const s = new T.Sprite(new T.SpriteMaterial({ map: dotTex, color: col, blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: .9, fog: false })); s.position.copy(pos); s.scale.set(sz, sz, 1); scene.add(s); return s; };
+
+/* ---------- arena ---------- */
+const RING = .95, HALF = 5;
+const noiseC = (x, w, h, n, a) => { for (let i = 0; i < n; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * a})`; x.fillRect(Math.random() * w, Math.random() * h, 2 + Math.random() * 3, 2 + Math.random() * 3); } };
 const matTex = canvasTex(1024, 1024, (x, w) => {
-  x.fillStyle = '#d8d2c4'; x.fillRect(0, 0, w, w);
-  for (let i = 0; i < 2000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * .04})`; x.fillRect(Math.random() * w, Math.random() * w, 3, 3); }
-  x.strokeStyle = '#0b3d2e'; x.lineWidth = 40; x.strokeRect(20, 20, w - 40, w - 40);
-  x.beginPath(); x.arc(w / 2, w / 2, 230, 0, 7); x.lineWidth = 18; x.strokeStyle = '#d9a63a'; x.stroke();
-  x.fillStyle = '#0b3d2e'; x.font = 'bold 120px Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MUSHTARI', w / 2, w / 2 - 30);
-  x.fillStyle = '#b8862a'; x.font = 'bold 70px Arial,sans-serif'; x.fillText('DANGAL', w / 2, w / 2 + 80);
+  x.fillStyle = '#e2dccf'; x.fillRect(0, 0, w, w);
+  for (let i = 0; i < w; i += 4) { x.fillStyle = `rgba(0,0,0,${.015 + Math.random() * .015})`; x.fillRect(i, 0, 1, w); x.fillRect(0, i, w, 1); }
+  noiseC(x, w, w, 3000, .05);
+  for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(60,40,20,${Math.random() * .05})`; x.beginPath(); x.arc(Math.random() * w, Math.random() * w, 20 + Math.random() * 80, 0, 7); x.fill(); }
+  x.strokeStyle = '#0b3d2e'; x.lineWidth = 44; x.strokeRect(22, 22, w - 44, w - 44);
+  x.beginPath(); x.arc(w / 2, w / 2, 240, 0, 7); x.lineWidth = 16; x.strokeStyle = '#c99a32'; x.stroke();
+  x.fillStyle = '#0b3d2e'; x.font = 'bold 128px Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MUSHTARI', w / 2, w / 2 - 30);
+  x.fillStyle = '#a8792a'; x.font = 'bold 74px Arial,sans-serif'; x.fillText('DANGAL', w / 2, w / 2 + 84);
 });
-const apronTex = canvasTex(1024, 128, (x, w, h) => { x.fillStyle = '#0b3d2e'; x.fillRect(0, 0, w, h); x.fillStyle = '#e7b84a'; x.font = 'bold 64px Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MUSHTARI DANGAL', w / 2, h / 2 + 4); x.fillRect(0, 0, w, 8); x.fillRect(0, h - 8, w, 8); });
-const ringGroup = new T.Group(); scene.add(ringGroup);
-const apronMat = new T.MeshStandardMaterial({ map: apronTex, roughness: .8 });
-const platform = new T.Mesh(new T.BoxGeometry(HALF * 2 + .6, RING, HALF * 2 + .6), [apronMat, apronMat, new T.MeshStandardMaterial({ map: matTex, roughness: .9 }), apronMat, apronMat, apronMat]);
-platform.position.y = RING / 2; platform.receiveShadow = true; ringGroup.add(platform);
-const floor = new T.Mesh(new T.PlaneGeometry(80, 80), new T.MeshStandardMaterial({ color: '#0d0f12', roughness: 1 }));
+const apronTex = canvasTex(1024, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0e4a37'); g.addColorStop(1, '#062619'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.fillStyle = '#e7b84a'; x.font = 'bold 64px Arial,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('MUSHTARI DANGAL', w / 2, h / 2 + 4); x.fillRect(0, 0, w, 6); x.fillRect(0, h - 6, w, 6); });
+const apronMat = new T.MeshStandardMaterial({ map: apronTex, roughness: .55, metalness: .1 });
+const matMat = new T.MeshStandardMaterial({ map: matTex, roughness: .82 });
+const platform = new T.Mesh(new T.BoxGeometry(HALF * 2 + .7, RING, HALF * 2 + .7), [apronMat, apronMat, matMat, apronMat, apronMat, apronMat]);
+platform.position.y = RING / 2; platform.receiveShadow = true; scene.add(platform);
+// glossy arena floor with a soft gold ring of light around the ring
+const floorTex = canvasTex(512, 512, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, 40, w / 2, w / 2, w / 2); g.addColorStop(0, '#2a2418'); g.addColorStop(.25, '#14120e'); g.addColorStop(1, '#07080a'); x.fillStyle = g; x.fillRect(0, 0, w, w); noiseC(x, w, w, 1500, .08); });
+const floor = new T.Mesh(new T.PlaneGeometry(90, 90), new T.MeshStandardMaterial({ map: floorTex, roughness: .32, metalness: .35 }));
 floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-const postMat = new T.MeshStandardMaterial({ color: '#d9a63a', metalness: .7, roughness: .3 });
-const padMat = new T.MeshStandardMaterial({ color: '#0b6b45', roughness: .6 });
+// posts, turnbuckle pads and ropes (ropes wobble when a wrestler bounces off them)
+const postMat = new T.MeshStandardMaterial({ color: '#c7cbd1', metalness: .95, roughness: .22 });
+const goldMat = new T.MeshStandardMaterial({ color: '#d9a63a', metalness: .9, roughness: .25 });
+const padMat = new T.MeshStandardMaterial({ color: '#0b6b45', roughness: .45 });
 const P4 = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 for (const [sx, sz] of P4) {
-  const p = new T.Mesh(new T.CylinderGeometry(.1, .1, 1.7, 12), postMat); p.position.set(sx * HALF, RING + .85, sz * HALF); p.castShadow = true; ringGroup.add(p);
-  for (let k = 0; k < 3; k++) { const pd = new T.Mesh(new T.BoxGeometry(.28, .26, .28), padMat); pd.position.set(sx * HALF, RING + .45 + k * .42, sz * HALF); ringGroup.add(pd); }
+  const p = new T.Mesh(new T.CylinderGeometry(.085, .1, 1.95, 20), postMat); p.position.set(sx * HALF, RING + .97, sz * HALF); p.castShadow = true; scene.add(p);
+  const cap = new T.Mesh(new T.SphereGeometry(.11, 16, 10), goldMat); cap.position.set(sx * HALF, RING + 1.96, sz * HALF); scene.add(cap);
+  for (let k = 0; k < 3; k++) { const pd = new T.Mesh(new T.CylinderGeometry(.16, .16, .3, 20), padMat); pd.position.set(sx * HALF, RING + .45 + k * .46, sz * HALF); pd.castShadow = true; scene.add(pd); }
+  // steel steps in two corners
+  if (sz > 0 && sx < 0) for (let k = 0; k < 3; k++) { const st = new T.Mesh(new T.BoxGeometry(1.1, .32, .5), postMat); st.position.set(sx * (HALF + .9), .16 + k * .32, sz * (HALF - .8) + k * -.0); st.scale.z = 1 - k * .25; st.position.z = sz * (HALF + .7 - k * .17); scene.add(st); }
 }
-const ropeCols = ['#ffffff', '#e7b84a', '#0b6b45'];
-for (let s = 0; s < 4; s++) for (let k = 0; k < 3; k++) {
-  const a = P4[s], b = P4[(s + 1) % 4], len = HALF * 2;
-  const rope = new T.Mesh(new T.CylinderGeometry(.035, .035, len, 8), new T.MeshStandardMaterial({ color: ropeCols[k], roughness: .5 }));
-  rope.position.set((a[0] + b[0]) / 2 * HALF, RING + .45 + k * .42, (a[1] + b[1]) / 2 * HALF);
-  if (a[0] === b[0]) rope.rotation.x = Math.PI / 2; else rope.rotation.z = Math.PI / 2;
-  ringGroup.add(rope);
+const ropeCols = ['#f2f2f2', '#e7b84a', '#0b6b45'];
+const ropeSides = [];
+for (let s = 0; s < 4; s++) {
+  const g = new T.Group(); scene.add(g); ropeSides.push({ g, amp: 0, dir: s === 1 ? 1 : s === 3 ? -1 : 0, axis: s % 2 });
+  for (let k = 0; k < 3; k++) {
+    const a = P4[s], b = P4[(s + 1) % 4], y = RING + .45 + k * .46;
+    const A = new T.Vector3(a[0] * HALF, y, a[1] * HALF), B = new T.Vector3(b[0] * HALF, y, b[1] * HALF), M = A.clone().lerp(B, .5); M.y -= .05;
+    const rope = new T.Mesh(new T.TubeGeometry(new T.QuadraticBezierCurve3(A, M, B), 24, .038, 10), new T.MeshStandardMaterial({ color: ropeCols[k], roughness: .42 }));
+    rope.castShadow = true; g.add(rope);
+  }
 }
-// steps and barricade
-const bar = new T.Mesh(new T.BoxGeometry(20, .9, .15), new T.MeshStandardMaterial({ color: '#1d2a24' })); bar.position.set(0, .45, -8.2); scene.add(bar);
-// crowd: instanced bodies and heads in tiers around the ring
-const crowd = new T.Group(); scene.add(crowd);
-const cpos = [];
-for (let row = 0; row < 6; row++) {
-  const d = 9.2 + row * 1.05, y = row * .55;
-  for (let i = -9; i <= 9; i++) { cpos.push([i * 1.05 + rnd(-.15, .15), y, -d]); if (row < 4) { cpos.push([-d - 1, y, i * 1.05]); cpos.push([d + 1, y, i * 1.05]); } }
+// ropes are named by side: index 1 = right (x=+HALF), 3 = left (x=-HALF)
+// barricade with scrolling LED boards
+const ledTex = canvasTex(2048, 64, (x, w, h) => { x.fillStyle = '#020302'; x.fillRect(0, 0, w, h); const msgs = ['MUSHTARI DANGAL', 'MUSHTARITRADER.COM', 'MUSHTARI GAMES', 'FREE ANDROID APP']; let px = 20; for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? '#e7b84a' : '#2fd37a'; x.font = 'bold 44px Arial,sans-serif'; x.textBaseline = 'middle'; const m = msgs[i % 4]; x.fillText(m, px, h / 2 + 2); px += x.measureText(m).width + 90; } });
+ledTex.wrapS = T.RepeatWrapping; ledTex.repeat.set(1.6, 1);
+const ledMat = new T.MeshBasicMaterial({ map: ledTex, toneMapped: false });
+const barH = 1.0;
+for (const [w, x, z, ry] of [[26, 0, -8.4, 0], [17, -12.6, 0, Math.PI / 2], [17, 12.6, 0, -Math.PI / 2]]) {
+  const b = new T.Mesh(new T.BoxGeometry(w, barH, .2), new T.MeshStandardMaterial({ color: '#111613', roughness: .6 })); b.position.set(x, barH / 2, z); b.rotation.y = ry; scene.add(b);
+  const l = new T.Mesh(new T.PlaneGeometry(w - .3, .42), ledMat); l.position.set(x, barH * .58, z); l.rotation.y = ry; l.translateZ(.11); scene.add(l);
 }
-const bodyI = new T.InstancedMesh(new T.BoxGeometry(.55, .8, .4), new T.MeshStandardMaterial({ roughness: .9 }), cpos.length);
-const headI = new T.InstancedMesh(new T.SphereGeometry(.18, 10, 8), new T.MeshStandardMaterial({ roughness: .8 }), cpos.length);
-const shirt = ['#c4161c', '#1f5fbf', '#0b6b45', '#e7b84a', '#ffffff', '#6a2c91', '#222222', '#ff8a2a'], skins = ['#c58c5c', '#a8714a', '#d39a6a', '#8a5a3a'];
-const m4 = new T.Matrix4(), cl = new T.Color(), crowdPh = cpos.map(() => rnd(0, 6.28));
-cpos.forEach((p, i) => {
-  m4.makeTranslation(p[0], p[1] + .4, p[2]); bodyI.setMatrixAt(i, m4); bodyI.setColorAt(i, cl.set(shirt[i % shirt.length]).multiplyScalar(rnd(.5, 1)));
-  m4.makeTranslation(p[0], p[1] + 1.0, p[2]); headI.setMatrixAt(i, m4); headI.setColorAt(i, cl.set(skins[i % 4]));
+// stage with a big LED screen behind the crowd
+const screenC = document.createElement('canvas'); screenC.width = 1024; screenC.height = 512;
+const screenTex = new T.CanvasTexture(screenC); screenTex.encoding = T.sRGBEncoding;
+const screen = new T.Mesh(new T.PlaneGeometry(13, 6.5), new T.MeshBasicMaterial({ map: screenTex, toneMapped: false, fog: false }));
+screen.position.set(0, 9.6, -21); scene.add(screen);
+const frame = new T.Mesh(new T.BoxGeometry(13.6, 7.1, .3), new T.MeshStandardMaterial({ color: '#0c0d10', metalness: .7, roughness: .4 })); frame.position.set(0, 9.6, -21.2); scene.add(frame);
+let screenMode = 'logo', screenText = '', screenTimer = 0;
+function drawScreen(tt) {
+  const x = screenC.getContext('2d'), w = 1024, h = 512;
+  const g = x.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#04140d'); g.addColorStop(1, '#0b0f1c'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let i = 0; i < 14; i++) { x.strokeStyle = `rgba(231,184,74,${.06 + .05 * Math.sin(tt * 2 + i)})`; x.lineWidth = 6; x.beginPath(); x.arc(w / 2, h / 2, 40 + i * 34 + (tt * 60) % 34, 0, 7); x.stroke(); }
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  if (screenMode === 'count') { x.fillStyle = '#ffe27a'; x.font = 'bold 320px Arial,sans-serif'; x.fillText(screenText, w / 2, h / 2 + 20); }
+  else if (screenMode === 'vs' && P1) { x.fillStyle = '#fff'; x.font = 'bold 64px Arial,sans-serif'; x.fillText(P1.look.name, w / 2, 130); x.fillStyle = '#e7b84a'; x.font = 'bold 90px Arial,sans-serif'; x.fillText('VS', w / 2, h / 2); x.fillStyle = '#fff'; x.font = 'bold 64px Arial,sans-serif'; x.fillText(P2.look.name, w / 2, h - 130); }
+  else if (screenMode === 'text') { x.fillStyle = '#fff'; x.font = 'bold 110px Arial,sans-serif'; x.fillText(screenText, w / 2, h / 2); }
+  else { x.fillStyle = '#e7b84a'; x.font = 'bold 120px Arial,sans-serif'; x.fillText('MUSHTARI', w / 2, h / 2 - 50); x.fillStyle = '#2fd37a'; x.font = 'bold 86px Arial,sans-serif'; x.fillText('DANGAL', w / 2, h / 2 + 70); }
+  // scanlines like a real LED wall
+  x.fillStyle = 'rgba(0,0,0,.25)'; for (let i = 0; i < h; i += 4) x.fillRect(0, i, w, 1);
+  screenTex.needsUpdate = true;
+}
+// overhead truss with lamp cans
+const truss = new T.Group(); scene.add(truss);
+const trussMat = new T.MeshStandardMaterial({ color: '#2a2d33', metalness: .85, roughness: .35 });
+const TY = 9.5;
+for (const [w, d, x, z] of [[14, .35, 0, -6], [14, .35, 0, 6], [.35, 12, -7, 0], [.35, 12, 7, 0]]) { const b = new T.Mesh(new T.BoxGeometry(w, .35, d), trussMat); b.position.set(x, TY, z); truss.add(b); }
+const lamps = [];
+for (let i = -3; i <= 3; i++) for (const z of [-6, 6]) {
+  const can = new T.Mesh(new T.CylinderGeometry(.22, .28, .5, 12), trussMat); can.position.set(i * 2, TY - .45, z); can.lookAt(0, 0, 0); can.rotateX(Math.PI / 2); truss.add(can);
+  const lens = new T.Vector3(i * 2, TY - .7, z * .93);
+  lamps.push(halo(lens, z < 0 ? '#ffe6b8' : '#ffffff', 1.3));
+}
+// light beams (soft cones that look like haze in the spotlights)
+const beamMat = new T.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide, fog: false,
+  uniforms: { uCol: { value: new T.Color('#fff2d6') }, uA: { value: .16 } },
+  vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY = uv.y; vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }',
+  fragmentShader: 'uniform vec3 uCol; uniform float uA; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float edge = pow(abs(dot(vN, vV)), 1.6); gl_FragColor = vec4(uCol, uA*edge*smoothstep(0.,.8,vY)*(1.-vY*.15)); }'
 });
-crowd.add(bodyI, headI);
-const dotTex = canvasTex(64, 64, (x, w) => { const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(.3, '#ffffffb0'); g.addColorStop(1, '#fff0'); x.fillStyle = g; x.fillRect(0, 0, w, w); });
+for (const [x, z, r] of [[0, 0, 4.2], [-4, -3, 1.6], [4, -3, 1.6], [-4, 3, 1.6], [4, 3, 1.6]]) {
+  const h = TY - RING - .3, c = new T.Mesh(new T.CylinderGeometry(.35, r, h, 32, 1, true), beamMat);
+  c.position.set(x, RING + h / 2, z); scene.add(c);
+}
+// crowd: instanced fans that jump when the crowd gets loud (cheap vertex shader)
+const crowdU = { uT: { value: 0 }, uEx: { value: .1 } };
+function crowdMat(armMode) {
+  const m = new T.MeshStandardMaterial({ roughness: .85 });
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uT = crowdU.uT; sh.uniforms.uEx = crowdU.uEx;
+    sh.vertexShader = 'uniform float uT; uniform float uEx; attribute float aPh;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\n float jump = abs(sin(uT*(2.5+uEx*5.0)+aPh))*(0.03+uEx*0.2);\n transformed.y += jump;' + (armMode ? '\n transformed.y += uEx*0.32*(0.5+0.5*sin(uT*7.0+aPh*1.7)); transformed.x += 0.05*sin(uT*5.0+aPh);' : ''));
+  };
+  return m;
+}
+const cpos = [];
+for (let row = 0; row < (LOW ? 8 : 10); row++) {
+  const d = 9.6 + row * 1.0, y = row * .55, n = 12 + row;
+  for (let i = -n; i <= n; i++) { cpos.push([i * .95 + rnd(-.2, .2), y, -d + rnd(-.15, .15)]); if (row < 7) { cpos.push([-d - 3.3, y, i * .95 * .7]); cpos.push([d + 3.3, y, i * .95 * .7]); } }
+}
+const nC = cpos.length, ph = new Float32Array(nC);
+for (let i = 0; i < nC; i++) ph[i] = rnd(0, 6.28);
+const bodyG = new T.CylinderGeometry(.22, .28, .85, 7); bodyG.setAttribute('aPh', new T.InstancedBufferAttribute(ph, 1));
+const headG = new T.SphereGeometry(.15, 8, 6); headG.setAttribute('aPh', new T.InstancedBufferAttribute(ph, 1));
+const armG = new T.BoxGeometry(.5, .45, .08); armG.translate(0, .1, 0); armG.setAttribute('aPh', new T.InstancedBufferAttribute(ph, 1));
+const bodyI = new T.InstancedMesh(bodyG, crowdMat(false), nC), headI = new T.InstancedMesh(headG, crowdMat(false), nC), armI = new T.InstancedMesh(armG, crowdMat(true), nC);
+const shirt = ['#c4161c', '#1f5fbf', '#0b6b45', '#e7b84a', '#f2f2f2', '#6a2c91', '#222222', '#ff8a2a', '#2fd37a', '#0d1b3a'], skins = ['#c58c5c', '#a8714a', '#d39a6a', '#8a5a3a'];
+{
+  const m4 = new T.Matrix4(), cl = new T.Color(), q = new T.Quaternion(), s1 = new T.Vector3(1, 1, 1);
+  cpos.forEach((p, i) => {
+    const ry = Math.atan2(-p[0], -p[2]); q.setFromAxisAngle(new T.Vector3(0, 1, 0), ry);
+    m4.compose(new T.Vector3(p[0], p[1] + .42, p[2]), q, s1); bodyI.setMatrixAt(i, m4); bodyI.setColorAt(i, cl.set(shirt[i % shirt.length]).convertSRGBToLinear().multiplyScalar(rnd(.45, .9)));
+    m4.compose(new T.Vector3(p[0], p[1] + 1.0, p[2]), q, s1); headI.setMatrixAt(i, m4); headI.setColorAt(i, cl.set(skins[i % 4]).convertSRGBToLinear().multiplyScalar(.8));
+    m4.compose(new T.Vector3(p[0], p[1] + .95, p[2]), q, new T.Vector3(1, i % 3 ? 1 : 0.001, 1)); armI.setMatrixAt(i, m4); armI.setColorAt(i, cl.set(skins[i % 4]).convertSRGBToLinear().multiplyScalar(.75));
+  });
+  scene.add(bodyI, headI, armI);
+}
+// phone lights and camera flashes in the crowd
 const flashes = [];
-for (let i = 0; i < 14; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: dotTex, color: '#ffffff', blending: T.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 })); s.scale.set(1.2, 1.2, 1); scene.add(s); flashes.push({ s, t: rnd(0, 3) }); }
-// spotlight cones for atmosphere
-const coneMat = new T.MeshBasicMaterial({ color: '#fff2d0', transparent: true, opacity: .05, blending: T.AdditiveBlending, depthWrite: false, side: T.DoubleSide });
-const cone = new T.Mesh(new T.ConeGeometry(4.6, 13, 32, 1, true), coneMat); cone.position.set(0, 7.4, 0); scene.add(cone);
+for (let i = 0; i < 26; i++) { const s = halo(new T.Vector3(), '#ffffff', .9); s.material.opacity = 0; flashes.push({ s, t: rnd(0, 3) }); }
+const phones = [];
+for (let i = 0; i < 40; i++) { const p = cpos[(Math.random() * nC) | 0]; phones.push(halo(new T.Vector3(p[0], p[1] + 1.5, p[2]), '#cfe6ff', .35)); }
+// pyro fountains on the stage (used at the entrance and big moments)
+const pyroPts = [new T.Vector3(-6.2, 6.2, -20.6), new T.Vector3(6.2, 6.2, -20.6), new T.Vector3(-7.5, 1, -8.6), new T.Vector3(7.5, 1, -8.6)];
 
-/* ---------- wrestlers built from simple shapes, posed by joint angles ---------- */
+/* ---------- skin detail: a small normal map made in the page ---------- */
+const skinN = (() => {
+  const N = 256, hgt = new Float32Array(N * N);
+  for (let o = 0; o < 4; o++) { const f = 4 << o, a = 1 / (o + 1); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) hgt[y * N + x] += a * Math.sin(x / N * f * 6.28 + o * 1.3 + Math.sin(y / N * f * 3.1) * 2) * Math.cos(y / N * f * 6.28 + o); }
+  for (let i = 0; i < N * N; i++) hgt[i] += Math.random() * .35;
+  return canvasTex(N, N, (x) => { const im = x.createImageData(N, N); for (let y = 0; y < N; y++) for (let X = 0; X < N; X++) { const i = y * N + X, dx = hgt[y * N + (X + 1) % N] - hgt[y * N + (X + N - 1) % N], dy = hgt[((y + 1) % N) * N + X] - hgt[((y + N - 1) % N) * N + X], l = Math.hypot(dx, dy, 2); im.data[i * 4] = 128 + 127 * (-dx / l); im.data[i * 4 + 1] = 128 + 127 * (-dy / l); im.data[i * 4 + 2] = 128 + 127 * (2 / l); im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); }, false);
+})();
+skinN.wrapS = skinN.wrapT = T.RepeatWrapping; skinN.repeat.set(3, 3);
+
+/* ---------- wrestlers: anatomical shapes on a joint skeleton ---------- */
+const _lin = new WeakSet();
+function linColors(obj) { obj.traverse(m => { const ms = m.material ? (Array.isArray(m.material) ? m.material : [m.material]) : []; for (const mt of ms) if (mt.color && !_lin.has(mt) && !mt.isShaderMaterial) { mt.color.convertSRGBToLinear(); if (mt.emissive) mt.emissive.convertSRGBToLinear(); _lin.add(mt); } }); }
+const lathe = (pts, seg = 24) => new T.LatheGeometry(pts.map(([r, y]) => new T.Vector2(r, y)), seg);
 function makeWrestler(o) {
-  const skin = new T.MeshStandardMaterial({ color: o.skin, roughness: .55 });
-  const trunks = new T.MeshStandardMaterial({ color: o.trunks, roughness: .4, metalness: .1 });
-  const boots = new T.MeshStandardMaterial({ color: o.boots, roughness: .45 });
-  const band = new T.MeshStandardMaterial({ color: o.band, roughness: .4 });
-  const dark = new T.MeshStandardMaterial({ color: '#111', roughness: .5 });
+  const B = o.bulk || 1;
+  const skin = new T.MeshPhysicalMaterial({ color: o.skin, roughness: .46, metalness: 0, clearcoat: .35, clearcoatRoughness: .45, normalMap: skinN, normalScale: new T.Vector2(.3, .3) });
+  const skinDark = skin.clone(); skinDark.color = new T.Color(o.skin).multiplyScalar(.82);
+  const trunksTex = o.referee ? null : canvasTex(256, 128, (x, w, h) => { x.fillStyle = o.trunks; x.fillRect(0, 0, w, h); x.fillStyle = o.stripe; x.fillRect(0, 10, w, 12); x.fillRect(0, h - 26, w, 8); x.fillRect(w * .46, 22, w * .08, h - 48); });
+  const trunks = new T.MeshPhysicalMaterial({ color: '#ffffff', map: trunksTex, roughness: .28, metalness: .15, clearcoat: .6, clearcoatRoughness: .2 });
+  if (o.referee) trunks.color = new T.Color('#151515');
+  const boots = new T.MeshPhysicalMaterial({ color: o.boots, roughness: .25, metalness: .2, clearcoat: .8, clearcoatRoughness: .15 });
+  const pads = new T.MeshStandardMaterial({ color: o.pads, roughness: .5 });
+  const tape = new T.MeshStandardMaterial({ color: '#efefef', roughness: .8 });
+  const dark = new T.MeshStandardMaterial({ color: '#0c0a08', roughness: .4 });
+  const shirtTex = o.referee ? canvasTex(256, 256, (x, w, h) => { for (let i = 0; i < 16; i++) { x.fillStyle = i % 2 ? '#111' : '#f4f4f4'; x.fillRect(i * w / 16, 0, w / 16, h); } }) : null;
+  const shirt = o.referee ? new T.MeshStandardMaterial({ map: shirtTex, roughness: .8 }) : null;
+  const torsoMat = shirt || skin, legMat = o.referee ? trunks : skin;
   const root = new T.Group(), body = new T.Group(), hips = new T.Group(), torso = new T.Group(), head = new T.Group();
   root.add(body); body.add(hips); hips.add(torso); torso.add(head);
-  const add = (par, geo, mat, x, y, z, sx, sy, sz) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (sx) m.scale.set(sx, sy, sz); m.castShadow = true; par.add(m); return m; };
-  add(hips, new T.BoxGeometry(.44, .3, .4), trunks, 0, -.04, 0);
-  add(hips, new T.BoxGeometry(.46, .06, .42), band, 0, .1, 0);
-  add(torso, new T.SphereGeometry(.3, 16, 12), skin, .02, .34, 0, .9, 1.25, 1.12);
-  add(torso, new T.SphereGeometry(.24, 14, 10), skin, .02, .1, 0, .95, .8, 1.05);
-  add(torso, new T.SphereGeometry(.12, 10, 8), skin, .04, .58, .22);
-  add(torso, new T.SphereGeometry(.12, 10, 8), skin, .04, .58, -.22);
-  add(torso, new T.CylinderGeometry(.08, .1, .14, 10), skin, .02, .7, 0);
-  head.position.set(.03, .84, 0);
-  add(head, new T.SphereGeometry(.17, 16, 12), o.mask ? new T.MeshStandardMaterial({ color: o.mask, roughness: .4 }) : skin, 0, 0, 0, 1, 1.08, .95);
-  if (o.hair) add(head, new T.SphereGeometry(.175, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2.2), new T.MeshStandardMaterial({ color: o.hair, roughness: .9 }), -.01, .03, 0);
-  const eyeM = o.mask ? new T.MeshBasicMaterial({ color: '#ffffff' }) : dark;
-  add(head, new T.BoxGeometry(.03, .035, .045), eyeM, .155, .03, .06); add(head, new T.BoxGeometry(.03, .035, .045), eyeM, .155, .03, -.06);
-  if (o.mask) { add(head, new T.BoxGeometry(.02, .02, .05), dark, .168, .03, .06); add(head, new T.BoxGeometry(.02, .02, .05), dark, .168, .03, -.06); }
-  add(head, new T.BoxGeometry(.03, .02, .08), new T.MeshBasicMaterial({ color: '#5a2a1a' }), .158, -.07, 0);
-  const limb = (r1, r2, len, mat) => { const g = new T.CylinderGeometry(r1, r2, len, 12); g.translate(0, -len / 2, 0); return g; };
+  const add = (par, geo, mat, x, y, z, sx, sy, sz) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (sx) m.scale.set(sx, sy, sz); m.castShadow = true; m.receiveShadow = true; par.add(m); return m; };
+  // hips and trunks
+  add(hips, lathe([[.19, -.2], [.215, -.12], [.215, .02], [.2, .1]]), trunks, 0, 0, 0, .78, 1, 1.12 * B);
+  add(hips, new T.TorusGeometry(.2, .022, 8, 28), o.referee ? dark : trunks, 0, .1, 0, .78, 1.12 * B, 1).rotation.x = Math.PI / 2;
+  // torso: lathe (wide across the shoulders), chest, abs, shoulders, traps
+  add(torso, lathe([[.19, .06], [.2, .16], [.225, .3], [.255, .44], [.27, .53], [.24, .61], [.15, .67], [.07, .7]]), torsoMat, 0, 0, 0, .74, 1, 1.16 * B);
+  if (!o.referee) {
+    for (const z of [-.105, .105]) add(torso, new T.SphereGeometry(.125, 20, 14), skin, .115, .46, z * B, .62, .66, 1.0 * B);
+    for (let r = 0; r < 3; r++) for (const z of [-.045, .045]) add(torso, new T.SphereGeometry(.05, 12, 8), skinDark, .142, .17 + r * .075, z, .45, .7, .9);
+    for (const z of [-.15, .15]) add(torso, new T.SphereGeometry(.12, 16, 12), skin, -.02, .27, z * B, .62, 1.1, .8); // lats
+    for (const z of [-.1, .1]) add(torso, new T.SphereGeometry(.1, 14, 10), skin, -.03, .62, z * B, .9, .7, 1.1); // traps
+  }
+  add(torso, new T.CylinderGeometry(.075 * B, .095 * B, .17, 16), skin, .01, .74, 0);
+  // head with face
+  head.position.set(.02, .9, 0);
+  const headMat = o.mask ? new T.MeshPhysicalMaterial({ color: o.mask, roughness: .35, clearcoat: .7 }) : skin;
+  add(head, new T.SphereGeometry(.125, 28, 20), headMat, 0, .01, 0, 1.06, 1.12, .95);
+  add(head, new T.SphereGeometry(.1, 20, 14), headMat, .03, -.065, 0, 1, .78, .92); // jaw
+  if (o.mask) {
+    const t2 = new T.MeshStandardMaterial({ color: o.maskCol2, roughness: .4 });
+    for (const z of [-.05, .05]) add(head, new T.SphereGeometry(.034, 14, 10), t2, .112, .03, z, .5, .8, 1.2);
+    add(head, new T.BoxGeometry(.012, .2, .03), t2, .02, .1, 0).rotation.z = -.3;
+  } else {
+    add(head, new T.ConeGeometry(.022, .065, 10), skin, .14, -.01, 0).rotation.z = -Math.PI / 2;
+    add(head, new T.SphereGeometry(.024, 10, 8), skin, .148, -.03, 0, 1, .8, 1.25);
+    for (const z of [-.125, .125]) add(head, new T.SphereGeometry(.033, 10, 8), skin, -.005, -.005, z, .45, 1, .8);
+    for (const z of [-.046, .046]) add(head, new T.BoxGeometry(.03, .016, .055), dark, .125, .05, z).rotation.x = z > 0 ? -.15 : .15;
+  }
+  for (const z of [-.046, .046]) { add(head, new T.SphereGeometry(.017, 12, 10), new T.MeshStandardMaterial({ color: '#f4efe6', roughness: .2 }), .113, .022, z); add(head, new T.SphereGeometry(.009, 8, 6), new T.MeshStandardMaterial({ color: '#1c120a', roughness: .1 }), .127, .022, z); }
+  add(head, new T.BoxGeometry(.012, .012, .05), new T.MeshStandardMaterial({ color: '#4a2016' }), .128, -.07, 0);
+  const hairM = new T.MeshStandardMaterial({ color: o.hairCol || '#111', roughness: .95 });
+  if (o.hair === 'short' || o.hair === 'long') add(head, new T.SphereGeometry(.132, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2.3), hairM, -.008, .025, 0, 1.06, 1.12, .96);
+  if (o.hair === 'long') add(head, new T.CylinderGeometry(.11, .13, .2, 16, 1, true, Math.PI * .3, Math.PI * 1.4), hairM, -.03, -.06, 0);
+  if (o.hair === 'mohawk') add(head, new T.BoxGeometry(.2, .07, .04), hairM, -.01, .13, 0, 1, 1, 1).rotation.z = .1;
+  const beardM = new T.MeshStandardMaterial({ color: o.beardCol || '#111', roughness: 1, transparent: o.beard === 'stubble', opacity: o.beard === 'stubble' ? .55 : 1 });
+  if (o.beard === 'full' || o.beard === 'stubble') add(head, new T.SphereGeometry(.106, 22, 12, 0, Math.PI * 2, Math.PI * .42, Math.PI * .58), beardM, .03, -.06, 0, 1.03, .82, .97);
+  if (o.beard === 'goatee') add(head, new T.SphereGeometry(.035, 12, 10), beardM, .115, -.115, 0, .8, 1.3, 1);
+  // arms (deltoid, biceps, forearm, tape, fist)
   const arm = z => {
-    const sh = new T.Group(); sh.position.set(.03, .58, z); torso.add(sh);
-    add(sh, limb(.095, .08, .34), skin, 0, 0, 0);
+    const sh = new T.Group(); sh.position.set(.02, .58, z * B); torso.add(sh);
+    add(sh, new T.SphereGeometry(.105, 18, 14), shirt || skin, 0, -.02, 0, 1, 1, 1).scale.multiplyScalar(B);
+    add(sh, lathe([[.064, -.34], [.08, -.27], [.095, -.18], [.09, -.08], [.085, 0]], 18), shirt && o.referee ? skin : skin, 0, 0, 0, B, 1, B);
+    if (!o.referee) add(sh, new T.SphereGeometry(.07, 14, 10), skin, .045, -.19, 0, .7, 1.25, .9).scale.multiplyScalar(B); // biceps peak
     const el = new T.Group(); el.position.y = -.34; sh.add(el);
-    add(el, limb(.08, .065, .28), skin, 0, 0, 0);
-    add(el, new T.CylinderGeometry(.07, .07, .06, 10), new T.MeshStandardMaterial({ color: '#f2f2f2' }), 0, -.25, 0);
-    add(el, new T.SphereGeometry(.09, 10, 8), skin, .01, -.33, 0);
+    add(el, lathe([[.055, -.28], [.062, -.24], [.08, -.1], [.074, 0]], 18), skin, 0, 0, 0, B, 1, B);
+    add(el, new T.CylinderGeometry(.062, .06, .07, 14), tape, 0, -.245, 0);
+    add(el, new T.SphereGeometry(.07, 16, 12), skin, .01, -.33, 0, 1.15, 1.05, .95);
     return { sh, el };
   };
+  // legs (quad, kneepad, calf, boot, foot)
   const leg = z => {
-    const th = new T.Group(); th.position.set(0, -.12, z); hips.add(th);
-    add(th, limb(.13, .1, .45), skin, 0, 0, 0);
-    add(th, new T.CylinderGeometry(.135, .13, .14, 12), trunks, 0, -.05, 0);
-    const kn = new T.Group(); kn.position.y = -.45; th.add(kn);
-    add(kn, new T.SphereGeometry(.105, 10, 8), band, .02, 0, 0);
-    add(kn, limb(.1, .09, .2), skin, 0, -.02, 0);
-    add(kn, limb(.1, .1, .22), boots, 0, -.2, 0);
-    add(kn, new T.BoxGeometry(.26, .09, .13), boots, .06, -.44, 0);
+    const th = new T.Group(); th.position.set(0, -.12, z * B); hips.add(th);
+    add(th, lathe([[.085, -.46], [.105, -.36], [.13, -.2], [.135, -.08], [.13, 0]], 20), legMat, 0, 0, 0, 1, 1, 1);
+    add(th, lathe([[.142, -.2], [.142, -.02], [.13, .02]], 20), trunks, 0, 0, 0);
+    const kn = new T.Group(); kn.position.y = -.46; th.add(kn);
+    add(kn, new T.SphereGeometry(.105, 16, 12), pads, .03, 0, 0, 1, 1, .95);
+    add(kn, lathe([[.07, -.26], [.085, -.14], [.09, -.07], [.085, 0]], 18), legMat, 0, -.02, 0);
+    add(kn, lathe([[.098, -.46], [.098, -.4], [.092, -.3], [.09, -.2]], 18), boots, 0, 0, 0);
+    add(kn, new T.SphereGeometry(.1, 16, 10), boots, .07, -.44, 0, 1.6, .55, .78);
+    for (let k = 0; k < 4; k++) add(kn, new T.BoxGeometry(.01, .008, .09), tape, .092, -.24 - k * .05, 0);
     return { th, kn };
   };
-  const a1 = arm(.31), a2 = arm(-.31), l1 = leg(.13), l2 = leg(-.13);
+  const a1 = arm(.315), a2 = arm(-.315), l1 = leg(.125), l2 = leg(-.125);
   root.scale.setScalar(o.size);
+  linColors(root);
   scene.add(root);
   return { root, body, hips, torso, head, a1, a2, l1, l2 };
 }
 
-const BASE = { hip: 0, lean: .12, head: -.05, a1s: .55, a1e: 1.95, a2s: .8, a2e: 2.05, l1t: .28, l1k: -.35, l2t: -.22, l2k: -.25, tilt: 0, lift: 0 };
+const BASE = { hip: 0, lean: .12, twist: 0, head: -.05, a1s: .55, a1e: 1.95, a2s: .8, a2e: 2.05, l1t: .28, l1k: -.35, l2t: -.22, l2k: -.25, tilt: 0, lift: 0 };
 const PZ = {
   idle: BASE,
-  pW: { ...BASE, a1s: .2, a1e: 2.4, lean: .05 },
-  pH: { ...BASE, a1s: 1.6, a1e: .05, lean: .34, a2s: .6, a2e: 2.1, l1t: .4, l2t: -.35 },
+  pW: { ...BASE, a1s: .2, a1e: 2.4, lean: .05, twist: -.25 },
+  pH: { ...BASE, a1s: 1.6, a1e: .05, lean: .34, twist: .45, a2s: .6, a2e: 2.1, l1t: .4, l2t: -.35 },
   kW: { ...BASE, l1t: 1.25, l1k: -1.9, lean: -.1, a1s: .3, a1e: 1.6, a2s: .9, a2e: 1.8 },
-  kH: { ...BASE, l1t: 1.55, l1k: -.08, lean: -.32, a1s: -.2, a1e: 1.2, a2s: 1.0, a2e: 1.4, hip: .02 },
+  kH: { ...BASE, l1t: 1.55, l1k: -.08, lean: -.32, a1s: -.2, a1e: 1.2, a2s: 1.0, a2e: 1.4, hip: .02, twist: -.2 },
   block: { ...BASE, a1s: 1.15, a1e: 2.6, a2s: 1.2, a2e: 2.6, lean: -.02, hip: -.06, head: .2 },
-  hit: { ...BASE, lean: -.45, head: -.45, a1s: -.3, a1e: .9, a2s: -.5, a2e: .8 },
+  hit: { ...BASE, lean: -.45, head: -.45, twist: .3, a1s: -.3, a1e: .9, a2s: -.5, a2e: .8 },
   down: { ...BASE, tilt: 1.5708, lift: .2, a1s: 2.6, a1e: .3, a2s: 2.8, a2e: .2, l1t: .3, l1k: -.2, l2t: .1, l2k: -.3, lean: 0, head: 0 },
   carry: { ...BASE, a1s: 3.0, a1e: .25, a2s: 3.0, a2e: .25, lean: -.1, hip: -.06 },
   slam: { ...BASE, a1s: 1.5, a1e: .2, a2s: 1.5, a2e: .2, lean: .55, hip: -.28, l1t: .6, l1k: -.9, l2t: -.4, l2k: -.6 },
   carried: { ...BASE, tilt: 1.5708, lift: .2, a1s: 1.8, a1e: .6, a2s: 2.4, a2e: .4, l1t: .5, l1k: -.6, l2t: .1, l2k: -.2, head: .2 },
   flyK: { ...BASE, l1t: 1.5, l1k: -.05, l2t: -.4, l2k: -1.7, lean: -.55, a1s: -.6, a1e: .6, a2s: 1.6, a2e: .5, lift: .35 },
   whiff: { ...BASE, a1s: 1.3, a1e: .5, a2s: 1.3, a2e: .5, lean: .3 },
-  win: { ...BASE, a1s: 2.7, a1e: 1.5, a2s: 2.7, a2e: 1.5, lean: -.08, head: .25 }
+  pin: { ...BASE, tilt: -1.42, lift: .34, lean: 0, head: .5, a1s: 1.5, a1e: .4, a2s: 1.2, a2e: .5, l1t: .1, l1k: -.5, l2t: -.2, l2k: -.6 },
+  win: { ...BASE, a1s: 2.7, a1e: 1.5, a2s: 2.7, a2e: 1.5, lean: -.08, head: .25 },
+  kneel: { ...BASE, hip: -.42, lean: .75, l1t: 1.35, l1k: -1.8, l2t: -.5, l2k: -1.6, a1s: 1.4, a1e: .2, a2s: .6, a2e: .9, head: .2 },
+  slap: { ...BASE, hip: -.42, lean: .85, l1t: 1.35, l1k: -1.8, l2t: -.5, l2k: -1.6, a1s: .35, a1e: .1, a2s: .6, a2e: .9, head: .1 }
 };
 const KEYS = Object.keys(BASE);
 const MOVES = {
-  punch: { dur: .36, act: [.11, .19], range: 1.45, dmg: 6, stun: .28, push: .3, sp: 8, keys: [[0, 'idle'], [.09, 'pW'], [.15, 'pH'], [.36, 'idle']] },
-  kick: { dur: .58, act: [.24, .34], range: 1.9, dmg: 10, stun: .4, push: .6, sp: 12, keys: [[0, 'idle'], [.18, 'kW'], [.28, 'kH'], [.58, 'idle']] },
-  special: { dur: .95, act: [.25, .62], range: 1.5, dmg: 22, stun: 0, push: 2.2, sp: 0, kd: true, dash: 7, keys: [[0, 'kW'], [.22, 'flyK'], [.65, 'flyK'], [.95, 'idle']] },
+  punch: { dur: .36, act: [.11, .19], range: 1.45, dmg: 6, stun: .28, push: .3, sp: 8, stop: .06, keys: [[0, 'idle'], [.09, 'pW'], [.15, 'pH'], [.36, 'idle']] },
+  kick: { dur: .58, act: [.24, .34], range: 1.9, dmg: 10, stun: .4, push: .7, sp: 12, stop: .09, keys: [[0, 'idle'], [.18, 'kW'], [.28, 'kH'], [.58, 'idle']] },
+  special: { dur: .95, act: [.25, .62], range: 1.5, dmg: 22, stun: 0, push: 2.4, sp: 0, kd: true, dash: 7, stop: .16, keys: [[0, 'kW'], [.22, 'flyK'], [.65, 'flyK'], [.95, 'idle']] },
   whiff: { dur: .45, act: [0, 0], range: 0, dmg: 0, keys: [[0, 'idle'], [.15, 'whiff'], [.45, 'idle']] }
 };
 function poseAt(m, t, armSwap) {
   const k = m.keys; let i = 0; while (i < k.length - 2 && t > k[i + 1][0]) i++;
   const [t0, a] = k[i], [t1, b] = k[i + 1], u = ss((t - t0) / Math.max(.001, t1 - t0)), out = {};
   for (const key of KEYS) out[key] = mix(PZ[a][key], PZ[b][key], u);
-  if (armSwap) { [out.a1s, out.a2s] = [out.a2s, out.a1s]; [out.a1e, out.a2e] = [out.a2e, out.a1e]; }
+  if (armSwap) { [out.a1s, out.a2s] = [out.a2s, out.a1s]; [out.a1e, out.a2e] = [out.a2e, out.a1e]; out.twist = -out.twist; }
   return out;
 }
 function applyPose(w, p) {
-  w.hips.position.y = .93 + p.hip; w.torso.rotation.z = -p.lean; w.head.rotation.z = -p.head;
+  w.hips.position.y = .93 + p.hip; w.torso.rotation.z = -p.lean; w.torso.rotation.y = p.twist; w.head.rotation.z = -p.head;
   w.a1.sh.rotation.z = p.a1s; w.a1.el.rotation.z = p.a1e; w.a2.sh.rotation.z = p.a2s; w.a2.el.rotation.z = p.a2e;
   w.l1.th.rotation.z = p.l1t; w.l1.kn.rotation.z = p.l1k; w.l2.th.rotation.z = p.l2t; w.l2.kn.rotation.z = p.l2k;
   w.body.rotation.z = p.tilt; w.body.position.y = p.lift;
 }
 
-/* ---------- sparks ---------- */
-const NP = 400, pPos = new Float32Array(NP * 3).fill(-999), pCol = new Float32Array(NP * 3), pVel = new Float32Array(NP * 3), pLife = new Float32Array(NP);
+/* ---------- sparks, sweat and pyro ---------- */
+const NP = 700, pPos = new Float32Array(NP * 3).fill(-999), pCol = new Float32Array(NP * 3), pVel = new Float32Array(NP * 3), pLife = new Float32Array(NP), pG = new Float32Array(NP);
 const pGeo = new T.BufferGeometry(); pGeo.setAttribute('position', new T.BufferAttribute(pPos, 3)); pGeo.setAttribute('color', new T.BufferAttribute(pCol, 3));
-const sparks = new T.Points(pGeo, new T.PointsMaterial({ size: .22, map: dotTex, vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+const sparks = new T.Points(pGeo, new T.PointsMaterial({ size: .2, map: dotTex, vertexColors: true, transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
 sparks.frustumCulled = false; scene.add(sparks);
 let pN = 0;
-function burst(x, y, n, col, sp) {
+function burst(x, y, z, n, col, sp, up = 1.2, grav = 9) {
   const c = new T.Color(col);
-  for (let i = 0; i < n; i++) { const k = pN; pN = (pN + 1) % NP; pPos.set([x, y, rnd(-.2, .2)], k * 3); pVel.set([rnd(-1, 1) * sp, rnd(-.3, 1.2) * sp, rnd(-1, 1) * sp * .6], k * 3); pLife[k] = rnd(.25, .55); pCol.set([c.r, c.g, c.b], k * 3); }
+  for (let i = 0; i < n; i++) { const k = pN; pN = (pN + 1) % NP; pPos.set([x, y, z + rnd(-.2, .2)], k * 3); pVel.set([rnd(-1, 1) * sp, rnd(-.3, up) * sp, rnd(-1, 1) * sp * .6], k * 3); pLife[k] = rnd(.3, .7); pG[k] = grav; pCol.set([c.r, c.g, c.b], k * 3); }
 }
+function pyro() { for (const p of pyroPts) burst(p.x, p.y, p.z, 60, pick(['#ffd56a', '#ff8a2a', '#ffffff']), 3.2, 3.5, 6); sfx.pyro(); }
 function stepSparks(dt) {
-  for (let k = 0; k < NP; k++) { if (pLife[k] <= 0) continue; pLife[k] -= dt; if (pLife[k] <= 0) { pPos[k * 3 + 1] = -999; continue; } pVel[k * 3 + 1] -= 9 * dt; for (let j = 0; j < 3; j++) pPos[k * 3 + j] += pVel[k * 3 + j] * dt; const f = Math.min(1, pLife[k] * 3); pCol[k * 3] *= .97 + .03 * f; }
-  pGeo.attributes.position.needsUpdate = true; pGeo.attributes.color.needsUpdate = true;
+  for (let k = 0; k < NP; k++) { if (pLife[k] <= 0) continue; pLife[k] -= dt; if (pLife[k] <= 0) { pPos[k * 3 + 1] = -999; continue; } pVel[k * 3 + 1] -= pG[k] * dt; for (let j = 0; j < 3; j++) pPos[k * 3 + j] += pVel[k * 3 + j] * dt; }
+  pGeo.attributes.position.needsUpdate = true;
 }
 
 /* ---------- sound and original music (made in the page) ---------- */
-let AC = null, muted = false, musicOn = true, noise = null, mGain = null, mDelay = null, mTimer = null, mStep = 0, mNext = 0, crowdG = null;
+let AC = null, muted = false, musicOn = true, noise = null, mGain = null, mDelay = null, mTimer = null, mStep = 0, mNext = 0, crowdG = null, crowdF = null;
 try { musicOn = localStorage.getItem('mushtariDangalMusic') !== 'off'; } catch (e) {}
 function audioInit() {
   if (AC) return;
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     const len = AC.sampleRate * 2; noise = AC.createBuffer(1, len, AC.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    const s = AC.createBufferSource(); s.buffer = noise; s.loop = true; const f = AC.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = .6;
-    crowdG = AC.createGain(); crowdG.gain.value = 0; s.connect(f).connect(crowdG).connect(AC.destination); s.start();
+    const s = AC.createBufferSource(); s.buffer = noise; s.loop = true; crowdF = AC.createBiquadFilter(); crowdF.type = 'bandpass'; crowdF.frequency.value = 800; crowdF.Q.value = .5;
+    crowdG = AC.createGain(); crowdG.gain.value = 0; s.connect(crowdF).connect(crowdG).connect(AC.destination); s.start();
   } catch (e) { AC = null; }
 }
 function env(g, t, a, d, v) { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); }
-function nz(d, v, type, f, out) { if (!AC) return; const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(), t = AC.currentTime; s.buffer = noise; fl.type = type; fl.frequency.value = f; s.connect(fl).connect(g).connect(out || AC.destination); env(g, t, .003, d, v); s.start(t, Math.random()); s.stop(t + d + .05); }
+function nz(d, v, type, f, out, t0) { if (!AC) return; const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g = AC.createGain(), t = t0 || AC.currentTime; s.buffer = noise; fl.type = type; fl.frequency.value = f; s.connect(fl).connect(g).connect(out || AC.destination); env(g, t, .003, d, v); s.start(t, Math.random()); s.stop(t + d + .05); }
 function osc(type, f1, f2, d, v, out, t0) { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(), t = t0 || AC.currentTime; o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + d); o.connect(g).connect(out || AC.destination); env(g, t, .003, d, v); o.start(t); o.stop(t + d + .05); }
 const sfx = {
   swing: () => !muted && nz(.12, .12, 'bandpass', 2400),
-  punch: () => { if (muted) return; nz(.1, .7, 'lowpass', 900); osc('sine', 160, 50, .14, .6); },
-  kick: () => { if (muted) return; nz(.16, .9, 'lowpass', 700); osc('sine', 120, 40, .2, .8); },
-  block: () => { if (muted) return; nz(.06, .4, 'highpass', 2500); osc('square', 700, 400, .05, .08); },
-  slam: () => { if (muted) return; nz(.5, 1, 'lowpass', 350); osc('sine', 90, 30, .5, 1); cheer(1.2); },
+  punch: () => { if (muted) return; nz(.1, .8, 'lowpass', 900); osc('sine', 170, 48, .15, .7); },
+  kick: () => { if (muted) return; nz(.16, 1, 'lowpass', 700); osc('sine', 120, 38, .22, .9); },
+  block: () => { if (muted) return; nz(.06, .45, 'highpass', 2500); osc('square', 700, 400, .05, .08); },
+  slam: () => { if (muted) return; nz(.6, 1.1, 'lowpass', 320); osc('sine', 90, 28, .6, 1.1); nz(.25, .4, 'highpass', 1800); cheer(1.3); },
+  rope: () => { if (muted) return; osc('sawtooth', 70, 45, .35, .25); nz(.2, .3, 'bandpass', 400); },
+  slapMat: () => { if (muted) return; nz(.14, 1, 'lowpass', 600); osc('sine', 130, 60, .12, .6); },
+  pyro: () => { if (muted || !AC) return; for (let i = 0; i < 6; i++) nz(.5, .35, 'bandpass', 600 + i * 300, null, AC.currentTime + i * .05); },
   bell: () => { if (muted || !AC) return; for (let r = 0; r < 3; r++) for (const f of [880, 1320, 1870]) osc('sine', f, f * .995, 1.2, .12, null, AC.currentTime + r * .28); }
 };
-function cheer(v) { if (!AC || !crowdG || muted) return; const t = AC.currentTime; crowdG.gain.cancelScheduledValues(t); crowdG.gain.setValueAtTime(crowdG.gain.value, t); crowdG.gain.linearRampToValueAtTime(.06 + .25 * v, t + .15); crowdG.gain.exponentialRampToValueAtTime(.05, t + 2.2); }
+let excite = .1;
+function cheer(v) { excite = Math.min(1, excite + v * .5); if (!AC || !crowdG || muted) return; const t = AC.currentTime; crowdG.gain.cancelScheduledValues(t); crowdG.gain.setValueAtTime(crowdG.gain.value, t); crowdG.gain.linearRampToValueAtTime(.06 + .3 * Math.min(1, v), t + .15); crowdG.gain.exponentialRampToValueAtTime(.05, t + 2.5); }
+let clapT = 0;
+function crowdClaps(dt) { clapT -= dt; if (clapT <= 0 && excite > .45 && AC && !muted) { clapT = .5; for (let i = 0; i < 3; i++) nz(.05, .12 * excite, 'bandpass', 1500 + i * 400, null, AC.currentTime + i * .012); } }
 const BPM = 140, S16 = 60 / BPM / 4, PROG = [{ r: 40, c: [0, 3, 7, 12] }, { r: 36, c: [0, 4, 7, 12] }, { r: 38, c: [0, 4, 7, 12] }, { r: 35, c: [0, 4, 7, 12] }];
 const ARP = [0, 2, 1, 2, 3, 2, 1, 2, 0, 2, 1, 2, 3, 2, 3, 1], BASS = [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0];
 const mf = m => 440 * Math.pow(2, (m - 69) / 12);
@@ -344,7 +524,7 @@ function mNote(i0, t) {
 function musicStart() {
   if (!AC || mTimer || !musicOn) return;
   if (!mGain) {
-    mGain = AC.createGain(); mGain.gain.value = .28; mGain.connect(AC.destination);
+    mGain = AC.createGain(); mGain.gain.value = .24; mGain.connect(AC.destination);
     const dl = AC.createDelay(), fb = AC.createGain(), wet = AC.createGain(); dl.delayTime.value = S16 * 3; fb.gain.value = .3; wet.gain.value = .45;
     mDelay = AC.createGain(); mDelay.connect(mGain); mDelay.connect(dl); dl.connect(fb).connect(dl); dl.connect(wet).connect(mGain);
   }
@@ -354,33 +534,60 @@ function musicStart() {
 function musicStop() { clearInterval(mTimer); mTimer = null; }
 document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else AC.resume(); });
 
+/* ---------- HUD helpers ---------- */
+let bannerT = null, commT = null, comboT = null, countT = null;
+function flash(big, small, secs) { const b = $('banner'); b.innerHTML = ''; b.append(big); if (small) { const s = document.createElement('small'); s.textContent = small; b.appendChild(s); } b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), (secs || 1.2) * 1000); }
+function say(t) { const c = $('comm'); c.textContent = '🎙 ' + t; c.classList.add('on'); clearTimeout(commT); commT = setTimeout(() => c.classList.remove('on'), 2200); }
+function showCount(n) { const c = $('count'); c.textContent = n; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); clearTimeout(countT); countT = setTimeout(() => c.classList.remove('on'), 650); screenMode = 'count'; screenText = String(n); }
+const LINES = {
+  slam: ['Kya zabardast slam!', 'Poora ring hil gaya!', 'Yeh to zameen mein gaad diya!'],
+  special: ['Hawa mein udti kick!', 'Special move! Crowd pagal ho gaya!'],
+  combo: ['Ek ke baad ek waar!', 'Rukne ka naam nahi le raha!'],
+  rope: ['Rassiyon se takra kar wapas!', 'Rope se uchhal gaya!'],
+  kick: ['Ufff! Yeh dard hua hoga!', 'Seedhi chhaati par kick!'],
+  kickout: ['Kick out! Abhi khel baaqi hai!', 'Do par bach gaya!'],
+  pin: ['PIN! Referee ginti kar raha hai!', 'Kya yeh muqabla khatam?']
+};
+const commentate = k => { if (Math.random() < .75) say(pick(LINES[k])); };
+
 /* ---------- fighters ---------- */
 function newFighter(look, x, face) {
   const w = makeWrestler(look), cur = { ...BASE };
   return { w, look, x, y: 0, vx: 0, face, hp: 100, sp: 0, st: 'idle', t: 0, move: null, hit: false, arm: false, stun: 0, cur, power: look.power || 1, walkPh: 0, blocking: false };
 }
-let P1, P2, level = 0, wins = [0, 0], round = 1, timer = 60, game = 'menu', phaseT = 0, shake = 0, champion = false;
+let P1, P2, RF, level = 0, wins = [0, 0], round = 1, timer = 60, game = 'menu', phaseT = 0, shake = 0, champion = false;
+let freeze = 0, slowT = 0, camKick = 0, pinS = null, combo = 0, comboClock = 0, mash = 0;
 try { level = clamp(+localStorage.getItem('mushtariDangalLevel') || 0, 0, 4); } catch (e) {}
 const free = f => f.st === 'idle' || f.st === 'walk' || f.st === 'block';
-const hittable = f => !['down', 'getup', 'grabbed', 'ko'].includes(f.st);
+const hittable = f => !['down', 'getup', 'grabbed', 'ko', 'pinned', 'pin'].includes(f.st);
 function startMove(f, name) { f.st = 'attack'; f.move = MOVES[name]; f.t = 0; f.hit = false; if (name === 'punch') f.arm = !f.arm; sfx.swing(); }
 function act(f, o, a) {
+  if (pinS && f === pinS.pinned && f === P1) { mash = Math.min(100, mash + 15); return; }
   if (!free(f) || game !== 'fight') return;
-  if (a === 'grab') { if (Math.abs(o.x - f.x) < 1.35 && (free(o) || o.st === 'hit')) startSlam(f, o); else startMove(f, 'whiff'); }
-  else if (a === 'special') { if (f.sp >= 100) { f.sp = 0; startMove(f, 'special'); flash(f === P1 ? 'MUSHTARI SPECIAL!' : 'SPECIAL!', '', .9); } }
+  if (a === 'grab') {
+    const d = Math.abs(o.x - f.x);
+    if (o.st === 'down' && d < 2.2 && o.t > .25) startPin(f, o);
+    else if (d < 1.35 && (free(o) || o.st === 'hit')) startSlam(f, o);
+    else startMove(f, 'whiff');
+  }
+  else if (a === 'special') { if (f.sp >= 100) { f.sp = 0; startMove(f, 'special'); flash(f === P1 ? 'MUSHTARI SPECIAL!' : 'SPECIAL!', '', .9); slowT = .35; } }
   else startMove(f, a);
 }
 function land(f, o, m) {
   const hx = (f.x + o.x) / 2, hy = RING + (m === MOVES.kick ? 1.2 : 1.55);
   if (o.st === 'block' && o.face === -f.face) {
-    o.hp -= m.dmg * .15 * f.power; o.vx = f.face * m.push * 2; o.t = 0; sfx.block(); burst(hx, hy, 8, '#9fe8ff', 3);
-    f.sp = Math.min(100, f.sp + m.sp * .3); return;
+    o.hp -= m.dmg * .15 * f.power; o.vx = f.face * m.push * 2; o.t = 0; sfx.block(); burst(hx, hy, 0, 10, '#9fe8ff', 3);
+    f.sp = Math.min(100, f.sp + m.sp * .3); freeze = .03; return;
   }
-  o.hp -= m.dmg * f.power; o.vx = f.face * m.push * 3.2; o.t = 0; o.stun = m.stun;
+  let dmg = m.dmg * f.power;
+  if (f === P1) { combo = comboClock > 0 ? combo + 1 : 1; comboClock = 1.1; if (combo >= 2) { dmg += combo; const c = $('combo'); c.textContent = 'COMBO x' + combo; c.classList.add('on'); clearTimeout(comboT); comboT = setTimeout(() => c.classList.remove('on'), 900); if (combo === 3) commentate('combo'); } }
+  o.hp -= dmg; o.vx = f.face * m.push * 3.4; o.t = 0; o.stun = m.stun;
   o.st = (m.kd || o.hp <= 0) ? 'down' : 'hit';
   f.sp = Math.min(100, f.sp + m.sp); o.sp = Math.min(100, o.sp + m.sp * .6);
-  (m === MOVES.punch ? sfx.punch : sfx.kick)(); burst(hx, hy, m.kd ? 40 : 16, '#ffd56a', m.kd ? 6 : 4);
-  shake = m.kd ? .45 : .12; if (m.kd) cheer(.9); else cheer(.3);
+  (m === MOVES.punch ? sfx.punch : sfx.kick)();
+  burst(hx, hy, 0, m.kd ? 46 : 18, '#ffd56a', m.kd ? 6 : 4); burst(o.x - f.face * .1, hy + .1, 0, 14, '#cfefff', 2.5, 1.5); // sweat spray
+  freeze = m.stop || .05; camKick = m.kd ? .5 : .18; shake = m.kd ? .5 : .14;
+  if (m.kd) { cheer(1); commentate('special'); } else { cheer(.3); if (m === MOVES.kick && Math.random() < .3) commentate('kick'); }
 }
 function startSlam(f, o) { f.st = 'slam'; f.t = 0; f.hit = false; o.st = 'grabbed'; o.t = 0; o.face = -f.face; o.x0 = o.x; sfx.swing(); cheer(.5); }
 function updSlam(f, o) {
@@ -388,13 +595,50 @@ function updSlam(f, o) {
   if (t < .35) { const u = ss(t / .35); o.x = mix(o.x0, back, u); o.y = mix(0, 1.9, u); }
   else if (t < .8) { o.x = back; o.y = 1.9 + Math.sin(t * 30) * .03; }
   else if (t < 1.0) { const u = (t - .8) / .2; o.x = mix(back, front, u); o.y = mix(1.9, 0, u * u); }
-  else { o.x = front; o.y = 0; if (!f.hit) { f.hit = true; o.hp -= 16 * f.power; o.st = 'down'; o.t = 0; f.sp = Math.min(100, f.sp + 18); o.sp = Math.min(100, o.sp + 10); sfx.slam(); shake = .6; burst(o.x + o.face * -1, RING + .2, 50, '#ffffff', 5); } }
+  else { o.x = front; o.y = 0; if (!f.hit) { f.hit = true; o.hp -= 16 * f.power; o.st = 'down'; o.t = 0; f.sp = Math.min(100, f.sp + 18); o.sp = Math.min(100, o.sp + 10); sfx.slam(); shake = .7; freeze = .14; camKick = .6; burst(o.x - o.face, RING + .2, 0, 60, '#ffffff', 5); commentate('slam'); if (Math.random() < .4) pyro(); } }
   if (t > 1.4) f.st = 'idle';
+}
+/* pinfall: the referee slides in and counts 1-2-3 on the mat */
+function startPin(f, o) {
+  f.st = 'pin'; f.t = 0; o.st = 'pinned'; o.t = 0; f.face = -o.face; f.x = o.x - o.face * .15; f.vx = o.vx = 0;
+  pinS = { pinner: f, pinned: o, n: 0, t: 0 }; mash = 0; cheer(.8); commentate('pin');
+  if (o === P1) $('mash').classList.add('on');
+}
+function updPin(dt) {
+  const s = pinS; s.t += dt;
+  const headX = s.pinned.x - s.pinned.face * 1.5;
+  RF.tx = headX; RF.tz = -.75;
+  if (s.pinned === P1) { mash = Math.max(0, mash - 22 * dt); $('mashBar').style.width = mash + '%'; }
+  const due = .7 + s.n * .85;
+  if (s.t > due && s.n < 3) {
+    // a kick-out can only happen before the next count lands
+    let out = false;
+    if (s.pinned === P2) { const k = clamp(s.pinned.hp / 70, .12, .96) * (s.n === 2 ? .8 : 1) * (1 - (FOES[level].think < .3 ? -.1 : 0)); out = s.n > 0 && Math.random() < k; }
+    else out = mash >= 100 || (s.n > 0 && Math.random() < clamp(s.pinned.hp / 70, .08, .9) * (s.n === 2 ? .8 : 1) * (.45 + mash / 110));
+    if (out) return kickOut();
+    s.n++; RF.slap = .35; sfx.slapMat(); showCount(s.n); cheer(.4 + s.n * .3);
+    if (s.n === 3) { pinWin(); return; }
+  }
+}
+function kickOut() {
+  const s = pinS; pinS = null; $('mash').classList.remove('on');
+  s.pinned.st = 'getup'; s.pinned.t = 0; s.pinner.st = 'down'; s.pinner.t = .7; s.pinner.vx = -s.pinner.face * 4;
+  flash('KICK OUT!', '', 1); commentate('kickout'); cheer(1); screenMode = 'logo';
+}
+function pinWin() {
+  const s = pinS; pinS = null; $('mash').classList.remove('on');
+  s.pinned.hp = Math.min(s.pinned.hp, 0); s.pinned.st = 'ko';
+  setTimeout(() => { screenMode = 'text'; screenText = 'PINFALL!'; }, 400);
+  endRound(s.pinner === P1 ? 1 : 2, 'PINFALL!'); slowT = 1.2;
+}
+function ropeBounce(f) {
+  const side = f.x > 0 ? 1 : 3; ropeSides[side].amp = .14; sfx.rope();
+  f.vx = -f.vx * .75; if (f.st === 'hit') { f.t = 0; f.stun = .35; } commentate('rope'); cheer(.4);
 }
 function updFighter(f, o, dt, inp) {
   f.t += dt;
   const dir = Math.sign(o.x - f.x) || f.face;
-  if (free(f) && game === 'fight') {
+  if (free(f) && game === 'fight' && !pinS) {
     f.face = dir;
     const mv = inp.x, away = mv * dir < -.25;
     f.blocking = away || inp.block;
@@ -408,25 +652,26 @@ function updFighter(f, o, dt, inp) {
     if (!f.hit && m.dmg && f.t >= m.act[0] && f.t <= m.act[1] && Math.abs(o.x - f.x) <= m.range * (f.look.size || 1) && hittable(o)) { f.hit = true; land(f, o, m); }
     if (f.t >= m.dur) f.st = 'idle';
   } else if (f.st === 'hit') { if (f.t >= f.stun) f.st = 'idle'; }
-  else if (f.st === 'down') { if (f.hp <= 0) f.st = 'ko'; else if (f.t > 1.3) { f.st = 'getup'; f.t = 0; } }
-  else if (f.st === 'getup') { if (f.t > .5) f.st = 'idle'; }
+  else if (f.st === 'down') { if (f.hp <= 0) f.st = 'ko'; else if (f.t > 1.6 + (f === P2 ? FOES[level].think : .2)) { f.st = 'getup'; f.t = 0; } }
+  else if (f.st === 'getup') { if (f.t > .55) f.st = 'idle'; }
   else if (f.st === 'slam') updSlam(f, o);
-  if (f.st !== 'grabbed') { f.x += f.vx * dt; f.vx *= Math.exp(-dt * 7); }
+  if (f.st !== 'grabbed' && f.st !== 'pin' && f.st !== 'pinned') { f.x += f.vx * dt; f.vx *= Math.exp(-dt * 5); }
   if (f.st === 'grabbed' && o.st !== 'slam') { f.st = 'down'; f.t = 0; f.y = 0; }
+  if (Math.abs(f.x) > HALF - .7 && Math.abs(f.vx) > 2.2 && Math.sign(f.vx) === Math.sign(f.x) && (f.st === 'hit' || f.st === 'attack')) ropeBounce(f);
   f.x = clamp(f.x, -HALF + .55, HALF - .55);
-  // target pose
   let tg, rate = 14;
   switch (f.st) {
     case 'attack': tg = poseAt(f.move, f.t, f.arm && f.move === MOVES.punch); rate = 30; break;
-    case 'walk': { const s = Math.sin(f.walkPh); tg = { ...BASE, l1t: .28 + s * .38, l1k: -.35 - Math.max(0, -s) * .7, l2t: -.22 - s * .38, l2k: -.25 - Math.max(0, s) * .7, hip: -.02 * Math.abs(s) }; break; }
+    case 'walk': { const s = Math.sin(f.walkPh); tg = { ...BASE, l1t: .28 + s * .38, l1k: -.35 - Math.max(0, -s) * .7, l2t: -.22 - s * .38, l2k: -.25 - Math.max(0, s) * .7, hip: -.02 * Math.abs(s), twist: .08 * s }; break; }
     case 'block': tg = PZ.block; break;
     case 'hit': tg = PZ.hit; rate = 22; break;
-    case 'down': case 'ko': tg = PZ.down; rate = 9; break;
+    case 'down': case 'ko': case 'pinned': tg = { ...PZ.down, a1s: PZ.down.a1s + (f.st === 'pinned' ? .2 * Math.sin(f.t * 9) : 0), l1t: PZ.down.l1t + (f.st === 'pinned' ? .15 * Math.sin(f.t * 7) : 0) }; rate = 9; break;
     case 'getup': tg = BASE; rate = 7; break;
     case 'slam': tg = f.t < .8 ? PZ.carry : f.t < 1.15 ? PZ.slam : BASE; rate = 16; break;
     case 'grabbed': tg = PZ.carried; rate = 16; break;
+    case 'pin': tg = PZ.pin; rate = 10; break;
     case 'win': tg = { ...PZ.win, hip: .05 * Math.abs(Math.sin(f.t * 6)), a1e: 1.5 + .4 * Math.sin(f.t * 6), a2e: 1.5 + .4 * Math.sin(f.t * 6 + 1) }; rate = 8; break;
-    default: tg = { ...BASE, hip: .025 * Math.sin(f.t * 5), a1s: .55 + .05 * Math.sin(f.t * 5) };
+    default: { const br = Math.sin(f.t * 4.5); tg = { ...BASE, hip: .02 * br, a1s: .55 + .06 * br, a2s: .8 + .05 * br, lean: .12 + .02 * br, twist: .05 * Math.sin(f.t * 1.7) }; }
   }
   const k = Math.min(1, dt * rate);
   for (const key of KEYS) f.cur[key] += (tg[key] - f.cur[key]) * k;
@@ -435,18 +680,41 @@ function updFighter(f, o, dt, inp) {
   f.w.root.rotation.y = f.face > 0 ? 0 : Math.PI;
 }
 function separate() {
-  const standing = f => !['down', 'ko', 'grabbed', 'slam'].includes(f.st);
+  const standing = f => !['down', 'ko', 'grabbed', 'slam', 'pin', 'pinned'].includes(f.st);
   if (!standing(P1) || !standing(P2)) return;
   const d = P2.x - P1.x, min = .85;
   if (Math.abs(d) < min) { const push = (min - Math.abs(d)) / 2 * (Math.sign(d) || 1); P1.x -= push; P2.x += push; }
+}
+/* referee walks behind the fighters and kneels to count */
+function updRef(dt) {
+  if (!RF) return;
+  const counting = !!pinS;
+  if (!counting) { RF.tx = clamp((P1 ? (P1.x + P2.x) / 2 : 0) + Math.sin(RF.t * .4) * 1.2, -HALF + 1, HALF - 1); RF.tz = -2.3; }
+  RF.t += dt; RF.slap = Math.max(0, RF.slap - dt);
+  const dx = RF.tx - RF.x, dz = RF.tz - RF.z, dist = Math.hypot(dx, dz), sp = counting ? 6 : 1.8;
+  const moving = dist > .08;
+  if (moving) { const st = Math.min(dist, sp * dt); RF.x += dx / dist * st; RF.z += dz / dist * st; RF.walkPh += dt * (counting ? 14 : 7); }
+  let tg;
+  if (counting && !moving) tg = RF.slap > .2 ? PZ.slap : PZ.kneel;
+  else if (moving) { const s = Math.sin(RF.walkPh); tg = { ...BASE, l1t: .28 + s * .4, l1k: -.35 - Math.max(0, -s) * .7, l2t: -.22 - s * .4, l2k: -.25 - Math.max(0, s) * .7, a1s: .2 - s * .4, a1e: .5, a2s: .2 + s * .4, a2e: .5, lean: .05 }; }
+  else tg = { ...BASE, a1s: .1, a1e: .3, a2s: .1, a2e: .3, lean: 0 };
+  const k = Math.min(1, dt * (RF.slap > 0 ? 30 : 10));
+  for (const key of KEYS) RF.cur[key] += (tg[key] - RF.cur[key]) * k;
+  applyPose(RF.w, RF.cur);
+  RF.w.root.position.set(RF.x, RING, RF.z);
+  const faceX = counting ? Math.sign((pinS.pinned.x) - RF.x) || 1 : Math.sign((P1 ? P1.x : 0) - RF.x) || 1;
+  RF.w.root.rotation.y = counting ? (faceX > 0 ? 0 : Math.PI) : Math.atan2(-dz, dx) * 0 + (faceX > 0 ? -.6 : Math.PI + .6);
 }
 
 /* ---------- AI ---------- */
 const ai = { t: 0, x: 0, block: false, hold: 0 };
 function aiInput(me, o, dt, prm) {
   ai.t -= dt; ai.hold -= dt;
-  if (game !== 'fight' || !free(me)) return { x: 0, block: false };
+  if (game !== 'fight' || pinS) return { x: 0, block: false };
+  if (pinS && pinS.pinned === me) return { x: 0, block: false };
+  if (!free(me)) return { x: 0, block: false };
   const d = Math.abs(o.x - me.x), dir = Math.sign(o.x - me.x);
+  if (o.st === 'down' && o.t > .4) { if (d < 2 && ai.t <= 0) { ai.t = prm.think; if (Math.random() < prm.pin) act(me, o, 'grab'); } return { x: d > 1.6 ? dir : 0, block: false }; }
   if (o.st === 'attack' && d < 2.2 && ai.t <= 0 && Math.random() < prm.block) { ai.block = true; ai.hold = rnd(.3, .6); ai.t = prm.think; }
   if (ai.hold <= 0) ai.block = false;
   if (ai.t <= 0) {
@@ -465,11 +733,13 @@ const stick = $('stick'), knob = $('knob');
 addEventListener('keydown', e => {
   if (e.repeat) return; keys[e.code] = true;
   if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
+  if (game === 'entrance') { skipEntrance(); return; }
   if (game === 'fight') { const m = { KeyJ: 'punch', KeyZ: 'punch', KeyK: 'kick', KeyX: 'kick', KeyL: 'grab', KeyC: 'grab', Space: 'special', KeyV: 'special' }[e.code]; if (m) act(P1, P2, m); }
 });
 addEventListener('keyup', e => { keys[e.code] = false; });
 const stickMove = (x, y) => { const rad = stick.clientWidth * .38; tx = clamp((x - sx) / rad, -1, 1); ty = clamp((y - sy) / rad, -1, 1); const l = Math.hypot(tx, ty); if (l > 1) { tx /= l; ty /= l; } knob.style.transform = `translate(${(tx * rad).toFixed(1)}px,${(ty * rad).toFixed(1)}px)`; };
 cv.addEventListener('pointerdown', e => {
+  if (game === 'entrance') { skipEntrance(); return; }
   if (stickId !== null || game === 'menu') return;
   stickId = e.pointerId; const b = stick.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
   if (Math.hypot(e.clientX - cx, e.clientY - cy) < b.width * .75) { sx = cx; sy = cy; } else { sx = e.clientX; sy = e.clientY; }
@@ -481,7 +751,7 @@ const endStick = e => { if (e.pointerId !== stickId) return; stickId = null; tx 
 cv.addEventListener('pointerup', endStick); cv.addEventListener('pointercancel', endStick);
 for (const [id, a] of [['bP', 'punch'], ['bK', 'kick'], ['bG', 'grab'], ['bS', 'special']]) {
   const el = $(id);
-  el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('on'); act(P1, P2, a); });
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('on'); if (game === 'entrance') skipEntrance(); else act(P1, P2, a); });
   const off = () => el.classList.remove('on');
   el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
   el.addEventListener('contextmenu', e => e.preventDefault());
@@ -491,8 +761,6 @@ $('music').textContent = musicOn ? 'Music: On' : 'Music: Off';
 $('music').addEventListener('click', () => { musicOn = !musicOn; $('music').textContent = musicOn ? 'Music: On' : 'Music: Off'; try { localStorage.setItem('mushtariDangalMusic', musicOn ? 'on' : 'off'); } catch (e) {} if (musicOn) musicStart(); else musicStop(); });
 
 /* ---------- rounds, matches and the ladder ---------- */
-let bannerT = null;
-function flash(big, small, secs) { const b = $('banner'); b.innerHTML = ''; b.append(big); if (small) { const s = document.createElement('small'); s.textContent = small; b.appendChild(s); } b.classList.add('on'); clearTimeout(bannerT); bannerT = setTimeout(() => b.classList.remove('on'), (secs || 1.2) * 1000); }
 function ladder(el) { el.innerHTML = ''; FOES.forEach((f, i) => { const s = document.createElement('i'); s.textContent = (i + 1) + '. ' + f.name; if (i < level || champion) s.className = 'done'; else if (i === level) s.className = 'now'; el.appendChild(s); }); }
 function vsLine(el) { el.innerHTML = ''; const a = document.createElement('span'), v = document.createElement('b'), c = document.createElement('span'); a.textContent = PLAYER.name; v.textContent = 'VS'; c.textContent = FOES[level].name; el.append(a, v, c); }
 function clearFighters() { for (const f of [P1, P2]) if (f) scene.remove(f.w.root); }
@@ -503,18 +771,23 @@ function setupMatch() {
 }
 function startRound() {
   for (const [f, x, fc] of [[P1, -2.2, 1], [P2, 2.2, -1]]) { f.x = x; f.y = 0; f.vx = 0; f.face = fc; f.hp = 100; f.st = 'idle'; f.t = 0; Object.assign(f.cur, BASE); }
-  timer = 60; game = 'intro'; phaseT = 0; ai.t = .8;
+  pinS = null; $('mash').classList.remove('on'); timer = 60; game = 'intro'; phaseT = 0; ai.t = .8; combo = 0; screenMode = 'vs';
   flash('ROUND ' + round, FOES[level].name, 1.3);
 }
+let entT = 0;
 function beginMatch() {
   audioInit(); if (AC && AC.state === 'suspended') AC.resume(); musicStart(); if (crowdG && !muted) crowdG.gain.value = .05;
-  champion = false; setupMatch(); startRound();
+  champion = false; setupMatch();
   $('start').classList.add('hide'); $('over').classList.add('hide'); document.body.classList.add('fighting');
+  // entrance: camera flies from the stage to the ring with fireworks and the crowd on its feet
+  game = 'entrance'; entT = 0; document.body.classList.add('entrance'); screenMode = 'vs'; pyro(); cheer(1.2);
+  flash(P2.look.name, 'vs ' + PLAYER.name, 2.2);
 }
+function skipEntrance() { if (game !== 'entrance') return; document.body.classList.remove('entrance'); startRound(); }
 function endRound(winner, how) {
-  game = 'roundEnd'; phaseT = 0; sfx.bell(); cheer(1);
+  game = 'roundEnd'; phaseT = 0; sfx.bell(); cheer(1.2);
   if (winner === 0) flash('DRAW', 'Barabar!', 2.2);
-  else { wins[winner - 1]++; const w = winner === 1 ? P1 : P2; w.st = 'win'; w.t = 0; flash(how, winner === 1 ? 'Aap ne round jeeta!' : FOES[level].name + ' ne round jeeta', 2.2); }
+  else { wins[winner - 1]++; const w = winner === 1 ? P1 : P2; setTimeout(() => { if (game === 'roundEnd') { w.st = 'win'; w.t = 0; } }, 900); flash(how, winner === 1 ? 'Aap ne round jeeta!' : FOES[level].name + ' ne round jeeta', 2.4); if (winner === 1) pyro(); }
 }
 function endMatch() {
   game = 'over'; document.body.classList.remove('fighting');
@@ -522,7 +795,7 @@ function endMatch() {
   if (won) {
     if (level >= FOES.length - 1) { champion = true; level = 0; $('oT').textContent = 'Aap MUSHTARI CHAMPION ban gaye!'; $('oP').textContent = 'Paanchon pehalwan haar gaye. Sunehri belt aap ki hai!'; $('again').textContent = 'Phir se shuru karo'; }
     else { level++; $('oT').textContent = 'Aap jeet gaye!'; $('oP').textContent = 'Shabash! Ab agla pehalwan aur taqatwar hai.'; $('again').textContent = 'Agla muqabla'; }
-  } else { $('oT').textContent = 'Haar gaye!'; $('oP').textContent = 'Koi baat nahi. Block aur PAKAD istemal karein, phir koshish karein.'; $('again').textContent = 'Dobara lado'; }
+  } else { $('oT').textContent = 'Haar gaye!'; $('oP').textContent = 'Koi baat nahi. Block karein, slam karein, aur gire hue ko PIN karein.'; $('again').textContent = 'Dobara lado'; }
   try { localStorage.setItem('mushtariDangalLevel', level); } catch (e) {}
   vsLine($('vs2')); ladder($('lad2'));
   $('over').classList.remove('hide'); $('again').focus();
@@ -531,9 +804,15 @@ $('go').addEventListener('click', beginMatch);
 $('again').addEventListener('click', () => { if (champion) champion = false; beginMatch(); });
 
 /* ---------- main loop ---------- */
-let t = 0;
-function step(dt) {
-  t += dt;
+let t = 0, scrT = 0, orbit = 0;
+const camPos = new T.Vector3(0, 4, 14), camLook = new T.Vector3(0, 1.5, 0), tmpV = new T.Vector3(), tmpL = new T.Vector3();
+function step(rdt) {
+  rdt *= window.__speed || 1; // tests only
+  // hit-stop freezes the action for a few frames; slow motion for knockouts and specials
+  let dt = rdt;
+  if (freeze > 0) { freeze -= rdt; dt = 0; }
+  if (slowT > 0) { slowT -= rdt; dt *= .3; }
+  t += rdt; comboClock -= dt;
   const inp1 = window.__testAI ? aiInputP1() : {
     x: clamp(((keys.KeyD || keys.ArrowRight) ? 1 : 0) - ((keys.KeyA || keys.ArrowLeft) ? 1 : 0) + tx, -1, 1),
     block: !!(keys.KeyS || keys.ArrowDown) || ty > .65
@@ -542,39 +821,58 @@ function step(dt) {
     const inp2 = aiInput(P2, P1, dt, FOES[level]);
     updFighter(P1, P2, dt, game === 'fight' ? inp1 : { x: 0, block: false });
     updFighter(P2, P1, dt, game === 'fight' ? inp2 : { x: 0, block: false });
+    if (pinS) { if (window.__testAI && pinS.pinned === P1) mash = Math.min(100, mash + 40 * dt); updPin(dt); }
     separate();
-    if (game === 'intro') { phaseT += dt; if (phaseT > 1.5) { game = 'fight'; flash('FIGHT!', '', .8); sfx.bell(); cheer(.8); } }
+    if (game === 'entrance') { entT += rdt; if (entT > 3.4) skipEntrance(); }
+    else if (game === 'intro') { phaseT += dt; if (phaseT > 1.5) { game = 'fight'; flash('FIGHT!', '', .8); sfx.bell(); cheer(.8); screenMode = 'logo'; } }
     else if (game === 'fight') {
-      timer -= dt;
-      if (P1.hp <= 0 || P2.hp <= 0) { endRound(P2.hp <= 0 && P1.hp > 0 ? 1 : P1.hp <= 0 && P2.hp > 0 ? 2 : 0, 'K.O.!'); shake = .7; }
-      else if (timer <= 0) { timer = 0; endRound(P1.hp > P2.hp ? 1 : P2.hp > P1.hp ? 2 : 0, 'TIME!'); }
+      if (!pinS) timer -= dt;
+      if (P1.hp <= 0 || P2.hp <= 0) { endRound(P2.hp <= 0 && P1.hp > 0 ? 1 : P1.hp <= 0 && P2.hp > 0 ? 2 : 0, 'K.O.!'); shake = .7; slowT = 1.3; screenMode = 'text'; screenText = 'K.O.!'; }
+      else if (timer <= 0) { timer = 0; if (pinS) { pinS = null; $('mash').classList.remove('on'); } endRound(P1.hp > P2.hp ? 1 : P2.hp > P1.hp ? 2 : 0, 'TIME!'); }
     } else if (game === 'roundEnd') {
-      phaseT += dt;
-      if (phaseT > 3) { if (wins[0] >= 2 || wins[1] >= 2 || round >= 3) endMatch(); else { round++; startRound(); } }
+      phaseT += rdt;
+      if (phaseT > 3.4) { if (wins[0] >= 2 || wins[1] >= 2 || round >= 3) endMatch(); else { round++; startRound(); } }
     }
-    // HUD
     $('h1').style.width = Math.max(0, P1.hp) + '%'; $('h2').style.width = Math.max(0, P2.hp) + '%';
+    $('g1').style.width = Math.max(0, P1.hp) + '%'; $('g2').style.width = Math.max(0, P2.hp) + '%';
     $('sp1').style.width = P1.sp + '%'; $('sp2').style.width = P2.sp + '%';
     $('sp1w').classList.toggle('full', P1.sp >= 100); $('sp2w').classList.toggle('full', P2.sp >= 100); $('bS').classList.toggle('ready', P1.sp >= 100);
+    $('bG').classList.toggle('pin', game === 'fight' && P2.st === 'down' && Math.abs(P2.x - P1.x) < 2.2);
     $('timer').textContent = Math.ceil(timer); $('rnd').textContent = 'Round ' + round;
     $('w1').textContent = '★'.repeat(wins[0]); $('w2').textContent = '★'.repeat(wins[1]);
   }
+  updRef(dt);
   stepSparks(dt);
-  // crowd bob and camera flashes
-  crowd.position.y = .05 * Math.abs(Math.sin(t * (crowdG && crowdG.gain.value > .1 ? 11 : 3)));
-  for (const f of flashes) { f.t -= dt; if (f.t <= 0) { const p = cpos[(Math.random() * cpos.length) | 0]; f.s.position.set(p[0], p[1] + 1.3, p[2] + .3); f.t = rnd(.2, 1.6); f.s.material.opacity = 1; } f.s.material.opacity *= Math.exp(-dt * 12); }
-  // camera follows the fight
-  const mx = P1 ? (P1.x + P2.x) / 2 : Math.sin(t * .2) * 2, d = P1 ? Math.abs(P1.x - P2.x) : 3;
+  // ropes settle after a bounce
+  for (const r of ropeSides) { r.amp *= Math.exp(-rdt * 4); const off = r.amp * Math.sin(t * 38); if (r.axis === 1) r.g.position.x = (r.dir || 0) * off; else r.g.position.z = off * .3; }
+  // crowd, flashes, phones, LED boards and the big screen
+  excite = Math.max(.12, excite - rdt * .08); crowdU.uT.value = t; crowdU.uEx.value = excite; crowdClaps(rdt);
+  ledTex.offset.x = (t * .05) % 1;
+  for (const f of flashes) { f.t -= rdt; if (f.t <= 0) { const p = cpos[(Math.random() * nC) | 0]; f.s.position.set(p[0], p[1] + 1.3, p[2] + .3); f.t = rnd(.15, 1.4) / (.5 + excite); f.s.material.opacity = 1; } f.s.material.opacity *= Math.exp(-rdt * 14); }
+  phones.forEach((p, i) => { p.material.opacity = .35 + .25 * Math.sin(t * 2 + i); });
+  lamps.forEach((l, i) => { l.material.opacity = .75 + .2 * Math.sin(t * 3 + i * .7) + (excite > .7 ? .2 * Math.sin(t * 20 + i) : 0); });
+  scrT -= rdt; if (scrT <= 0) { scrT = .2; drawScreen(t); if (screenMode === 'count' && !pinS && game !== 'roundEnd') screenMode = 'logo'; }
+  // camera: side-on broadcast view that follows the fight, punches in on hits, orbits on the entrance and knockouts
   const portrait = cam.aspect < 1;
-  let cz = (portrait ? 8.4 : 7.0) + d * (portrait ? 1.6 : .6), cy = RING + (portrait ? 2.1 : 1.9);
-  if (game === 'menu') { cz = portrait ? 13 : 10; cy = RING + 3; }
-  shake = Math.max(0, shake - dt * 1.6);
+  let mx = 0, d = 3;
+  if (P1) { mx = (P1.x + P2.x) / 2; d = Math.abs(P1.x - P2.x); }
+  camKick = Math.max(0, camKick - rdt * 2.2); shake = Math.max(0, shake - rdt * 1.6);
+  let cz = (portrait ? 8.4 : 7.0) + d * (portrait ? 1.6 : .6) - camKick * 1.4, cy = RING + (portrait ? 2.1 : 1.85);
+  let lookY = RING + (portrait ? .75 : 1.1);
+  tmpV.set(mx + Math.sin(t * .23) * .35, cy, cz); tmpL.set(mx, lookY, 0);
+  if (pinS) { tmpV.set(mx + 1.2, RING + 1.5, cz * .62); tmpL.set(mx, RING + .35, 0); }
+  if (game === 'menu') { orbit += rdt * .12; tmpV.set(Math.sin(orbit) * 12, RING + 3.2, Math.cos(orbit) * 12 + 2); tmpL.set(0, RING + 1.2, 0); }
+  else if (game === 'entrance') { const u = ss(entT / 3.2); tmpV.set(mix(-2, mx * .9, u), mix(11, cy, u), mix(-12, cz, u)); tmpV.applyAxisAngle(new T.Vector3(0, 1, 0), (1 - u) * 2.4); tmpL.set(mix(0, mx * .9, u), mix(6, lookY, u), mix(-20, 0, u)); }
+  else if (game === 'roundEnd' && phaseT < 2.6) { const a = phaseT * .5; tmpV.set(mx + Math.sin(a) * (cz * .75), cy + .4, Math.cos(a) * cz * .75); tmpL.set(mx, RING + .8, 0); }
+  const sm = game === 'entrance' ? 1 : 1 - Math.exp(-rdt * 6);
+  camPos.lerp(tmpV, sm); camLook.lerp(tmpL, sm);
   const sh = shake * shake;
-  cam.position.set(mx * .9 + rnd(-1, 1) * sh * .5, cy + rnd(-1, 1) * sh * .4, cz);
-  cam.lookAt(mx * .9, RING + (portrait ? .75 : 1.1), 0);
+  cam.position.set(camPos.x + rnd(-1, 1) * sh * .5, camPos.y + rnd(-1, 1) * sh * .4, camPos.z);
+  cam.lookAt(camLook);
+  camLight.position.set(cam.position.x, cam.position.y + 1, cam.position.z - 1);
 }
-function aiInputP1() { const o = P2, me = P1; if (game !== 'fight' || !free(me)) return { x: 0, block: false }; if (Math.random() < .05) act(me, o, ['punch', 'kick', 'grab', 'punch'][(Math.random() * 4) | 0]); return { x: Math.abs(o.x - me.x) > 1.4 ? Math.sign(o.x - me.x) : 0, block: false }; }
-function resize() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+function aiInputP1() { const o = P2, me = P1; if (game !== 'fight' || !free(me) || pinS) return { x: 0, block: false }; if (o.st === 'down' && Math.abs(o.x - me.x) < 2 && o.t > .4) { act(me, o, 'grab'); return { x: 0, block: false }; } if (Math.random() < .05) act(me, o, ['punch', 'kick', 'grab', 'punch'][(Math.random() * 4) | 0]); return { x: Math.abs(o.x - me.x) > 1.4 ? Math.sign(o.x - me.x) : 0, block: false }; }
+function resize() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 42 : 36; cam.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 function start(data) {
   if (data && Number.isFinite(+data.level)) level = clamp(+data.level, 0, 4);
@@ -582,10 +880,13 @@ function start(data) {
   if (location.protocol === 'file:') $('dl').classList.add('hide');
   vsLine($('vs1')); ladder($('lad1'));
   resize(); $('load').classList.add('hide');
-  // show two wrestlers in the ring behind the menu
+  // two wrestlers and the referee in the ring behind the menu
   P1 = newFighter(PLAYER, -1.6, 1); P2 = newFighter(FOES[level], 1.6, -1);
+  RF = { w: makeWrestler(REF), x: 0, z: -2.3, tx: 0, tz: -2.3, t: 0, walkPh: 0, slap: 0, cur: { ...BASE } };
+  linColors(scene);
+  drawScreen(0);
   let last = performance.now();
-  const frame = now => { requestAnimationFrame(frame); const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt); R.render(scene, cam); };
+  const frame = now => { requestAnimationFrame(frame); window.__frames = (window.__frames || 0) + 1; const dt = Math.min(.05, (now - last) / 1000); last = now; step(dt); R.render(scene, cam); };
   requestAnimationFrame(frame);
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
