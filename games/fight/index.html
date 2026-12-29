@@ -25,18 +25,20 @@ body.flying #hud{opacity:1}
 .bar{width:150px;height:6px;border-radius:3px;background:#ffffff33;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;background:var(--gold);border-radius:3px}
 .lbl{font-size:12px;font-weight:700;opacity:.8;margin-top:3px}
-.btns{position:absolute;right:16px;bottom:20px;display:flex;gap:14px;pointer-events:auto}
+.btns{position:absolute;left:50%;transform:translateX(-50%);bottom:68px;display:flex;align-items:center;gap:0;pointer-events:none}
+.btns .btn{pointer-events:auto}
+#bBoost{margin-right:212px}
 .btn{width:78px;height:78px;border-radius:50%;border:2px solid #ffffff70;background:#0007;color:#fff;font:700 17px Rajdhani,sans-serif;touch-action:none;cursor:pointer}
 .btn.fire{border-color:#ff6a45;background:#ff5a3c40}
 .btn.on{background:#ffffff40;transform:scale(.95)}
 .btn:focus-visible,.play:focus-visible,#mute:focus-visible,#music:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 #mute,#music{position:absolute;top:50px;right:14px;pointer-events:auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #fff5;background:#0006;color:#fff;font:700 14px Rajdhani,sans-serif;cursor:pointer}
-#stick{position:fixed;left:22px;bottom:22px;width:150px;height:150px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;
+#stick{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s;
  background:radial-gradient(circle,#0b3d2e99 0 52%,#0b3d2ecc 53% 64%,#00000066 65%);border:4px solid var(--gold);box-shadow:0 0 18px #e7b84a66,inset 0 0 22px #0008}
 #stick::before,#stick::after{content:'';position:absolute;left:50%;top:50%;background:#e7b84a55}
 #stick::before{width:2px;height:70%;margin:-35% 0 0 -1px}#stick::after{height:2px;width:70%;margin:-1px 0 0 -35%}
 body.flying #stick{opacity:1}
-#knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e7b84a 45%,#b5452e);box-shadow:0 4px 12px #000a,0 0 0 3px #fff6;transition:transform .08s}
+#knob{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe7a3,#e7b84a 45%,#b5452e);box-shadow:0 4px 12px #000a,0 0 0 3px #fff6;transition:transform .08s}
 #stick.act #knob{transition:none}
 .mk{position:absolute;width:38px;height:38px;margin:-19px;border:2px solid #ff4a3a;border-radius:6px;display:none;box-shadow:0 0 8px #ff4a3a88}
 .mk.lock{border-color:#ffd56a;border-width:3px;box-shadow:0 0 12px #ffd56a}
@@ -61,8 +63,9 @@ h2{font:clamp(32px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0;color:#fff}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:700 20px Rajdhani,sans-serif;background:#151a20}
 .hide{display:none!important}
 #music{top:100px}
-@media (max-width:520px){.gauge .row{font-size:24px;gap:12px}.btn{width:72px;height:72px}.bar{width:110px}#stick{width:136px;height:136px;left:16px;bottom:18px}}
+@media (max-width:520px){.gauge .row{font-size:24px;gap:12px}.btn{width:74px;height:74px}.bar{width:110px}#stick{width:170px;height:170px;bottom:18px}#bBoost{margin-right:196px}.btns{bottom:66px}}
 .bar.hp i{background:linear-gradient(90deg,#e0442f,#f2c14e 50%,#5bd16a)}
+@media (orientation:landscape) and (max-height:520px){#stick{width:136px;height:136px;bottom:8px}#knob{width:58px;height:58px;margin:-29px}.btns{bottom:30px}#bBoost{margin-right:166px}.btn{width:70px;height:70px}}
 @media (prefers-reduced-motion:reduce){#hud,#flash{transition:none}}
 </style>
 </head>
@@ -94,7 +97,7 @@ h2{font:clamp(32px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0;color:#fff}
     <div class="kicker">Mushtari Games</div>
     <h1>Mushtari Fight</h1>
     <p>Pahaadon ki ghaati mein fighter jet uraao. Saamne se dushman ke laal jahaz aayenge: FIRE daba kar unhein maar girao. Sone ke chhallon se guzro, aur pahaad ya paani se mat takrao.</p>
-    <div class="keys"><div>Mobile: neeche baayein joystick se jet ghumao</div><div>FIRE: goli</div><div>BOOST: tez raftaar</div><div>Computer: Arrows/WASD, Space, Shift</div></div>
+    <div class="keys"><div>Mobile: neeche beech wale joystick se jet ghumao</div><div>FIRE: goli</div><div>BOOST: tez raftaar</div><div>Computer: Arrows/WASD, Space, Shift</div></div>
     <button class="play" id="go" type="button">Uraan shuru karo</button>
     <div class="best" id="best1"></div>
     <a class="dl" id="dl" href="/games/fight/Mushtari-Fight.apk">Android app download karein (APK)</a>
@@ -447,7 +450,7 @@ addEventListener('keydown', e => { keys[e.code] = true; if (/^(Space|Arrow)/.tes
 addEventListener('keyup', e => { keys[e.code] = false; });
 let stickId = null, sx = 0, sy = 0, tx = 0, ty = 0;
 const stick = $('stick'), knob = $('knob');
-// a fixed round joystick (bottom left); a touch inside it steers from its centre, a drag anywhere else steers from where the finger landed
+// a fixed round joystick (bottom centre, FIRE and BOOST on its sides); a touch inside it steers from its centre, a drag anywhere else steers from where the finger landed
 const stickMove = (x, y) => {
   const rad = stick.clientWidth * .38;
   tx = clamp((x - sx) / rad, -1, 1); ty = clamp((y - sy) / rad, -1, 1);
