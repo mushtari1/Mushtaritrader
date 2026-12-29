@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mushtari Karachi</title>
-<meta name="claude:search" content="Mushtari Karachi is an original 3D open-world city game in the browser, set in a hand-made Karachi-inspired city. The player walks along a seafront with a sandy beach, palm trees, food stalls and camels, through a dense grid of apartment blocks with balconies, water tanks and colourful signboards, a market with awnings, glass towers, a park, a stadium ground, a mosque, a big roundabout with a monument and a flyover. The player can take any car, rickshaw, motorbike or bus from its driver, who jumps out and runs away shouting, then drive with arcade physics, drift, honk and bump into things. There are light fist fights with punches and kicks where people fall down and get up dizzy, AI traffic that stops at traffic lights, pedestrians in shalwar kameez, jeans and dupatta, a mini-map with area names like Sea View, Clifton Block 5, Saddar Market and Teen Talwar Chowk, gold Mushtari coins to collect, a bike parcel delivery and a rickshaw race, a story mode with six missions about Faraz, who arrives at the port to work for his uncle's transport company (cutscenes with letterbox bars and Roman Urdu subtitles, a timed delivery, a bike chase, a rickshaw race, an escape from a rival gang and a final fist fight on the beach), realistic graphics with a gradient sky and sun, drifting clouds, haze, a wave-shader sea with sun glitter and foam, soft sun shadows, glossy cars with turning wheels and glowing lights, bloom and film-like colour grading with a HIGH/LOW quality switch, day and evening lighting with street lights, original music made in the page, and touch controls with a joystick and buttons.">
+<meta name="claude:search" content="Mushtari Karachi is an original 3D open-world city game in the browser, set in a hand-made Karachi-inspired city. The player walks along a seafront with a sandy beach, palm trees, food stalls and camels, through a dense grid of apartment blocks with balconies, water tanks and colourful signboards, a market with awnings, glass towers, a park, a stadium ground, a mosque, a big roundabout with a monument and a flyover. The player can take any car, rickshaw, motorbike or bus from its driver, who jumps out and runs away shouting, then drive with arcade physics, drift, honk and bump into things. There are light fist fights with punches and kicks where people fall down and get up dizzy, AI traffic that stops at traffic lights, friendly 3D cartoon pedestrians in shalwar kameez, waistcoats, topis, jeans and dupatta, a mini-map with area names like Sea View, Clifton Block 5, Saddar Market and Teen Talwar Chowk, gold Mushtari coins to collect, a bike parcel delivery and a rickshaw race, a story mode with six missions about Faraz, who arrives at the port to work for his uncle's transport company (cutscenes with letterbox bars and Roman Urdu subtitles, a timed delivery, a bike chase, a rickshaw race, an escape from a rival gang and a final fist fight on the beach), realistic graphics with a gradient sky and sun, drifting clouds, haze, a wave-shader sea with sun glitter and foam, soft sun shadows, glossy cars with turning wheels and glowing lights, bloom and film-like colour grading with a HIGH/LOW quality switch, day and evening lighting with street lights, original music made in the page, and touch controls with a joystick and buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -1811,37 +1811,93 @@ const wheelGeo = (() => {
   for (const sx of [-1, 1]) { const c = new T.CircleGeometry(.98, 18); g.add(c, M4(sx * .5, 0, 0, 1, 1, 1, sx * Math.PI / 2), WHITE, TYRE); }
   return g.build();
 })();
-// people: low-poly but proportioned (tapered limbs, rounded head with a face). Pivots: hip y=.92, shoulder y=1.48, neck y=1.52
-const taper = (r0, r1, h, seg = 8) => { const g = new T.CylinderGeometry(r1, r0, h, seg, 1); g.translate(0, h / 2, 0); return g; };   // r0 bottom, r1 top, base at y=0
+/* ---- people: friendly 3D cartoon look (round shapes, big head, big eyes, soft toon shading). Pivots: hip y=.92, shoulder y=1.48, neck y=1.52 ---- */
+const PQ = QHIGH ? 1 : 0, PS = PQ ? 12 : 8;   // LOW quality uses fewer segments
+const lathe = (pts, seg = PS, p0 = 0, pl = Math.PI * 2) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), seg, p0, pl);
+function capsule(r0, r1, len, seg = PS) {   // rounded limb along -y: radius r0 at y=0, r1 at y=-len, round ends
+  const pts = [], n = PQ ? 4 : 3;
+  for (let i = 0; i <= n; i++) { const a = -Math.PI / 2 + i / n * Math.PI / 2; pts.push([Math.cos(a) * r1, -len + Math.sin(a) * r1]); }
+  for (let i = 0; i <= n; i++) { const a = i / n * Math.PI / 2; pts.push([Math.cos(a) * r0, Math.sin(a) * r0]); }
+  pts[0][0] = pts[pts.length - 1][0] = 0; return lathe(pts, seg);
+}
 const SPH12 = new T.SphereGeometry(1, 12, 9), SPH8 = new T.SphereGeometry(1, 8, 6), SPH6 = new T.SphereGeometry(1, 6, 4);
-const headGeo = (() => {
-  const g = new GB(), dark = L3('#151515'), lip = L3('#7a3a30');
-  g.add(taper(.052, .048, .12), M4(0, -.02, -.005), WHITE, PW);
-  g.add(SPH12, M4(0, .2, 0, .102, .128, .114), WHITE, PW);
-  g.add(SPH8, M4(0, .135, .03, .08, .06, .085), WHITE, PW);              // jaw
-  g.add(BOX, M4(0, .19, .112, .03, .055, .04, 0, -.2), tint(WHITE, .92), PW);   // nose
+const SP_H = new T.SphereGeometry(1, PQ ? 16 : 12, PQ ? 12 : 9), SP_M = new T.SphereGeometry(1, PQ ? 10 : 8, PQ ? 8 : 6), SP_S = SPH6;
+const taper = (r0, r1, h, seg = 8) => { const g = new T.CylinderGeometry(r1, r0, h, seg, 1); g.translate(0, h / 2, 0); return g; };   // r0 bottom, r1 top, base at y=0
+const geoMul = (geo, col) => { const g = geo.clone(), c = g.attributes.color, k = L3(col); for (let i = 0; i < c.count; i++) c.setXYZ(i, c.getX(i) * k[0], c.getY(i) * k[1], c.getZ(i) * k[2]); return g; };   // keeps the shading of baked parts (shoes, mouth)
+const gbOf = f => { const g = new GB(); f(g); return g.build(); };
+const HEADY = .27, EYEY = .278;   // head centre and eye line above the neck pivot
+// soft toon material: 3 light steps + a light rim so the characters read as cartoon but sit in the realistic city
+const TOONG = (() => { const d = new Uint8Array([92, 92, 92, 255, 92, 92, 92, 255, 92, 92, 92, 255, 120, 120, 120, 255, 182, 182, 182, 255, 232, 232, 232, 255, 255, 255, 255, 255, 255, 255, 255, 255]); const t = new T.DataTexture(d, 8, 1, T.RGBAFormat); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; })();
+const TOONE = (() => { const d = new Uint8Array(32).fill(236); const t = new T.DataTexture(d, 8, 1, T.RGBAFormat); t.minFilter = t.magFilter = T.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t; })();   // eyes: evenly lit
+function toonMat(rim = .32, gm = TOONG) {
+  const m = new T.MeshToonMaterial({ vertexColors: true, gradientMap: gm });
+  m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', 'vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;\n outgoingLight += diffuseColor.rgb * ' + rim.toFixed(2) + ' * pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 2.6);'); };
+  m.customProgramCacheKey = () => 'toon' + rim + (gm === TOONE ? 'e' : ''); return m;
+}
+const pedMat = toonMat(), eyeMat = toonMat(.05, TOONE), plMat = toonMat(), plEyeMat = toonMat(.05, TOONE);
+// legs: rounded trouser leg and a round shoe
+const LEG = gbOf(g => { g.add(capsule(.09, .068, .78), M4(0, -.02, 0), WHITE, PW); g.add(SP_M, M4(0, -.868, .05, .08, .058, .135), L3('#3a2c24'), PW); });
+// soft rounded torso with a collar ring
+const TORSO_PTS = [[0, -.04], [.15, -.03], [.188, .06], [.202, .22], [.215, .4], [.2, .5], [.15, .57], [.07, .605], [0, .612]];
+const TORSO = gbOf(g => { g.add(lathe(TORSO_PTS), M4(0, 0, 0, 1, 1, .72), WHITE, PW); g.add(new T.TorusGeometry(.068, .02, 5, PS), M4(0, .585, .008, 1, 1, .9, 0, Math.PI / 2), tint(WHITE, .88), PW); });
+// kameez tail (outside + darker inside)
+const SKIRT = gbOf(g => { const o = [[.275, -.55], [.255, -.4], [.225, -.2], [.203, -.02], [.193, .04]]; g.add(lathe(o), M4(0, 0, 0, 1, 1, .74), WHITE, PW); g.add(lathe(o.map(p => [p[0] * .97, p[1]]).reverse()), M4(0, 0, 0, 1, 1, .74), tint(WHITE, .68), PW); });
+const ARM = gbOf(g => g.add(capsule(.068, .052, .5), M4(0, 0, 0), WHITE, PW));
+const HAND = gbOf(g => { g.add(SP_M, M4(0, -.612, 0, .056, .066, .046), WHITE, PW); g.add(SP_S, M4(0, -.592, .043, .02, .032, .022, 0, -.25), WHITE, PW); });   // mitten + thumb
+// head: big round head, full cheeks, button nose, ears, small mouth, little brows (skin colour comes per person)
+const SPL_H = new T.SphereGeometry(1, 10, 8);
+const headOf = lo => gbOf(g => {
+  g.add(capsule(.056, .058, .08, lo ? 6 : 8), M4(0, .1, 0), WHITE, PW);
+  g.add(lo ? SPL_H : SP_H, M4(0, HEADY, 0, .158, .168, .155), WHITE, PW);
+  g.add(lo ? SP_S : SP_M, M4(0, .205, .035, .128, .098, .118), WHITE, PW);
+  g.add(SP_S, M4(0, .245, .156, .027, .025, .027), tint(WHITE, .92), PW);
+  for (const sx of [-1, 1]) { g.add(SP_S, M4(sx * .154, .262, -.005, .026, .04, .03), tint(WHITE, .92), PW); g.add(SP_S, M4(sx * .058, .34, .138, .034, .01, .014, 0, 0, sx * .14), L3('#2a1c14'), PW); }
+  g.add(new T.TorusGeometry(.032, .008, lo ? 3 : 4, lo ? 5 : 8, Math.PI), M4(0, .205, .143, 1, .75, 1, 0, -.15, Math.PI), L3('#6a2420'), PW);   // smile
+});
+const headGeo = headOf(!PQ);
+// eyes (own colours, never tinted): white, brown iris, pupil, highlight; origin on the eye line so they can blink
+const EYES = gbOf(g => { for (const sx of [-1, 1]) {
+  g.add(SP_M, M4(sx * .058, 0, .124, .043, .049, .032), L3('#f6f4ee'), PW);
+  g.add(SP_S, M4(sx * .058, -.004, .148, .026, .029, .012), L3('#4a2a14'), PW);
+  g.add(SP_S, M4(sx * .058, -.004, .155, .013, .015, .008), L3('#0c0806'), PW);
+  g.add(SP_S, M4(sx * .058 + .01, .012, .16, .008, .008, .004), L3('#ffffff'), PW);
+} });
+// men's hair: rounded cap with a soft fringe, forehead free
+const hairOf = lo => gbOf(g => {
+  g.add(new T.SphereGeometry(1, lo ? 10 : 16, lo ? 5 : 8, 0, Math.PI * 2, 0, Math.PI * .5), M4(0, HEADY + .012, -.012, .167, .178, .166, 0, -.42), WHITE, PW);
+  g.add(lo ? SP_S : SP_M, M4(0, .232, -.075, .148, .13, .1), WHITE, PW);
+  g.add(lo ? SP_S : SP_M, M4(.035, .4, .085, .1, .042, .065, 0, .15, .3), WHITE, PW);
+});
+const hairGeo = hairOf(!PQ);
+// dupatta: a hood that covers ALL the hair (crown cap + hood round the sides and back + neck drape), face open, rounded ends over the shoulders
+const COVER = gbOf(g => {
+  g.add(new T.SphereGeometry(1, PQ ? 14 : 10, PQ ? 9 : 7, Math.PI / 2 + .9, Math.PI * 2 - 1.8, 0, Math.PI * .8), M4(0, HEADY, -.004, .178, .188, .176), WHITE, PW);
+  g.add(new T.SphereGeometry(1, PQ ? 14 : 10, 4, 0, Math.PI * 2, 0, Math.PI * .3), M4(0, HEADY + .002, -.004, .18, .19, .178), WHITE, PW);
+  const dr = [[.275, -.12], [.215, -.03], [.15, .07], [.13, .12]];
+  g.add(lathe(dr), M4(0, 0, -.01, 1, 1, .64), WHITE, PW); g.add(lathe(dr.map(p => [p[0] * .96, p[1]]).reverse()), M4(0, 0, -.01, 1, 1, .62), tint(WHITE, .72), PW);
+  for (const sx of [-1, 1]) g.add(capsule(.055, .065, .46, 7), M4(sx * .14, -.08, .115, 1, 1, .4, 0, .05, sx * .06), WHITE, PW);
+  g.add(SP_M, M4(0, -.22, -.128, .205, .27, .045), WHITE, PW);
+});
+// beard (elders) and moustache, topi, cap, round glasses, waistcoat
+const MOUS_G = gbOf(g => { for (const sx of [-1, 1]) g.add(SP_S, M4(sx * .032, .208, .152, .042, .017, .02, 0, 0, sx * .28), WHITE, PW); });
+const BEARD_G = gbOf(g => { g.add(new T.SphereGeometry(1, PQ ? 14 : 10, 5, Math.PI / 2 - 1.3, 2.6, Math.PI * .66, Math.PI * .34), M4(0, HEADY, .004, .168, .182, .166), WHITE, PW); g.add(MOUS_G, ID4, WHITE, PW); });
+const TOPI_G = gbOf(g => g.add(lathe([[0, 0], [.148, 0], [.154, .025], [.15, .062], [.13, .082], [0, .088]]), M4(0, .372, -.006), WHITE, PW));
+const CAP_G = gbOf(g => { g.add(new T.SphereGeometry(1, PQ ? 14 : 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), M4(0, HEADY + .03, 0, .17, .17, .168), WHITE, PW); g.add(SP_M, M4(0, HEADY + .05, .16, .12, .016, .09), tint(WHITE, .85), PW); });
+const GLASS_G = gbOf(g => { for (const sx of [-1, 1]) g.add(new T.TorusGeometry(.04, .0075, 4, 12), M4(sx * .058, EYEY, .162), WHITE, PW); g.add(SP_S, M4(0, EYEY + .006, .166, .022, .006, .006), WHITE, PW); });
+const VEST_G = gbOf(g => { const v = [[.198, .04], [.21, .2], [.224, .4], [.21, .5], [.17, .56]]; g.add(lathe(v, PS, .4, Math.PI * 2 - .8), M4(0, 0, 0, 1, 1, .75), WHITE, PW); g.add(lathe(v.map(p => [p[0] * .985, p[1]]).reverse(), PS, .4, Math.PI * 2 - .8), M4(0, 0, 0, 1, 1, .74), tint(WHITE, .6), PW); });
+// drivers sit in vehicles: smaller head so it stays under the roof
+const DRV_HS = .8;
+const driverHeadGeo = gbOf(g => { g.add(headOf(true), M4(0, 0, 0, DRV_HS, DRV_HS, DRV_HS), WHITE, PW); g.add(hairOf(true), M4(0, 0, 0, DRV_HS, DRV_HS, DRV_HS), L3('#1a1410'), PW); });
+const driverEyesGeo = gbOf(g => { for (const sx of [-1, 1]) { g.add(SP_S, M4(sx * .058 * DRV_HS, EYEY * DRV_HS, .124 * DRV_HS, .043 * DRV_HS, .049 * DRV_HS, .032 * DRV_HS), L3('#f6f4ee'), PW); g.add(SP_S, M4(sx * .058 * DRV_HS, EYEY * DRV_HS - .003, .148 * DRV_HS, .026 * DRV_HS, .029 * DRV_HS, .012 * DRV_HS), L3('#1c120a'), PW); } });
+const driverBodyGeo = gbOf(g => {
+  const legC = L3('#9aa0a8');
+  g.add(lathe(TORSO_PTS, 7), M4(0, .0, -.03, 1, 1, .72), WHITE, PW);
   for (const sx of [-1, 1]) {
-    g.add(SPH6, M4(sx * .038, .222, .098, .018, .012, .01), L3('#f2efe8'), PW);
-    g.add(SPH6, M4(sx * .038, .222, .104, .009, .009, .006), dark, PW);
-    g.add(BOX, M4(sx * .04, .25, .1, .04, .009, .012, 0, 0, sx * -.12), L3('#2a1e16'), PW);   // eyebrows
-    g.add(SPH6, M4(sx * .103, .2, -.005, .018, .032, .022), tint(WHITE, .9), PW);   // ears
+    g.add(capsule(.088, .072, .42, 6), M4(sx * .1, .05, -.02, 1, 1, 1, 0, -Math.PI / 2), legC, PW);
+    g.add(capsule(.07, .058, .4, 6), M4(sx * .1, .05, .42), legC, PW);
+    g.add(capsule(.064, .05, .44, 6), M4(sx * .23, .5, 0, 1, 1, 1, 0, -1.1), WHITE, PW);
   }
-  g.add(BOX, M4(0, .148, .107, .045, .01, .012), lip, PW);
-  return g.build();
-})();
-const hairGeo = (() => { const g = new GB(); g.add(new T.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI * .5), M4(0, .215, -.012, .112, .125, .124, 0, -.32), WHITE, PW); g.add(SPH8, M4(0, .18, -.06, .1, .1, .075), WHITE, PW); return g.build(); })();
-const driverHeadGeo = (() => { const g = new GB(); g.add(headGeo, ID4, WHITE, PW); g.add(hairGeo, ID4, L3('#1a1410'), PW); return g.build(); })();
-const driverBodyGeo = (() => {
-  const g = new GB(), legC = L3('#9aa0a8');
-  g.add(taper(.17, .2, .56), M4(0, .04, -.03, 1, 1, .62), WHITE, PW);
-  g.add(SPH8, M4(0, .55, -.03, .22, .07, .13), WHITE, PW);
-  for (const sx of [-1, 1]) {
-    g.add(taper(.08, .09, .44), M4(sx * .1, .05, -.02, 1, 1, 1, 0, Math.PI / 2), legC, PW);
-    g.add(taper(.05, .065, .46), M4(sx * .1, -.4, .42, 1, 1, 1), legC, PW);
-    g.add(taper(.045, .055, .44), M4(sx * .23, .52, .0, 1, 1, 1, 0, Math.PI - .95), WHITE, PW);
-  }
-  return g.build();
-})();
+});
 
 const VT = {
   sedan: { parts: carParts('sedan'), len: 4.4, wid: 1.76, max: 31, acc: 9, brk: 17, turn: 1.75, grip: 7, cam: 7.5, mass: 1.2, seat: [-.38, .55, -.15], kind: 'car', cruise: 1 },
@@ -1856,7 +1912,7 @@ const CARCOL = ['#f2f2f0', '#e8e8e8', '#c8c8c8', '#9a9ea4', '#2a2c30', '#b82a24'
 const RICKCOL = ['#2f9a4a', '#e8c020', '#2a6ad0', '#1f8a5a', '#d83a2a'];
 const BIKECOL = ['#c8201a', '#b01818', '#1a1a1a', '#2050a8', '#c8201a', '#e0e0e0'];
 const SHIRTS = ['#f2f0ea', '#e8e2d0', '#9ab8d8', '#a0a0a0', '#6a7a4a', '#7a2a2a', '#2a2a2a', '#b8d8b8', '#d8c8a0', '#4a6a9a', '#e0d0b0', '#5a4a3a'];
-const SKINS = ['#c68a5e', '#b07a52', '#d49a6a', '#a8704a', '#e0aa80', '#8e5c3c', '#c99470'];
+const SKINS = ['#c99a7a', '#b8865f', '#d6a684', '#a97a5a', '#e0b494', '#8f664c', '#c4936f'];
 const VEH = [];
 const PLAN = [['sedan', 13], ['hatch', 15], ['van', 7], ['rick', 15], ['busA', 4], ['busB', 4], ['bike', 17]];
 const PARKED = [   // [type, x, z, heading]
@@ -1882,8 +1938,8 @@ let NWHEEL = 0; for (const t in VT) NWHEEL += (vCount[t] || 0) * VT[t].parts.whe
 const wheelM = new T.InstancedMesh(wheelGeo, matP, NWHEEL); wheelM.frustumCulled = false; wheelM.castShadow = true; scene.add(wheelM);
 for (let i = 0; i < NWHEEL; i++) wheelM.setColorAt(i, _c0.set(1, 1, 1));
 let wheelN = 0;
-const drvBody = new T.InstancedMesh(driverBodyGeo, matP, NV_TOTAL), drvHead = new T.InstancedMesh(driverHeadGeo, matP, NV_TOTAL);
-drvBody.frustumCulled = drvHead.frustumCulled = false; drvBody.castShadow = drvHead.castShadow = true; scene.add(drvBody, drvHead);
+const drvBody = new T.InstancedMesh(driverBodyGeo, pedMat, NV_TOTAL), drvHead = new T.InstancedMesh(driverHeadGeo, pedMat, NV_TOTAL), drvEyes = new T.InstancedMesh(driverEyesGeo, eyeMat, NV_TOTAL);
+drvBody.frustumCulled = drvHead.frustumCulled = drvEyes.frustumCulled = false; drvBody.castShadow = drvHead.castShadow = true; scene.add(drvBody, drvHead, drvEyes);
 const _c = new T.Color();
 function newVeh(type) {
   const P = VT[type], vm = VMESH[type], v = { id: VEH.length, type, P, mesh: vm.m, mesh2: vm.m2, idx: vm.n++, w0: wheelN, spin: 0, x: 0, z: 0, y: 0, h: 0, vx: 0, vz: 0, spd: 0, ai: false, driver: false, player: false,
@@ -1973,25 +2029,10 @@ const RIVAL = newVeh('rick'); RIVAL.hidden = true; RIVAL.driver = true;
 const SVEH = STORYV.map(t => { const v = newVeh(t); v.hidden = true; v.story = true; v.x = 3000; v.z = 3000; return v; });
 
 /* =================== people =================== */
-const LEG = (() => { const g = new GB(); g.add(taper(.062, .092, .47), M4(0, -.47, 0), WHITE, PW); g.add(taper(.048, .064, .4), M4(0, -.86, 0), WHITE, PW); g.add(SPH6, M4(0, -.47, 0, .07, .06, .07), WHITE, PW); g.add(profileX([[-.07, -.92], [.13, -.92], [.15, -.87], [.02, -.83], [-.07, -.84]], .095, .02), ID4, L3('#2a2622'), PW); return g.build(); })();
-const TORSO = (() => { const g = new GB(); g.add(taper(.165, .2, .5), M4(0, .02, 0, 1, 1, .6), WHITE, PW); g.add(SPH12, M4(0, .5, 0, .215, .09, .13), WHITE, PW); g.add(SPH8, M4(0, .03, 0, .165, .06, .1), WHITE, PW); g.add(BOX, M4(0, .5, .1, .09, .1, .03, 0, -.3), tint(WHITE, .85), PW); return g.build(); })();
-const SKIRT = (() => { const g = new GB(); g.add(new T.CylinderGeometry(.2, .27, .52, 10, 1, true), M4(0, -.24, 0, 1, 1, .7), WHITE, PW); g.add(new T.CylinderGeometry(.2, .27, .52, 10, 1, true), M4(0, -.24, 0, -.98, 1, -.69), tint(WHITE, .7), PW); return g.build(); })();
-const ARM = (() => { const g = new GB(); g.add(SPH6, M4(0, -.02, 0, .062, .07, .062), WHITE, PW); g.add(taper(.05, .06, .3), M4(0, -.3, 0), WHITE, PW); g.add(taper(.04, .05, .27), M4(0, -.56, 0), WHITE, PW); return g.build(); })();
-const HAND = (() => { const g = new GB(); g.add(SPH8, M4(0, -.6, 0, .042, .055, .03), WHITE, PW); g.add(SPH6, M4(.025, -.585, .025, .014, .03, .014), WHITE, PW); return g.build(); })();
-// dupatta / chaadar: a hood that covers all the hair (top, sides, back, neck) leaving the face open, plus the drape over the shoulders
-const COVER = (() => {
-  const g = new GB(), hood = new T.SphereGeometry(1, 16, 10, Math.PI / 2 + .95, Math.PI * 2 - 1.9, 0, Math.PI * .8), cap = new T.SphereGeometry(1, 16, 5, 0, Math.PI * 2, 0, Math.PI * .3);
-  g.add(hood, M4(0, .2, -.005, .126, .148, .135), WHITE, PW);
-  g.add(cap, M4(0, .205, -.005, .128, .15, .137), WHITE, PW);
-  g.add(new T.CylinderGeometry(.13, .25, .16, 14, 1, true), M4(0, -.03, -.01, 1, 1, .62), WHITE, PW);
-  g.add(new T.CylinderGeometry(.13, .25, .16, 14, 1, true), M4(0, -.03, -.01, -.97, 1, -.6), tint(WHITE, .75), PW);
-  for (const sx of [-1, 1]) g.add(BOX, M4(sx * .14, -.36, .11, .1, .56, .02, 0, .05, sx * .06), WHITE, PW);
-  g.add(BOX, M4(0, -.2, -.13, .3, .38, .02, 0, -.08), WHITE, PW);
-  return g.build();
-})();
 const NP = 140;
-const PM = { hand: new T.InstancedMesh(HAND, matP, NP * 2), leg: new T.InstancedMesh(LEG, matP, NP * 2), arm: new T.InstancedMesh(ARM, matP, NP * 2), torso: new T.InstancedMesh(TORSO, matP, NP), skirt: new T.InstancedMesh(SKIRT, matP, NP), head: new T.InstancedMesh(headGeo, matP, NP), hair: new T.InstancedMesh(hairGeo, matP, NP), cover: new T.InstancedMesh(COVER, matP, NP) };
-for (const k in PM) { PM[k].frustumCulled = false; PM[k].castShadow = true; scene.add(PM[k]); }
+const PM = { hand: new T.InstancedMesh(HAND, pedMat, NP * 2), leg: new T.InstancedMesh(LEG, pedMat, NP * 2), arm: new T.InstancedMesh(ARM, pedMat, NP * 2), torso: new T.InstancedMesh(TORSO, pedMat, NP), skirt: new T.InstancedMesh(SKIRT, pedMat, NP), head: new T.InstancedMesh(headGeo, pedMat, NP), eyes: new T.InstancedMesh(EYES, eyeMat, NP), hair: new T.InstancedMesh(hairGeo, pedMat, NP), cover: new T.InstancedMesh(COVER, pedMat, NP), beard: new T.InstancedMesh(BEARD_G, pedMat, NP), hat: new T.InstancedMesh(TOPI_G, pedMat, NP), vest: new T.InstancedMesh(VEST_G, pedMat, NP) };
+const PN = {};   // visible people are packed into the first instances every frame; the rest are not drawn at all
+for (const k in PM) { const m = PM[k]; m.frustumCulled = false; m.castShadow = k !== 'eyes'; m.receiveShadow = true; if (k !== 'eyes') m.setColorAt(0, _c0.set(1, 1, 1)); m.count = 0; m.visible = false; PN[k] = 0; scene.add(m); }
 const PEDS = [];
 const KAMEEZ_M = ['#f4f2ec', '#e8e2d0', '#cfd8de', '#a8b4bc', '#7a8a6a', '#5a4a3a', '#2a2a2a', '#9ab0c8', '#d8ccb0', '#8a3a2a'];
 const KAMEEZ_F = ['#d8487a', '#c8302a', '#2a9a9a', '#e0a020', '#7a3ab8', '#f2a0b8', '#3a7a4a', '#2a4ab0', '#f2e0c0', '#b8306a'];
@@ -2002,13 +2043,14 @@ function dress(p) {
   p.female = f; p.kameez = kam;
   p.col = { top, legs: kam ? (f ? (Math.random() < .5 ? top : pick(['#f4f2ec', '#2a2a2a', '#e8d8c0'])) : (Math.random() < .7 ? top : '#f2f0ea')) : pick(JEANS), skin: pick(SKINS), hair: pick(['#141210', '#1c1612', '#2a2018', '#6a6a6a']), cover: f ? pick(KAMEEZ_F.concat(['#f4f2ec', '#2a2a2a'])) : null };
   p.sc = rnd(.93, 1.06) * (f ? .95 : 1);
-  const i = p.idx, C = c => _c.set(c).convertSRGBToLinear();
-  PM.leg.setColorAt(i * 2, C(p.col.legs)); PM.leg.setColorAt(i * 2 + 1, C(p.col.legs));
-  PM.arm.setColorAt(i * 2, C(p.col.top)); PM.arm.setColorAt(i * 2 + 1, C(p.col.top));
-  PM.torso.setColorAt(i, C(p.col.top)); PM.skirt.setColorAt(i, C(p.col.top)); PM.head.setColorAt(i, C(p.col.skin)); PM.hand.setColorAt(i * 2, C(p.col.skin)); PM.hand.setColorAt(i * 2 + 1, C(p.col.skin));
-  PM.hair.setColorAt(i, C(p.col.hair)); PM.cover.setColorAt(i, C(p.col.cover || '#ffffff'));
-  for (const k in PM) if (PM[k].instanceColor) PM[k].instanceColor.needsUpdate = true;
+  const old = !f && Math.random() < .3;
+  p.beard = old || (!f && Math.random() < .12); if (old) p.col.hair = pick(['#d8d4cc', '#a8a49c', '#6a6a6a']);
+  p.topi = !f && (old ? Math.random() < .6 : Math.random() < .15); p.col.hat = pick(['#f4f2ec', '#f4f2ec', '#e8dcc0', '#2a2a2a', '#7a2a2a']);
+  p.vest = !f && kam && Math.random() < .35; p.col.vest = pick(['#2a2d33', '#4a3a2a', '#c9962a', '#3a4a5a', '#5a2a2a']);
+  pedLin(p);
 }
+const LCOL = new Map(), lcol = h => { let c = LCOL.get(h); if (!c) { c = new T.Color(h).convertSRGBToLinear(); LCOL.set(h, c); } return c; };
+function pedLin(p) { const c = p.col; p.lc = { top: lcol(c.top), legs: lcol(c.legs), skin: lcol(c.skin), hair: lcol(c.hair), cover: lcol(c.cover || '#ffffff'), hat: lcol(c.hat || '#f4f2ec'), vest: lcol(c.vest || '#2a2d33') }; }
 function newPed() { const p = { idx: PEDS.length, x: 0, z: 0, y: 0, h: 0, spd: rnd(1.1, 1.55), mode: 'walk', t: 0, ph: Math.random() * 6, hp: 2, wp: [], pitch: 0, roll: 0, atk: 0, cd: 0, hidden: false, vis: true }; dress(p); PEDS.push(p); return p; }
 function pedPlaceEdge(p, eId, from, d, side) {
   const e = EDGES[eId]; p.e = eId; p.from = from; p.d = d; p.side = side; p.mode = 'walk'; p.wp.length = 0; p.region = null;
@@ -2078,18 +2120,18 @@ const blobs = new T.InstancedMesh(blobGeo, blobMat, BLOBN); blobs.frustumCulled 
 
 /* =================== player =================== */
 const bake = (geo, col) => { const g = new GB(); g.add(geo, new T.Matrix4(), L3(col), PW); return g.build(); };
-const plMat = new T.MeshStandardMaterial({ map: prTex, vertexColors: true, roughness: .75, metalness: 0 });
-const PLC = { kameez: '#f4f2ec', vest: '#c9962a', shalwar: '#ece8de', skin: '#c68a5e', hair: '#16120e' };
+const PLC = { kameez: '#f4f2ec', vest: '#c9962a', shalwar: '#ece8de', skin: '#c99a7a', hair: '#16120e' };
 const PLG = new T.Group(), plBody = new T.Group(); PLG.add(plBody); scene.add(PLG);
-const mk = (geo, col, x, y, z, parent) => { const m = new T.Mesh(bake(geo, col), plMat); m.position.set(x, y, z); (parent || plBody).add(m); return m; };
+const mk = (geo, col, x, y, z, parent) => { const m = new T.Mesh(col ? geoMul(geo, col) : geo, plMat); m.position.set(x, y, z); (parent || plBody).add(m); return m; };
 const plLegL = mk(LEG, PLC.shalwar, .11, .92, 0), plLegR = mk(LEG, PLC.shalwar, -.11, .92, 0);
 plLegL.scale.set(1.25, 1, 1.2); plLegR.scale.set(1.25, 1, 1.2);
 const plTorso = mk(TORSO, PLC.kameez, 0, .92, 0), plSkirt = mk(SKIRT, PLC.kameez, 0, .92, 0);
-const plVest = mk((() => { const g = new GB(); g.add(new T.CylinderGeometry(.212, .176, .44, 12, 1, true), M4(0, .33, 0, 1, 1, .66), WHITE, PW); g.add(new T.CylinderGeometry(.212, .176, .44, 12, 1, true), M4(0, .33, 0, -.97, 1, -.64), tint(WHITE, .6), PW); return g.build(); })(), PLC.vest, 0, .92, 0);
+const plVest = mk(VEST_G, PLC.vest, 0, .92, 0);
 const plArmL = mk(ARM, PLC.kameez, .28, 1.48, 0), plArmR = mk(ARM, PLC.kameez, -.28, 1.48, 0);
-const plHead = mk(headGeo, PLC.skin, 0, 1.52, 0); mk(hairGeo, PLC.hair, 0, 0, 0, plHead);
+const plHead = mk(headGeo, PLC.skin, 0, 1.49, 0); mk(hairGeo, PLC.hair, 0, 0, 0, plHead);
+const plEyes = mk(EYES, null, 0, EYEY, 0, plHead); plEyes.material = plEyeMat;
 mk(HAND, PLC.skin, 0, 0, 0, plArmL); mk(HAND, PLC.skin, 0, 0, 0, plArmR);
-PLG.traverse(o => { if (o.isMesh) o.castShadow = true; });
+PLG.traverse(o => { if (o.isMesh) o.castShadow = o !== plEyes; });
 const PL = { x: 60, z: 451, y: 0, vy: 0, h: Math.PI / 2, vx: 0, vz: 0, mode: 'foot', veh: null, hp: 100, atk: null, combo: 0, comboT: 0, downT: 0, hurtT: 0, onG: true, ph: 0, spd: 0, queued: null };
 const STATS = { hits: 0, knockdowns: 0, taken: 0 };
 
@@ -2176,7 +2218,7 @@ btn('bHB', () => BTN.hand = true, () => BTN.hand = false); btn('bH', () => horn(
 
 /* =================== effects: bubbles, sparks, stars, smoke =================== */
 const bubs = []; for (let i = 0; i < 7; i++) { const d = document.createElement('div'); d.className = 'bub'; $('bubs').appendChild(d); bubs.push({ d, o: null, t: 0, hy: 2.1 }); }
-function say(o, text, dur = 2.4, hy = 2.15) {
+function say(o, text, dur = 2.4, hy = 2.3) {
   const b = bubs.find(q => q.o === o) || bubs.find(q => q.t <= 0) || bubs.reduce((a, q) => q.t < a.t ? q : a);
   b.o = o; b.t = dur; b.hy = hy; b.d.textContent = text; b.d.style.display = 'block';
   blip();
@@ -2288,10 +2330,7 @@ function ejectDriver(v) {
   const p = grabPed(); if (!p) return;
   p.spare = false; p.female = false; p.kameez = Math.random() < .5;
   p.col = { top: v.shirt, legs: p.kameez ? v.shirt : pick(JEANS), skin: v.skin, hair: '#16120e', cover: null }; p.sc = 1;
-  const i = p.idx, C = c => _c.set(c).convertSRGBToLinear();
-  PM.leg.setColorAt(i * 2, C(p.col.legs)); PM.leg.setColorAt(i * 2 + 1, C(p.col.legs)); PM.arm.setColorAt(i * 2, C(p.col.top)); PM.arm.setColorAt(i * 2 + 1, C(p.col.top));
-  PM.torso.setColorAt(i, C(p.col.top)); PM.skirt.setColorAt(i, C(p.col.top)); PM.head.setColorAt(i, C(p.col.skin)); PM.hair.setColorAt(i, C(p.col.hair)); PM.hand.setColorAt(i * 2, C(p.col.skin)); PM.hand.setColorAt(i * 2 + 1, C(p.col.skin));
-  for (const k in PM) if (PM[k].instanceColor) PM[k].instanceColor.needsUpdate = true;
+  p.beard = false; p.topi = false; p.vest = false; pedLin(p);
   const fx = Math.sin(v.h), fz = Math.cos(v.h), rx = -fz, rz = fx, w = v.P.wid / 2 + .7;
   let px = v.x - rx * w + fx * v.P.seat[2], pz = v.z - rz * w + fz * v.P.seat[2];   // out on the kerb side (traffic keeps left)
   if (solidAt(px, pz, .5) || sandH(px, pz) < SEA) { px = v.x + rx * w; pz = v.z + rz * w; }
@@ -2486,7 +2525,7 @@ const _mv = new T.Matrix4(), _md = new T.Matrix4(), _ms = new T.Matrix4(), ZERO 
 const _ew = new T.Euler(0, 0, 0, 'YXZ'), _qw = new T.Quaternion(), _pw = new T.Vector3(), _sw = new T.Vector3();
 const _qv = new T.Quaternion(), _ev = new T.Euler(0, 0, 0, 'YXZ'), _pv = new T.Vector3(), _sv = new T.Vector3(1, 1, 1);
 function writeVeh(v, near) {
-  if (v.hidden || !near) { v.mesh.setMatrixAt(v.idx, ZERO); v.mesh2.setMatrixAt(v.idx, ZERO); for (let k = 0; k < v.P.parts.wheels.length; k++) wheelM.setMatrixAt(v.w0 + k, ZERO); drvBody.setMatrixAt(v.id, ZERO); drvHead.setMatrixAt(v.id, ZERO); blobs.setMatrixAt(v.id, ZERO); return; }
+  if (v.hidden || !near) { v.mesh.setMatrixAt(v.idx, ZERO); v.mesh2.setMatrixAt(v.idx, ZERO); for (let k = 0; k < v.P.parts.wheels.length; k++) wheelM.setMatrixAt(v.w0 + k, ZERO); drvBody.setMatrixAt(v.id, ZERO); drvHead.setMatrixAt(v.id, ZERO); drvEyes.setMatrixAt(v.id, ZERO); blobs.setMatrixAt(v.id, ZERO); return; }
   const sh = v.shake > 0 ? v.shake : 0, jit = sh ? (Math.random() - .5) * .08 * sh : 0;
   _ev.set(v.pitch + jit, v.h, (v.P.kind === 'bike' ? v.lean + (v.sleep && !v.player && !v.driver ? .18 : 0) : v.roll) + jit);
   _qv.setFromEuler(_ev); _sv.set(1, 1, 1); _mv.compose(_pv.set(v.x + v.bx, v.y + (sh ? Math.abs(jit) : 0), v.z + v.bz), _qv, _sv);
@@ -2496,8 +2535,8 @@ function writeVeh(v, near) {
     const w = WL[k]; _ew.set(v.spin / w[2], w[4] ? st : 0, 0, 'YXZ'); _qw.setFromEuler(_ew);
     _md.compose(_pw.set(w[0], w[2], w[1]), _qw, _sw.set(w[3], w[2], w[2])); _ms.multiplyMatrices(_mv, _md); wheelM.setMatrixAt(v.w0 + k, _ms);
   }
-  if (v.driver) { const s = v.P.seat; _md.makeTranslation(s[0], s[1], s[2]); _ms.multiplyMatrices(_mv, _md); drvBody.setMatrixAt(v.id, _ms); _md.makeTranslation(s[0], s[1] + .58, s[2] - .02); _ms.multiplyMatrices(_mv, _md); drvHead.setMatrixAt(v.id, _ms); }
-  else { drvBody.setMatrixAt(v.id, ZERO); drvHead.setMatrixAt(v.id, ZERO); }
+  if (v.driver) { const s = v.P.seat; _md.makeTranslation(s[0], s[1], s[2]); _ms.multiplyMatrices(_mv, _md); drvBody.setMatrixAt(v.id, _ms); _md.makeTranslation(s[0], s[1] + .56, s[2] - .02); _ms.multiplyMatrices(_mv, _md); drvHead.setMatrixAt(v.id, _ms); drvEyes.setMatrixAt(v.id, _ms); }
+  else { drvBody.setMatrixAt(v.id, ZERO); drvHead.setMatrixAt(v.id, ZERO); drvEyes.setMatrixAt(v.id, ZERO); }
   _ev.set(0, v.h, 0); _qv.setFromEuler(_ev); _mv.compose(_pv.set(v.x + v.bx, v.y + .06, v.z + v.bz), _qv, _sv.set(v.P.wid + .9, 1, v.P.len + .9)); blobs.setMatrixAt(v.id, _mv); _sv.set(1, 1, 1);
 }
 
@@ -2507,32 +2546,35 @@ function partM(mesh, i, px, py, pz, rx, rz, sx = 1, sy = 1, sz = 1) {
   _ep.set(rx, 0, rz); _qp.setFromEuler(_ep); _ml.compose(_pp.set(px, py, pz), _qp, _sp.set(sx, sy, sz));
   _mo.multiplyMatrices(_mb, _ml); mesh.setMatrixAt(i, _mo);
 }
-function hidePed(p) {
-  const i = p.idx; PM.hand.setMatrixAt(i * 2, ZERO); PM.hand.setMatrixAt(i * 2 + 1, ZERO); PM.leg.setMatrixAt(i * 2, ZERO); PM.leg.setMatrixAt(i * 2 + 1, ZERO); PM.arm.setMatrixAt(i * 2, ZERO); PM.arm.setMatrixAt(i * 2 + 1, ZERO);
-  for (const k of ['torso', 'skirt', 'head', 'hair', 'cover']) PM[k].setMatrixAt(i, ZERO);
-  blobs.setMatrixAt(VEH.length + i, ZERO);
-}
+function hidePed(p) { blobs.setMatrixAt(VEH.length + p.idx, ZERO); }
+function pedBegin() { for (const k in PN) PN[k] = 0; }
+function pedEnd() { for (const k in PM) { const m = PM[k]; m.count = PN[k]; m.visible = PN[k] > 0; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; } }
+function pput(k, col, px, py, pz, rx, rz, sx, sy, sz) { const i = PN[k]++; partM(PM[k], i, px, py, pz, rx, rz, sx, sy, sz); if (col) PM[k].setColorAt(i, col); }
 function writePed(p) {
-  const i = p.idx, s = p.sc, mv = p.anim || 0, ph = p.ph;
+  const s = p.sc, mv = p.anim || 0, ph = p.ph, L = p.lc;
   const legA = Math.sin(ph) * .55 * Math.min(mv, 1.3), armA = -Math.sin(ph) * .5 * Math.min(mv, 1.3);
-  let armL = 0, armR = 0, armSide = .06, legL = 0, legR = 0;
+  let armL = 0, armR = 0, armSide = .07, legL = 0, legR = 0;
   if (p.mode === 'fight') { armL = -1.25; armR = p.atk > 0 ? -1.6 : -1.1; armSide = .2; }
   if (p.mode === 'stagger') { armL = -.6; armR = -.4; armSide = .5; }
   if (p.mode === 'dodge' || p.jumpT > 0) { armL = armR = -2.6; legL = -.5; legR = -.2; }
   if (p.mode === 'flee' && mv > .5) { armL = -.4; armR = -.4; }
   if (p.mode === 'down') { armL = -2.8; armR = -2.6; armSide = .4; }
   _ep.set(p.pitch, p.h, p.roll); _qp.setFromEuler(_ep); _mb.compose(_pp.set(p.x, p.y + (p.mode === 'down' || p.mode === 'getup' ? .14 * Math.min(1, -p.pitch / 1.2) : 0), p.z), _qp, _sp.set(s, s, s));
-  const bob = Math.abs(Math.sin(ph)) * .04 * Math.min(mv, 1), wide = p.kameez ? 1.25 : 1;
-  partM(PM.leg, i * 2, .11, .92 + bob, 0, legA + legL, 0, wide, 1, wide); partM(PM.leg, i * 2 + 1, -.11, .92 + bob, 0, -legA + legR, 0, wide, 1, wide);
-  partM(PM.torso, i, 0, .92 + bob, 0, 0, 0, p.female ? .93 : 1, 1, 1);
-  if (p.kameez) partM(PM.skirt, i, 0, .92 + bob, 0, 0, 0, p.female ? .95 : 1, p.female ? 1.05 : .95, 1); else PM.skirt.setMatrixAt(i, ZERO);
-  partM(PM.arm, i * 2, .28, 1.48 + bob, 0, armA + armL, armSide); partM(PM.arm, i * 2 + 1, -.28, 1.48 + bob, 0, -armA + armR, -armSide);
-  partM(PM.hand, i * 2, .28, 1.48 + bob, 0, armA + armL, armSide); partM(PM.hand, i * 2 + 1, -.28, 1.48 + bob, 0, -armA + armR, -armSide);
-  partM(PM.head, i, 0, 1.52 + bob, 0, 0, 0);
-  if (p.female) { partM(PM.cover, i, 0, 1.52 + bob, 0, 0, 0); PM.hair.setMatrixAt(i, ZERO); } else { partM(PM.hair, i, 0, 1.52 + bob, 0, 0, 0); PM.cover.setMatrixAt(i, ZERO); }
+  const bob = Math.abs(Math.sin(ph)) * .04 * Math.min(mv, 1), wide = p.kameez ? 1.22 : 1;
+  pput('leg', L.legs, .11, .92 + bob, 0, legA + legL, 0, wide, 1, wide); pput('leg', L.legs, -.11, .92 + bob, 0, -legA + legR, 0, wide, 1, wide);
+  pput('torso', L.top, 0, .92 + bob, 0, 0, 0, p.female ? .93 : 1, 1, 1);
+  if (p.kameez) pput('skirt', L.top, 0, .92 + bob, 0, 0, 0, p.female ? .95 : 1, p.female ? 1.05 : .95, 1);
+  if (p.vest) pput('vest', L.vest, 0, .92 + bob, 0, 0, 0);
+  pput('arm', L.top, .28, 1.48 + bob, 0, armA + armL, armSide); pput('arm', L.top, -.28, 1.48 + bob, 0, -armA + armR, -armSide);
+  pput('hand', L.skin, .28, 1.48 + bob, 0, armA + armL, armSide); pput('hand', L.skin, -.28, 1.48 + bob, 0, -armA + armR, -armSide);
+  pput('head', L.skin, 0, 1.49 + bob, 0, 0, 0);
+  const blink = p.mode === 'down' ? .12 : ((time + p.idx * .73) % 3.9) < .13 ? .12 : 1;
+  pput('eyes', null, 0, 1.49 + EYEY + bob, 0, 0, 0, 1, blink, 1);
+  if (p.female) pput('cover', L.cover, 0, 1.49 + bob, 0, 0, 0);
+  else { pput('hair', L.hair, 0, 1.49 + bob, 0, 0, 0); if (p.beard) pput('beard', L.hair, 0, 1.49 + bob, 0, 0, 0); if (p.topi) pput('hat', L.hat, 0, 1.49 + bob, 0, 0, 0); }
   _ep.set(0, 0, 0); _qp.setFromEuler(_ep);
   const dn = p.mode === 'down', lx = dn ? -Math.sin(p.h) * .8 : 0, lz = dn ? -Math.cos(p.h) * .8 : 0;
-  _mo.compose(_pp.set(p.x + lx, groundAt(p.x, p.z, p.y + .3) + .05, p.z + lz), _qp, _sp.set(dn ? 1.1 : .9, 1, dn ? 2 : .9)); blobs.setMatrixAt(VEH.length + i, _mo);
+  _mo.compose(_pp.set(p.x + lx, groundAt(p.x, p.z, p.y + .3) + .05, p.z + lz), _qp, _sp.set(dn ? 1.1 : .9, 1, dn ? 2 : .9)); blobs.setMatrixAt(VEH.length + p.idx, _mo);
 }
 function pedNextEdge(p) {
   const e = EDGES[p.e], t = other(e, p.from), n = NODES[t];
@@ -2958,6 +3000,7 @@ function writePlayer(dt) {
   PLG.visible = PL.mode === 'foot';
   if (!PLG.visible) return;
   PLG.position.set(PL.x, PL.y, PL.z); PLG.rotation.y = PL.h;
+  plEyes.scale.y = PL.downT > 0 ? .12 : (time % 4.3) < .13 ? .12 : 1;
   const walk = PL.onG ? clamp(PL.spd / 3, 0, 1.6) : 0;
   PL.ph += dt * PL.spd * 3.4;
   const s = Math.sin(PL.ph);
@@ -3250,39 +3293,38 @@ setDay(dayT);
    Faraz arrives at the port to work in his uncle Rafiq's small transport company. Bilal (a rickshaw driver)
    is his friend; Ghaffar Seth runs the rival "Neela gang" and his strongman is Zorawar Pehlwan.
    Fists only: nobody is hurt badly, people fall, get up dizzy and walk away. */
-const actMat = hazeMat(new T.MeshStandardMaterial({ map: prTex, vertexColors: true, roughness: .72, metalness: 0 })); actMat._hz = true;
+const actMat = plMat;
 const ACTORS = {};
 function makeActor(key, o) {
   const g = new T.Group(), body = new T.Group(); g.add(body);
-  const mk = (geo, col, x, y, z, parent) => { const m = new T.Mesh(col ? bake(geo, col) : geo, actMat); m.position.set(x, y, z); m.castShadow = true; (parent || body).add(m); return m; };
-  const legC = o.legs || o.top, legW = o.kameez ? 1.25 : 1;
+  const mk = (geo, col, x, y, z, parent) => { const m = new T.Mesh(col ? geoMul(geo, col) : geo, actMat); m.position.set(x, y, z); m.castShadow = true; (parent || body).add(m); return m; };
+  const legC = o.legs || o.top, legW = o.kameez ? 1.22 : 1;
   const legL = mk(LEG, legC, .11, .92, 0), legR = mk(LEG, legC, -.11, .92, 0); legL.scale.set(legW, 1, legW); legR.scale.set(legW, 1, legW);
   mk(TORSO, o.top, 0, .92, 0); if (o.kameez) mk(SKIRT, o.top, 0, .92, 0);
-  if (o.vest) mk((() => { const q = new GB(); q.add(new T.CylinderGeometry(.212, .176, .44, 12, 1, true), M4(0, .33, 0, 1, 1, .66), WHITE, PW); q.add(new T.CylinderGeometry(.212, .176, .44, 12, 1, true), M4(0, .33, 0, -.97, 1, -.64), tint(WHITE, .6), PW); return q.build(); })(), o.vest, 0, .92, 0);
+  if (o.vest) mk(VEST_G, o.vest, 0, .92, 0);
   const armC = o.sleeveless ? o.skin : o.top;
   const armL = mk(ARM, armC, .28, 1.48, 0), armR = mk(ARM, armC, -.28, 1.48, 0);
   mk(HAND, o.skin, 0, 0, 0, armL); mk(HAND, o.skin, 0, 0, 0, armR);
-  const head = mk(headGeo, o.skin, 0, 1.52, 0);
+  const head = mk(headGeo, o.skin, 0, 1.49, 0);
+  const eyes = mk(EYES, null, 0, EYEY, 0, head); eyes.castShadow = false; eyes.material = plEyeMat;
   if (o.hair) mk(hairGeo, o.hair, 0, 0, 0, head);
-  const ex = new GB(), dk = L3('#151515');
-  if (o.beard) { ex.add(SPH8, M4(0, .125, .055, .078, .055, .07), L3(o.beard), PW); ex.add(BOX, M4(0, .165, .108, .07, .016, .015), L3(o.beard), PW); }
-  if (o.mous) ex.add(BOX, M4(0, .163, .112, o.big ? .1 : .07, .02, .018, 0, 0, 0), L3(o.mous), PW);
-  if (o.topi) ex.add(new T.CylinderGeometry(.112, .118, .08, 14), M4(0, .325, -.005), L3(o.topi), PW);
-  if (o.cap) { ex.add(new T.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), M4(0, .27, 0, .118, .1, .125), L3(o.cap), PW); ex.add(BOX, M4(0, .275, .13, .17, .015, .1, 0, -.1), L3(o.cap), PW); }
-  if (o.glasses) { for (const sx of [-1, 1]) ex.add(BOX, M4(sx * .04, .222, .112, .055, .035, .01), o.dark ? dk : L3('#3a3a3a'), PW); ex.add(BOX, M4(0, .228, .112, .03, .008, .01), dk, PW); }
-  if (ex.vc) mk(ex.build(), null, 0, 0, 0, head);
+  if (o.beard) mk(BEARD_G, o.beard, 0, 0, 0, head);
+  if (o.mous) { const m = mk(MOUS_G, o.mous, 0, 0, 0, head); if (o.big) m.scale.set(1.35, 1.2, 1.05); }
+  if (o.topi) mk(TOPI_G, o.topi, 0, 0, 0, head);
+  if (o.cap) mk(CAP_G, o.cap, 0, 0, 0, head);
+  if (o.glasses) mk(GLASS_G, o.dark ? '#151515' : '#4a4038', 0, 0, 0, head);
   const sc = o.sc || 1; g.scale.set(sc * (o.wide || 1), sc, sc * (o.wide || 1));
   g.visible = false; scene.add(g);
-  const a = { key, name: o.name, g, body, legL, legR, armL, armR, head, x: 0, y: 0, z: 0, h: 0, ph: 0, spd: 0, goto: null, walk: 1.5, talk: 0, pose: 'idle', t: 0, sc };
+  const a = { key, name: o.name, g, body, legL, legR, armL, armR, head, eyes, x: 0, y: 0, z: 0, h: 0, ph: 0, spd: 0, goto: null, walk: 1.5, talk: 0, pose: 'idle', t: 0, sc, blink: Math.random() * 4 };
   ACTORS[key] = a; return a;
 }
-makeActor('chacha', { name: 'Chacha Rafiq', top: '#f2efe6', kameez: true, skin: '#c08458', beard: '#d8d4cc', mous: '#d8d4cc', topi: '#f4f4f0', glasses: true, wide: 1.08 });
-makeActor('bilal', { name: 'Bilal', top: '#6f9cc8', kameez: true, skin: '#b07a52', hair: '#16120e', mous: '#1a1410', vest: '#3a3f46' });
-makeActor('ghaffar', { name: 'Ghaffar Seth', top: '#1c1d22', kameez: true, skin: '#a8704a', hair: '#0e0c0a', mous: '#0e0c0a', vest: '#6a1e2a', glasses: true, dark: true, wide: 1.12 });
-makeActor('zorawar', { name: 'Zorawar Pehlwan', top: '#e8e2d0', legs: '#2f3036', kameez: false, sleeveless: true, skin: '#9a6440', mous: '#0e0c0a', big: true, sc: 1.28, wide: 1.12 });
-makeActor('chor', { name: 'Chor', top: '#b8302a', legs: '#23324a', skin: '#b07a52', cap: '#1e1e1e' });
-makeActor('kaloo', { name: 'Kaloo', top: '#2f7a4a', kameez: true, skin: '#8e5c3c', hair: '#0e0c0a', cap: '#e8e2d0' });
-makeActor('goon', { name: 'Neela gang', top: '#1f3f7a', legs: '#1e1e1e', skin: '#a8704a', hair: '#0e0c0a', glasses: true, dark: true });
+makeActor('chacha', { name: 'Chacha Rafiq', top: '#f2efe6', kameez: true, skin: '#c4936f', beard: '#d8d4cc', topi: '#f4f4f0', glasses: true, wide: 1.08 });
+makeActor('bilal', { name: 'Bilal', top: '#6f9cc8', kameez: true, skin: '#b8865f', hair: '#16120e', mous: '#1a1410', vest: '#3a3f46' });
+makeActor('ghaffar', { name: 'Ghaffar Seth', top: '#1c1d22', kameez: true, skin: '#a97a5a', hair: '#0e0c0a', mous: '#0e0c0a', vest: '#6a1e2a', glasses: true, dark: true, wide: 1.12 });
+makeActor('zorawar', { name: 'Zorawar Pehlwan', top: '#e8e2d0', legs: '#2f3036', kameez: false, sleeveless: true, skin: '#9a6e50', mous: '#0e0c0a', big: true, sc: 1.28, wide: 1.12 });
+makeActor('chor', { name: 'Chor', top: '#b8302a', legs: '#23324a', skin: '#b8865f', cap: '#1e1e1e' });
+makeActor('kaloo', { name: 'Kaloo', top: '#2f7a4a', kameez: true, skin: '#8f664c', hair: '#0e0c0a', cap: '#e8e2d0' });
+makeActor('goon', { name: 'Neela gang', top: '#1f3f7a', legs: '#1e1e1e', skin: '#a97a5a', hair: '#0e0c0a', glasses: true, dark: true });
 const FARAZ = { key: 'faraz', name: 'Faraz' };
 const WHO = { faraz: ['Faraz', '#e7b84a'], chacha: ['Chacha Rafiq', '#7dffa8'], bilal: ['Bilal', '#8fd0ff'], ghaffar: ['Ghaffar Seth', '#ff7a6a'], zorawar: ['Zorawar Pehlwan', '#ffb070'], chor: ['Chor', '#d0d0d0'], kaloo: ['Kaloo', '#c8ff9a'], goon: ['Neela gang', '#9ab8ff'] };
 const actorAt = (k, x, z, h) => { const a = ACTORS[k]; a.x = x; a.z = z; a.h = h || 0; a.y = groundAt(x, z, 1); a.goto = null; a.pose = 'idle'; a.g.visible = true; a.g.rotation.x = 0; return a; };
@@ -3309,6 +3351,7 @@ function actorStep(a, dt) {
   a.legL.rotation.x = la; a.legR.rotation.x = ra; a.armL.rotation.set(aL, 0, sL); a.armR.rotation.set(aR, 0, sR); a.head.rotation.x = hx;
   a.body.rotation.x = bx; a.body.position.y = by;
   a.g.position.set(a.x, a.y, a.z); a.g.rotation.y = a.h;
+  a.eyes.scale.y = a.pose === 'down' || a.pose === 'out' ? .12 : ((a.t + a.blink) % 4.1) < .13 ? .12 : 1;
 }
 
 /* ---------- cutscenes: letterbox, camera shots, Roman Urdu subtitles, tap to go on, skip ---------- */
@@ -3339,8 +3382,8 @@ function shotFor(L) {
     let dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d < .01) { dx = Math.sin(PL.h); dz = Math.cos(PL.h); d = 1; } dx /= d; dz /= d;
     const sx = -dz, sz = dx, side = L.side || 1, ay = (a.y || 0), by = (b.y || 0), sh = L.w && L.w !== 'faraz' ? ACTORS[L.w].sc : 1;
     const s = L.s || 'close';
-    if (s === 'close') { CUT.cp.set(a.x + dx * 2.9 + sx * 1.3 * side, ay + 1.6 * sh, a.z + dz * 2.9 + sz * 1.3 * side); CUT.lk.set(a.x, ay + 1.5 * sh, a.z); }
-    else if (s === 'ots') { CUT.cp.set(b.x - dx * 1.2 + sx * .55 * side, by + 1.78, b.z - dz * 1.2 + sz * .55 * side); CUT.lk.set(a.x, ay + 1.45 * sh, a.z); }
+    if (s === 'close') { CUT.cp.set(a.x + dx * 2.7 + sx * 1.15 * side, ay + 1.78 * sh, a.z + dz * 2.7 + sz * 1.15 * side); CUT.lk.set(a.x, ay + 1.68 * sh, a.z); }
+    else if (s === 'ots') { CUT.cp.set(b.x - dx * 1.2 + sx * .55 * side, by + 1.78, b.z - dz * 1.2 + sz * .55 * side); CUT.lk.set(a.x, ay + 1.6 * sh, a.z); }
     else if (s === 'two') { const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2, dd = Math.max(4, d * 1.4); CUT.cp.set(mx + sx * dd * side, Math.max(ay, by) + 1.7, mz + sz * dd * side); CUT.lk.set(mx, Math.max(ay, by) + 1.2, mz); }
     else { const mx = (a.x + b.x) / 2, mz = (a.z + b.z) / 2; CUT.cp.set(mx + sx * 11 * side - dx * 4, Math.max(ay, by) + 6, mz + sz * 11 * side - dz * 4); CUT.lk.set(mx, Math.max(ay, by) + 1, mz); }
   }
@@ -3812,6 +3855,7 @@ const MUPD = [
 function storySave() { return STORY.done; }
 
 /* =================== main step =================== */
+const _cf = new T.Vector3();
 function step(dt) {
   time += dt; frameNo++;
   dayClock += dt; applyDayAuto();
@@ -3840,8 +3884,9 @@ function step(dt) {
   }
   for (const k in VMESH) VMESH[k].m.instanceMatrix.needsUpdate = VMESH[k].m2.instanceMatrix.needsUpdate = true;
   wheelM.instanceMatrix.needsUpdate = true;
-  drvBody.instanceMatrix.needsUpdate = drvHead.instanceMatrix.needsUpdate = true;
-  let si = 0;
+  drvBody.instanceMatrix.needsUpdate = drvHead.instanceMatrix.needsUpdate = drvEyes.instanceMatrix.needsUpdate = true;
+  let si = 0; pedBegin(); cam.getWorldDirection(_cf);
+  const cx0 = cam.position.x, cz0 = cam.position.z, cfx = _cf.x, cfz = _cf.z, cfl = Math.hypot(cfx, cfz) || 1;
   for (const p of PEDS) {
     const d = Math.hypot(p.x - px, p.z - pz);
     if (d > 250 && !p.spare && p.mode !== 'down') {
@@ -3850,12 +3895,12 @@ function step(dt) {
     }
     if (p.spare) { if (!p.hidden) { hidePed(p); p.hidden = true; } continue; }
     if (d < 260) pedStep(p, dt);
-    const vis = d < 150;
+    const ex = p.x - cx0, ez = p.z - cz0, vis = d < 150 && (ex * ex + ez * ez < 225 || (ex * cfx + ez * cfz) / cfl > -4);   // only people in front of the camera (or very close) are drawn
     if (vis) { writePed(p); p.hidden = false; } else if (!p.hidden) { hidePed(p); p.hidden = true; }
-    if (vis && p.dizzy > 0 && si < starSets.length) { const st = starSets[si++]; st.g.visible = true; st.g.position.set(p.x, p.y + 1.95 * p.sc, p.z); st.g.children.forEach((c, k) => { const a = time * 4 + k * 2.09; c.position.set(Math.cos(a) * .3, Math.sin(time * 3 + k) * .05, Math.sin(a) * .3); }); }
+    if (vis && p.dizzy > 0 && si < starSets.length) { const st = starSets[si++]; st.g.visible = true; st.g.position.set(p.x, p.y + 2.12 * p.sc, p.z); st.g.children.forEach((c, k) => { const a = time * 4 + k * 2.09; c.position.set(Math.cos(a) * .3, Math.sin(time * 3 + k) * .05, Math.sin(a) * .3); }); }
   }
   for (; si < starSets.length; si++) starSets[si].g.visible = false;
-  for (const k in PM) PM[k].instanceMatrix.needsUpdate = true;
+  pedEnd();
   _ev.set(0, 0, 0); _qv.setFromEuler(_ev); _sv.set(1, 1, 1);
   if (PL.mode === 'foot') { _mv.compose(_pv.set(PL.x, groundAt(PL.x, PL.z, PL.y + .2) + .06, PL.z), _qv, _sv); blobs.setMatrixAt(BLOBN - 1, _mv); } else blobs.setMatrixAt(BLOBN - 1, ZERO);
   blobs.instanceMatrix.needsUpdate = true;
