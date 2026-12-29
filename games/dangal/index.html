@@ -78,7 +78,7 @@ h2{font:clamp(30px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0}
 .ladder i{font-style:normal;font-size:13px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #fff3;background:#000a;opacity:.6}
 .ladder i.done{background:#0b6b45;opacity:1}.ladder i.now{border-color:var(--gold);color:var(--gold);opacity:1}
 .roster{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.pick{min-width:150px;min-height:64px;padding:8px 12px;border-radius:14px;border:2px solid #fff3;background:#000b;color:#fff;cursor:pointer;font:700 15px Rajdhani,sans-serif;text-align:left}
+.pick{width:min(330px,88vw);min-width:118px;min-height:56px;padding:6px 10px;border-radius:14px;border:2px solid #fff3;background:#000b;color:#fff;cursor:pointer;font:700 15px Rajdhani,sans-serif;text-align:left}
 .pick b{display:block;font:16px 'Russo One',sans-serif}
 .pick small{display:block;font-size:12px;opacity:.8}
 .pick i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle}
@@ -155,7 +155,9 @@ const LOW = Math.min(innerWidth, innerHeight) < 500 || /Android|iPhone/i.test(na
 const ROSTER = [
   { name: 'MUSHTARI CHAMP', tag: 'Har cheez barabar', power: 1, speed: 1, skin: '#b97b4f', trunks: '#0b6b45', stripe: '#e7b84a', boots: '#d9a63a', pads: '#0b6b45', hair: 'short', hairCol: '#14100c', beard: 'full', beardCol: '#16110d', mask: null, size: 1, bulk: 1.05 },
   { name: 'BABBAR SHER', tag: 'Sab se taqatwar, thoda dheema', power: 1.2, speed: .85, skin: '#a86f45', trunks: '#111111', stripe: '#e7b84a', boots: '#111111', pads: '#e7b84a', hair: 'bald', beard: 'full', beardCol: '#0e0b08', mask: null, size: 1.1, bulk: 1.3 },
-  { name: 'CHEETAH', tag: 'Sab se tez, halka waar', power: .88, speed: 1.25, skin: '#c99064', trunks: '#c4161c', stripe: '#ffffff', boots: '#ffffff', pads: '#c4161c', hair: 'long', hairCol: '#1a120c', beard: 'stubble', beardCol: '#1a120c', mask: null, size: .96, bulk: .9 }
+  { name: 'CHEETAH', tag: 'Sab se tez, halka waar', power: .88, speed: 1.25, skin: '#c99064', trunks: '#c4161c', stripe: '#ffffff', boots: '#ffffff', pads: '#c4161c', hair: 'long', hairCol: '#1a120c', beard: 'stubble', beardCol: '#1a120c', mask: null, size: .96, bulk: .9 },
+  { name: 'DEV', tag: 'Sab se lamba aur bhaari, dheema', power: 1.32, speed: .72, skin: '#9a6743', trunks: '#1d2b53', stripe: '#ff8a2a', boots: '#1d2b53', pads: '#ff8a2a', hair: 'long', hairCol: '#0f0b08', beard: 'full', beardCol: '#0f0b08', mask: null, size: 1.22, bulk: 1.45 },
+  { name: 'BADSHAH', tag: 'Showman: SPECIAL jaldi bharta hai', power: 1.05, speed: 1.08, spg: 1.35, skin: '#c48a5c', trunks: '#5b2a86', stripe: '#e7b84a', boots: '#e7b84a', pads: '#5b2a86', hair: 'mohawk', hairCol: '#14100c', beard: 'stubble', beardCol: '#14100c', mask: null, size: 1.04, bulk: 1.12 }
 ];
 let charIdx = 0;
 try { charIdx = clamp(+localStorage.getItem('mushtariDangalChar') || 0, 0, ROSTER.length - 1); } catch (e) {}
@@ -645,7 +647,7 @@ function land(f, o, m) {
   if (f === P1) { combo = comboClock > 0 ? combo + 1 : 1; comboClock = 1.1; if (combo >= 2) { dmg += combo; const c = $('combo'); c.textContent = 'COMBO x' + combo; c.classList.remove('tip'); c.classList.add('on'); clearTimeout(comboT); comboT = setTimeout(() => c.classList.remove('on'), 900); if (combo === 3) commentate('combo'); } }
   o.hp -= dmg; o.vx = f.face * m.push * 3.4; o.t = 0; o.stun = m.stun;
   o.st = (m.kd || o.hp <= 0) ? 'down' : 'hit';
-  f.sp = Math.min(100, f.sp + m.sp); o.sp = Math.min(100, o.sp + m.sp * .6);
+  f.sp = Math.min(100, f.sp + m.sp * (f.look.spg || 1)); o.sp = Math.min(100, o.sp + m.sp * .6);
   (m === MOVES.punch ? sfx.punch : sfx.kick)();
   burst(hx, hy, 0, m.kd ? 46 : 18, '#ffd56a', m.kd ? 6 : 4); burst(o.x - f.face * .1, hy + .1, 0, 14, '#cfefff', 2.5, 1.5); // sweat spray
   freeze = m.stop || .05; camKick = m.kd ? .5 : .18; shake = m.kd ? .5 : .14;
