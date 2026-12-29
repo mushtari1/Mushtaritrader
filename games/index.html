@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mushtari Games · Free Android games (Fight, Dangal)</title>
+<meta name="description" content="Mushtari Games: Mushtari Fight (3D jet fighter) aur Mushtari Dangal (3D wrestling). Free Android app install karein ya website par khelein.">
+<link rel="canonical" href="https://mushtaritrader.com/games/">
+<meta property="og:title" content="Mushtari Games: Fight aur Dangal">
+<meta property="og:description" content="Free 3D games. Android app install karein ya website par khelein.">
+<meta property="og:image" content="https://mushtaritrader.com/games/dangal/icon-512.png">
+<link rel="icon" href="/games/dangal/icon-192.png">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#0b3d2e,#050807 70%);color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.top a{color:#e7b84a;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:4px 0 6px;color:#f3d77a}
+.lead{margin:0 0 20px;color:#d7e3dc;max-width:52ch}
+.game{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:#0b0f0d;border:2px solid #e7b84a;border-radius:18px;padding:16px;margin-bottom:16px;box-shadow:0 0 22px #e7b84a2e}
+.game img{width:96px;height:96px;border-radius:20px}
+.game h2{margin:0;font-size:22px;color:#f3d77a}
+.game p{margin:4px 0 10px;color:#cfd8d3;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:46px;padding:10px 16px;border-radius:12px;font:800 15px system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.inst{background:#e7b84a;color:#0b0b0b;border:0}
+.play{background:transparent;color:#e7b84a;border:2px solid #e7b84a}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.steps{background:#0b0f0d;border:1px solid #ffffff2a;border-radius:14px;padding:14px 16px;color:#d7e3dc;font-size:15px}
+.steps b{color:#fff}
+#dlg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:#000c;z-index:9}
+#dlg .box{max-width:420px;width:100%;background:#0b0f0d;border:2px solid #e7b84a;border-radius:16px;padding:18px}
+#dlg h3{margin:0 0 8px;color:#f3d77a}
+#dlg .row{margin-top:12px}
+@media (max-width:460px){.game{grid-template-columns:72px minmax(0,1fr)}.game img{width:72px;height:72px;border-radius:16px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="/">← Mushtari Trader</a><a href="https://www.instagram.com/mushtaritrader/" rel="noopener">Instagram</a></div>
+  <h1>Mushtari Games</h1>
+  <p class="lead">Free 3D games. Android phone par <b>Install</b> dabayein, app phone mein lag jayegi aur bina internet bhi chalegi. Computer ya iPhone par <b>Website par khelein</b>.</p>
+
+  <section class="game">
+    <img src="/games/fight/icon-192.png" alt="Mushtari Fight icon" width="96" height="96">
+    <div>
+      <h2>Mushtari Fight</h2>
+      <p>3D jet fighter: pahaari canyon mein urein, dushman jahazon ko maar giraayein, rings aur drones se score banayein.</p>
+      <div class="row"><button class="btn inst" type="button" data-g="fight">⬇ Install (Android)</button><a class="btn play" href="/games/fight/">▶ Website par khelein</a></div>
+    </div>
+  </section>
+
+  <section class="game">
+    <img src="/games/dangal/icon-192.png" alt="Mushtari Dangal icon" width="96" height="96">
+    <div>
+      <h2>Mushtari Dangal</h2>
+      <p>3D wrestling: ring mein 5 pehalwanon ko haraayein. Punch, kick, utha kar patkhna aur special move.</p>
+      <div class="row"><button class="btn inst" type="button" data-g="dangal">⬇ Install (Android)</button><a class="btn play" href="/games/dangal/">▶ Website par khelein</a></div>
+    </div>
+  </section>
+
+  <div class="steps"><b>Install kaise karein:</b><br>1️⃣ Install dabayein, download shuru ho jayegi<br>2️⃣ Upar notification ya <b>Downloads</b> mein file par tap karein<br>3️⃣ "Install unknown apps" aaye to <b>Allow from this source</b> on karein<br>4️⃣ <b>Install</b>, phir <b>Open</b> ✅<br><span style="color:#9ca3af;font-size:13px">Play Protect warning aaye to <b>More details → Install anyway</b>. Games koi data nahi maangti.</span></div>
+</main>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row"><a class="btn play" id="dlgW" href="/games/">Website par khelein</a><button class="btn inst" type="button" id="dlgX">Theek hai</button></div></div></div>
+<script>
+(function(){
+  var G={fight:{n:'Mushtari Fight',apk:'/games/fight/Mushtari-Fight.apk',f:'Mushtari-Fight.apk'},dangal:{n:'Mushtari Dangal',apk:'/games/dangal/Mushtari-Dangal.apk',f:'Mushtari-Dangal.apk'}};
+  var d=document.getElementById('dlg');
+  function show(t,h,web){document.getElementById('dlgT').textContent=t;document.getElementById('dlgB').innerHTML=h;document.getElementById('dlgW').href=web;d.style.display='flex';document.getElementById('dlgX').focus();}
+  document.getElementById('dlgX').onclick=function(){d.style.display='none'};
+  d.onclick=function(e){if(e.target===d)d.style.display='none'};
+  window.getGameApp=function(k){
+    var g=G[k],ua=navigator.userAgent,web='/games/'+k+'/';
+    try{if(window.gtag)gtag('event','game_install_'+k)}catch(_){}
+    if(/Instagram|FBAN|FBAV|FB_IAB|musical_ly|Bytedance|TikTok|Snapchat/i.test(ua)&&/Android/i.test(ua)){
+      show(g.n,'<p><b>Instagram/Facebook ke andar download nahi hoti.</b> Chrome khul raha hai. Na khule to upar <b>⋮</b> dabayein aur <b>Open in Chrome</b> chunein.</p>',web);
+      location.href='intent://mushtaritrader.com/games/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com/games/')+';end';return;
+    }
+    if(!/Android/i.test(ua)){show(g.n,'<p>Yeh app <b>Android phone</b> ke liye hai. Is page ko Android phone ke Chrome mein khol kar Install dabayein.</p><p>Abhi yahin khelna hai to <b>Website par khelein</b> dabayein.</p>',web);return;}
+    var a=document.createElement('a');a.href=g.apk;a.setAttribute('download',g.f);document.body.appendChild(a);a.click();a.remove();
+    show(g.n,'<p><b>Download shuru ho gayi.</b> Ab:</p><p>1️⃣ Upar notification ya <b>Downloads</b> mein <b>'+g.f+'</b> par tap karein<br>2️⃣ "Install unknown apps" aaye to <b>Allow from this source</b> on karein, wapas aayein<br>3️⃣ <b>Install</b>, phir <b>Open</b> ✅</p><p style="color:#9ca3af;font-size:13px">Play Protect warning aaye to More details → Install anyway.</p>',web);
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-g]'),function(b){b.onclick=function(){getGameApp(b.getAttribute('data-g'))}});
+})();
+</script>
+</body>
+</html>
