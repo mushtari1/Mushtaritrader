@@ -48,12 +48,28 @@
     if (ls(DKEY) === tag) return; ls(DKEY, tag);
     log(inApp ? "App khola" : "Site khola", inApp ? (document.title || "") : "");
   }
-  // every APK link = one "Download" row
+  // every APK link = one "Download" row (pages that re-click a hidden link for the same app within 3 s count once)
+  var lastDl = {};
+  function freshDl(name) { var t = Date.now(); if (lastDl[name] && t - lastDl[name] < 3000) return false; lastDl[name] = t; return true; }
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest && e.target.closest("a[href]"); if (!a) return;
-    var h = a.getAttribute("href") || ""; if (/\.apk(\?|#|$)/i.test(h)) log("Download", appName(h));
+    var h = a.getAttribute("href") || ""; if (!/\.apk(\?|#|$)/i.test(h)) return;
+    var n = appName(h); if (!freshDl(n)) return;
+    log("Download", n);
+    try { if (window.gtag) window.gtag("event", "app_download", { app_name: n, page_path: location.pathname, transport_type: "beacon" }); } catch (err) {}
   }, true);
   window.addEventListener("online", flush);
+
+  // Google Analytics (same property as the home page, G-G9FX4MCWSB): load it on pages that do not have it yet
+  // (TV, games) and count every APK click as the event "app_download" with the app's name. No Gmail goes to Google.
+  var GA = "G-G9FX4MCWSB";
+  if (!window.gtag && /^https?:$/.test(location.protocol) && !document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date()); window.gtag("config", GA);
+    var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + GA;
+    (document.head || document.documentElement).appendChild(gs);
+  }
 
   function showGate() {
     var css = "#mtg{position:fixed;inset:0;z-index:2147483647;background:rgba(6,10,20,.96);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
