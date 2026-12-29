@@ -75,11 +75,18 @@ h2{font:clamp(30px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0}
 .ladder{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .ladder i{font-style:normal;font-size:13px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #fff3;background:#000a;opacity:.6}
 .ladder i.done{background:#0b6b45;opacity:1}.ladder i.now{border-color:var(--gold);color:var(--gold);opacity:1}
+.roster{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pick{min-width:150px;min-height:64px;padding:8px 12px;border-radius:14px;border:2px solid #fff3;background:#000b;color:#fff;cursor:pointer;font:700 15px Rajdhani,sans-serif;text-align:left}
+.pick b{display:block;font:16px 'Russo One',sans-serif}
+.pick small{display:block;font-size:12px;opacity:.8}
+.pick i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.pick[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 14px #e7b84a88}
 .go{margin-top:16px;min-height:52px;padding:12px 42px;border:0;border-radius:999px;background:var(--gold);color:#1d1606;font:700 22px Rajdhani,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0008}
 .dl{display:inline-block;margin-top:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--gold);color:#ffe2a0;font-weight:700;text-decoration:none;background:#0008}
 #load{position:fixed;inset:0;display:grid;place-items:center;font:700 20px Rajdhani,sans-serif;background:#05070a}
 .hide{display:none!important}
 @media (max-width:560px){.pad{grid-template-columns:repeat(2,66px)}.btn{width:66px;height:66px;font-size:14px}#stick{width:132px;height:132px;left:14px;bottom:16px}.side .nm{font-size:13px}#timer{font-size:24px}.hint{display:none}#comm{font-size:13px;top:74px}}
+@media (pointer:coarse){.keys div:last-child{display:none}}
 @media (prefers-reduced-motion:reduce){#banner,#hud,#count{transition:none}}
 </style>
 </head>
@@ -115,6 +122,7 @@ h2{font:clamp(30px,7vw,48px)/1.05 'Russo One',sans-serif;margin:0}
     <h1>Mushtari Dangal</h1>
     <p>Stadium ke ring mein utro aur 5 pehalwanon ko haraao. Maaro, utha kar patkho, gire hue ko <b>PIN</b> karo aur referee ki 1-2-3 ginti par jeeto!</p>
     <div class="keys"><div>Joystick: aage peeche</div><div>Peeche khainchein: block</div><div>PAKAD: slam ya PIN</div><div>Computer: A/D, S block, J punch, K kick, L pakad, Space special</div></div>
+    <div class="kicker" style="margin-top:14px">Apna pehalwan chunein</div><div class="roster" id="roster"></div>
     <div class="vs" id="vs1"></div>
     <div class="ladder" id="lad1"></div>
     <button class="go" id="go" type="button">Dangal shuru karo</button>
@@ -142,7 +150,15 @@ const pick = a => a[(Math.random() * a.length) | 0];
 const LOW = Math.min(innerWidth, innerHeight) < 500 || /Android|iPhone/i.test(navigator.userAgent);
 
 /* ---------- the five original opponents and the player ---------- */
-const PLAYER = { name: 'MUSHTARI CHAMP', skin: '#b97b4f', trunks: '#0b6b45', stripe: '#e7b84a', boots: '#d9a63a', pads: '#0b6b45', hair: 'short', hairCol: '#14100c', beard: 'full', beardCol: '#16110d', mask: null, size: 1, bulk: 1.05 };
+const ROSTER = [
+  { name: 'MUSHTARI CHAMP', tag: 'Har cheez barabar', power: 1, speed: 1, skin: '#b97b4f', trunks: '#0b6b45', stripe: '#e7b84a', boots: '#d9a63a', pads: '#0b6b45', hair: 'short', hairCol: '#14100c', beard: 'full', beardCol: '#16110d', mask: null, size: 1, bulk: 1.05 },
+  { name: 'BABBAR SHER', tag: 'Sab se taqatwar, thoda dheema', power: 1.2, speed: .85, skin: '#a86f45', trunks: '#111111', stripe: '#e7b84a', boots: '#111111', pads: '#e7b84a', hair: 'bald', beard: 'full', beardCol: '#0e0b08', mask: null, size: 1.1, bulk: 1.3 },
+  { name: 'CHEETAH', tag: 'Sab se tez, halka waar', power: .88, speed: 1.25, skin: '#c99064', trunks: '#c4161c', stripe: '#ffffff', boots: '#ffffff', pads: '#c4161c', hair: 'long', hairCol: '#1a120c', beard: 'stubble', beardCol: '#1a120c', mask: null, size: .96, bulk: .9 }
+];
+let charIdx = 0;
+try { charIdx = clamp(+localStorage.getItem('mushtariDangalChar') || 0, 0, ROSTER.length - 1); } catch (e) {}
+let PLAYER = ROSTER[charIdx];
+const PLAYER_OLD = { name: 'MUSHTARI CHAMP', skin: '#b97b4f', trunks: '#0b6b45', stripe: '#e7b84a', boots: '#d9a63a', pads: '#0b6b45', hair: 'short', hairCol: '#14100c', beard: 'full', beardCol: '#16110d', mask: null, size: 1, bulk: 1.05 };
 const FOES = [
   { name: 'TEZ TOOFAN', skin: '#d6a074', trunks: '#1f5fbf', stripe: '#ffffff', boots: '#e8edf5', pads: '#1f5fbf', hair: 'mohawk', hairCol: '#2a1d14', beard: 'stubble', beardCol: '#2a1d14', mask: null, size: .97, bulk: .92, think: .5, block: .12, power: .8, pin: .35 },
   { name: 'KAALA COBRA', skin: '#9c6a46', trunks: '#111417', stripe: '#2fbf5a', boots: '#2fbf5a', pads: '#111417', hair: null, beard: null, mask: '#16301f', maskCol2: '#2fbf5a', size: 1, bulk: 1, think: .42, block: .22, power: .9, pin: .45 },
@@ -553,7 +569,7 @@ const commentate = k => { if (Math.random() < .75) say(pick(LINES[k])); };
 /* ---------- fighters ---------- */
 function newFighter(look, x, face) {
   const w = makeWrestler(look), cur = { ...BASE };
-  return { w, look, x, y: 0, vx: 0, face, hp: 100, sp: 0, st: 'idle', t: 0, move: null, hit: false, arm: false, stun: 0, cur, power: look.power || 1, walkPh: 0, blocking: false };
+  return { w, look, x, y: 0, vx: 0, face, hp: 100, sp: 0, st: 'idle', t: 0, move: null, hit: false, arm: false, stun: 0, cur, power: look.power || 1, speed: look.speed || 1, walkPh: 0, blocking: false };
 }
 let P1, P2, RF, level = 0, wins = [0, 0], round = 1, timer = 60, game = 'menu', phaseT = 0, shake = 0, champion = false;
 let freeze = 0, slowT = 0, camKick = 0, pinS = null, combo = 0, comboClock = 0, mash = 0;
@@ -636,14 +652,14 @@ function ropeBounce(f) {
   f.vx = -f.vx * .75; if (f.st === 'hit') { f.t = 0; f.stun = .35; } commentate('rope'); cheer(.4);
 }
 function updFighter(f, o, dt, inp) {
-  f.t += dt;
+  f.t += dt * (f.st === 'attack' ? f.speed : 1);
   const dir = Math.sign(o.x - f.x) || f.face;
   if (free(f) && game === 'fight' && !pinS) {
     f.face = dir;
     const mv = inp.x, away = mv * dir < -.25;
     f.blocking = away || inp.block;
     if (f.blocking) { f.st = 'block'; f.x += mv * 1.1 * dt; }
-    else if (Math.abs(mv) > .2) { f.st = 'walk'; f.x += mv * 2.6 * dt; f.walkPh += dt * 9 * Math.sign(mv * dir); }
+    else if (Math.abs(mv) > .2) { f.st = 'walk'; f.x += mv * 2.6 * f.speed * dt; f.walkPh += dt * 9 * Math.sign(mv * dir); }
     else f.st = 'idle';
   } else if (free(f)) { f.face = dir; f.st = 'idle'; }
   if (f.st === 'attack') {
@@ -762,6 +778,21 @@ $('music').addEventListener('click', () => { musicOn = !musicOn; $('music').text
 
 /* ---------- rounds, matches and the ladder ---------- */
 function ladder(el) { el.innerHTML = ''; FOES.forEach((f, i) => { const s = document.createElement('i'); s.textContent = (i + 1) + '. ' + f.name; if (i < level || champion) s.className = 'done'; else if (i === level) s.className = 'now'; el.appendChild(s); }); }
+function rosterUI() {
+  const el = $('roster'); el.innerHTML = '';
+  ROSTER.forEach((r, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pick'; b.setAttribute('aria-pressed', i === charIdx);
+    const n = document.createElement('b'), sw = document.createElement('i'), tg = document.createElement('small');
+    sw.style.background = r.trunks; n.append(sw, r.name); tg.textContent = r.tag + ' · Taqat ' + Math.round(r.power * 100) + ' · Raftaar ' + Math.round(r.speed * 100);
+    b.append(n, tg);
+    b.addEventListener('click', () => {
+      charIdx = i; PLAYER = ROSTER[i]; try { localStorage.setItem('mushtariDangalChar', i); } catch (e) {}
+      $('n1').textContent = PLAYER.name; rosterUI(); vsLine($('vs1'));
+      if (game === 'menu' && P1) { scene.remove(P1.w.root); P1 = newFighter(PLAYER, -1.6, 1); }
+    });
+    el.appendChild(b);
+  });
+}
 function vsLine(el) { el.innerHTML = ''; const a = document.createElement('span'), v = document.createElement('b'), c = document.createElement('span'); a.textContent = PLAYER.name; v.textContent = 'VS'; c.textContent = FOES[level].name; el.append(a, v, c); }
 function clearFighters() { for (const f of [P1, P2]) if (f) scene.remove(f.w.root); }
 function setupMatch() {
@@ -878,7 +909,7 @@ function start(data) {
   if (data && Number.isFinite(+data.level)) level = clamp(+data.level, 0, 4);
   window.claude?.hot?.snapshot?.(() => ({ level }));
   if (location.protocol === 'file:') $('dl').classList.add('hide');
-  vsLine($('vs1')); ladder($('lad1'));
+  vsLine($('vs1')); ladder($('lad1')); rosterUI(); $('n1').textContent = PLAYER.name;
   resize(); $('load').classList.add('hide');
   // two wrestlers and the referee in the ring behind the menu
   P1 = newFighter(PLAYER, -1.6, 1); P2 = newFighter(FOES[level], 1.6, -1);
