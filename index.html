@@ -170,7 +170,10 @@
     #social-row .tg-text > span:nth-child(3) { font-size: 10px !important; }
     @keyframes mtGlowGreen { 0%,100% { box-shadow: 0 0 10px rgba(16,185,129,.45); transform: scale(1); } 50% { box-shadow: 0 0 30px rgba(16,185,129,.95); transform: scale(1.025); } }
     @keyframes mtGlowBlue  { 0%,100% { box-shadow: 0 0 10px rgba(56,189,248,.45); transform: scale(1); } 50% { box-shadow: 0 0 30px rgba(56,189,248,.95); transform: scale(1.025); } }
-    #app-install-btn { animation: mtGlowGreen 1.8s ease-in-out infinite; }
+    #app-install-btn { animation: none; }
+    .news-pulse { animation: newsPulse 1.6s ease-in-out infinite; border-color:#ffd56a !important; }
+    @keyframes newsPulse { 0%,100% { box-shadow: 0 0 10px rgba(255,213,106,.35); } 50% { box-shadow: 0 0 28px rgba(255,213,106,.95); } }
+    @media (prefers-reduced-motion: reduce) { .news-pulse { animation: none; } }
     #tg-card { animation: mtGlowBlue 1.8s ease-in-out infinite .9s; }
     @media (max-width: 380px) { #social-row { flex-wrap: wrap !important; } #social-row > * { flex-basis: 100%; } }
     /* bigger centre photo, planets pushed out to both sides */
@@ -597,17 +600,6 @@
           <!-- INSTAGRAM + TELEGRAM + NEW YOUTUBE (@MUSHTARI287) WITH MINI SCANNABLE QR BARCODES! -->
           <div id="social-row" class="flex flex-wrap items-center gap-2 relative z-30">
 
-            <!-- 0. INSTALL AS APP (PWA) -->
-            <button type="button" id="app-install-btn" onclick="window.installMushtariApp()"
-              style="display:flex;align-items:center;gap:8px;background:linear-gradient(to right,#063321,#0b1a14);border:2px solid rgba(16,185,129,.85);border-radius:12px;padding:6px 10px;box-shadow:0 0 18px rgba(16,185,129,.45);cursor:pointer;text-align:left">
-              <img src="/icon-192.png" alt="Mushtari Trader App" style="width:52px;height:52px;border-radius:10px;border:2px solid rgba(16,185,129,.85)">
-              <span style="display:flex;flex-direction:column">
-                <span class="font-hud" style="font-weight:900;font-size:14px;color:#6ee7b7;text-transform:uppercase">📲 App Install Karein</span>
-                <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Mushtari Trader App</span>
-                <span class="font-mono" style="font-size:10px;color:rgba(167,243,208,.85)">Free • Mobile par 1 tap</span>
-              </span>
-            </button>
-
             <!-- 2. TELEGRAM (@MUSHTARITRADERR) -->
             <div id="tg-card" class="flex items-center gap-1.5 bg-gradient-to-r from-[#082032] to-[#0f172a] border-2 border-sky-400/80 hover:border-cyan-300 rounded-xl p-1.5 shadow-[0_0_16px_rgba(56,189,248,0.3)] transition">
               <a
@@ -638,6 +630,32 @@
 
           </div>
 
+          <div id="news-hl" style="max-width:560px;width:100%">
+            <!-- 2027 USD NEWS CALENDAR MINI CARD (user 2026-12-29: above the apps, highlighted; first placed 2026-12-27: "Mushtari Accounts ke barabar mein jagah khaali hai, wahan calendar laga do") -->
+            <a href="#calendar" id="cal-banner" class="news-pulse" onclick="window.switchView('FOREX_FACTORY');setTimeout(()=>document.getElementById('view-forex-factory')?.scrollIntoView({behavior:'smooth'}),150);return false;"
+              style="display:flex;align-items:center;gap:10px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);min-width:180px;flex:1 1 180px">
+              <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+                <span class="font-hud" id="cal-banner-title" style="font-weight:900;font-size:14px;color:#d4af37;text-transform:uppercase">Calendar 2027</span>
+                <span class="font-mono" id="cal-banner-next" style="font-size:11px;color:#fff;font-weight:700;display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:1px 8px;margin-top:2px">US news · PKT</span>
+              </span>
+              </a>
+          </div>
+
+          <div id="apps-head" style="max-width:560px;width:100%;display:flex;align-items:center;gap:10px;margin-top:4px">
+            <span style="height:2px;flex:1;background:linear-gradient(90deg,transparent,#d4af37)"></span>
+            <span class="font-hud" style="font-weight:900;font-size:16px;color:#d4af37;letter-spacing:1px;text-transform:uppercase;white-space:nowrap">📲 Mushtari Applications · 6 Apps</span>
+            <span style="height:2px;flex:1;background:linear-gradient(90deg,#d4af37,transparent)"></span>
+          </div>
+          <!-- MUSHTARI TRADER APP (moved down from the top row, user 2026-12-29). markInstalled() rewrites the 1st and 3rd inner spans -->
+          <button type="button" id="app-install-btn" onclick="window.installMushtariApp()" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px;width:100%;cursor:pointer;text-align:left;font:inherit">
+            <img src="/icon-192.png" alt="Mushtari Trader App" style="width:56px;height:56px;border-radius:12px;flex:none">
+            <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Trader · App</span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Live rates, 18 tabs, charts, news aur ICT course. Free</span>
+              <span class="font-mono" style="font-size:10px;color:#6ee7b7;font-weight:700">Mobile par 1 tap</span>
+            </span>
+            <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
+          </button>
           <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;width:100%">
           <!-- MUSHTARI ACCOUNTS APP BANNER (/accounts/) -->
           <a href="/accounts/" id="accounts-banner" onclick="return window.getAccountsApp(event,'accounts_banner')"
@@ -693,26 +711,15 @@
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
           </a>
 
-          <div style="max-width:560px">
-            <!-- 2027 USD NEWS CALENDAR MINI CARD (moved below the four install slabs, user 2026-12-29; first placed 2026-12-27: "Mushtari Accounts ke barabar mein jagah khaali hai, wahan calendar laga do") -->
-            <a href="#calendar" id="cal-banner" onclick="window.switchView('FOREX_FACTORY');setTimeout(()=>document.getElementById('view-forex-factory')?.scrollIntoView({behavior:'smooth'}),150);return false;"
-              style="display:flex;align-items:center;gap:10px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);min-width:180px;flex:1 1 180px">
-              <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-                <span class="font-hud" id="cal-banner-title" style="font-weight:900;font-size:14px;color:#d4af37;text-transform:uppercase">Calendar 2027</span>
-                <span class="font-mono" id="cal-banner-next" style="font-size:11px;color:#fff;font-weight:700;display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:1px 8px;margin-top:2px">US news · PKT</span>
-              </span>
-              </a>
-          </div>
-
-          <!-- DEMO TRADING SIMULATOR BANNER (/simulator/) -->
-          <a href="/simulator/" id="demo-banner" onclick="try{gtag('event','demo_banner')}catch(e){}"
-            style="display:flex;align-items:center;gap:12px;text-decoration:none;background:linear-gradient(100deg,#04261b,#0b1a2e 60%,#0e2433);border:2px solid #16c784;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(22,199,132,.4);max-width:560px">
-            <span style="width:56px;height:56px;border-radius:12px;border:2px solid #6ee7b7;flex:none;display:grid;place-items:center;font-size:30px;background:#06140f">📈</span>
+          <!-- MUSHTARI DEMO TRADING APP (user 2026-12-29: APK of /simulator/) -->
+          <a href="/simulator/Mushtari-Demo-Trading.apk" id="demo-banner" onclick="return window.getGameApp(event,'demo')"
+            style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
+            <img src="/simulator/icon-192.png" alt="Mushtari Demo Trading" style="width:56px;height:56px;border-radius:12px;flex:none">
             <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-              <span class="font-hud" style="font-weight:900;font-size:15px;color:#6ee7b7;text-transform:uppercase">Demo Trading · Practice</span>
-              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Apna capital, 300x tak leverage, liquidation seekhein</span>
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Demo Trading · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">PRACTICE</span></span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Demo paise se trading seekhein: 300x tak leverage, liquidation. Asal paisa nahi. Free</span>
             </span>
-            <span class="font-hud" style="flex:none;background:linear-gradient(180deg,#34d399,#059669);color:#022c1d;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">SHURU →</span>
+            <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
           </a>
 
           <!-- MERCHANT FAMILY / MUSHTARI FAMILY: 3 boxes (Instagram, YouTube, Websites) with picture + QR (tap QR to enlarge) -->
@@ -4279,18 +4286,18 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
   <!-- MUSHTARI GAMES: Android gets the game APK (install steps shown), everyone else opens the web game -->
   <script>
     window.getGameApp=function(e,k){
-      var G={fight:['MUSHTARI FIGHTER JET','/games/fight/Mushtari-Fight.apk','Mushtari-Fight.apk'],dangal:['MUSHTARI FIGHTING GAME','/games/dangal/Mushtari-Dangal.apk','Mushtari-Dangal.apk']}[k];
+      var G={fight:['MUSHTARI FIGHTER JET','/games/fight/Mushtari-Fight.apk','Mushtari-Fight.apk','/games/fight/'],dangal:['MUSHTARI FIGHTING GAME','/games/dangal/Mushtari-Dangal.apk','Mushtari-Dangal.apk','/games/dangal/'],demo:['MUSHTARI DEMO TRADING','/simulator/Mushtari-Demo-Trading.apk','Mushtari-Demo-Trading.apk','/simulator/']}[k], W=G[3];
       try{ if(window.gtag) gtag('event','game_install_'+k); }catch(_){}
       var ua=navigator.userAgent;
       if(e) e.preventDefault();
-      if(!/Android/i.test(ua)){ location.href='/games/'+k+'/'; return false; }
+      if(!/Android/i.test(ua)){ location.href=W; return false; }
       var body=document.getElementById('acc-help-body');
-      document.getElementById('acc-help-title').textContent=G[0]; document.getElementById('acc-help-icon').src='/games/'+k+'/icon-192.png';
-      document.getElementById('acc-help-web').href='/games/'+k+'/';
+      document.getElementById('acc-help-title').textContent=G[0]; document.getElementById('acc-help-icon').src=W+'icon-192.png';
+      document.getElementById('acc-help-web').href=W;
       if(/Instagram|FBAN|FBAV|FB_IAB|FBIOS|musical_ly|Bytedance|TikTok|Snapchat|Line\/|Twitter/i.test(ua)){
         body.innerHTML='<p><b>Instagram/Facebook ke andar download nahi hoti.</b> Chrome khul raha hai. Na khule to upar <b>⋮</b> dabayein aur <b>Open in Chrome</b> chunein.</p>';
         document.getElementById('acc-help').style.display='flex';
-        location.href='intent://mushtaritrader.com/games/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com/games/')+';end';
+        location.href='intent://mushtaritrader.com'+W+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com'+W)+';end';
         return false;
       }
       var a=document.createElement('a'); a.href=G[1]; a.setAttribute('download',G[2]); document.body.appendChild(a); a.click(); a.remove();
