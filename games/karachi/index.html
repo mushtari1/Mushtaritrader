@@ -2278,7 +2278,7 @@ const PM = { hand: new T.InstancedMesh(HAND, pedMat, NP * 2), leg: new T.Instanc
 const PN = {};   // visible people are packed into the first instances every frame; the rest are not drawn at all
 for (const k in PM) { const m = PM[k]; m.frustumCulled = false; m.castShadow = k !== 'eyes'; m.receiveShadow = true; if (k !== 'eyes') m.setColorAt(0, _c0.set(1, 1, 1)); m.count = 0; m.visible = false; PN[k] = 0; scene.add(m); }
 const PEDS = [];
-const KAMEEZ_M = ['#f4f2ec', '#e8e2d0', '#cfd8de', '#a8b4bc', '#7a8a6a', '#5a4a3a', '#2a2a2a', '#9ab0c8', '#d8ccb0', '#8a3a2a'];
+const KAMEEZ_M = ['#f4f2ec', '#e8e2d0', '#cfd8de', '#a8b4bc', '#7a8a6a', '#5a4a3a', '#2a2a2a', '#9ab0c8', '#d8ccb0', '#4a5a6a'];   // 4.1: no red/maroon kameez for men (read as a woman from afar)
 const KAMEEZ_F = ['#d8487a', '#c8302a', '#2a9a9a', '#e0a020', '#7a3ab8', '#f2a0b8', '#3a7a4a', '#2a4ab0', '#f2e0c0', '#b8306a'];
 const JEANS = ['#2f4a78', '#3a5a8a', '#23324a', '#1e1e1e', '#8a7a5a', '#5a5a5a'];
 function dress(p) {
