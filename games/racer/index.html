@@ -334,6 +334,7 @@ body.solo #gpbox,body.solo #gpos{display:none}
 <script src="textures.js"></script>
 <script src="vehicles.js"></script>
 <script src="carbodies.js"></script>
+<script src="carbodies-lod.js"></script>
 <script src="cars.js"></script>
 <script>
 'use strict';
@@ -2363,16 +2364,15 @@ function gpVegQuality() { const q = GPQ[quality] || GPQ.high, h = GPQ.high; for 
 // ------------------------------------------------------------------ cars (8 original designs, our names only)
 // stats follow the vehicle feel spec; vt = in-race top speed (km/h, the spread is compressed so every class can race)
 // vehicle data: follows the user's own VehicleController design (physics / stats / suspension per car)
-const VEH = {
-  chhotu:   { cls: '800cc sedan', drv: 'FWD', physics: { massKg: 650, engineForce: 4000, cargoCapacityKg: 150 }, stats: { topSpeedKmh: 130, brakeForce: 14, handlingGrip: .72, turnRateDeg: 68, offRoadFactor: .60, durabilityHp: 85, fuelCapacityL: 30 }, suspension: { height: .16, stiffness: 22, damping: 3.5 }, cargo: 0 },
-  bulbul:   { cls: '660cc city hatch', drv: 'FWD', physics: { massKg: 920, engineForce: 7500, cargoCapacityKg: 220 }, stats: { topSpeedKmh: 175, brakeForce: 18, handlingGrip: .85, turnRateDeg: 74, offRoadFactor: .62, durabilityHp: 100, fuelCapacityL: 37 }, suspension: { height: .15, stiffness: 28, damping: 4.2 }, cargo: 0 },
-  sitara:   { cls: 'family sedan', drv: 'FWD', physics: { massKg: 1280, engineForce: 10500, cargoCapacityKg: 350 }, stats: { topSpeedKmh: 195, brakeForce: 19, handlingGrip: .86, turnRateDeg: 65, offRoadFactor: .65, durabilityHp: 125, fuelCapacityL: 50 }, suspension: { height: .16, stiffness: 30, damping: 4.5 }, cargo: 0 },
-  raftaar:  { cls: 'sporty coupe', drv: 'RWD', physics: { massKg: 1320, engineForce: 12800, cargoCapacityKg: 320 }, stats: { topSpeedKmh: 220, brakeForce: 21, handlingGrip: .91, turnRateDeg: 70, offRoadFactor: .58, durabilityHp: 115, fuelCapacityL: 47 }, suspension: { height: .14, stiffness: 36, damping: 4.8 }, cargo: 0 },
-  shaheen:  { cls: 'compact SUV', drv: 'AWD', physics: { massKg: 1550, engineForce: 13000, cargoCapacityKg: 450 }, stats: { topSpeedKmh: 195, brakeForce: 19, handlingGrip: .84, turnRateDeg: 60, offRoadFactor: .78, durabilityHp: 130, fuelCapacityL: 54 }, suspension: { height: .19, stiffness: 34, damping: 5.0 }, cargo: 0 },
-  jeeta:    { cls: 'crossover SUV', drv: 'FWD', physics: { massKg: 1600, engineForce: 13600, cargoCapacityKg: 450 }, stats: { topSpeedKmh: 200, brakeForce: 19, handlingGrip: .83, turnRateDeg: 60, offRoadFactor: .76, durabilityHp: 135, fuelCapacityL: 55 }, suspension: { height: .19, stiffness: 33, damping: 5.0 }, cargo: 0 },
-  badshah:  { cls: 'badi luxury SUV', drv: '4WD', physics: { massKg: 2580, engineForce: 22800, cargoCapacityKg: 750 }, stats: { topSpeedKmh: 210, brakeForce: 18, handlingGrip: .80, turnRateDeg: 52, offRoadFactor: .97, durabilityHp: 220, fuelCapacityL: 110 }, suspension: { height: .26, stiffness: 48, damping: 6.8 }, cargo: 0 },
-  pahalwan: { cls: 'double cabin', drv: '4WD', physics: { massKg: 2050, engineForce: 15500, cargoCapacityKg: 900 }, stats: { topSpeedKmh: 180, brakeForce: 17, handlingGrip: .78, turnRateDeg: 54, offRoadFactor: .94, durabilityHp: 175, fuelCapacityL: 80 }, suspension: { height: .25, stiffness: 42, damping: 6.0 }, cargo: 250 },
-  dala:     { cls: 'mini loader', drv: 'RWD', physics: { massKg: 1350, engineForce: 7000, cargoCapacityKg: 850 }, stats: { topSpeedKmh: 115, brakeForce: 13, handlingGrip: .68, turnRateDeg: 50, offRoadFactor: .72, durabilityHp: 155, fuelCapacityL: 45 }, suspension: { height: .22, stiffness: 45, damping: 5.5 }, cargo: 400 }
+const VEH = {   // v3.1 line-up: each name now has the body of its real class (physics follow the body)
+  chhotu:   { cls: '660cc city hatch', drv: 'FWD', physics: { massKg: 650, engineForce: 4000, cargoCapacityKg: 150 }, stats: { topSpeedKmh: 130, brakeForce: 14, handlingGrip: .72, turnRateDeg: 68, offRoadFactor: .60, durabilityHp: 85, fuelCapacityL: 30 }, suspension: { height: .16, stiffness: 22, damping: 3.5 }, cargo: 0 },
+  bulbul:   { cls: 'sporty hatch', drv: 'FWD', physics: { massKg: 920, engineForce: 7500, cargoCapacityKg: 220 }, stats: { topSpeedKmh: 175, brakeForce: 18, handlingGrip: .85, turnRateDeg: 74, offRoadFactor: .62, durabilityHp: 100, fuelCapacityL: 37 }, suspension: { height: .15, stiffness: 28, damping: 4.2 }, cargo: 0 },
+  shaheen:  { cls: 'family sedan', drv: 'FWD', physics: { massKg: 1280, engineForce: 10500, cargoCapacityKg: 350 }, stats: { topSpeedKmh: 195, brakeForce: 19, handlingGrip: .86, turnRateDeg: 65, offRoadFactor: .65, durabilityHp: 125, fuelCapacityL: 50 }, suspension: { height: .16, stiffness: 30, damping: 4.5 }, cargo: 0 },
+  raftaar:  { cls: 'sporty fastback sedan', drv: 'FWD', physics: { massKg: 1320, engineForce: 12800, cargoCapacityKg: 320 }, stats: { topSpeedKmh: 220, brakeForce: 21, handlingGrip: .91, turnRateDeg: 70, offRoadFactor: .58, durabilityHp: 115, fuelCapacityL: 47 }, suspension: { height: .14, stiffness: 36, damping: 4.8 }, cargo: 0 },
+  badshah:  { cls: 'crossover SUV', drv: 'AWD', physics: { massKg: 1600, engineForce: 13600, cargoCapacityKg: 450 }, stats: { topSpeedKmh: 200, brakeForce: 19, handlingGrip: .83, turnRateDeg: 60, offRoadFactor: .76, durabilityHp: 135, fuelCapacityL: 55 }, suspension: { height: .19, stiffness: 33, damping: 5.0 }, cargo: 0 },
+  pahalwan: { cls: 'badi 4x4 SUV', drv: '4WD', physics: { massKg: 2580, engineForce: 22800, cargoCapacityKg: 750 }, stats: { topSpeedKmh: 210, brakeForce: 18, handlingGrip: .80, turnRateDeg: 52, offRoadFactor: .97, durabilityHp: 220, fuelCapacityL: 110 }, suspension: { height: .26, stiffness: 48, damping: 6.8 }, cargo: 0 },
+  dala:     { cls: 'double cabin', drv: '4WD', physics: { massKg: 2050, engineForce: 15500, cargoCapacityKg: 900 }, stats: { topSpeedKmh: 180, brakeForce: 17, handlingGrip: .78, turnRateDeg: 54, offRoadFactor: .94, durabilityHp: 175, fuelCapacityL: 80 }, suspension: { height: .25, stiffness: 42, damping: 6.0 }, cargo: 250 },
+  jeeta:    { cls: 'mini loader', drv: 'RWD', physics: { massKg: 1350, engineForce: 7000, cargoCapacityKg: 850 }, stats: { topSpeedKmh: 115, brakeForce: 13, handlingGrip: .68, turnRateDeg: 50, offRoadFactor: .72, durabilityHp: 155, fuelCapacityL: 45 }, suspension: { height: .22, stiffness: 45, damping: 5.5 }, cargo: 400 }
 };
 // two-wheelers, three-wheeler and buses (same VehicleController-style data, our own names)
 Object.assign(VEH, {
@@ -2390,13 +2390,13 @@ const XV = {
   musafir:  { src: 'minibus', kind: 'bus', name: 'MUSAFIR', L: 7.46, W: 2.3, H: 2.86, wr: .4, paint: '#f2f0ea' },
   sawari:   { src: 'minibus', kind: 'bus', name: 'SAWARI', L: 10.6, W: 2.3, H: 2.86, wr: .4, paint: '#f6c21a', stretch: 1.42 }
 };
-const GP_DOTS = { sitara: '#ffffff', raftaar: '#ff6a3c', shaheen: '#4fc3ff', jeeta: '#ffb03a', badshah: '#ffd04a', pahalwan: '#b07cff', bulbul: '#ff4f8a', chhotu: '#7dffb0', dala: '#3a8bff' };
-const GP_ALL = ['sitara', 'raftaar', 'shaheen', 'badshah', 'pahalwan', 'bulbul', 'chhotu', 'dala', 'jeeta', 'toofan', 'cheetah', 'rangeela', 'musafir', 'sawari'].map(id => {
+const GP_DOTS = { shaheen: '#ffffff', raftaar: '#ff6a3c', badshah: '#4fc3ff', jeeta: '#ffb03a', pahalwan: '#ffd04a', bulbul: '#ff4f8a', chhotu: '#7dffb0', dala: '#b07cff' };
+const GP_ALL = ['shaheen', 'raftaar', 'badshah', 'pahalwan', 'dala', 'bulbul', 'chhotu', 'jeeta', 'toofan', 'cheetah', 'rangeela', 'musafir', 'sawari'].map(id => {
   const V = VEH[id], ph = V.physics, st = V.stats, m = ph.massKg + V.cargo;
   return { id, name: id.toUpperCase(), cls: V.cls, drv: V.drv, top: st.topSpeedKmh, acc: +(ph.engineForce / m * .72).toFixed(2), brk: st.brakeForce, grip: st.handlingGrip, turn: st.turnRateDeg, hp: st.durabilityHp, mass: m, off: st.offRoadFactor,
     roll: 30 / V.suspension.stiffness, damp: V.suspension.damping, fuel: st.fuelCapacityL, cargo: V.cargo, cargoMax: ph.cargoCapacityKg, dot: GP_DOTS[id] || (XV[id] && XV[id].paint), veh: V, kind: XV[id] ? XV[id].kind : 'car', x: XV[id] };
 });
-const GP_CARS = GP_ALL.slice(0, 9);
+const GP_CARS = GP_ALL.slice(0, 8);
 GP_ALL.forEach(d => { d.vt = 182 + (d.top - 172) * .3; });
 // ------------------------------------------------------------------ cars: our own generic models live in cars.js (window.MushtariCars, shared with other Mushtari games)
 const MC = window.MushtariCars; MC.config({ quality, maxAniso: MAXANI });
@@ -2456,32 +2456,32 @@ function vehMakeX(d, paint) {
 }
 // race classes: every race is a field of 9 from one class, or a mix of everything
 const VCATS = [
-  { k: 'cars', n: 'GAARI', ids: ['sitara', 'raftaar', 'shaheen', 'badshah', 'pahalwan', 'bulbul', 'chhotu', 'dala', 'jeeta'] },
+  { k: 'cars', n: 'GAARI', ids: ['shaheen', 'raftaar', 'badshah', 'pahalwan', 'dala', 'bulbul', 'chhotu', 'jeeta'], field: ['shaheen', 'raftaar', 'badshah', 'pahalwan', 'dala', 'bulbul', 'chhotu', 'jeeta', 'shaheen'] },
   { k: 'bike', n: 'BIKE', ids: ['toofan', 'cheetah'], field: ['toofan', 'cheetah', 'toofan', 'cheetah', 'toofan', 'cheetah', 'toofan', 'cheetah', 'toofan'] },
   { k: 'rick', n: 'RICKSHAW', ids: ['rangeela'], field: Array(9).fill('rangeela') },
   { k: 'bus', n: 'BUS / WAGON', ids: ['musafir', 'sawari'], field: ['musafir', 'sawari', 'musafir', 'sawari', 'musafir', 'sawari', 'musafir', 'sawari', 'musafir'] },
-  { k: 'dala', n: 'DALA', ids: ['dala', 'pahalwan'], field: ['dala', 'dala', 'pahalwan', 'dala', 'dala', 'pahalwan', 'dala', 'dala', 'pahalwan'] },
-  { k: 'mix', n: 'SAB KI RACE', ids: GP_ALL.map(d => d.id), field: ['sitara', 'toofan', 'rangeela', 'badshah', 'cheetah', 'musafir', 'dala', 'raftaar', 'sawari'] }
+  { k: 'dala', n: 'DALA', ids: ['dala', 'jeeta'], field: ['dala', 'dala', 'jeeta', 'dala', 'dala', 'jeeta', 'dala', 'dala', 'jeeta'] },
+  { k: 'mix', n: 'SAB KI RACE', ids: GP_ALL.map(d => d.id), field: ['shaheen', 'toofan', 'rangeela', 'pahalwan', 'cheetah', 'musafir', 'dala', 'raftaar', 'sawari'] }
 ];
 const XPAINT = ['#c8202a', '#1d6fe0', '#1f9a4a', '#f2b51c', '#7a3cc8', '#ef6a1a', '#18a8b0', '#e8e6e0', '#2b2d33', '#d43c8c'];
 const GP_BYID = Object.fromEntries(GP_ALL.map(d => [d.id, d]));
 // police double cabin for the escort mission (our own pickup body, white with a blue band look, flashing light bar)
-GP_BYID.police = Object.assign({}, GP_BYID.pahalwan, { id: 'police', name: 'POLICE', paint: '#f1f2f4', dot: '#3a8bff', police: true });
+GP_BYID.police = Object.assign({}, GP_BYID.shaheen, { id: 'police', name: 'POLICE', paint: '#f1f2f4', dot: '#3a8bff', police: true });
 
 // ------------------------------------------------------------------ race state
-const GP = { laps: LAPS, mis: null, misSel: LSg('mrMisSel') || 'm1', cars: [], pl: 0, cat: LSg('mrGpCat') || 'cars', fieldKey: '', sel: LSg('mrGpCar') || 'sitara', phase: 'menu', t: 0, raceT: 0, cd: 0, autoGas: LSg('mrGpAuto') !== '0', diff: +(LSg('mrGpDiff') || 1), order: [], doneT: 0, camU: 0, camP: null, shake: 0, thr: 0, menuA: 0, lastBeep: 9, msgT: 0 };
+const GP = { laps: LAPS, mis: null, misSel: LSg('mrMisSel') || 'm1', cars: [], pl: 0, cat: LSg('mrGpCat') || 'cars', fieldKey: '', sel: LSg('mrGpCar') || 'shaheen', phase: 'menu', t: 0, raceT: 0, cd: 0, autoGas: LSg('mrGpAuto') !== '0', diff: +(LSg('mrGpDiff') || 1), order: [], doneT: 0, camU: 0, camP: null, shake: 0, thr: 0, menuA: 0, lastBeep: 9, msgT: 0 };
 if (!VCATS.some(c => c.k === GP.cat)) GP.cat = 'cars';
-if (!GP_BYID[GP.sel]) GP.sel = 'sitara';
+if (!GP_BYID[GP.sel]) GP.sel = 'shaheen';
 const gpModels = new Map();
 function gpVehModel(d, paint) {
   const key = d.id + '|' + paint; let m = gpModels.get(key);
   if (!m) {
     if (d.police) {
-      m = MC.make('pahalwan', { scene: gpScene, paint }); const S = CAR_SPECS.pahalwan, bar = new THREE.Group();
+      m = MC.make('police', { scene: gpScene, paint }); const S = CAR_SPECS.police, bar = new THREE.Group();
       const red = new THREE.MeshBasicMaterial({ color: new THREE.Color(4, .1, .1) }), blue = new THREE.MeshBasicMaterial({ color: new THREE.Color(.1, .2, 4) });
       bar.add(new THREE.Mesh(new THREE.BoxGeometry(1.1, .07, .26), new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: .5 })));
       const a = new THREE.Mesh(new THREE.BoxGeometry(.5, .1, .22), red), b = new THREE.Mesh(new THREE.BoxGeometry(.5, .1, .22), blue); a.position.set(-.28, .07, 0); b.position.set(.28, .07, 0); bar.add(a, b);
-      bar.position.set(0, S.roofH + (m.design.lift || 0) + .04, S.zRoofF + .45 - S.L / 2); m.body.add(bar); m.bar = [red, blue];
+      bar.position.set(0, S.roofH + (m.design.lift || 0) + .01, (S.zRoofF + S.zRoofR) / 2 - S.L / 2); m.body.add(bar); m.bar = [red, blue];
     } else m = d.x ? vehMakeX(d, paint) : (paint === d.paint ? gpBuildCar(d) : MC.make(d.id, { scene: gpScene, paint }));
     if (m) { r3ModelInit(m); gpModels.set(key, m); }
   }
@@ -2493,10 +2493,10 @@ function gpField() {
   if (!M && !cat.ids.includes(GP.sel)) GP.sel = cat.ids[0];
   const me = M ? M.veh : GP.sel;
   const key = (M ? 'M' + M.id : cat.k) + '/' + me + '/' + xtReady; if (key === GP.fieldKey && GP.cars.length) return;
-  let ids = M && M.solo ? [] : M && M.field === 'escort' ? ['police', 'sitara', 'raftaar', 'shaheen', 'bulbul'] : (cat.field || cat.ids).slice(); const j = ids.indexOf(me);
+  let ids = M && M.solo ? [] : M && M.field === 'escort' ? ['police', 'shaheen', 'raftaar', 'badshah', 'bulbul'] : (cat.field || cat.ids).slice(); const j = ids.indexOf(me);
   if (M && M.solo) ids = []; else if (j >= 0) ids.splice(j, 1); else if (!(M && M.field === 'escort')) ids.pop();
   ids.unshift(me);
-  if (!xtReady) ids = ids.map((id, k) => GP_BYID[id].x ? (k === 0 ? 'sitara' : GP_CARS[k % 9].id) : id);   // models still loading
+  if (!xtReady) ids = ids.map((id, k) => GP_BYID[id].x ? (k === 0 ? 'shaheen' : GP_CARS[k % GP_CARS.length].id) : id);   // models still loading
   for (const m of gpModels.values()) m.g.visible = false;
   GP.cars.length = 0; const used = {};
   ids.forEach((id, i) => {
@@ -2515,13 +2515,13 @@ function gpField() {
 // ------------------------------------------------------------------ missions: 17 jobs on the motorway, 3 stars each, coins, unlock one by one
 // t: race (finish position), time (solo clock), dist (deliver in time), stops (pick-ups), cargo (keep HP), elim, escort, cp (checkpoints), draft (slipstream)
 const MISSIONS = [
-  { id: 'm1', n: 'PEHLI RACE', d: 'Sitara mein 1 lap race. Top 3 mein aayein.', veh: 'sitara', field: 'cars', laps: 1, t: 'race', s: [1, 3, 9] },
+  { id: 'm1', n: 'PEHLI RACE', d: 'Shaheen mein 1 lap race. Top 3 mein aayein.', veh: 'shaheen', field: 'cars', laps: 1, t: 'race', s: [1, 3, 9] },
   { id: 'm2', n: 'BIKE DELIVERY', d: 'Toofan 70 par parcel 3 km door pohnchayein, 2 minute ke andar.', veh: 'toofan', solo: true, t: 'dist', D: 3000, T: 120, s: [76, 88, 120] },
   { id: 'm3', n: 'SAWARIYAN', d: 'Sabz nishaan par ruk kar 5 sawariyan uthayein. Takkar se bachein!', veh: 'rangeela', field: 'rick', t: 'stops', N: 5, gap: 520, T: 240, hitS: [0, 2, 5] },
   { id: 'm4', n: 'BUS STOPS', d: 'Musafir minibus: 4 bus stops, waqt par. Har stop par poori tarah rukein.', veh: 'musafir', field: 'bus', t: 'stops', N: 4, gap: 760, T: 230, timeS: [118, 140, 230] },
   { id: 'm5', n: 'DALA CARGO', d: 'Dala mein saman hai. 1 lap, HP 70% se upar rakhein, warna saman toot jayega.', veh: 'dala', field: 'dala', laps: 1, t: 'cargo', hpS: [.97, .86, .7] },
   { id: 'm6', n: 'OVERTAKE 8', d: 'Sab se peeche se start. 1 lap mein zyada se zyada gaariyan peeche chhorein.', veh: 'raftaar', field: 'cars', laps: 1, t: 'race', last: true, s: [1, 3, 5] },
-  { id: 'm7', n: 'TIME TRIAL', d: 'Akele 1 lap, sirf ghari ke khilaaf. Shoulder par na jayein.', veh: 'sitara', solo: true, laps: 1, t: 'time', s: [96, 103, 118] },
+  { id: 'm7', n: 'TIME TRIAL', d: 'Akele 1 lap, sirf ghari ke khilaaf. Shoulder par na jayein.', veh: 'shaheen', solo: true, laps: 1, t: 'time', s: [96, 103, 118] },
   { id: 'm8', n: 'ELIMINATION', d: 'Har 30 second baad aakhri gaari bahar. Aakhir tak bachein!', veh: 'shaheen', field: 'cars', laps: 99, t: 'elim', every: 30, noLap: true },
   { id: 'm9', n: 'POLICE ESCORT', d: 'Police gaari ke peeche 40 m ke andar rahein, 4 km tak. Aage na nikleinn.', veh: 'badshah', field: 'escort', laps: 99, t: 'escort', D: 4000, noLap: true },
   { id: 'm10', n: 'CHECKPOINT RUSH', d: 'Cheetah 250: 35 second se shuru, har checkpoint par +12 second.', veh: 'cheetah', solo: true, laps: 99, t: 'cp', T0: 35, gap: 600, add: 12, D: 4200, noLap: true },
@@ -3078,7 +3078,7 @@ function gpRender() { renderer.setRenderTarget(rtScene); renderer.render(gpScene
 // ------------------------------------------------------------------ HUD
 const gmap = $('gmap'), gmx = gmap.getContext('2d'), gspd = $('gspd'), gsx = gspd.getContext('2d');
 const gpPath = (function () { const p = new Path2D(); for (let s = 0; s <= TK.L; s += 8) { tAt(s); if (s === 0) p.moveTo(TS.x, TS.z); else p.lineTo(TS.x, TS.z); } p.closePath(); return p; })();
-const gtags = []; for (let i = 0; i < GP_CARS.length; i++) { const d = document.createElement('div'); d.className = 'gtag'; $('gtags').appendChild(d); gtags.push({ el: d, txt: '' }); }
+const gtags = []; for (let i = 0; i < Math.max(9, GP_CARS.length); i++) { const d = document.createElement('div'); d.className = 'gtag'; $('gtags').appendChild(d); gtags.push({ el: d, txt: '' }); }
 let gpHudT = 0, gpPosHTML = '';
 function gpHUD(dt) {
   const pl = gpPlayer(), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -3204,7 +3204,7 @@ function setMode(m) {
   $('gpopts').classList.toggle('hide', (mode !== 'gp' && !free) || mis); $('stopts').classList.toggle('hide', mode === 'gp' || free); $('misopts').classList.toggle('hide', !mis);
   if (free) { FD.enter(); gpMenuBest(); return; }
   if (mis) misCards();
-  $('t3').innerHTML = mode === 'gp' ? 'Motorway Grand Prix 3.0 &middot; garage &middot; apni number plate' : 'Karachi ki raat &middot; barish &middot; raftaar';
+  $('t3').innerHTML = mode === 'gp' ? 'Motorway Grand Prix 3.1 &middot; garage &middot; apni number plate' : 'Karachi ki raat &middot; barish &middot; raftaar';
   if (mode === 'gp') { gpGrid(true); gpVegQuality(); } else { applyTheme(themeName); resetRun(60); P.v = 22; }
   gpMenuBest();
 }
@@ -3227,7 +3227,7 @@ $('r-next').onclick = () => { const k = MISSIONS.indexOf(GP.mis); if (k >= 0 && 
 const R3 = { tod: ['din', 'shaam', 'raat'].includes(LSg('mrGpTod')) ? LSg('mrGpTod') : 'shaam', cam: +(LSg('mrGpCam') || 0) % 3, ex: 1, sat: 1.08, bl: .42, sh: [.95, .99, 1.07], hi: [1.07, 1, .9], night: 0, svc: false, raceDmg: 0, paidRs: false, eng: 0 };
 const fmtRs = n => 'Rs ' + Math.round(n).toLocaleString('en-US');
 // ---- economy (localStorage 'mrEco3'): wallet, owned cars, upgrades, plate, damage per car
-const CAR_PRICE = { sitara: 0, chhotu: 0, bulbul: 0, dala: 0, shaheen: 180000, jeeta: 210000, pahalwan: 260000, raftaar: 320000, badshah: 450000 };
+const CAR_PRICE = { shaheen: 0, chhotu: 0, bulbul: 0, jeeta: 0, badshah: 210000, dala: 260000, raftaar: 320000, pahalwan: 450000 };
 const UPG = [{ k: 'eng', n: 'ENGINE', d: '+3% top speed', p: 25000 }, { k: 'tur', n: 'TURBO', d: '+8% pickup', p: 20000 }, { k: 'tyr', n: 'TYRES', d: '+4% grip', p: 15000 }, { k: 'arm', n: 'BODY', d: '-12% damage', p: 18000 }];
 const PARTS = [{ k: 'engine', n: 'ENGINE', s: 'ENG', p: 60000 }, { k: 'fbump', n: 'AGLA BUMPER', s: 'F-BMP', p: 12000 }, { k: 'rbump', n: 'PICHLA BUMPER', s: 'R-BMP', p: 10000 }, { k: 'lights', n: 'LIGHTS', s: 'LIGHT', p: 9000 }, { k: 'glass', n: 'WINDSCREEN', s: 'SHEESHA', p: 14000 }, { k: 'paint', n: 'PAINT / DENT', s: 'PAINT', p: 18000 }];
 const TOW_FEE = 3500;
@@ -3235,6 +3235,13 @@ const ECO = (function () {
   let e = null; try { e = JSON.parse(LSg('mrEco3') || 'null'); } catch (x) { e = null; }
   if (!e || typeof e !== 'object') e = { rs: 60000 + Math.min(150000, (+(LSg('mrCoins') || 0)) * 40), own: {}, upg: {}, plate: '', dmg: {} };
   e.own = e.own || {}; e.upg = e.upg || {}; e.dmg = e.dmg || {}; e.rs = Math.max(0, Math.round(+e.rs || 0)); e.plate = typeof e.plate === 'string' ? e.plate.slice(0, 8) : '';
+  if (!e.v31) {   // 3.1: the names moved to the bodies of their class; a car bought in 3.0 stays owned as the same kind of car
+    const MV = { sitara: 'shaheen', shaheen: 'badshah', jeeta: 'badshah', badshah: 'pahalwan', pahalwan: 'dala', dala: 'jeeta' }, own = {}, upg = {}, dmg = {};
+    for (const id in e.own) if (e.own[id]) own[MV[id] || id] = true;
+    for (const id in e.upg) { const n = MV[id] || id, u = e.upg[id], o = upg[n]; upg[n] = o ? { eng: Math.max(o.eng, u.eng), tur: Math.max(o.tur, u.tur), tyr: Math.max(o.tyr, u.tyr), arm: Math.max(o.arm, u.arm) } : u; }
+    for (const id in e.dmg) { const n = MV[id] || id; if (!dmg[n]) dmg[n] = e.dmg[id]; }
+    e.own = own; e.upg = upg; e.dmg = dmg; e.v31 = 1;
+  }
   for (const id in CAR_PRICE) if (!CAR_PRICE[id]) e.own[id] = true;
   return e;
 })();
@@ -3514,7 +3521,7 @@ const R3SVC = { s: R3POS.svc, bay: null, cam: null, look: null, yaw: 0 };
     const t = r3Text(768, 512, '#0d6b3a', '#ffffff', [['SERVICE AREA', .16, .2], ['سروس ایریا', .2, .45, true], ['PETROL · KHANA · MASJID', .1, .68], ['WORKSHOP · TOW', .1, .85]]); r3SignPlane(g, t, 7, 4.6, 0, 7.6, .3); }
   // parked cars
   R3SVC.cars = [];
-  const ids = ['sitara', 'bulbul', 'shaheen', 'chhotu', 'jeeta'], pc = ['#ecebe6', '#9a1b1b', '#2b2d33', '#c9c6bd', '#25507a'];
+  const ids = ['shaheen', 'bulbul', 'badshah', 'chhotu', 'jeeta'], pc = ['#ecebe6', '#9a1b1b', '#2b2d33', '#c9c6bd', '#25507a'];
   ids.forEach((id, i) => { try { const m = MC.make(id, { scene: gpScene, paint: pc[i], quality: 'low' }); m.g.matrixAutoUpdate = false; m.g.matrix.copy(M(-50 + (i % 3) * 3.2, -6 + Math.floor(i / 3) * 7 + i * 2.2, .04, Math.PI / 2)); m.g.updateMatrixWorld(true); m.bodyMesh.castShadow = true; R3SVC.cars.push(m); } catch (e) { } });
   // the repair bay (where a towed car is parked) and the camera that looks at it
   const bay = new THREE.Vector3(), cam = new THREE.Vector3(), look = new THREE.Vector3();
@@ -4039,15 +4046,15 @@ function gpState() { const pl = gpPlayer(); return { phase: GP.phase, raceT: +GP
   }
 
   // ================================================================ vehicles
-  const PAINTS = ['#c8202a', '#1d6fe0', '#f2f0ea', '#2b2d33', '#1f9a4a', '#f2b51c', '#8a8f96', '#7a3cc8', '#ef6a1a', '#18a8b0'];
+  const PAINTS = ['#f2f0ea', '#c9ccd0', '#1c1d20', '#6e7378', '#5a1f2e', '#1d3f78', '#f4f4f2', '#a4a8ae', '#8e1c1c', '#ecebe6', '#2b2d33'];   // Pakistani road colours: white, silver, black, grey, maroon, blue
   function makeVeh(id, paint) {
-    const d = GP_BYID[id] || GP_BYID.sitara; let m;
-    if (d.x) { if (!xtReady) return makeVeh('sitara', paint); m = vehMakeX(d, paint || d.paint); if (m.g.parent) m.g.parent.remove(m.g); S.add(m.g); }
+    const d = GP_BYID[id] || GP_BYID.shaheen; let m;
+    if (d.x) { if (!xtReady) return makeVeh('shaheen', paint); m = vehMakeX(d, paint || d.paint); if (m.g.parent) m.g.parent.remove(m.g); S.add(m.g); }
     else m = MC.make(id, { scene: S, paint: paint || d.paint });
     m.g.visible = true; return { m, d };
   }
   function spawnTraffic(i) {
-    const ids = ['sitara', 'chhotu', 'bulbul', 'shaheen', 'dala', 'pahalwan', 'raftaar', 'jeeta', 'badshah'], id = ids[i % ids.length];
+    const ids = ['shaheen', 'chhotu', 'bulbul', 'badshah', 'dala', 'pahalwan', 'raftaar', 'jeeta', 'shaheen', 'chhotu'], id = ids[i % ids.length];
     const T = makeVeh(id, PAINTS[(i * 3) % PAINTS.length]); const e = EDGES[(i * 7 + 3) % EDGES.length];
     return Object.assign(T, { e, dir: i % 2 ? 1 : -1, s: e.len * ((i * .37) % 1), v: 8, wa: 0, x: 0, z: 0, yaw: 0, hold: 0 });
   }

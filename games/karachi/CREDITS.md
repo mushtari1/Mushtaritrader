@@ -1,0 +1,47 @@
+# Mushtari Karachi: credits and licences of third-party data, code and assets
+
+Everything not listed here (city generator, buildings, landmarks, cars' game logic, sky, clouds, water, people's clothes,
+shop fronts, signs, effects, sound and music made in the page) is our own work.
+
+## Map data
+- © OpenStreetMap contributors, Open Database Licence (ODbL), https://www.openstreetmap.org/copyright. Roads, road names,
+  building footprints and levels, coast, parks, rail, bridges, place names, food place names and positions. The credit is
+  shown on the start menu and on the full map.
+- Google Open Buildings v3 (https://sites.research.google/open-buildings/), CC BY 4.0 (and ODbL): extra building footprints,
+  credited as "Google Open Buildings (CC BY 4.0)" on the start menu and on the full map.
+
+## Code
+- three.js r128 with GLTFLoader and RGBELoader, MIT licence, © 2010-2021 three.js authors (`android/three.min.js`,
+  `vendor/GLTFLoader.js`, licence in `vendor/licenses/LICENSE-three.txt`).
+- postprocessing v6.25.0 by Raoul van Rüschen (https://github.com/pmndrs/postprocessing), zlib licence, inlined in
+  `index.html` with its licence header (SMAA on HIGH).
+- ez-tree v1.1.0 by Daniel Greenheck (https://github.com/dgreenheck/ez-tree), MIT licence, generator code inlined in
+  `index.html` (its image files are not used).
+
+## 3D models
+- People: MakeHuman base mesh, CC0 1.0 (our own clothes, GPU skinning) in `kdata/people.js`.
+- Airliner shell "Baaz": 3D aircraft model by amvlab (https://github.com/amvlab/aircraft-models), CC BY 4.0, modified
+  (renamed, repainted, re-oriented and scaled); licence in `vendor/licenses/amvlab-aircraft-models-CC-BY-4.0.txt`.
+- Cars, bikes, rickshaws, buses, boats, the Do Talwar and Teen Talwar monuments and all other landmarks: our own models
+  (made by script for this game, no copied 3D files, no real brands, badges or model names).
+
+## Textures and sky light: Poly Haven (https://polyhaven.com), CC0 1.0 (public domain)
+Resized and repacked into `kdata/rz/` (plaster and shutter in greyscale):
+- clean_asphalt "Clean Asphalt" by Dimitrios Savva
+- asphalt_02 "Asphalt 02" by Rob Tuytel
+- concrete_pavers "Concrete Pavers" by Amal Kumar
+- brushed_concrete "Brushed Concrete" by Dario Barresi and Dimitrios Savva
+- plaster_grey_04 "Plaster Grey 04" by Rob Tuytel
+- concrete_wall_003 "Concrete Wall 003" by Dimitrios Savva and Rico Cilliers
+- red_brick "Red Brick" by Rob Tuytel
+- sandstone_blocks_08 "Sandstone Blocks 08" by Rob Tuytel
+- painted_metal_shutter "Painted Metal Shutter" by Charlotte Baglioni, Rico Cilliers and Dario Barresi
+- rusty_corrugated_iron "Rusty Corrugated Iron" by Charlotte Baglioni
+- HDRIs: abandoned_tank_farm_03 (day) by Sergej Majboroda, cedar_bridge_sunset_2 (dusk) by Dario Barresi,
+  cobblestone_street_night (night) by Greg Zaal and Jenelle van Heerden
+
+Version 5.0 added no new third-party files: the new shop fronts, night windows, sky palette, monument lights and greenery
+are drawn in code.
+
+## Fonts
+- Rajdhani and Russo One (SIL Open Font Licence), loaded from Google Fonts on the web; system fonts are used offline.
