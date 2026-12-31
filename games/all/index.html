@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#140a2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Mushtari Games: 10 original casual games in one app. Pinball, sliding puzzle, Klondike solitaire, 3D roller ball, colour splitter, fruit slicing, kitchen cooking, Ludo, block puzzle and Rung (Court Piece).">
+<meta name="description" content="Mushtari Games: 13 original casual games in one app. Pinball, sliding puzzle, Klondike solitaire, 3D roller ball, colour splitter, fruit slicing, kitchen cooking, Ludo, block puzzle, Rung (Court Piece), marble shooter, word search and a 3D runner.">
 <title>Mushtari Games</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -90,7 +90,7 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
   <canvas id="mbg"></canvas>
   <div id="mwrap">
     <a class="upd hide" id="upd"></a>
-    <div class="logo"><div class="l1">MUSHTARI</div><div class="l2">GAMES</div><div class="l3">10 khel, ek app</div></div>
+    <div class="logo"><div class="l1">MUSHTARI</div><div class="l2">GAMES</div><div class="l3">13 khel, ek app</div></div>
     <div class="tog"><button id="tsnd"></button><button id="tmus"></button></div>
     <div class="vol" id="mvol"></div>
     <div id="grid"></div>
@@ -539,6 +539,9 @@ function drawIcon(c, S, fg) {
 <script src="js/ludo.js"></script>
 <script src="js/blocks.js"></script>
 <script src="js/rung.js"></script>
+<script src="js/moti.js"></script>
+<script src="js/lafz.js"></script>
+<script src="js/daud.js"></script>
 <script>
 resize(); readInsets(); refreshTog();
 if (QS.get('icon')) {

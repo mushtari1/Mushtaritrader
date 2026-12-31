@@ -67,8 +67,10 @@ const CARDS = (() => {
     // corner: big rank, suit directly under it (stays visible when cards overlap in a column or a fanned hand)
     const corner = () => { c.fillStyle = col; c.font = `900 ${px}px ${FONT}`; c.textBaseline = 'top'; c.textAlign = 'center';
       const cx = w * .2; if (lab.length > 1) { c.save(); c.translate(cx, h * .035); c.scale(.72, 1); c.fillText(lab, 0, 0); c.restore(); } else c.fillText(lab, cx, h * .035);
-      suit(c, s, cx, h * .035 + px * 1.02 + w * .1, w * .1); };
-    corner();
+      suit(c, s, cx, h * .035 + px * 1.02 + w * .1, w * .1);
+      // a small suit beside the rank too: the only part left showing on a card overlapped in a Solitaire column
+      if (strip) suit(c, s, w * (lab.length > 1 ? .47 : .43), h * .035 + px * .45, w * .085); };
+    let strip = true; corner(); strip = false;
     if (w >= 46) { c.save(); c.translate(w, h); c.rotate(Math.PI); corner(); c.restore(); }
     if (rank > 10) motif(c, rank, s, w * .58, h * .58, w * .5);
     else if (rank === 1) { suit(c, s, w * .58, h * .56, w * .3); }
