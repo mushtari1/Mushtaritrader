@@ -2814,7 +2814,7 @@ function airStep(h) {
   const eff = clamp(q2, .08, 1.2), bank = bankA();
   let pT = IN.roll * K.pMax * eff, qT = IN.pitch * K.qMax * eff, rT = IN.yaw * K.rMax * eff;
   if (attOn()) {   // steady controls: bank and pitch attitude commands, coordinated turn added below
-    pT = bankCmd(IN.roll, bank, BANKMAX[planeKind] || 33, K.pMax * eff, 1.15);
+    pT = bankCmd(IN.roll, bank, BANKMAX[planeKind] || 33, K.pMax * eff * (mission === 0 ? 1.3 : 1), mission === 0 ? 1.7 : 1.15);
     const th = pitchA(), thC = (IN.pitch >= 0 ? IN.pitch * (PITCHMAX[planeKind] || 20) : IN.pitch * 15) * DEG + 2 * DEG * (1 - Math.abs(IN.pitch));
     qT = clamp((thC - th) * 1.3, -K.qMax * eff, K.qMax * eff) * Math.cos(bank);
   } else if (Math.abs(IN.roll) < .05 && Math.abs(bank) < 1.1) pT -= bank * .3;
@@ -5953,7 +5953,7 @@ window.__studio = (k, a, d, h) => { if (k && PLANES[k]) { usePlane(k); placeOnRu
 let STUNT = (() => { try { return localStorage.getItem('mushtariStunt') === '1'; } catch (e) { return false; } })();
 const BANKMAX = { trn: 45, tp: 35, air: 33, wide: 30, jumbo: 30 }, PITCHMAX = { trn: 25, tp: 20, air: 20, wide: 18, jumbo: 18 };
 function bankCmd(roll, bank, bMaxDeg, pMax, k) { return clamp((roll * bMaxDeg * DEG - bank) * k, -pMax, pMax); }
-function attOn() { return !STUNT && !AP.on && !window.__autopilot; }
+function attOn() { return !STUNT && planeKind !== 'stunt' && !AP.on && !window.__autopilot; }
 { const b = $('tStunt'), lab = () => { b.textContent = 'Stunt: ' + (STUNT ? 'On' : 'Off'); }; lab();
   b.addEventListener('click', () => { STUNT = !STUNT; lab(); try { localStorage.setItem('mushtariStunt', STUNT ? '1' : '0'); } catch (e) { } }); }
 const INS = { r: 0, p: 0 };

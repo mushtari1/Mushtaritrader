@@ -182,7 +182,7 @@ body.studio > *:not(#c) { visibility: hidden !important; }
   <div id="tgt"><i></i><b></b></div>
   <div class="tr"><div class="brand">MUSHTARI FLIGHT</div><button id="pb" type="button" aria-label="Pause">II</button></div>
   <canvas id="map" width="236" height="236" role="button" aria-label="Poora naqsha kholein (M)"></canvas>
-  <div id="apbar"><button id="bAP" type="button">AUTO<small id="sAP">band</small></button><button id="bTC" type="button">&times;1<small>waqt</small></button></div>
+  <div id="apbar"><button id="bAP" type="button">AUTO<small id="sAP">band</small></button><button id="bTC" type="button">&times;1<small>waqt</small></button><button id="bSmk" type="button" style="display:none">SMOKE<small id="sSmk">band</small></button></div>
   <div id="rpad">
     <div class="bgrid">
       <button class="btn" id="bGear" type="button">GEAR<small id="sGear">DOWN</small></button>
@@ -1977,6 +1977,7 @@ function glossFrom(tex) {
   x.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); t.flipY = tex.flipY; t.anisotropy = MAXANI; return t;
 }
 function makePlane(kind, liv, lod) {
+  if (kind === 'stunt') { kind = 'trn'; liv = { body: '#f6f5f2', green: '#c3141e', gold: '#f2c230', wing: '#f1f1ef', metal: '#b9bec4', name: 'MUSHTARI' }; }
   const SP = PSPEC[kind], F = SP.F, hq = lod === 'high', seg = hq ? 28 : 14, trn = kind === 'trn', tp = kind === 'tp', jet = !trn && !tp;
   const SM = o => paintM(o, hq);
   const big = kind === 'wide' || kind === 'jumbo';
@@ -2124,10 +2125,12 @@ const PLANES = {
   wide: { name: 'Koonj', cls: 'Wide-body long-haul', seats: 350, engTxt: '2 bade jet', diff: 'Mushkil', dl: 3, rot: 3.0, pLim: 17, vs: 74, tw: .27, tfall: 1 / 620, cd0: .018, k: .045, gdrag: .02, qMax: .15, pMax: .48, rMax: .075, resp: 2.2, gLim: 2.5, vsCrash: 4.1, brake: .36, steer: .42, vr: 84, vapp: 78, retract: true, spool: .42, lapse: .72, ceil: 43000, jet: true, maxK: 450, vsi: 6000, flapDeg: 10, ringS: 2.2, near: 5, appD: 6000, glass: true },
   jumbo: { name: 'Uqaab', cls: 'Double-deck super-jumbo', seats: 550, engTxt: '4 jet', diff: 'Bohat mushkil', dl: 4, rot: 2.7, pLim: 16, vs: 70, tw: .25, tfall: 1 / 620, cd0: .019, k: .045, gdrag: .022, qMax: .12, pMax: .36, rMax: .06, resp: 1.6, gLim: 2.5, vsCrash: 3.9, brake: .34, steer: .35, vr: 80, vapp: 74, retract: true, spool: .36, lapse: .72, ceil: 43000, jet: true, maxK: 450, vsi: 6000, flapDeg: 10, ringS: 2.6, near: 6, appD: 6000, glass: true },
 };
-const PKINDS = ['trn', 'tp', 'air', 'wide', 'jumbo'];
+PLANES.stunt = Object.assign({}, PLANES.trn, { name: 'Titli', cls: 'Stunt plane', seats: 2, engTxt: '1 propeller (stunt)', diff: 'Mazedaar', qMax: .8, pMax: 3.6, rMax: .45, resp: 9, gLim: 8, tw: .62, maxK: 230 });
+PSPEC.stunt = PSPEC.trn;
+const PKINDS = ['trn', 'tp', 'air', 'wide', 'jumbo', 'stunt'];
 // geometry the physics needs, taken from the model dimensions
 {
-  const GLH = { trn: [1.5, .25, 2.5], tp: [2.44, 1.0, 4.1], air: [4.2, 1.25, 7.6], wide: [6.1, 2.4, 11], jumbo: [7.15, 3.8, 12.4] };
+  const GLH = { trn: [1.5, .25, 2.5], stunt: [1.5, .25, 2.5], tp: [2.44, 1.0, 4.1], air: [4.2, 1.25, 7.6], wide: [6.1, 2.4, 11], jumbo: [7.15, 3.8, 12.4] };
   for (const k of PKINDS) {
     const P = PLANES[k], SP = PSPEC[k], F = SP.F, [gH, mZ, tr] = GLH[k], W = SP.wing;
     P.gearH = gH; P.mainZ = mZ; P.track = tr; P.belly = F.R * (F.ry || 1) * (k === 'trn' ? 1.15 : 1.05);
@@ -2707,7 +2710,7 @@ function airStep(h) {
   const eff = clamp(q2, .08, 1.2), bank = bankA();
   let pT = IN.roll * K.pMax * eff, qT = IN.pitch * K.qMax * eff, rT = IN.yaw * K.rMax * eff;
   if (attOn()) {   // steady controls: bank and pitch attitude commands, coordinated turn added below
-    pT = bankCmd(IN.roll, bank, BANKMAX[planeKind] || 33, K.pMax * eff, 1.15);
+    pT = bankCmd(IN.roll, bank, BANKMAX[planeKind] || 33, K.pMax * eff * (mission === 0 ? 1.3 : 1), mission === 0 ? 1.7 : 1.15);
     const th = pitchA(), thC = (IN.pitch >= 0 ? IN.pitch * (PITCHMAX[planeKind] || 20) : IN.pitch * 15) * DEG + 2 * DEG * (1 - Math.abs(IN.pitch));
     qT = clamp((thC - th) * 1.3, -K.qMax * eff, K.qMax * eff) * Math.cos(bank);
   } else if (Math.abs(IN.roll) < .05 && Math.abs(bank) < 1.1) pT -= bank * .3;
@@ -2783,6 +2786,7 @@ function crash(why, vs) {
   if (window.__dbg) console.log('crash', why, vs);
 }
 function onTouchdown(vs, type) {
+  if (FUNOK) funTouch(vs, type);
   const v = clamp(-vs / K.vsCrash, 0, 1);
   sScreech(v); shake = Math.max(shake, .2 + v * .6);
   for (const s of [1, -1]) { tmp.set(s * K.track / 2, -K.gearH, K.mainZ).applyQuaternion(S.quat).add(S.pos); for (let i = 0; i < 14; i++) emit(smoke, tmp.x, tmp.y + .3, tmp.z, rnd(-2, 2), rnd(.5, 2), rnd(-2, 2) + S.vel.z * .1, rnd(.8, 1.8), K.span * .06, K.span * .12, .85, .85, .85, .55); }
@@ -2834,6 +2838,7 @@ function placeAir(x, y, z, hdg, V, gamma, flaps, gear) {
 }
 let finishTO = 0;
 function startMission(id) {
+  if (FUNOK) funReset();
   clearTimeout(finishTO); ['start', 'res', 'crash', 'pauseP'].forEach(i => $(i).classList.add('hide'));
   audioInit(); musicStart();
   mission = id; usePlane(planeKind);
@@ -3480,6 +3485,7 @@ function applyProj() {
   cam.userData.n0 = cam.near; cam.updateProjectionMatrix();
 }
 function updateCamera(dt) {
+  if (FUNOK) funTick(dt);
   axes();
   if (STUDIO) { const P = S.pos, d = K.span * STUDIO.d + 8; cam.position.set(P.x + Math.sin(STUDIO.a) * d, P.y + STUDIO.h * K.span + 2, P.z + Math.cos(STUDIO.a) * d); cam.lookAt(P.x, P.y + K.span * .04, P.z); return; }
   const P = S.pos;
@@ -3512,6 +3518,7 @@ function updateCamera(dt) {
     camLook.copy(P).addScaledVector(fwd, K.len * .4).add(tmp2.set(0, hh * .25, 0));
     cam.lookAt(camLook);
   }
+  if (FUNOK) funCam(dt);
   camInit = false;
   if (shake > 0) { cam.position.add(tmp.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).multiplyScalar(shake * (camMode === 1 ? .15 : K.span * .02))); shake = Math.max(0, shake - dt * 1.2); }
 }
@@ -3984,6 +3991,83 @@ function glbWrap(kind, m, lod) {
   return Object.assign({}, m, { body, wings: new T.Group(), surf: [], navs, glb: true });
 }
 
+/* ---------- v2.0 Azaad Uraan extras: livelier chase camera (roll lag, speed shake, throttle FOV), wingtip vapour in hard
+   turns, contrails at altitude, smoke trail (SMOKE button, Titli stunt plane), gold rings to chase and landing bonuses ---------- */
+const FUN = { smoke: false, ring: null, rings: 0, fov: 60, roll: 0, pv: new V3(), n: 1, air: 0, bonusT: -99, cd: 0, hud: null };
+const funTrail = makeParts(1500, T.NormalBlending), funSmoke = makeParts(1700, T.NormalBlending);
+funTrail.mat.uniforms.scale.value = funSmoke.mat.uniforms.scale.value = 400;
+const funV = new V3(), funW = new V3();
+{ const b = $('bSmk'), s = $('sSmk'); FUN.hud = b;
+  b.addEventListener('click', () => { FUN.smoke = !FUN.smoke; s.textContent = FUN.smoke ? 'chalu' : 'band'; b.classList.toggle('on', FUN.smoke); if (FUN.smoke) flash('Smoke trail chalu'); }); }
+function funReset() { FUN.air = 0; FUN.n = 1; FUN.pv.copy(S.vel); if (FUN.ring) FUN.ring.visible = false; FUN.cd = 0; if (planeKind === 'stunt' && !FUN.smoke) $('bSmk').click(); }
+function funRing() {   // the next ring: 1.4-2 km ahead, a little off the nose
+  if (!FUN.ring) { FUN.ring = new T.Mesh(ringGeo, ringOn); scene.add(FUN.ring); }
+  axes(); const h = headA() + rnd(-.35, .35), d = rnd(1400, 2000), sc = Math.max(1.1, K.span / 26);
+  const x = S.pos.x + Math.sin(h) * d, z = S.pos.z - Math.cos(h) * d, g = Math.max(meshH(x, z), 0);
+  const y = Math.max(g + 220 + sc * 40, S.pos.y + rnd(-140, 160));
+  FUN.ring.position.set(x, y, z); FUN.ring.rotation.set(0, -h, 0); FUN.ring.scale.setScalar(sc); FUN.ring.visible = true; FUN.ringR = 36 * sc;
+}
+function funTick(dt) {
+  const fly = state === 'fly' && !S.onGround, free = mission === 0;
+  FUN.hud.style.display = state === 'fly' && free ? '' : 'none';
+  if (dt <= 0) return;
+  // load factor from the change of velocity (for the vapour)
+  axes(); funV.subVectors(S.vel, FUN.pv).divideScalar(dt); FUN.pv.copy(S.vel);
+  FUN.n += ((funV.dot(up) / G + up.y) - FUN.n) * Math.min(1, dt * 6);
+  if (fly) FUN.air += dt; else if (S.onGround && S.gs < 3) FUN.air = 0;
+  const V = S.vel.length(), hq = GFX === 'high';
+  if (fly && V > 40) {
+    // wingtip vapour in hard turns and pull-ups
+    const nLim = K.jet ? 1.55 : 2.1, vap = clamp((FUN.n - nLim) / 1.2, 0, 1);
+    if (vap > 0 && S.pos.y < 9000) for (const s of [1, -1]) for (let i = 0; i < (hq ? 2 : 1); i++) {
+      funW.set(s * K.span / 2 * .98, 0, K.tipZ + rnd(0, .6)).applyQuaternion(S.quat).add(S.pos).addScaledVector(S.vel, -rnd(0, dt));
+      emit(funTrail, funW.x, funW.y, funW.z, S.vel.x * .05, S.vel.y * .05, S.vel.z * .05, .45 + vap * .5, K.span * .012, K.span * .03, .97, .98, 1, .22 + vap * .35);
+    }
+    // contrails from the engines when high and cold
+    if (K.jet && S.pos.y > 7600 && S.n1 > .3) {
+      const xs = planeKind === 'jumbo' ? [.2, .37] : [.17], a = clamp((S.pos.y - 7600) / 1200, 0, 1) * .55;
+      const nn = Math.min(hq ? 5 : 3, Math.ceil(V * dt / (K.span * .05)));
+      for (const xx of xs) for (const s of [1, -1]) for (let i = 0; i < nn; i++) { funW.set(s * K.span * xx, -K.belly * .4, K.tailZ * .25).applyQuaternion(S.quat).add(S.pos).addScaledVector(S.vel, -dt * (i + Math.random()) / nn);
+        emit(funTrail, funW.x, funW.y, funW.z, 0, 0, 0, hq ? 5 : 3, K.span * .04, K.span * .07, .96, .97, 1, a * .8); }
+    }
+    // smoke trail
+    if (FUN.smoke && free) for (let i = 0, ns = Math.min(hq ? 6 : 3, Math.ceil(V * dt / (K.span * .08))); i < ns; i++) {
+      funW.set(0, -K.belly * .3, K.len * .45).applyQuaternion(S.quat).add(S.pos).addScaledVector(S.vel, -dt * (i + Math.random()) / ns);
+      emit(funSmoke, funW.x, funW.y, funW.z, rnd(-1, 1), rnd(-.5, 1), rnd(-1, 1), hq ? 8 : 5, K.span * .06, K.span * .18, .98, .98, .97, .75);
+    }
+  }
+  stepParts(funTrail, dt, 0); stepParts(funSmoke, dt, .4);
+  // rings in Azaad Uraan
+  if (free && fly && S.agl > 60 && FUN.air > 6) {
+    if (!FUN.ring || !FUN.ring.visible) funRing();
+    const r = FUN.ring, d = r.position.distanceTo(S.pos); axes(); funV.subVectors(r.position, S.pos);
+    r.rotation.z += dt * .6;
+    if (d < FUN.ringR * .95) { FUN.rings++; CASH += 100; try { localStorage.setItem('mushtariFlightCash', String(CASH)); } catch (e) { } sChime(); flash(`Chhalla ${FUN.rings}! +100 sikke`); funRing(); }
+    else if (d > 4500 || (funV.dot(fwd) < -150 && d > 300)) funRing();
+  } else if (FUN.ring && !(free && fly)) FUN.ring.visible = false;
+}
+function funTouch(vs, type) {   // landing bonus in Azaad Uraan
+  if (mission !== 0 || type !== 'rwy' || FUN.air < 25 || time - FUN.bonusT < 20) return;
+  const fpm = -vs * FPM; let p = 0, t = '';
+  if (fpm < 180) { p = 1500; t = 'Makhan jaisi landing!'; } else if (fpm < 360) { p = 700; t = 'Achhi landing!'; } else if (fpm < 650) { p = 200; t = 'Theek landing'; }
+  FUN.bonusT = time; FUN.air = 0;
+  if (p) { CASH += p; try { localStorage.setItem('mushtariFlightCash', String(CASH)); } catch (e) { } setTimeout(() => { sChime(); flash(`${t} +${p} sikke (${Math.round(fpm)} ft/min)`); }, 1400); }
+}
+function funCam(dt) {   // after the normal chase camera
+  const chase = camMode !== 1 && camMode !== 2 && state === 'fly';
+  if (!chase) { if (camMode !== 2 && Math.abs(cam.fov - 60) > .05) { cam.fov = 60; cam.updateProjectionMatrix(); } FUN.roll = 0; return; }
+  const V = S.vel.length(), f = clamp(V * KT / (K.maxK || 300), 0, 1.2);
+  const ft = 60 + 9 * clamp(S.thr, 0, 1) * clamp(f * 1.4, 0, 1) + (S.n1 > .97 && K.jet ? 2 : 0);
+  FUN.fov += (ft - FUN.fov) * Math.min(1, dt * 1.5);
+  if (Math.abs(cam.fov - FUN.fov) > .05) { cam.fov = FUN.fov; cam.updateProjectionMatrix(); }
+  FUN.roll += (bankA() * .28 - FUN.roll) * Math.min(1, dt * 2.2);   // the camera leans into the turn a little, late
+  if (!S.onGround) cam.rotateZ(-FUN.roll);
+  const sh = clamp((f - .82) / .3, 0, 1) * (S.onGround ? 0 : 1);
+  if (sh > 0) cam.position.add(funV.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).multiplyScalar(sh * K.span * .0035));
+}
+window.__fun = { st: () => ({ rings: FUN.rings, ring: !!(FUN.ring && FUN.ring.visible), rd: FUN.ring ? Math.round(FUN.ring.position.distanceTo(S.pos)) : -1, n: +FUN.n.toFixed(2), fov: +cam.fov.toFixed(1), smoke: FUN.smoke, cash: CASH, air: +FUN.air.toFixed(1), plane: planeKind, smk: $("bSmk").style.display, tr: funTrail.life.filter(v => v > 0).length, sm: funSmoke.life.filter(v => v > 0).length, n1: S.n1, jet: K.jet, y: Math.round(S.pos.y) }), thru: () => { S.pos.copy(FUN.ring.position); }, touch: v => { FUN.air = 30; funTouch(v, "rwy"); return CASH; } };
+var FUNOK = true;
+
 /* ---------- update check: only inside the Android app (its user agent has MGVC/<versionCode>) ---------- */
 (function updCheck() {
   const m = /MGVC\/(\d+)/.exec(navigator.userAgent); if (!m) return;
@@ -4008,7 +4092,7 @@ window.__studio = (k, a, d, h) => { if (k && PLANES[k]) { usePlane(k); placeOnRu
 let STUNT = (() => { try { return localStorage.getItem('mushtariStunt') === '1'; } catch (e) { return false; } })();
 const BANKMAX = { trn: 45, tp: 35, air: 33, wide: 30, jumbo: 30 }, PITCHMAX = { trn: 25, tp: 20, air: 20, wide: 18, jumbo: 18 };
 function bankCmd(roll, bank, bMaxDeg, pMax, k) { return clamp((roll * bMaxDeg * DEG - bank) * k, -pMax, pMax); }
-function attOn() { return !STUNT && !AP.on && !window.__autopilot; }
+function attOn() { return !STUNT && planeKind !== 'stunt' && !AP.on && !window.__autopilot; }
 { const b = $('tStunt'), lab = () => { b.textContent = 'Stunt: ' + (STUNT ? 'On' : 'Off'); }; lab();
   b.addEventListener('click', () => { STUNT = !STUNT; lab(); try { localStorage.setItem('mushtariStunt', STUNT ? '1' : '0'); } catch (e) { } }); }
 const INS = { r: 0, p: 0 };
