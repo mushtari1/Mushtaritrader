@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+<defs>
+<radialGradient id="bg" cx=".42" cy=".62" r=".75"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".32" stop-color="#b8261b"/><stop offset=".7" stop-color="#2a0d2e"/><stop offset="1" stop-color="#0a0618"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5d6773"/><stop offset=".48" stop-color="#d9e0e8"/><stop offset=".52" stop-color="#b9c3ce"/><stop offset="1" stop-color="#4b5460"/></linearGradient>
+<linearGradient id="can" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#f0a92a"/><stop offset="1" stop-color="#7a3d00"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".2" stop-color="#fff08a"/><stop offset=".55" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ff3b1f" stop-opacity="0"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1.8" dy="2.6" stdDeviation="1.8" flood-color="#000" flood-opacity=".6"/></filter>
+<filter id="gl"><feGaussianBlur stdDeviation="1.4"/></filter>
+</defs>
+<rect width="108" height="108" fill="url(#bg)"/>
+<g stroke="#ffd36b" stroke-width=".7" opacity=".55" stroke-linecap="round"><path d="M14 40 L40 66"/><path d="M22 30 L44 52"/><path d="M60 92 L82 70" opacity=".5"/><path d="M30 88 L46 72"/><path d="M70 22 L84 36" opacity=".4"/></g>
+<g transform="rotate(38 54 54) translate(54 54) scale(.92) translate(-54 -54)">
+<g filter="url(#gl)"><ellipse cx="51.6" cy="95" rx="2.6" ry="10" fill="url(#fl)"/><ellipse cx="56.4" cy="95" rx="2.6" ry="10" fill="url(#fl)"/></g>
+<ellipse cx="51.6" cy="92" rx="1.5" ry="6" fill="url(#fl)"/><ellipse cx="56.4" cy="92" rx="1.5" ry="6" fill="url(#fl)"/>
+<g filter="url(#sh)">
+<path d="M54 14 L57.2 30 L58.6 42 L86 64 L86 68.8 L60.4 66 L60.8 73.5 L71 81 L71 84.4 L59 82 L58.4 86.5 L49.6 86.5 L49 82 L37 84.4 L37 81 L47.2 73.5 L47.6 66 L22 68.8 L22 64 L49.4 42 L50.8 30 Z" fill="url(#metal)"/>
+<path d="M54 14 L54 86.5" stroke="#3a424c" stroke-width=".35" opacity=".6"/>
+<path d="M49.4 42 L58.6 42 M47.6 66 L60.4 66 M30 62.5 L46 52 M78 62.5 L62 52" stroke="#3a424c" stroke-width=".4" opacity=".55" fill="none"/>
+<path d="M50.4 72 L48.6 84 M57.6 72 L59.4 84" stroke="#2d343c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M22 64 L26 64 L26 68.4 L22 68.8 Z M86 64 L82 64 L82 68.4 L86 68.8 Z" fill="#0b6b3a"/>
+<path d="M24 64 L24 68.6 M84 64 L84 68.6" stroke="#fff" stroke-width=".9"/>
+<ellipse cx="54" cy="33" rx="2.5" ry="6.4" fill="url(#can)" stroke="#2d343c" stroke-width=".4"/>
+<rect x="49.8" y="84.6" width="3.6" height="2.4" rx=".6" fill="#2d343c"/><rect x="54.6" y="84.6" width="3.6" height="2.4" rx=".6" fill="#2d343c"/>
+<polygon points="68,60.5 68.9,62.6 71.1,62.6 69.3,63.9 70,66 68,64.7 66,66 66.7,63.9 64.9,62.6 67.1,62.6" fill="#e7b84a"/>
+<polygon points="40,60.5 40.9,62.6 43.1,62.6 41.3,63.9 42,66 40,64.7 38,66 38.7,63.9 36.9,62.6 39.1,62.6" fill="#e7b84a"/>
+</g></g>
+</svg>
