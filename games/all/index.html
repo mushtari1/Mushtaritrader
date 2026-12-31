@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#140a2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Mushtari Games: 10 original casual games in one app. Pinball, sliding puzzle, spider patience, 3D roller ball, colour splitter, fruit slicing, kitchen cooking, Ludo, block puzzle and Rung (Court Piece).">
+<meta name="description" content="Mushtari Games: 10 original casual games in one app. Pinball, sliding puzzle, Klondike solitaire, 3D roller ball, colour splitter, fruit slicing, kitchen cooking, Ludo, block puzzle and Rung (Court Piece).">
 <title>Mushtari Games</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -30,6 +30,10 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
 .tog button,.pbtn{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);font-weight:800;font-size:12px;letter-spacing:.5px}
 .tog button.off,.pbtn.off{opacity:.5}
 .tog svg,.pbtn svg{width:16px;height:16px;fill:#fff}
+.vol{display:flex;align-items:center;gap:10px;justify-content:center;margin:-4px auto 14px;max-width:330px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);font-weight:800;font-size:12px}
+.vol svg{width:18px;height:18px;fill:#fff;flex:none}
+.vol input{flex:1;height:34px;accent-color:#ffd75a;touch-action:pan-x}
+.vol b{width:34px;text-align:right}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .gc{position:relative;border-radius:20px;overflow:hidden;height:200px;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.18);transform:translateZ(0);transition:transform .12s}
 .gc:active{transform:scale(.96)}
@@ -42,6 +46,11 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
 .dl{display:block;text-align:center;text-decoration:none;color:#2a1400;font-weight:900;font-size:15px;border-radius:16px;padding:14px;margin:18px 0 0;background:linear-gradient(180deg,#ffe066,#ff9f1a);box-shadow:0 6px 0 #a14d00,0 10px 24px rgba(255,150,30,.35);letter-spacing:.5px}
 .site{text-align:center;font-size:12px;font-weight:800;letter-spacing:1.5px;opacity:.7;margin-top:16px}
 .foot{text-align:center;font-size:10px;opacity:.5;margin-top:4px}
+.upd{display:block;text-decoration:none;text-align:center;margin:0 0 12px;padding:12px 14px;border-radius:16px;color:#2a1400;background:linear-gradient(180deg,#fff2a8,#ffc21a 55%,#ff9f1a);box-shadow:0 0 0 2px #fff6c8 inset,0 6px 0 #a14d00,0 0 26px rgba(255,210,60,.75);animation:updg 1.4s ease-in-out infinite;cursor:pointer}
+.upd b{display:block;font-size:15px;font-weight:900;letter-spacing:.4px}.upd small{display:block;font-size:11px;font-weight:700;opacity:.8;margin-top:3px}
+@keyframes updg{0%,100%{box-shadow:0 0 0 2px #fff6c8 inset,0 6px 0 #a14d00,0 0 14px rgba(255,210,60,.5)}50%{box-shadow:0 0 0 2px #fff6c8 inset,0 6px 0 #a14d00,0 0 34px rgba(255,220,80,1)}}
+.ucheck{display:block;margin:12px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:9px 16px;font:800 12px Inter,Roboto,sans-serif}
+.umsg{text-align:center;font-size:12px;font-weight:800;margin-top:6px;min-height:14px;color:#7dff8a}
 /* ---------- in-game hud ---------- */
 #hud{position:fixed;left:0;right:0;top:0;z-index:3;pointer-events:none;padding:calc(env(safe-area-inset-top) + 8px) 10px 0;display:flex;align-items:center;gap:8px}
 .hb{pointer-events:auto;width:40px;height:40px;border-radius:13px;background:rgba(10,6,30,.55);border:1.5px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;flex:none}
@@ -73,14 +82,6 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
 .pop{font-size:30px;font-weight:900;font-style:italic;animation:pop 1.2s ease-out forwards;text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 18px currentColor}
 @keyframes pop{0%{transform:scale(.5);opacity:0}15%{transform:scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
 #load{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;font-weight:800;background:rgba(8,4,24,.85)}
-.bh{font-size:13px;font-weight:900;letter-spacing:3px;color:#ffd75a;margin:4px 2px 10px;text-shadow:0 0 10px rgba(255,190,60,.5)}
-.bgl{display:grid;gap:12px;margin-bottom:20px}
-.bg{position:relative;display:block;height:118px;border-radius:20px;overflow:hidden;text-decoration:none;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 1.5px rgba(255,255,255,.2);transition:transform .12s}
-.bg:active{transform:scale(.97)}
-.bg svg{position:absolute;right:-6px;bottom:-4px;height:112px;opacity:.95}
-.bg .bn{position:absolute;left:16px;top:18px;font-size:22px;font-weight:900;font-style:italic;text-shadow:0 2px 0 rgba(0,0,0,.4)}
-.bg .bs{position:absolute;left:16px;top:52px;max-width:58%;font-size:12px;font-weight:700;opacity:.92;line-height:1.3}
-.bg .bp{position:absolute;left:16px;bottom:12px;font-size:11px;font-weight:900;letter-spacing:1px;background:rgba(0,0,0,.4);padding:4px 10px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -88,13 +89,15 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
 <div id="menu">
   <canvas id="mbg"></canvas>
   <div id="mwrap">
+    <a class="upd hide" id="upd"></a>
     <div class="logo"><div class="l1">MUSHTARI</div><div class="l2">GAMES</div><div class="l3">10 khel, ek app</div></div>
     <div class="tog"><button id="tsnd"></button><button id="tmus"></button></div>
-    
+    <div class="vol" id="mvol"></div>
     <div id="grid"></div>
     <a class="dl" id="dl" href="/games/all/Mushtari-Games.apk">Download APK (Android App)</a>
     <div class="site">mushtaritrader.com</div>
     <div class="foot">Koi ads nahi. Koi purchase nahi. Bas khel!</div>
+    <button class="ucheck hide" id="ucheck">Update check karein</button><div class="umsg" id="umsg"></div>
   </div>
 </div>
 <div id="hud" class="hide">
@@ -128,52 +131,81 @@ const store = {
   set(k, v) { try { localStorage.setItem('mg_' + k, JSON.stringify(v)); } catch (e) {} }
 };
 
-/* ---------------- audio (all sounds synthesised in WebAudio, original) ---------------- */
+/* ---------------- audio (all sounds synthesised in WebAudio, original) ----------------
+   Phone notes: (1) Android counts only pointerup/touchend/click (not a touch pointerdown) as a user gesture, so
+   we create AND resume the AudioContext on every gesture type until it is "running". (2) Phone speakers play
+   almost nothing below ~300 Hz, so low tones get extra harmonics, and the mix goes through a limiter with
+   make-up gain so it is loud but does not clip. (3) A master volume (mg_vol) scales everything. */
 const AU = {
-  ctx: null, master: null, sfxBus: null, musBus: null,
-  sound: store.get('sound', true), music: store.get('music', true),
+  ctx: null, master: null, sfxBus: null, musBus: null, fired: 0,
+  sound: store.get('sound', true), music: store.get('music', true), vol: store.get('vol', 0.85),
+  SFXV: 1.0, MUSV: 0.42,
   init() {
-    if (this.ctx) { if (this.ctx.state === 'suspended') this.ctx.resume(); return; }
+    if (this.ctx) { if (this.ctx.state !== 'running') { try { const pr = this.ctx.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} } return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-    const c = this.ctx = new AC();
-    this.master = c.createGain(); this.master.gain.value = 0.9;
-    const comp = c.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4;
-    this.master.connect(comp); comp.connect(c.destination);
-    this.sfxBus = c.createGain(); this.sfxBus.gain.value = this.sound ? 0.7 : 0; this.sfxBus.connect(this.master);
-    this.musBus = c.createGain(); this.musBus.gain.value = this.music ? 0.3 : 0; this.musBus.connect(this.master);
+    let c; try { c = new AC({ latencyHint: 'interactive' }); } catch (e) { c = new AC(); }
+    this.ctx = c;
+    this.master = c.createGain(); this.master.gain.value = this.vol;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.knee.value = 8; comp.ratio.value = 10; comp.attack.value = .002; comp.release.value = .16;
+    const make = c.createGain(); make.gain.value = 1.35;
+    this.master.connect(comp); comp.connect(make); make.connect(c.destination);
+    this.sfxBus = c.createGain(); this.sfxBus.gain.value = this.sound ? this.SFXV : 0; this.sfxBus.connect(this.master);
+    this.musBus = c.createGain(); this.musBus.gain.value = this.music ? this.MUSV : 0; this.musBus.connect(this.master);
     const len = c.sampleRate; const b = this.noiseBuf = c.createBuffer(1, len, c.sampleRate); const d = b.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    try { const sb = c.createBufferSource(); sb.buffer = c.createBuffer(1, 1, c.sampleRate); sb.connect(c.destination); sb.start(0); } catch (e) {} // unlock trick for older WebViews
+    c.onstatechange = () => { if (c.state === 'running' && MUS.style) MUS.next = c.currentTime + .05; };
+    if (c.state !== 'running') { try { const pr = c.resume(); if (pr && pr.catch) pr.catch(() => {}); } catch (e) {} }
     if (state === 'menu') MUS.start(MENU_MUSIC); else if (cur) MUS.start(cur.music);
   },
+  get running() { return !!this.ctx && this.ctx.state === 'running'; },
   tone(f, dur = .12, type = 'sine', vol = .3, f2 = 0, delay = 0, bus) {
     const c = this.ctx; if (!c || (!this.sound && !bus)) return;
-    const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(bus || this.sfxBus); o.start(t); o.stop(t + dur + 0.05);
+    const t = c.currentTime + delay, g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol), t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(bus || this.sfxBus);
+    // phone-speaker helper: low, pure tones also get their 2nd (and 3rd) harmonic so they can be heard
+    const hs = f < 420 && (type === 'sine' || type === 'triangle') ? (f < 220 ? [1, 2, 3] : [1, 2]) : [1];
+    for (const h of hs) {
+      const o = c.createOscillator(); o.type = h === 1 ? type : 'sine';
+      o.frequency.setValueAtTime(f * h, t); if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2 * h), t + dur);
+      let out = g; if (h > 1) { out = c.createGain(); out.gain.value = h === 2 ? .7 : .4; out.connect(g); }
+      o.connect(out); o.start(t); o.stop(t + dur + 0.05);
+    }
+    this.fired++;
   },
   noise(dur = .15, vol = .3, freq = 2000, q = 1, type = 'bandpass', delay = 0, f2 = 0) {
     const c = this.ctx; if (!c || !this.sound) return;
     const t = c.currentTime + delay, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
     s.buffer = this.noiseBuf; s.loop = true; f.type = type; f.frequency.setValueAtTime(freq, t); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + dur); f.Q.value = q;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(.0002, vol), t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f); f.connect(g); g.connect(this.sfxBus); s.start(t, Math.random()); s.stop(t + dur + 0.05);
+    this.fired++;
   },
-  setSound(on) { this.sound = on; store.set('sound', on); if (this.sfxBus) this.sfxBus.gain.value = on ? 0.7 : 0; },
-  setMusic(on) { this.music = on; store.set('music', on); if (this.musBus) this.musBus.gain.value = on ? 0.3 : 0; }
+  // a short plucked note with body (sounds like a soft marimba/rabab pluck on small speakers)
+  pluck(f, dur = .25, vol = .25, delay = 0) { this.tone(f, dur, 'triangle', vol, 0, delay); this.tone(f * 2, dur * .5, 'square', vol * .12, 0, delay); this.tone(f * 3.01, dur * .25, 'sine', vol * .25, 0, delay); },
+  knock(f = 300, vol = .3, delay = 0) { this.tone(f, .07, 'sine', vol, f * .55, delay); this.noise(.035, vol * .7, f * 4, 1.4, 'bandpass', delay); },
+  setSound(on) { this.sound = on; store.set('sound', on); if (this.sfxBus) this.sfxBus.gain.value = on ? this.SFXV : 0; },
+  setMusic(on) { this.music = on; store.set('music', on); if (this.musBus) this.musBus.gain.value = on ? this.MUSV : 0; },
+  setVol(v) { this.vol = clamp(v, 0, 1); store.set('vol', this.vol); if (this.master) this.master.gain.setTargetAtTime(this.vol, this.ctx.currentTime, .02); }
 };
+// unlock audio on any kind of user gesture (Android WebView/Chrome only count pointerup/touchend/click/keydown)
+['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (!AU.running) AU.init(); }, { capture: true, passive: true }));
 const SFX = {
-  tap() { AU.tone(660, .06, 'triangle', .18, 880); },
-  click() { AU.tone(1200, .03, 'square', .05); },
-  good() { AU.tone(660, .1, 'triangle', .22); AU.tone(990, .16, 'triangle', .2, 0, .07); },
-  coin() { AU.tone(988, .07, 'square', .09); AU.tone(1319, .2, 'square', .09, 0, .06); },
-  bad() { AU.tone(220, .25, 'sawtooth', .14, 110); },
-  pop() { AU.tone(400, .08, 'sine', .3, 900); },
-  card() { AU.noise(.05, .25, 3500, 1.2, 'bandpass'); },
-  win() { [523, 659, 784, 1047].forEach((f, i) => AU.tone(f, .28, 'triangle', .2, 0, i * .11)); },
-  lose() { [392, 330, 262, 196].forEach((f, i) => AU.tone(f, .3, 'triangle', .16, 0, i * .14)); },
-  whoosh() { AU.noise(.18, .2, 600, .8, 'bandpass', 0, 3000); },
-  splat() { AU.noise(.12, .35, 900, .7, 'lowpass'); AU.tone(160, .12, 'sine', .25, 60); }
+  tap() { AU.tone(700, .07, 'triangle', .3, 1000); AU.noise(.02, .12, 4000, 2); },
+  click() { AU.tone(1500, .035, 'square', .07); AU.tone(900, .04, 'triangle', .14); },
+  good() { AU.pluck(784, .16, .3); AU.pluck(1175, .22, .28, .07); },
+  coin() { AU.tone(988, .08, 'square', .14); AU.tone(1319, .28, 'square', .14, 0, .07); AU.tone(2637, .2, 'sine', .08, 0, .07); },
+  bad() { AU.tone(260, .28, 'sawtooth', .2, 130); AU.tone(247, .28, 'square', .08, 120); },
+  pop() { AU.tone(420, .09, 'sine', .4, 1000); AU.noise(.03, .15, 3000, 2); },
+  card() { AU.noise(.05, .35, 3500, 1.2, 'bandpass'); AU.tone(1800, .02, 'triangle', .06); },
+  win() { [523, 659, 784, 1047].forEach((f, i) => { AU.pluck(f, .32, .26, i * .11); }); AU.tone(1568, .6, 'triangle', .14, 0, .44); AU.tone(2093, .6, 'sine', .08, 0, .5); AU.noise(.5, .1, 8000, .7, 'highpass', .44); },
+  lose() { [392, 330, 262, 196].forEach((f, i) => AU.tone(f, .32, 'triangle', .26, 0, i * .15)); },
+  whoosh() { AU.noise(.22, .32, 500, .8, 'bandpass', 0, 3500); },
+  splat() { AU.noise(.14, .45, 900, .7, 'lowpass'); AU.tone(200, .12, 'sine', .35, 70); },
+  cheer() { for (let i = 0; i < 6; i++) AU.noise(.35, .09, rnd(900, 2400), 3, 'bandpass', i * .05); [1047, 1319, 1568].forEach((f, i) => AU.tone(f, .3, 'triangle', .14, 0, .1 + i * .06)); },
+  boing(f = 220) { AU.tone(f, .35, 'sine', .4, f * 2.2); AU.tone(f * 1.5, .25, 'triangle', .14, f * 3); },
+  combo(n) { const b = 523 * Math.pow(2, Math.min(n, 12) / 12 * 2); [0, 4, 7, 12].forEach((s, i) => AU.pluck(b * Math.pow(2, s / 12), .2, .22, i * .055)); AU.noise(.3, .08, 7000, .7, 'highpass', .1); }
 };
 
 /* ---- generative background music: each game has its own key, tempo, chords and tune (original) ---- */
@@ -195,18 +227,18 @@ const MUS = {
       const deg = d => { const o = Math.floor(d / sc.length); return root + sc[((d % sc.length) + sc.length) % sc.length] + 12 * o; };
       const t = Math.max(0, this.next - c.currentTime);
       if (AU.music) {
-        if (st % 4 === 0) AU.tone(this.hz(deg(chord) - 24), spb * 1.8, 'triangle', .26, 0, t, AU.musBus);
-        if (s.off && st % 4 === 2) AU.tone(this.hz(deg(chord + 4) - 24), spb * .9, 'triangle', .14, 0, t, AU.musBus);
+        if (st % 4 === 0) AU.tone(this.hz(deg(chord) - 12), spb * 1.8, 'triangle', .26, 0, t, AU.musBus);
+        if (s.off && st % 4 === 2) AU.tone(this.hz(deg(chord + 4) - 12), spb * .9, 'triangle', .13, 0, t, AU.musBus);
         const ar = s.arp[st % s.arp.length];
-        if (ar !== null) AU.tone(this.hz(deg(chord + ar) + 12), spb * 1.4, s.wave, .06, 0, t, AU.musBus);
+        if (ar !== null) AU.tone(this.hz(deg(chord + ar) + 12), spb * 1.4, s.wave, s.wave === 'square' ? .045 : .1, 0, t, AU.musBus);
         const m = s.mel[(st / 2 + bar * 3) % s.mel.length | 0];
-        if (m !== null && st % 2 === 0) AU.tone(this.hz(deg(chord + m) + 24), spb * 2.2, 'sine', .05, 0, t, AU.musBus);
-        if (s.perc) { if (st % 4 === 0) this.kick(t); if (st % 2 === 1) this.hat(t, st % 4 === 3 ? .045 : .022); }
+        if (m !== null && st % 2 === 0) { AU.tone(this.hz(deg(chord + m) + 24), spb * 2.2, 'triangle', .085, 0, t, AU.musBus); AU.tone(this.hz(deg(chord + m) + 36), spb * 1.2, 'sine', .02, 0, t, AU.musBus); }
+        if (s.perc) { if (st % 4 === 0) this.kick(t); if (st % 2 === 1) this.hat(t, st % 4 === 3 ? .07 : .035); }
       }
       this.step++; this.next += spb;
     }
   },
-  kick(t) { const c = AU.ctx, o = c.createOscillator(), g = c.createGain(), T = c.currentTime + t; o.frequency.setValueAtTime(130, T); o.frequency.exponentialRampToValueAtTime(40, T + .12); g.gain.setValueAtTime(.3, T); g.gain.exponentialRampToValueAtTime(.001, T + .16); o.connect(g); g.connect(AU.musBus); o.start(T); o.stop(T + .2); },
+  kick(t) { const c = AU.ctx, o = c.createOscillator(), g = c.createGain(), T = c.currentTime + t; o.frequency.setValueAtTime(170, T); o.frequency.exponentialRampToValueAtTime(55, T + .12); g.gain.setValueAtTime(.34, T); g.gain.exponentialRampToValueAtTime(.001, T + .16); o.connect(g); g.connect(AU.musBus); o.start(T); o.stop(T + .2); AU.tone(340, .05, 'sine', .14, 160, t, AU.musBus); },
   hat(t, v) { const c = AU.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), T = c.currentTime + t; s.buffer = AU.noiseBuf; f.type = 'highpass'; f.frequency.value = 7000; g.gain.setValueAtTime(v, T); g.gain.exponentialRampToValueAtTime(.001, T + .05); s.connect(f); f.connect(g); g.connect(AU.musBus); s.start(T, Math.random()); s.stop(T + .06); }
 };
 const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], KAFI = [0, 2, 3, 5, 7, 9, 10];
@@ -321,7 +353,11 @@ function iconSnd(on) { return `<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L
 function iconMus(on) { return `<svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3h-6z"/>${on ? '' : '<path d="M3 3l18 18" stroke="#fff" stroke-width="2.4"/>'}</svg>`; }
 function sndBtn() { return `<button class="pbtn ${AU.sound ? '' : 'off'}" data-a="snd">${iconSnd(AU.sound)} Awaz ${AU.sound ? 'ON' : 'OFF'}</button>`; }
 function musBtn() { return `<button class="pbtn ${AU.music ? '' : 'off'}" data-a="mus">${iconMus(AU.music)} Music ${AU.music ? 'ON' : 'OFF'}</button>`; }
+function volHtml() { const v = Math.round(AU.vol * 100); return `<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 12a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>Awaz</span><input type="range" min="0" max="100" step="5" value="${v}" data-vol="1" aria-label="Volume"><b>${v}%</b>`; }
+function onVol(e) { const i = e.target; if (!i.dataset || !i.dataset.vol) return; AU.init(); AU.setVol(i.value / 100); const b = i.parentNode.querySelector('b'); if (b) b.textContent = i.value + '%'; if (!AU.sound) { AU.setSound(true); refreshTog(); } if (e.type === 'change') SFX.coin(); else if (Math.random() < .5) SFX.click(); }
+document.addEventListener('input', onVol); document.addEventListener('change', onVol);
 function refreshTog() {
+  if (!$('mvol').querySelector('input')) $('mvol').innerHTML = volHtml(); else { const i = $('mvol').querySelector('input'); i.value = Math.round(AU.vol * 100); $('mvol').querySelector('b').textContent = i.value + '%'; }
   $('tsnd').innerHTML = iconSnd(AU.sound) + ' AWAZ ' + (AU.sound ? 'ON' : 'OFF'); $('tsnd').classList.toggle('off', !AU.sound);
   $('tmus').innerHTML = iconMus(AU.music) + ' MUSIC ' + (AU.music ? 'ON' : 'OFF'); $('tmus').classList.toggle('off', !AU.music);
 }
@@ -337,26 +373,64 @@ $('pn').addEventListener('click', e => {
   else if (a === 'again' || a === 'restart') { hidePanel(); startGame(cur); }
   else if (a === 'home') { hidePanel(); goMenu(); }
   else if (a === 'how') showPanel(howHtml(cur, false));
+  else if (a === 'uclose') hidePanel();
+  else if (a === 'udl') UPD.download();
   else if (a === 'snd') { AU.setSound(!AU.sound); b.outerHTML = sndBtn(); refreshTog(); }
   else if (a === 'mus') { AU.setMusic(!AU.music); b.outerHTML = musBtn(); refreshTog(); }
   else if (cur && cur.onPanel) cur.onPanel(a);
 });
 function pause() {
   if (state !== 'game' || paused) return; paused = true; state = 'paused';
-  showPanel(`<div class="pt">Ruko!</div><div class="ps">Game paused</div><div class="row2">${sndBtn()}${musBtn()}</div><button class="bt go" data-a="resume">Jaari rakho</button><button class="bt" data-a="restart">Naya khel</button><button class="bt" data-a="how">Kaise khelein?</button><button class="bt" data-a="home">Home</button>`);
+  showPanel(`<div class="pt">Ruko!</div><div class="ps">Game paused</div><div class="row2">${sndBtn()}${musBtn()}</div><div class="vol" style="margin:10px 0 0">${volHtml()}</div><button class="bt go" data-a="resume">Jaari rakho</button><button class="bt" data-a="restart">Naya khel</button><button class="bt" data-a="how">Kaise khelein?</button><button class="bt" data-a="home">Home</button>`);
 }
 $('hpause').onclick = () => { AU.init(); SFX.tap(); pause(); };
 $('hback').onclick = () => { SFX.tap(); if (cur && cur.back && cur.back()) return; goMenu(); };
 $('tsnd').onclick = () => { AU.init(); AU.setSound(!AU.sound); refreshTog(); SFX.tap(); };
-$('tmus').onclick = () => { AU.init(); AU.setMusic(!AU.music); refreshTog(); };
+$('tmus').onclick = () => { AU.init(); AU.setMusic(!AU.music); refreshTog(); SFX.tap(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); if (AU.ctx) AU.ctx.suspend(); } else if (AU.ctx) AU.ctx.resume(); });
+
+/* ---------- in-app update check: compares the app's own versionCode (MGVC in the user agent) with version.json
+   on the website. Release step: every new APK -> bump versionCode/versionName in games/all/version.json. ---------- */
+const UPD = {
+  URL: 'https://mushtaritrader.com/games/all/version.json', EVERY: 6 * 3600e3,
+  mine() { const m = navigator.userAgent.match(/MGVC\/(\d+)/); return m ? +m[1] : (IN_APP ? 0 : -1); },
+  esc: s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
+  show(r) {
+    const el = $('upd'), mine = this.mine();
+    if (!r || !(+r.versionCode > mine) || mine < 0) { el.classList.add('hide'); return false; }
+    this.remote = r; el.innerHTML = `<b>NAYA UPDATE AAYA HAI: v${this.esc(r.versionName)} · Dabayein</b>${r.notes ? `<small>${this.esc(r.notes)}</small>` : ''}`;
+    el.classList.remove('hide'); return true;
+  },
+  async check(force) {
+    const mine = this.mine(); if (mine < 0) return; // on the website there is nothing to update
+    if (!force) { this.show(store.get('upd_remote', null)); if (Date.now() - store.get('upd_last', 0) < this.EVERY) return; }
+    const ac = window.AbortController ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 6000);
+    try {
+      const res = await fetch(this.URL + '?t=' + Date.now(), { cache: 'no-store', signal: ac ? ac.signal : undefined });
+      if (!res.ok) throw new Error('http ' + res.status);
+      const r = await res.json(); store.set('upd_last', Date.now()); store.set('upd_remote', { versionCode: r.versionCode, versionName: r.versionName, apk: r.apk, notes: r.notes });
+      const has = this.show(r); if (force) { $('umsg').textContent = has ? 'Naya version mil gaya! Upar wala button dabayein' : 'Aap ke paas naya version hai ✅'; if (has) SFX.coin(); }
+    } catch (e) { if (force) $('umsg').textContent = 'Internet nahi mila, baad mein koshish karein'; } // offline: quiet
+    finally { clearTimeout(to); }
+  },
+  open() {
+    if (!this.remote) return; AU.init(); SFX.good();
+    showPanel(`<div class="pt">Naya Update</div><div class="ps">v${this.esc(this.remote.versionName)}</div>
+      <div style="font-size:14px;line-height:1.5;margin:12px 0">Download ke baad file par tap karein &rarr; <b>Install (Update)</b>.<br>Aap ka score aur data mehfooz rahega.</div>
+      <button class="bt go" data-a="udl">Download shuru karo</button><button class="bt" data-a="uclose">Baad mein</button>`);
+    this.download();
+  },
+  download() { if (this.remote && /^https:\/\//.test(this.remote.apk || '')) location.href = this.remote.apk; } // HubClient sends it to the browser
+};
+$('upd').onclick = e => { e.preventDefault(); UPD.open(); };
+if (UPD.mine() >= 0) { $('ucheck').classList.remove('hide'); $('ucheck').onclick = () => { AU.init(); SFX.tap(); $('umsg').textContent = 'Check ho raha hai...'; UPD.check(true); }; }
 
 function goMenu() {
   if (cur && cur.stop) cur.stop();
   cur = null; state = 'menu'; paused = false; MUS.start(MENU_MUSIC); hidePanel();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   $('hud').classList.add('hide'); $('menu').classList.remove('hide'); $('pops').innerHTML = '';
-  buildMenu();
+  buildMenu(); UPD.check(false);
 }
 function startGame(g) {
   if (cur && cur.stop) cur.stop();
@@ -457,7 +531,7 @@ function drawIcon(c, S, fg) {
 <script src="js/cards.js"></script>
 <script src="js/pinball.js"></script>
 <script src="js/puzzle.js"></script>
-<script src="js/spider.js"></script>
+<script src="js/solitaire.js"></script>
 <script src="js/roller.js"></script>
 <script src="js/splitter.js"></script>
 <script src="js/fruit.js"></script>
@@ -471,10 +545,10 @@ if (QS.get('icon')) {
   const fg = QS.get('icon') === '2', S = fg ? 432 : 512; $('menu').classList.add('hide');
   cv.style.width = S + 'px'; cv.style.height = S + 'px'; cv.width = S; cv.height = S; drawIcon(ctx, S, fg);
 } else {
-  buildMenu(); requestAnimationFrame(frame);
+  buildMenu(); requestAnimationFrame(frame); UPD.check(false);
   const g = QS.get('g'); if (g) { const gg = GAMES.find(x => x.id === g); if (gg) startGame(gg); }
 }
-window.__mg = { GAMES, MG, UI, get cur() { return cur; }, get state() { return state; }, startGame, goMenu };
+window.__mg = { GAMES, MG, UI, AU, SFX, UPD, get cur() { return cur; }, get state() { return state; }, startGame, goMenu };
 </script>
 </body>
 </html>
