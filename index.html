@@ -443,8 +443,9 @@
         <button type="button" onclick="window.closeWelcomePopup();window.installMushtariApp()" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#063321;color:#6ee7b7;border:2px solid rgba(16,185,129,.85)"><span>📲 Mushtari Trader App (Free)</span><span>→</span></button>
         <a href="/accounts/" onclick="return window.getAccountsApp(event,'accounts_popup')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📒 Mushtari Accounts App (Free)</span><span>→</span></a>
         <a href="/tv/" onclick="return window.getTvApp(event,'tv_menu')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>📺 Mushtari TV App (Free)</span><span>→</span></a>
+        <a href="/games/all/Mushtari-Games.apk" onclick="window.closeWelcomePopup&&window.closeWelcomePopup();return window.getGameApp(event,'all')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:linear-gradient(90deg,#6b2bd9,#ff8a1f);color:#fff;border:2px solid #ffd75a"><span>🎮 Mushtari Games: Sab Games Ek App (Free)</span><span>⬇</span></a>
         <a href="/games/fight/Mushtari-Fight.apk" onclick="window.closeWelcomePopup&&window.closeWelcomePopup();return window.getGameApp(event,'fight')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>✈️ Mushtari Fighter Jet: Install (Free)</span><span>⬇</span></a>
-        <a href="/games/dangal/Mushtari-Dangal.apk" onclick="window.closeWelcomePopup&&window.closeWelcomePopup();return window.getGameApp(event,'dangal')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>🤼 Mushtari Fighting Game: Install (Free)</span><span>⬇</span></a>
+        <a href="/games/racer/Mushtari-Racer.apk" onclick="window.closeWelcomePopup&&window.closeWelcomePopup();return window.getGameApp(event,'racer')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>🏍️ Mushtari Racer: Install (Free)</span><span>⬇</span></a>
         <a href="/games/flight/Mushtari-Flight.apk" onclick="window.closeWelcomePopup&&window.closeWelcomePopup();return window.getGameApp(event,'flight')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>🛫 Mushtari Flight Simulator: Install (Free)</span><span>⬇</span></a>
         <a href="/games/karachi/Mushtari-Karachi.apk" onclick="window.closeWelcomePopup&&window.closeWelcomePopup();return window.getGameApp(event,'karachi')" class="w-full flex items-center justify-between text-sm px-4 py-3 rounded-xl cursor-pointer font-hud font-black" style="background:#0b0b0b;color:#d4af37;border:2px solid #d4af37"><span>🌆 Mushtari Karachi (Open City): Install (Free)</span><span>⬇</span></a>
         <a href="/simulator/" onclick="try{gtag('event','demo_popup')}catch(e){}" class="w-full flex items-center justify-between bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-hud font-black text-sm px-4 py-3 rounded-xl cursor-pointer"><span>📈 Demo Trading Practice (Free)</span><span>→</span></a>
@@ -722,6 +723,16 @@
           </script>
 
           <!-- MUSHTARI GAMES (user 2026-12-29: two separate slabs, each with its own INSTALL button) -->
+          <!-- ALL-IN-ONE MUSHTARI GAMES APP (user 2026-12-31: one app + separate APKs) -->
+          <a href="/games/all/Mushtari-Games.apk" id="game-all-banner" onclick="return window.getGameApp(event,'all')"
+            style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:3px solid #ffd75a;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
+            <img src="/games/all/icon-192.png" alt="Mushtari Games" style="width:56px;height:56px;border-radius:12px;flex:none">
+            <span style="display:flex;flex-direction:column;flex:1;min-width:0">
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Games · Sab Games Ek App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">NEW</span></span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Karachi, Racer, Flight, Jet Fighter aur 10 chhote games: sab ek hi app mein. Free, koi ads nahi</span>
+            </span>
+            <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
+          </a>
           <a href="/games/fight/Mushtari-Fight.apk" id="game-fight-banner" onclick="return window.getGameApp(event,'fight')"
             style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
             <img src="/games/fight/icon-192.png" alt="Mushtari Fighter Jet" style="width:56px;height:56px;border-radius:12px;flex:none">
@@ -731,12 +742,12 @@
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
           </a>
-          <a href="/games/dangal/Mushtari-Dangal.apk" id="game-dangal-banner" onclick="return window.getGameApp(event,'dangal')"
+          <a href="/games/racer/Mushtari-Racer.apk" id="game-racer-banner" onclick="return window.getGameApp(event,'racer')"
             style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
-            <img src="/games/dangal/icon-192.png" alt="Mushtari Fighting Game" style="width:56px;height:56px;border-radius:12px;flex:none">
+            <img src="/games/racer/icon-192.png" alt="Mushtari Racer" style="width:56px;height:56px;border-radius:12px;flex:none">
             <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Fighting Game · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">GAME</span></span>
-              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">v2.3: 5 pehalwan chunein (naye: DEV, BADSHAH), asli jaisi bheed, PIN 1-2-3. Free</span>
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Racer · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">GAME</span></span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">Raat ki sadak par Mushtari bike ya gaari ki tez race. Free, bina internet bhi</span>
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
           </a>
@@ -4336,7 +4347,7 @@ fetch('/accounts/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r
   <!-- MUSHTARI GAMES: Android gets the game APK (install steps shown), everyone else opens the web game -->
   <script>
     window.getGameApp=function(e,k){
-      var G={fight:['MUSHTARI FIGHTER JET','/games/fight/Mushtari-Fight.apk','Mushtari-Fight.apk','/games/fight/'],dangal:['MUSHTARI FIGHTING GAME','/games/dangal/Mushtari-Dangal.apk','Mushtari-Dangal.apk','/games/dangal/'],flight:['MUSHTARI FLIGHT SIMULATOR','/games/flight/Mushtari-Flight.apk','Mushtari-Flight.apk','/games/flight/'],karachi:['MUSHTARI KARACHI','/games/karachi/Mushtari-Karachi.apk','Mushtari-Karachi.apk','/games/karachi/'],demo:['MUSHTARI DEMO TRADING','/simulator/Mushtari-Demo-Trading.apk','Mushtari-Demo-Trading.apk','/simulator/']}[k], W=G[3];
+      var G={fight:['MUSHTARI FIGHTER JET','/games/fight/Mushtari-Fight.apk','Mushtari-Fight.apk','/games/fight/'],dangal:['MUSHTARI FIGHTING GAME','/games/dangal/Mushtari-Dangal.apk','Mushtari-Dangal.apk','/games/dangal/'],all:['MUSHTARI GAMES','/games/all/Mushtari-Games.apk','Mushtari-Games.apk','/games/all/'],racer:['MUSHTARI RACER','/games/racer/Mushtari-Racer.apk','Mushtari-Racer.apk','/games/racer/'],flight:['MUSHTARI FLIGHT SIMULATOR','/games/flight/Mushtari-Flight.apk','Mushtari-Flight.apk','/games/flight/'],karachi:['MUSHTARI KARACHI','/games/karachi/Mushtari-Karachi.apk','Mushtari-Karachi.apk','/games/karachi/'],demo:['MUSHTARI DEMO TRADING','/simulator/Mushtari-Demo-Trading.apk','Mushtari-Demo-Trading.apk','/simulator/']}[k], W=G[3];
       try{ if(window.gtag) gtag('event','game_install_'+k); }catch(_){}
       var ua=navigator.userAgent;
       if(e) e.preventDefault();
