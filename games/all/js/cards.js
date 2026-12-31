@@ -10,6 +10,15 @@ const CARDS = (() => {
   function setFour(v) { four = !!v; for (let i = 0; i < 4; i++) SUITCOL[i] = (four ? COL4 : COL2)[i]; }
   const SUITNAME = ['Hukum', 'Paan', 'Eent', 'Chiryi']; // spade, heart, diamond, club (local names)
   const cache = new Map();
+  let paperP = null;
+  function paper() { // tiny linen/paper grain pattern (seeded), shared by every card face
+    if (paperP) return paperP; const t = mkCanvas(64, 64), g = t.getContext('2d'), im = g.createImageData(64, 64), d = im.data, R = FX.rng(21);
+    for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { const n = (R() - .5) * 26 + Math.sin(x * .9) * 3 + Math.sin(y * 1.1) * 3, i = (y * 64 + x) * 4; d[i] = 200 + n; d[i + 1] = 190 + n; d[i + 2] = 170 + n; d[i + 3] = 40; }
+    g.putImageData(im, 0, 0); paperP = g.createPattern(t, 'repeat'); return paperP;
+  }
+  function gloss(c, w, h, r) { // soft varnish sheen across the top-left of the card
+    c.save(); rr(c, .5, .5, w - 1, h - 2, r); c.clip(); const g = c.createLinearGradient(0, 0, w * .9, h * .7); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.28, 'rgba(255,255,255,.08)'); g.addColorStop(.29, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.04)'); c.fillStyle = g; c.fillRect(0, 0, w, h); c.restore();
+  }
   function suitPath(c, s, x, y, r) { // r = half size
     c.beginPath();
     if (s === 1) { // heart
@@ -61,8 +70,11 @@ const CARDS = (() => {
     cv = mkCanvas(w * DPR, h * DPR); const c = cv.getContext('2d'); c.scale(DPR, DPR);
     const r = Math.max(3, w * .1);
     c.fillStyle = 'rgba(0,0,0,.25)'; rr(c, .5, 1.2, w - 1, h - 1.2, r); c.fill();
-    const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#f3efe6'); c.fillStyle = g; rr(c, .5, .5, w - 1, h - 1.5, r); c.fill();
-    c.strokeStyle = 'rgba(0,0,0,.22)'; c.lineWidth = 1; c.stroke();
+    c.fillStyle = '#d9d2c2'; rr(c, .5, .9, w - 1, h - 1.5, r); c.fill(); // card edge (thickness)
+    const g = c.createLinearGradient(0, 0, w * .3, h); g.addColorStop(0, '#fffefa'); g.addColorStop(1, '#f1ebdd'); c.fillStyle = g; rr(c, .5, .5, w - 1, h - 2, r); c.fill();
+    c.save(); rr(c, .5, .5, w - 1, h - 2, r); c.clip(); c.globalAlpha = .55; c.fillStyle = paper(); c.fillRect(0, 0, w, h); c.restore(); // linen paper grain
+    c.strokeStyle = 'rgba(60,40,10,.28)'; c.lineWidth = 1; rr(c, .5, .5, w - 1, h - 2, r); c.stroke();
+    if (rank > 10 || w >= 46) { c.strokeStyle = rank > 10 ? 'rgba(200,150,40,.45)' : 'rgba(0,0,0,.07)'; c.lineWidth = Math.max(.6, w * .012); rr(c, w * .045, w * .045, w - w * .09, h - 2 - w * .09, r * .7); c.stroke(); }
     const col = SUITCOL[s], lab = RANKS[rank], px = Math.round(w * .4);
     // corner: big rank, suit directly under it (stays visible when cards overlap in a column or a fanned hand)
     const corner = () => { c.fillStyle = col; c.font = `900 ${px}px ${FONT}`; c.textBaseline = 'top'; c.textAlign = 'center';
@@ -75,6 +87,7 @@ const CARDS = (() => {
     if (rank > 10) motif(c, rank, s, w * .58, h * .58, w * .5);
     else if (rank === 1) { suit(c, s, w * .58, h * .56, w * .3); }
     else suit(c, s, w * .58, h * .58, w * .24);
+    gloss(c, w, h, r);
     return cache.set(key, cv), cv;
   }
   // card backs: 0 gem pattern, 1 Mushtari Jupiter, 2 truck art
@@ -110,12 +123,19 @@ const CARDS = (() => {
     c.strokeStyle = style === 2 ? '#7a2cff' : '#ffd66e'; c.lineWidth = Math.max(1, w * .03); rr(c, ix, ix, iw, ih, r * .6); c.stroke();
     if (style === 0) { c.beginPath(); c.arc(w / 2, h / 2, w * .2, 0, TAU); c.fillStyle = '#063a4a'; c.fill(); c.stroke();
       c.fillStyle = '#ffd66e'; c.font = `900 italic ${Math.round(w * .26)}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M', w / 2, h / 2 + 1); }
+    c.save(); rr(c, .5, .5, w - 1, h - 1.5, r); c.clip(); const fg = c.createLinearGradient(0, 0, w, h); fg.addColorStop(0, 'rgba(255,255,255,0)'); fg.addColorStop(.38, 'rgba(255,255,255,.0)'); fg.addColorStop(.46, 'rgba(255,255,255,.28)'); fg.addColorStop(.54, 'rgba(255,255,255,0)'); fg.addColorStop(1, 'rgba(0,0,0,.18)'); c.fillStyle = fg; c.fillRect(0, 0, w, h); c.restore(); // foil sheen
+    c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 1; rr(c, .5, .5, w - 1, h - 1.5, r); c.stroke();
     return cache.set(key, cv), cv;
   }
   function draw(c, card, x, y, w, h, faceUp = true, style = 0) { w = Math.round(w); h = Math.round(h); c.drawImage(faceUp ? face(card.r, card.s, w, h) : back(w, h, style), x, y, w, h); }
-  function felt(c, x, y, w, h, col1 = '#0d5a3f', col2 = '#06291d') { // table background
-    const g = c.createRadialGradient(x + w / 2, y + h * .4, 10, x + w / 2, y + h * .5, Math.max(w, h) * .75); g.addColorStop(0, col1); g.addColorStop(1, col2); c.fillStyle = g; c.fillRect(x, y, w, h);
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+  let feltC = null, feltK = '';
+  function felt(c, x, y, w, h, col1 = '#0d5a3f', col2 = '#06291d') { // woven baize table, cached per size (since 1.7)
+    const key = w + 'x' + h + ':' + col1 + col2 + ':' + DPR + ':' + FX.hd(); if (feltK !== key) { feltK = key; feltC = FX.felt(w, h, hex(col1), hex(col2), 9); }
+    c.drawImage(feltC, x, y, w, h);
   }
+  // soft shadow under a card; lift 0 (resting) .. 1 (picked up)
+  function shadow(c, x, y, w, h, lift = 0) { if (!lift && !FX.hd()) return; FX.drawShadow(c, x, y, w, h, w * .1, Math.round(2 + lift * 7), .38 + lift * .12, lift * 4, 1.5 + lift * 9); }
   setFour(store.get('cards_4c', 1)); // 4 rang is the default; Solitaire settings can switch to classic 2 colours (shared with Rung)
-  return { RANKS, RED, SUITCOL, SUITNAME, suit, suitPath, face, back, draw, felt, setFour, get four() { return four; } };
+  return { RANKS, RED, SUITCOL, SUITNAME, suit, suitPath, face, back, draw, felt, shadow, setFour, get four() { return four; } };
 })();

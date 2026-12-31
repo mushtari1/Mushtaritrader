@@ -14,7 +14,7 @@
     tomato: { r: 32, juice: '#6b6a2a', flesh: '#8a7a3a', pts: 0, bad: true }
   };
   const KINDS = ['mango', 'watermelon', 'orange', 'banana', 'pomegranate', 'apple'];
-  const spr = {};
+  const spr = {}; const spark = glowSprite(16, 'rgba(255,250,220,.9)');
   function body(c, k, R) { // draws a whole fruit centred at 0,0
     let g;
     if (k === 'mango' || k === 'golden') {
@@ -47,12 +47,30 @@
       c.fillStyle = '#4a5a1a'; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * .6; c.beginPath(); c.ellipse(Math.cos(a) * R * .3, -R * .8 + Math.sin(a) * 4 + 6, R * .26, R * .08, a + Math.PI / 2, 0, TAU); c.fill(); }
       c.strokeStyle = '#ff4a4a'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R + 4, 0, TAU); c.stroke();
     }
-    c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(-R * .38, -R * .35, R * .18, R * .1, -.7, 0, TAU); c.fill();
+  }
+  function texture(c, k, R) { // fine surface detail, drawn only on the skin (source-atop)
+    const T = FX.rng(k.length * 31 + 7); c.save(); c.globalCompositeOperation = 'source-atop';
+    if (k === 'orange') for (let i = 0; i < 260; i++) { const a = T() * TAU, d = Math.sqrt(T()) * R; c.fillStyle = T() < .5 ? 'rgba(150,60,0,.22)' : 'rgba(255,230,160,.18)'; c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d, .6 + T() * .9, 0, TAU); c.fill(); }
+    else if (k === 'mango' || k === 'golden') { for (let i = 0; i < 70; i++) { c.fillStyle = k === 'golden' ? 'rgba(255,255,220,.35)' : 'rgba(120,80,0,.25)'; c.beginPath(); c.arc((T() - .5) * R * 1.8, (T() - .5) * R * 1.4, .6 + T() * .6, 0, TAU); c.fill(); } const b = c.createRadialGradient(R * .3, -R * .2, 1, R * .3, -R * .2, R * .8); b.addColorStop(0, k === 'golden' ? 'rgba(255,255,255,.25)' : 'rgba(230,60,40,.45)'); b.addColorStop(1, 'rgba(230,60,40,0)'); c.fillStyle = b; c.fillRect(-R, -R, R * 2, R * 2); }
+    else if (k === 'apple') { for (let i = 0; i < 26; i++) { const x = (T() - .5) * R * 1.6; c.strokeStyle = 'rgba(255,220,120,.18)'; c.lineWidth = 1 + T() * 1.5; c.beginPath(); c.moveTo(x, -R * .7); c.quadraticCurveTo(x * 1.2, 0, x * .8, R * .8); c.stroke(); } for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(255,240,180,.4)'; c.beginPath(); c.arc((T() - .5) * R * 1.6, (T() - .5) * R * 1.5, .7, 0, TAU); c.fill(); } }
+    else if (k === 'watermelon') for (let i = 0; i < 120; i++) { c.fillStyle = T() < .5 ? 'rgba(200,255,150,.12)' : 'rgba(0,40,0,.14)'; c.beginPath(); c.ellipse((T() - .5) * R * 2, (T() - .5) * R * 1.8, 1 + T() * 3, .6 + T(), 0, 0, TAU); c.fill(); }
+    else if (k === 'pomegranate') for (let i = 0; i < 50; i++) { c.fillStyle = T() < .5 ? 'rgba(255,200,120,.15)' : 'rgba(60,0,10,.2)'; c.beginPath(); c.arc((T() - .5) * R * 1.8, (T() - .5) * R * 1.8, 1 + T() * 2.5, 0, TAU); c.fill(); }
+    else if (k === 'banana') { c.rotate(-.5); c.strokeStyle = 'rgba(160,110,0,.35)'; c.lineWidth = 1.2; for (const o of [-.08, .12]) { c.beginPath(); c.moveTo(-R * 1.05, -R * .1); c.quadraticCurveTo(0, R * (.5 + o), R * 1.05, -R * .1); c.stroke(); } for (let i = 0; i < 12; i++) { c.fillStyle = 'rgba(110,70,10,.45)'; c.beginPath(); c.ellipse((T() - .5) * R * 1.4, R * .15 + (T() - .5) * R * .25, 1.5 + T() * 2, 1, 0, 0, TAU); c.fill(); } }
+    else if (k === 'tomato') for (let i = 0; i < 30; i++) { c.fillStyle = 'rgba(30,40,10,.35)'; c.beginPath(); c.arc((T() - .5) * R * 1.8, (T() - .5) * R * 1.6, 1 + T() * 3, 0, TAU); c.fill(); }
+    c.restore();
+  }
+  function lightPass(c, R, k) { // studio lighting on the skin: key light top-left, shadowed lower right, a wet specular
+    c.save(); c.globalCompositeOperation = 'source-atop';
+    let g = c.createRadialGradient(-R * .45, -R * .5, R * .05, -R * .1, -R * .1, R * 1.45); g.addColorStop(0, 'rgba(255,255,240,.3)'); g.addColorStop(.4, 'rgba(255,255,255,0)'); g.addColorStop(.78, 'rgba(0,0,0,.12)'); g.addColorStop(1, 'rgba(10,0,0,.5)'); c.fillStyle = g; c.fillRect(-R * 1.5, -R * 1.5, R * 3, R * 3);
+    g = c.createRadialGradient(R * .55, R * .65, 1, R * .55, R * .65, R * .7); g.addColorStop(0, 'rgba(255,220,160,.22)'); g.addColorStop(1, 'rgba(255,220,160,0)'); c.fillStyle = g; c.fillRect(-R * 1.5, -R * 1.5, R * 3, R * 3); // warm bounce light from the board
+    if (k !== 'tomato') { g = c.createRadialGradient(-R * .38, -R * .42, 0, -R * .38, -R * .42, R * .38); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.fillRect(-R * 1.5, -R * 1.5, R * 3, R * 3);
+      c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(-R * .42, -R * .44, R * .13, R * .065, -.7, 0, TAU); c.fill(); c.beginPath(); c.arc(-R * .2, -R * .56, R * .03, 0, TAU); c.fill(); }
+    c.restore();
   }
   function face(c, k, R) { // cut face of a half, centred at 0,0, horizontal cut
     const f = F[k];
-    if (k === 'watermelon') { c.fillStyle = '#2a8a2a'; c.beginPath(); c.ellipse(0, 0, R, R * .32, 0, 0, TAU); c.fill(); c.fillStyle = '#eaffd0'; c.beginPath(); c.ellipse(0, 0, R * .9, R * .27, 0, 0, TAU); c.fill(); c.fillStyle = f.flesh; c.beginPath(); c.ellipse(0, 0, R * .82, R * .23, 0, 0, TAU); c.fill(); c.fillStyle = '#1a1a1a'; for (let i = -3; i <= 3; i++) { c.beginPath(); c.ellipse(i * R * .2, (i % 2) * R * .07, 2.5, 1.5, 0, 0, TAU); c.fill(); } return; }
-    if (k === 'banana') { c.fillStyle = '#d6b00a'; c.beginPath(); c.ellipse(0, 0, R * .42, R * .26, 0, 0, TAU); c.fill(); c.fillStyle = f.flesh; c.beginPath(); c.ellipse(0, 0, R * .36, R * .21, 0, 0, TAU); c.fill(); c.fillStyle = '#c8a050'; c.beginPath(); c.arc(0, 0, 2.5, 0, TAU); c.fill(); return; }
+    if (k === 'watermelon') { c.fillStyle = '#2a8a2a'; c.beginPath(); c.ellipse(0, 0, R, R * .32, 0, 0, TAU); c.fill(); c.fillStyle = '#eaffd0'; c.beginPath(); c.ellipse(0, 0, R * .9, R * .27, 0, 0, TAU); c.fill(); c.fillStyle = f.flesh; c.beginPath(); c.ellipse(0, 0, R * .82, R * .23, 0, 0, TAU); c.fill(); c.fillStyle = '#1a1a1a'; for (let i = -3; i <= 3; i++) { c.beginPath(); c.ellipse(i * R * .2, (i % 2) * R * .07, 2.5, 1.5, 0, 0, TAU); c.fill(); } wet(c, R * .82, R * .23); return; }
+    if (k === 'banana') { c.fillStyle = '#d6b00a'; c.beginPath(); c.ellipse(0, 0, R * .42, R * .26, 0, 0, TAU); c.fill(); c.fillStyle = f.flesh; c.beginPath(); c.ellipse(0, 0, R * .36, R * .21, 0, 0, TAU); c.fill(); c.fillStyle = '#c8a050'; c.beginPath(); c.arc(0, 0, 2.5, 0, TAU); c.fill(); wet(c, R * .36, R * .21); return; }
     const rim = { mango: '#f07a1a', orange: '#ff9a1a', pomegranate: '#a0102e', apple: '#d0142a', golden: '#e0a000', tomato: '#4a3a1a' }[k];
     c.fillStyle = rim; c.beginPath(); c.ellipse(0, 0, R * .96, R * .3, 0, 0, TAU); c.fill();
     c.fillStyle = f.flesh; c.beginPath(); c.ellipse(0, 0, R * .88, R * .25, 0, 0, TAU); c.fill();
@@ -60,26 +78,38 @@
     if (k === 'pomegranate') { c.fillStyle = '#ff8a9a'; for (let i = 0; i < 22; i++) { const a = i * 2.4, d = (i % 5 + 1) / 6; c.beginPath(); c.arc(Math.cos(a) * R * .75 * d, Math.sin(a) * R * .2 * d, 2.6, 0, TAU); c.fill(); } }
     if (k === 'mango' || k === 'golden') { c.fillStyle = '#ffe9a0'; c.beginPath(); c.ellipse(0, 0, R * .45, R * .12, 0, 0, TAU); c.fill(); }
     if (k === 'apple') { c.fillStyle = '#5a3a1a'; for (let i = 0; i < 5; i++) { const a = i * TAU / 5; c.beginPath(); c.ellipse(Math.cos(a) * R * .15, Math.sin(a) * R * .05, 2.5, 1.2, a, 0, TAU); c.fill(); } }
+    wet(c, R * .88, R * .25);
+  }
+  function wet(c, rx, ry) { // juicy flesh: a lighter centre, radial fibres and a glossy wet streak
+    c.save(); c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, TAU); c.clip();
+    const g = c.createRadialGradient(0, 0, 1, 0, 0, rx); g.addColorStop(0, 'rgba(255,255,230,.35)'); g.addColorStop(.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.18)'); c.fillStyle = g; c.fillRect(-rx, -ry, rx * 2, ry * 2);
+    c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1; for (let i = 0; i < 16; i++) { const a = i * TAU / 16; c.beginPath(); c.moveTo(Math.cos(a) * rx * .2, Math.sin(a) * ry * .2); c.lineTo(Math.cos(a) * rx * .95, Math.sin(a) * ry * .95); c.stroke(); }
+    c.fillStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(-rx * .35, -ry * .35, rx * .32, ry * .14, -.08, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.8)'; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(-rx * .5 + i * rx * .27, ry * (.2 - (i % 2) * .35), 1.2, 0, TAU); c.fill(); }
+    c.restore();
   }
   function sprites(k) {
-    if (spr[k]) return spr[k]; const R = F[k].r, S = Math.ceil(R * 2.7), P = S / 2;
+    if (spr[k] && spr[k].dpr === DPR) return spr[k]; const R = F[k].r, S = Math.ceil(R * 2.7), P = S / 2;
     const mk = fn => { const cv = mkCanvas(S * DPR, S * DPR), c = cv.getContext('2d'); c.scale(DPR, DPR); c.translate(P, P); fn(c); return cv; };
-    const whole = mk(c => body(c, k, R));
-    const half = top => mk(c => { c.save(); c.beginPath(); if (top) c.rect(-P, -P, S, P); else c.rect(-P, 0, S, P); c.clip(); body(c, k, R); c.restore(); face(c, k, R); });
-    return spr[k] = { whole, top: half(true), bot: half(false), S };
+    const skin = c => { body(c, k, R); texture(c, k, R); lightPass(c, R, k); };
+    const whole = mk(skin);
+    const half = top => mk(c => { const t = mkCanvas(S * DPR, S * DPR), g = t.getContext('2d'); g.scale(DPR, DPR); g.translate(P, P); skin(g); c.save(); c.beginPath(); if (top) c.rect(-P, -P, S, P); else c.rect(-P, 0, S, P); c.clip(); c.drawImage(t, -P, -P, S, S); c.restore(); face(c, k, R); });
+    return spr[k] = { whole, top: half(true), bot: half(false), S, dpr: DPR };
   }
-  let fruits, halvesA, stains, trail, lives, misses, dead, waveT, wave, combo, comboT, ptr, bgc, tut, slicedCount;
+  let fruits, halvesA, stains, trail, lives, misses, dead, waveT, wave, combo, comboT, ptr, bgc, tut, slicedCount, drops = [], texts = [], lastCut = { x: 0, y: 0 }, bestCombo = 0;
   function start() {
-    fruits = []; halvesA = []; stains = []; trail = []; misses = 0; dead = false; waveT = 1; wave = 0; combo = 0; comboT = 0; ptr = null; tut = 0; slicedCount = 0;
+    fruits = []; halvesA = []; stains = []; trail = []; misses = 0; dead = false; waveT = 1; wave = 0; combo = 0; comboT = 0; ptr = null; tut = 0; slicedCount = 0; drops = []; texts = []; bestCombo = 0;
     Object.keys(F).forEach(sprites); makeBg(); info();
   }
   function info() { MG.setInfo(`Phal ${slicedCount}  ·  Miss ${misses}/3  ·  Best ${MG.best('fruit').toLocaleString('en-US')}`); }
   function makeBg() {
     bgc = mkCanvas(W * DPR, H * DPR); const c = bgc.getContext('2d'); c.scale(DPR, DPR);
-    const pw = W / 4; for (let i = 0; i < 4; i++) { const g = c.createLinearGradient(i * pw, 0, (i + 1) * pw, 0); const base = ['#8a5a32', '#7a4e2a', '#946238', '#82542e'][i]; g.addColorStop(0, shade(base, -.15)); g.addColorStop(.5, base); g.addColorStop(1, shade(base, -.2)); c.fillStyle = g; c.fillRect(i * pw, 0, pw, H);
-      c.strokeStyle = 'rgba(40,20,5,.25)'; c.lineWidth = 1.2; for (let j = 0; j < 9; j++) { c.beginPath(); const x0 = i * pw + 8 + j * pw / 9; c.moveTo(x0, 0); for (let y = 0; y < H + 40; y += 40) c.lineTo(x0 + Math.sin(y * .013 + j + i) * 5, y); c.stroke(); }
-      c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect((i + 1) * pw - 2, 0, 3, H); }
-    for (let i = 0; i < 6; i++) { const x = rnd(0, W), y = rnd(0, H); c.strokeStyle = 'rgba(40,20,5,.3)'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 7, 13, 0, 0, TAU); c.stroke(); }
+    const pw = W / 4, sc = FX.texScale();
+    for (let i = 0; i < 4; i++) { const base = [[150, 98, 56], [134, 86, 46], [158, 106, 62], [142, 92, 50]][i]; c.drawImage(FX.wood(pw * sc, H * sc, base, 2 + i * 5.3, { scale: sc, vertical: true, contrast: 1.3 }), i * pw, 0, pw, H);
+      const g = c.createLinearGradient(i * pw, 0, (i + 1) * pw, 0); g.addColorStop(0, 'rgba(255,230,190,.1)'); g.addColorStop(.12, 'rgba(255,255,255,0)'); g.addColorStop(.85, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.28)'); c.fillStyle = g; c.fillRect(i * pw, 0, pw, H);
+      c.fillStyle = 'rgba(25,10,2,.6)'; c.fillRect((i + 1) * pw - 1.5, 0, 2.5, H); }
+    const R = FX.rng(12); for (let i = 0; i < 5; i++) { const x = R() * W, y = R() * H; const kg = c.createRadialGradient(x, y, 1, x, y, 14); kg.addColorStop(0, 'rgba(40,18,4,.7)'); kg.addColorStop(.5, 'rgba(70,35,10,.35)'); kg.addColorStop(1, 'rgba(70,35,10,0)'); c.fillStyle = kg; c.beginPath(); c.ellipse(x, y, 9, 16, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(40,18,4,.25)'; c.lineWidth = 1; for (let k = 1; k < 4; k++) { c.beginPath(); c.ellipse(x, y, 9 + k * 5, 16 + k * 9, 0, 0, TAU); c.stroke(); } }
+    for (let i = 0; i < 40; i++) { const x = R() * W, y = R() * H, l = 20 + R() * 60, a = R() * TAU; c.strokeStyle = 'rgba(255,240,210,.06)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); } // old knife scratches on the board
     const v = c.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); c.fillStyle = v; c.fillRect(0, 0, W, H);
   }
   function toss(k, delay = 0) {
@@ -98,15 +128,28 @@
     const s = sprites(f.k);
     halvesA.push({ img: s.top, x: f.x, y: f.y, vx: f.vx * .5 - nx * sp, vy: Math.min(f.vy, 0) * .3 - ny * sp - 60, rot: ang, vr: rnd(-4, -1), S: s.S, t: 0 });
     halvesA.push({ img: s.bot, x: f.x, y: f.y, vx: f.vx * .5 + nx * sp, vy: Math.min(f.vy, 0) * .3 + ny * sp - 40, rot: ang, vr: rnd(1, 4), S: s.S, t: 0 });
-    for (let i = 0; i < 16; i++) { const a = rnd(0, TAU), v = rnd(60, 340); MG.parts.add({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, g: 700, r: rnd(2, 5.5), col: d.juice, life: rnd(.5, 1), shape: 2 }); }
-    stains.push({ x: f.x, y: f.y, r: d.r * rnd(1, 1.5), col: d.juice, t: 0, seed: Math.random() * 10 });
-    if (stains.length > 14) stains.shift();
-    if (d.bad) { misses++; MG.shake(14); MG.vibrate(150); MG.pop('Kharab tamatar! -1 jaan', '#c8d14a', 24); AU.noise(.4, .5, 400, .7, 'lowpass'); AU.tone(120, .4, 'sawtooth', .2, 50); info(); if (misses >= 3) gameOver(); return; }
+    const nd = FX.hd() ? 26 : 12; for (let i = 0; i < nd; i++) { const a = ang + (Math.random() < .5 ? Math.PI / 2 : -Math.PI / 2) + rnd(-1.1, 1.1), v = rnd(80, 420); drops.push({ x: f.x, y: f.y, vx: Math.cos(a) * v + f.vx * .3, vy: Math.sin(a) * v - 120, r: rnd(1.8, 5.5), col: d.juice, t: 0, life: rnd(.5, 1.1) }); }
+    MG.parts.burst(f.x, f.y, 6, [d.flesh, '#fff'], 120, { life: .35, r: 2 });
+    stains.push(mkStain(f.x, f.y, d.r * rnd(1, 1.45), d.juice)); if (stains.length > 14) stains.shift();
+    lastCut = { x: f.x, y: f.y };
+    if (d.bad) { misses++; MG.shake(14); texts.push({ s: 'KHARAB!', x: f.x, y: f.y - 30, t: 0, bad: 1 }); MG.vibrate(150); MG.pop('Kharab tamatar! -1 jaan', '#c8d14a', 24); AU.noise(.4, .5, 400, .7, 'lowpass'); AU.tone(120, .4, 'sawtooth', .2, 50); info(); if (misses >= 3) gameOver(); return; }
     slicedCount++; MG.add(d.pts); AU.noise(.09, .35, 2600, 1.5, 'bandpass', 0, 900); AU.tone(220 + Math.random() * 60, .08, 'sine', .25, 90); AU.noise(.15, .2, 800, .8, 'lowpass', .03);
-    if (f.k === 'golden') { MG.pop('SONE KA AAM! +50', '#ffe14d', 26); SFX.coin(); }
+    if (f.k === 'golden') { texts.push({ s: 'SONE KA AAM! +50', x: clamp(f.x, 120, W - 120), y: f.y - 30, t: 0 }); SFX.coin(); MG.parts.burst(f.x, f.y, 16, ['#fff3a0', '#ffd23a', '#fff'], 220, { shape: 3, life: .8 }); }
+    MG.shake(1.5);
     combo++; comboT = .28; info();
   }
-  function gameOver() { if (dead) return; dead = true; MG.over({ title: 'Khel Khatam', sub: 'Phal Kaato', lines: [['Kaate gaye phal', slicedCount], ['Wave', wave]], delay: 1100 }); }
+  function gameOver() { if (dead) return; dead = true; MG.over({ title: 'Khel Khatam', sub: 'Phal Kaato', stars: slicedCount >= 80 ? 3 : slicedCount >= 40 ? 2 : slicedCount >= 12 ? 1 : 0, lines: [['Kaate gaye phal', slicedCount], ['Wave', wave], ['Sab se bara combo', bestCombo >= 3 ? bestCombo + ' phal' : '-'], ['Sitare', '12 / 40 / 80 phal']], delay: 1100 }); }
+  function mkStain(x, y, r, col) { // a wet juice splat: irregular blob, darker rim, a glossy highlight and a few drips
+    const S = Math.ceil(r * 4), cv = mkCanvas(S * DPR, S * DPR), c = cv.getContext('2d'); c.scale(DPR, DPR); c.translate(S / 2, S / 2); const T = FX.rng((Math.random() * 1e9) | 0);
+    const p1 = T() * TAU, p2 = T() * TAU, p3 = T() * TAU;
+    const blob = k => { const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, rr2 = r * k * (.92 + .2 * Math.sin(3 * a + p1) + .12 * Math.sin(5 * a + p2) + .07 * Math.sin(9 * a + p3)); pts.push([Math.cos(a) * rr2, Math.sin(a) * rr2 * .85]); }
+      c.beginPath(); for (let i = 0; i < 28; i++) { const p = pts[i], q = pts[(i + 1) % 28], mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2; if (!i) c.moveTo(mx, my); else c.quadraticCurveTo(p[0], p[1], mx, my); } const p = pts[0], q = pts[1]; c.quadraticCurveTo(p[0], p[1], (p[0] + q[0]) / 2, (p[1] + q[1]) / 2); c.closePath(); };
+    c.fillStyle = col; c.globalAlpha = .6; blob(1); c.fill(); c.globalAlpha = .35; c.strokeStyle = shade(col, -.5); c.lineWidth = 2; c.stroke();
+    c.globalAlpha = .7; for (let i = 0; i < 9; i++) { const a = T() * TAU, d = r * (1.1 + T() * .8); c.beginPath(); c.arc(Math.cos(a) * d, Math.sin(a) * d * .85, 1.5 + T() * 3.5, 0, TAU); c.fill(); }
+    c.globalAlpha = .35; c.fillStyle = '#fff'; c.beginPath(); c.ellipse(-r * .3, -r * .3, r * .3, r * .12, -.5, 0, TAU); c.fill();
+    const drips = []; for (let i = 0; i < rint(0, 2); i++) drips.push({ x: (T() - .5) * r * 1.2, l: 20 + T() * 50, w: 2 + T() * 2.5 });
+    return { cv, S, x, y, t: 0, col, drips, r };
+  }
   if (/test=1/.test(location.search)) window.__fruits = () => fruits.filter(f => !(f.delay > 0)).map(f => ({ x: f.x, y: f.y, vy: f.vy, k: f.k }));
   function update(dt) {
     tut += dt;
@@ -117,22 +160,28 @@
     for (const h of halvesA) { h.vy += G * dt; h.x += h.vx * dt; h.y += h.vy * dt; h.rot += h.vr * dt; h.t += dt; }
     halvesA = halvesA.filter(h => h.y < H + 120);
     for (const s of stains) s.t += dt; stains = stains.filter(s => s.t < 4);
+    for (const d of drops) { d.t += dt; d.vy += G * dt; d.vx *= 1 - dt * .6; d.x += d.vx * dt; d.y += d.vy * dt; } drops = drops.filter(d => d.t < d.life && d.y < H + 20);
+    for (const x of texts) x.t += dt / 1.1; texts = texts.filter(x => x.t < 1);
     const now = performance.now(); trail = trail.filter(p => now - p.t < 140);
-    if (comboT > 0) { comboT -= dt; if (comboT <= 0) { if (combo >= 3) { MG.add(combo * 10); MG.pop(`Combo x${combo}! +${combo * 10}`, '#7dff8a', 30); AU.tone(880, .1, 'triangle', .2); AU.tone(1320, .2, 'triangle', .2, 0, .08); } combo = 0; } }
+    if (comboT > 0) { comboT -= dt; if (comboT <= 0) { if (combo >= 3) { MG.add(combo * 10); bestCombo = Math.max(bestCombo, combo); texts.push({ s: combo + ' PHAL COMBO!', sub: '+' + combo * 10, x: clamp(lastCut.x, 130, W - 130), y: clamp(lastCut.y - 40, MG.top + 80, H - 120), t: 0, combo }); SFX.combo(combo); MG.shake(3 + combo); } combo = 0; } }
   }
   function draw(c, t) {
     c.drawImage(bgc, 0, 0, W, H);
-    for (const s of stains) { c.globalAlpha = Math.max(0, .55 * (1 - s.t / 4)); c.fillStyle = s.col; for (let i = 0; i < 6; i++) { const a = i * 1.1 + s.seed; c.beginPath(); c.arc(s.x + Math.cos(a) * s.r * .35, s.y + Math.sin(a) * s.r * .3, s.r * (.45 + .2 * Math.sin(i * 2 + s.seed)), 0, TAU); c.fill(); } for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(s.x + Math.cos(i + s.seed) * s.r * 1.4, s.y + Math.sin(i * 2 + s.seed) * s.r * 1.3, 4, 0, TAU); c.fill(); } }
+    for (const s of stains) { const a = Math.max(0, 1 - Math.max(0, s.t - 2.5) / 1.5); c.globalAlpha = a; c.drawImage(s.cv, s.x - s.S / 2, s.y - s.S / 2, s.S, s.S);
+      c.fillStyle = s.col; c.globalAlpha = a * .55; for (const d of s.drips) { const l = d.l * Math.min(1, s.t / 1.6); c.fillRect(s.x + d.x - d.w / 2, s.y, d.w, l); c.beginPath(); c.arc(s.x + d.x, s.y + l, d.w * .8, 0, TAU); c.fill(); } }
     c.globalAlpha = 1;
-    for (const h of halvesA) { c.save(); c.translate(h.x, h.y); c.rotate(h.rot); c.drawImage(h.img, -h.S / 2, -h.S / 2, h.S, h.S); c.restore(); }
+    for (const h of halvesA) { c.fillStyle = 'rgba(0,0,0,.16)'; c.beginPath(); c.ellipse(h.x + 10, h.y + 14, h.S * .3, h.S * .16, 0, 0, TAU); c.fill(); c.save(); c.translate(h.x, h.y); c.rotate(h.rot); c.drawImage(h.img, -h.S / 2, -h.S / 2, h.S, h.S); c.restore(); }
+    for (const d of drops) { const sp = Math.hypot(d.vx, d.vy), a = Math.atan2(d.vy, d.vx), k = 1 - d.t / d.life; c.save(); c.translate(d.x, d.y); c.rotate(a); c.globalAlpha = Math.min(1, k * 2); c.fillStyle = d.col; c.beginPath(); c.ellipse(0, 0, d.r * (1 + Math.min(2.2, sp / 220)), d.r * .8, 0, 0, TAU); c.fill(); c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.arc(d.r * .3, -d.r * .3, d.r * .3, 0, TAU); c.fill(); c.restore(); }
+    c.globalAlpha = 1;
     for (const f of fruits) { if (f.delay > 0) continue; const s = sprites(f.k); c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(f.x + 8, f.y + 12, F[f.k].r * .9, F[f.k].r * .5, 0, 0, TAU); c.fill(); c.save(); c.translate(f.x, f.y); c.rotate(f.rot); c.drawImage(s.whole, -s.S / 2, -s.S / 2, s.S, s.S); c.restore();
       if (f.k === 'tomato') { c.strokeStyle = 'rgba(160,200,60,.7)'; c.lineWidth = 2.5; for (let i = -1; i <= 1; i++) { c.beginPath(); for (let y = 0; y < 22; y += 3) c.lineTo(f.x + i * 12 + Math.sin(y * .5 + t * 8 + i) * 3, f.y - 42 - y); c.stroke(); } } }
-    // swipe trail
-    if (trail.length > 1) {
-      const now = performance.now();
-      for (let pass = 0; pass < 2; pass++) { c.lineCap = 'round'; c.lineJoin = 'round';
-        for (let i = 1; i < trail.length; i++) { const k = 1 - (now - trail[i].t) / 140; c.strokeStyle = pass ? `rgba(255,255,255,${k})` : `rgba(255,230,120,${k * .55})`; c.lineWidth = (pass ? 6 : 18) * k + 1; c.beginPath(); c.moveTo(trail[i - 1].x, trail[i - 1].y); c.lineTo(trail[i].x, trail[i].y); c.stroke(); } }
-    }
+    // swipe trail: a tapered blade of light (no knife), warmer with a combo
+    if (trail.length > 1) { const now = performance.now(), n = trail.length, glow = combo >= 3 ? '255,200,60' : combo >= 2 ? '120,230,255' : '255,240,200';
+      const ribbon = wk => { c.beginPath(); const L = [], Rt = []; for (let i = 0; i < n; i++) { const p = trail[i], q = trail[Math.min(n - 1, i + 1)], o = trail[Math.max(0, i - 1)]; let dx = q.x - o.x, dy = q.y - o.y; const d = Math.hypot(dx, dy) || 1; dx /= d; dy /= d; const age = clamp((now - p.t) / 140, 0, 1), w = ((1 - age) * (i / (n - 1)) * 7 + .4) * wk; L.push([p.x - dy * w, p.y + dx * w]); Rt.push([p.x + dy * w, p.y - dx * w]); }
+        L.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); for (let i = Rt.length - 1; i >= 0; i--) c.lineTo(Rt[i][0], Rt[i][1]); c.closePath(); };
+      c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${glow},.35)`; ribbon(2.6); c.fill(); c.fillStyle = `rgba(${glow},.6)`; ribbon(1.5); c.fill(); c.restore(); c.fillStyle = '#fff'; ribbon(.8); c.fill();
+      const hd = trail[n - 1]; if (now - hd.t < 60) { c.save(); c.globalCompositeOperation = 'lighter'; c.drawImage(spark, hd.x - 16, hd.y - 16, 32, 32); c.restore(); } }
+    for (const x of texts) { FX.popText(c, x.s, x.x, x.y, x.combo ? 26 + Math.min(10, x.combo * 2) : 22, x.t, x.bad ? ['#f0f5c0', '#c8d14a', '#6a7a10'] : x.combo ? ['#ffffff', '#7dff8a', '#14a04a'] : undefined, x.bad ? '#202a00' : x.combo ? '#05300f' : undefined); if (x.sub) FX.popText(c, x.sub, x.x, x.y + 34, 22, x.t); }
     // lives (X marks)
     for (let i = 0; i < 3; i++) { const x = W - 26 - i * 30, y = MG.top + 20, on = i < misses; c.strokeStyle = on ? '#ff3b5c' : 'rgba(255,255,255,.35)'; c.lineWidth = on ? 6 : 4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x - 9, y - 9); c.lineTo(x + 9, y + 9); c.moveTo(x + 9, y - 9); c.lineTo(x - 9, y + 9); c.stroke(); }
     // fruit counter

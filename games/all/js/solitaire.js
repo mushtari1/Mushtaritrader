@@ -9,7 +9,9 @@
   const THEMES = [{ n: 'Hara felt', a: '#1f8a55', b: '#07301d' }, { n: 'Neela makhmal', a: '#3256b8', b: '#0b1846' }, { n: 'Truck lakri', a: '#a8642a', b: '#4a2410', truck: true }];
   const BACKS = ['Jawahar', 'Mushtari', 'Truck art'];
   const RED = s => s === 1 || s === 2;
-  let opt, phase, stock, waste, found, tab, cards, cw, ch, gap, topY, tabY, score, moves, time, undo, drag, press, hint, hintT, autoOn, autoT, passes, lastTap, won, cascade, trailC, msg, msgT, bgC, bgKey, dealT;
+  let opt, phase, stock, waste, found, tab, cards, cw, ch, gap, topY, tabY, score, moves, time, undo, drag, press, hint, hintT, autoOn, autoT, passes, lastTap, won, cascade, trailC, msg, msgT, bgC, bgKey, dealT, safeT = 0, noSafe = false, autoStartT = 0, autoSeen = false;
+  const ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const hex = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
 
   /* ---------- sounds ---------- */
   const snd = {
@@ -34,7 +36,7 @@
     tab = [[], [], [], [], [], [], []]; found = [[], [], [], []]; waste = []; let k = 0, n = 0;
     for (let row = 0; row < 7; row++) for (let col = row; col < 7; col++) { const c = deck[k++]; c.up = col === row; c.d = .05 + n++ * .035; tab[col].push(c); }
     stock = deck.slice(k); stock.forEach(c => { c.up = false; c.d = 0; });
-    score = opt.vegas ? -52 : 0; moves = 0; time = 0; undo = []; drag = null; press = null; hint = null; hintT = 0; autoOn = false; autoT = 0; passes = 0; lastTap = null; won = false; cascade = null; dealT = n * .035 + .4;
+    score = opt.vegas ? -52 : 0; moves = 0; time = 0; undo = []; drag = null; press = null; hint = null; hintT = 0; autoOn = false; autoT = 0; passes = 0; lastTap = null; won = false; cascade = null; dealT = n * .035 + .4; safeT = dealT + .25; noSafe = false; autoStartT = 0; autoSeen = false;
     phase = 'play'; layout(); const sp = slotPos('stock'); cards.forEach(c => { c.x = sp.x; c.y = sp.y; }); MG.setScore(score); info(); snd.shuffle();
   }
   function info() { const m = Math.floor(time / 60), s = Math.floor(time % 60); MG.setInfo(`${opt.vegas ? 'Vegas points' : 'Score'} ${score}  ·  ${m}:${String(s).padStart(2, '0')}  ·  Chaalein ${moves}`); }
@@ -80,10 +82,17 @@
   function doMove(w, dest, quiet) {
     const src = pileOf(w), moving = src.splice(w.j);
     const dp = dest.kind === 'found' ? found[dest.i] : tab[dest.i]; dp.push(...moving); moves++;
-    if (dest.kind === 'found') { addScore(opt.vegas ? 5 : 10); snd.found(found.reduce((a, p) => a + p.length, 0)); const f = slotPos('found', dest.i); MG.parts.burst(f.x + cw / 2, f.y + ch / 2, 8, ['#fff', '#ffd75a'], 120, { shape: 3, life: .5 }); }
+    const toF = dest.kind === 'found'; moving.forEach((c, n) => { c.fly = { x0: c.x, y0: c.y, t: -n * .025, dur: toF ? .36 : .22 + Math.min(.12, Math.hypot(c.x - colX(dest.i), c.y - tabY) / 3000), arc: toF ? 1 : .25, spin: toF ? rnd(-.25, .25) : 0, land: toF ? dest.i : -1 }; });
+    if (toF) { addScore(opt.vegas ? 5 : 10); snd.found(found.reduce((a, p) => a + p.length, 0)); }
     else { snd.place(); if (w.kind === 'waste' && !opt.vegas) addScore(5); if (w.kind === 'found') addScore(opt.vegas ? -5 : -15); }
     if (w.kind === 'tab' && src.length && !top(src).up) { top(src).up = true; top(src).flip = 1; if (!opt.vegas) addScore(5); setTimeout(snd.flip, 90); }
-    hint = null; info(); checkAuto(); checkWin();
+    hint = null; info(); checkAuto(); checkWin(); if (!quiet) noSafe = false; safeT = .38;
+  }
+  function landFx(i) { const f = slotPos('found', i); MG.parts.burst(f.x + cw / 2, f.y + ch / 2, 10, ['#fff', '#ffd75a', '#fff3a0'], 140, { shape: 3, life: .55 }); AU.knock(520, .12); }
+  function safeMove() { // Aces and 2s are always safe: they glide to the foundations by themselves
+    const tops = []; if (waste.length) tops.push({ kind: 'waste', j: waste.length - 1 }); for (let i = 0; i < 7; i++) if (tab[i].length) tops.push({ kind: 'tab', i, j: tab[i].length - 1 });
+    for (const w of tops) { const c = pileOf(w)[w.j]; if (!c.up || c.r > 2) continue; for (let f = 0; f < 4; f++) if (canFound(c, f)) { snapshot(); doMove(w, { kind: 'found', i: f }, true); return true; } }
+    return false;
   }
   function tryMove(w, dest) { const src = pileOf(w), c = src[w.j]; if (dest.kind === 'found') { if (w.j !== src.length - 1 || !canFound(c, dest.i)) return false; } else if (!canTab(c, dest.i)) return false; snapshot(); doMove(w, dest); return true; }
   function drawStock() {
@@ -92,7 +101,7 @@
       const limit = opt.vegas ? (opt.draw === 3 ? 2 : 0) : 99; if (passes >= limit) { say(opt.vegas ? 'Vegas mein aur baar nahi palat sakte' : ''); snd.no(); return; }
       snapshot(); passes++; stock = waste.reverse(); waste = []; stock.forEach(c => { c.up = false; }); if (!opt.vegas && opt.draw === 1) addScore(-50); snd.shuffle(); moves++; info(); return;
     }
-    snapshot(); const n = Math.min(opt.draw, stock.length); for (let k = 0; k < n; k++) { const c = stock.pop(); c.up = true; c.flip = 1; waste.push(c); } snd.flip(); moves++; hint = null; info(); checkAuto();
+    snapshot(); const n = Math.min(opt.draw, stock.length); for (let k = 0; k < n; k++) { const c = stock.pop(); c.up = true; c.flip = 1; c.fly = { x0: c.x, y0: c.y, t: -k * .05, dur: .22, arc: .15, spin: 0, land: -1 }; waste.push(c); } snd.flip(); moves++; hint = null; info(); checkAuto(); noSafe = false; safeT = .38;
   }
   function bestDest(w, preferFound) { // where a tap sends the card
     const src = pileOf(w), c = src[w.j], single = w.j === src.length - 1; let fdest = null;
@@ -112,8 +121,8 @@
     if (stock.length || waste.length) return { stock: true };
     return null;
   }
-  function checkAuto() { autoOn = !stock.length && !waste.length && tab.every(p => p.every(c => c.up)) && found.reduce((a, p) => a + p.length, 0) < 52; }
-  function autoStep() { for (let r = 1; r <= 13; r++) for (let i = 0; i < 7; i++) { const p = tab[i]; if (p.length && top(p).r === r) for (let f = 0; f < 4; f++) if (canFound(top(p), f)) { doMove({ kind: 'tab', i, j: p.length - 1 }, { kind: 'found', i: f }); return true; } } return false; }
+  function checkAuto() { autoOn = !stock.length && !waste.length && tab.every(p => p.every(c => c.up)) && found.reduce((a, p) => a + p.length, 0) < 52; if (autoOn && !autoSeen && !autoT) { autoSeen = true; autoStartT = 1.4; say('Sab patte khul gaye! AUTO shuru...'); SFX.good(); } }
+  function autoStep() { for (let r = 1; r <= 13; r++) for (let i = 0; i < 7; i++) { const p = tab[i]; if (p.length && top(p).r === r) for (let f = 0; f < 4; f++) if (canFound(top(p), f)) { doMove({ kind: 'tab', i, j: p.length - 1 }, { kind: 'found', i: f }, true); return true; } } return false; }
   function checkWin() {
     if (won || found.reduce((a, p) => a + p.length, 0) < 52) return; won = true; autoOn = false;
     const bonus = opt.vegas ? 0 : Math.max(0, Math.round(2400 - time * 4)); addScore(bonus); info(); SFX.cheer();
@@ -124,7 +133,7 @@
     cascade = { list: order.map((o, n) => ({ c: o.c, x: slotPos('found', o.i).x, y: topY, vx: rnd(120, 260) * (Math.random() < .5 ? -1 : 1), vy: rnd(-200, 0), d: n * .12, done: false })), t: 0, bonus };
     MG.parts.confetti(140);
   }
-  function endGame() { const sec = Math.round(time); MG.over({ win: true, title: 'Solitaire jeet liya!', sub: (opt.draw === 3 ? 'Draw 3' : 'Draw 1') + (opt.vegas ? ' · Vegas points' : ''), score, lines: [['Waqt', Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')], ['Chaalein', moves], ['Waqt bonus', cascade ? cascade.bonus : 0]], again: 'Naya khel', delay: 300 }); }
+  function endGame() { const sec = Math.round(time); MG.over({ win: true, stars: sec <= 240 ? 3 : sec <= 480 ? 2 : 1, title: 'Solitaire jeet liya!', sub: (opt.draw === 3 ? 'Draw 3' : 'Draw 1') + (opt.vegas ? ' · Vegas points' : ''), score, lines: [['Waqt', Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0')], ['Chaalein', moves], ['Waqt bonus', cascade ? cascade.bonus : 0], ['Sitare', sec <= 240 ? '4 min ke andar!' : sec <= 480 ? '3 sitare: 4 min' : '2 sitare: 8 min']], again: 'Naya khel', delay: 300 }); }
   function say(m) { if (!m) return; msg = m; msgT = 1.8; }
 
   /* ---------- update ---------- */
@@ -133,9 +142,14 @@
     if (!won && !cascade) { const s0 = Math.floor(time); time += dt; if (Math.floor(time) !== s0) info(); }
     if (dealT > 0) { dealT -= dt; }
     if (hintT > 0) { hintT -= dt; if (hintT <= 0) hint = null; }
-    if (autoT > 0) { autoT -= dt; if (autoT <= 0) { if (autoStep()) autoT = .09; } }
+    if (autoT > 0) { autoT -= dt; if (autoT <= 0) { if (autoStep()) autoT = .11; } }
+    if (autoStartT > 0) { autoStartT -= dt; if (autoStartT <= 0 && autoOn && !autoT) { autoT = .01; autoOn = false; } }
+    if (safeT > 0 && !drag) { safeT -= dt; if (safeT <= 0 && !noSafe && !autoT && !won && dealT <= 0) safeMove(); }
+    if (drag) drag.tilt *= Math.exp(-dt * 6);
     targets(); const k = 1 - Math.exp(-dt * 16);
-    for (const c of cards) { if (c.flip > 0) c.flip = Math.max(0, c.flip - dt * 4); if (c.d > 0) { const before = c.d; c.d -= dt; if (c.d <= 0 && before > 0) snd.deal(); continue; } if (drag && drag.cards.includes(c)) continue; c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; }
+    for (const c of cards) { if (c.flip > 0) c.flip = Math.max(0, c.flip - dt * 4); if (c.d > 0) { const before = c.d; c.d -= dt; if (c.d <= 0 && before > 0) snd.deal(); continue; } if (drag && drag.cards.includes(c)) continue;
+      if (c.fly) { const f = c.fly; f.t += dt; if (f.t < 0) continue; const q = Math.min(1, f.t / f.dur), e = ease(q), s = Math.sin(q * Math.PI); c.x = lerp(f.x0, c.tx, e); c.y = lerp(f.y0, c.ty, e) - s * f.arc * ch * .35; c.rot = s * f.spin; c.lift = s; if (q >= 1) { c.fly = null; c.rot = 0; c.lift = 0; c.x = c.tx; c.y = c.ty; if (f.land >= 0) landFx(f.land); } continue; }
+      c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; }
     if (cascade) { cascade.t += dt; let alive = 0; const g = trailC.getContext('2d');
       for (const q of cascade.list) { if (q.done) continue; alive++; if (cascade.t < q.d) continue; q.vy += 900 * dt; q.x += q.vx * dt; q.y += q.vy * dt;
         if (q.y + ch > H - MG.bottom) { q.y = H - MG.bottom - ch; q.vy *= -.72; if (Math.abs(q.vy) > 120) AU.knock(rnd(300, 500), .12); }
@@ -148,18 +162,21 @@
   function renderBg() {
     const key = W + 'x' + H + ':' + DPR + ':' + opt.theme + ':' + cw; if (bgKey === key) return; bgKey = key;
     bgC = mkCanvas(W * DPR, H * DPR); const c = bgC.getContext('2d'); c.scale(DPR, DPR); const th = THEMES[opt.theme];
-    const g = c.createRadialGradient(W / 2, H * .4, 20, W / 2, H * .5, H * .8); g.addColorStop(0, th.a); g.addColorStop(1, th.b); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    let sd = 5; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    if (th.truck) { for (let i = 0; i < 90; i++) { const y0 = rn() * H; c.strokeStyle = rn() < .5 ? 'rgba(60,25,5,.18)' : 'rgba(255,210,150,.1)'; c.lineWidth = .8 + rn() * 1.5; c.beginPath(); for (let x = 0; x <= W; x += 10) c.lineTo(x, y0 + Math.sin(x * .02 + i) * 3); c.stroke(); }
+    let sd = 5; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647, sc = FX.texScale();
+    if (th.truck) { // polished planks with real grain
+      const pw = W / 4; for (let i = 0; i < 4; i++) { const wd = FX.wood(pw * sc, H * sc, [[168, 100, 46], [150, 88, 40], [176, 108, 52], [158, 94, 44]][i], 3 + i * 7.1, { scale: sc, vertical: true }); c.drawImage(wd, i * pw, 0, pw, H); c.fillStyle = 'rgba(30,12,2,.55)'; c.fillRect(i * pw - 1, 0, 2, H); c.fillStyle = 'rgba(255,220,170,.12)'; c.fillRect(i * pw + 1, 0, 1, H); }
+      const lg = c.createRadialGradient(W / 2, H * .35, 20, W / 2, H * .45, H * .8); lg.addColorStop(0, 'rgba(255,220,160,.18)'); lg.addColorStop(1, 'rgba(20,8,0,.55)'); c.fillStyle = lg; c.fillRect(0, 0, W, H);
       const tc = ['#ff2d55', '#ffd60a', '#22b46a', '#2d8cff', '#ff7a00', '#ff4fd8'], st = W / 16; for (const yy of [H - MG.bottom - 8]) for (let i = 0; i < 16; i++) { c.fillStyle = tc[i % 6]; c.beginPath(); c.moveTo(i * st, yy); c.lineTo(i * st + st, yy); c.lineTo(i * st + st / 2, yy - st * .55); c.fill(); } }
-    else for (let i = 0; i < 2400; i++) { c.fillStyle = rn() < .5 ? 'rgba(255,255,255,.04)' : 'rgba(0,0,0,.07)'; c.fillRect(rn() * W, rn() * H, 1 + rn(), 1); }
-    const slot = (x, y, lab, suitI) => { c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.5; rr(c, x + 1, y + 1, cw - 2, ch - 2, cw * .1); c.stroke(); c.fillStyle = 'rgba(0,0,0,.14)'; c.fill();
+    else { c.drawImage(FX.felt(W, H, hex(th.a), hex(th.b), 5 + opt.theme, { vig: .6 }), 0, 0, W, H); // woven baize with a stitched edge
+      c.setLineDash([5, 4]); c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 1.2; rr(c, 5, MG.top + 2, W - 10, H - MG.top - MG.bottom - 6, 14); c.stroke(); c.setLineDash([]); }
+    const slot = (x, y, lab, suitI) => { c.fillStyle = 'rgba(0,0,0,.2)'; rr(c, x + 1, y + 1, cw - 2, ch - 2, cw * .1); c.fill(); c.strokeStyle = 'rgba(0,0,0,.35)'; c.lineWidth = 1.5; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 1.2; rr(c, x + 1.5, y + 2.5, cw - 3, ch - 3, cw * .1); c.stroke();
       if (suitI >= 0) { c.globalAlpha = .3; CARDS.suit(c, suitI, x + cw / 2, y + ch / 2, cw * .22, '#fff'); c.globalAlpha = 1; } else if (lab) txt(c, lab, x + cw / 2, y + ch / 2, cw * .32, 'rgba(255,255,255,.4)', 'center', 900, false); };
     for (let i = 0; i < 4; i++) slot(colX(i), topY, '', [0, 1, 2, 3][i]);
     slot(colX(6), topY, '↻'); slot(colX(5), topY, '');
     for (let i = 0; i < 7; i++) slot(colX(i), tabY, 'K');
   }
-  function cardImg(c, card, x, y) {
+  function cardImg(c, card, x, y, lift = 0, rot = 0) {
+    if (lift || rot) { const s = 1 + lift * .05; c.save(); c.translate(x + cw / 2, y + ch / 2); c.rotate(rot); c.scale(s, s); c.translate(-x - cw / 2, -y - ch / 2); CARDS.shadow(c, x, y, cw, ch, lift); cardImg(c, card, x, y); c.restore(); return; }
     if (card.flip > 0) { const k = Math.abs(Math.cos(card.flip * Math.PI)); c.save(); c.translate(x + cw / 2, y); c.scale(Math.max(.05, k), 1); CARDS.draw(c, card, -cw / 2, 0, cw, ch, card.flip < .5 ? card.up : !card.up, opt.back); c.restore(); }
     else CARDS.draw(c, card, x, y, cw, ch, card.up, opt.back);
   }
@@ -168,16 +185,17 @@
     if (phase === 'setup') return drawSetup(c, t);
     if (cascade) { c.drawImage(trailC, 0, 0, W, H); for (const q of cascade.list) if (cascade.t < q.d) CARDS.draw(c, q.c, q.x, q.y, cw, ch, true); return; }
     const order = []; stock.forEach(k => order.push(k)); waste.forEach(k => order.push(k)); found.forEach(p => p.forEach(k => order.push(k))); tab.forEach(p => p.forEach(k => order.push(k)));
-    const moving = order.filter(k => k.d <= 0 && Math.hypot(k.x - k.tx, k.y - k.ty) > 3 && !(drag && drag.cards.includes(k)));
-    for (const k of order) { if (moving.includes(k) || (drag && drag.cards.includes(k))) continue; if (k.d > 0) continue; cardImg(c, k, k.x, k.y); }
+    const moving = order.filter(k => k.d <= 0 && (k.fly || Math.hypot(k.x - k.tx, k.y - k.ty) > 3) && !(drag && drag.cards.includes(k)));
+    const shadowed = new Set(); tab.forEach(p => p.forEach(k => shadowed.add(k))); [stock, waste].concat(found).forEach(p => { if (p.length) shadowed.add(top(p)); }); if (waste.length > 1 && opt.draw === 3) waste.slice(-3).forEach(k => shadowed.add(k));
+    for (const k of order) { if (moving.includes(k) || (drag && drag.cards.includes(k))) continue; if (k.d > 0) continue; if (shadowed.has(k)) CARDS.shadow(c, k.x, k.y, cw, ch, 0); cardImg(c, k, k.x, k.y); }
     for (const k of order) if (k.d > 0) { const sp = slotPos('stock'); CARDS.draw(c, k, sp.x, sp.y, cw, ch, false, opt.back); }
-    for (const k of moving) cardImg(c, k, k.x, k.y);
+    for (const k of moving) cardImg(c, k, k.x, k.y, Math.max(.25, k.lift || 0), k.rot || 0);
     if (stock.length) { const sp = slotPos('stock'); c.fillStyle = 'rgba(0,0,0,.55)'; rr(c, sp.x + cw - 22, sp.y + ch - 16, 20, 14, 7); c.fill(); txt(c, String(stock.length), sp.x + cw - 12, sp.y + ch - 9, 9, '#fff', 'center', 900, false); }
     if (hint && hintT > 0) { const k = .5 + .5 * Math.sin(t * 10); c.strokeStyle = `rgba(255,225,77,${.6 + .4 * k})`; c.lineWidth = 3.5;
       if (hint.stock) { const sp = slotPos('stock'); rr(c, sp.x - 2, sp.y - 2, cw + 4, ch + 4, cw * .12); c.stroke(); }
       else { const src = pileOf(hint.w)[hint.w.j]; rr(c, src.x - 2, src.y - 2, cw + 4, ch + 4, cw * .12); c.stroke(); const d = hint.dest.kind === 'found' ? slotPos('found', hint.dest.i) : (tab[hint.dest.i].length ? { x: top(tab[hint.dest.i]).tx, y: top(tab[hint.dest.i]).ty } : slotPos('tab', hint.dest.i)); c.setLineDash([5, 4]); rr(c, d.x - 2, d.y - 2, cw + 4, ch + 4, cw * .12); c.stroke(); c.setLineDash([]); } }
     if (drag && drag.moved) { const tg = dropTarget(); if (tg) { const d = tg.kind === 'found' ? slotPos('found', tg.i) : (tab[tg.i].length ? { x: top(tab[tg.i]).tx, y: top(tab[tg.i]).ty } : slotPos('tab', tg.i)); c.fillStyle = 'rgba(125,255,138,.25)'; rr(c, d.x - 3, d.y - 3, cw + 6, ch + 6, cw * .12); c.fill(); c.strokeStyle = '#7dff8a'; c.lineWidth = 3; c.stroke(); }
-      drag.cards.forEach((k, n) => { c.fillStyle = 'rgba(0,0,0,.28)'; rr(c, k.x + 5, k.y + 8, cw, ch, cw * .1); c.fill(); cardImg(c, k, k.x, k.y); }); }
+      drag.cards.forEach((k, n) => cardImg(c, k, k.x, k.y, 1, drag.tilt)); }
     else if (drag) drag.cards.forEach(k => cardImg(c, k, k.x, k.y));
     // buttons
     const by = H - MG.bottom - 54, ids = ['sol_new', 'sol_undo', 'sol_hint', autoOn ? 'sol_auto' : 'sol_set'], labs = ['Naya', 'Undo', 'Hint', autoOn ? 'AUTO' : 'Settings'];
@@ -220,9 +238,9 @@
     const k = cardAt(x, y); if (!k || !k.up) { if (k && !k.up) snd.no(); return; }
     const w = where(k); if (!w || w.kind === 'stock') return;
     const pile = pileOf(w); if (w.kind !== 'tab' && w.j !== pile.length - 1) return;
-    drag = { w, cards: pile.slice(w.j), x0: x, y0: y, id, moved: false, off: pile.slice(w.j).map(c => ({ dx: c.x - x, dy: c.y - y })) };
+    drag = { w, cards: pile.slice(w.j), x0: x, y0: y, id, moved: false, tilt: 0, lx: x, off: pile.slice(w.j).map(c => ({ dx: c.x - x, dy: c.y - y })) };
   }
-  function move(x, y, id) { if (!drag || drag.id !== id) return; if (!drag.moved && Math.hypot(x - drag.x0, y - drag.y0) > 9) { drag.moved = true; AU.tone(500, .04, 'triangle', .1); } if (drag.moved) drag.cards.forEach((c, n) => { c.x = x + drag.off[n].dx; c.y = y + drag.off[n].dy - 10; }); }
+  function move(x, y, id) { if (!drag || drag.id !== id) return; if (!drag.moved && Math.hypot(x - drag.x0, y - drag.y0) > 9) { drag.moved = true; AU.tone(500, .04, 'triangle', .1); } if (drag.moved) { drag.tilt = clamp(drag.tilt + (x - drag.lx) * .004, -.14, .14); drag.cards.forEach((c, n) => { c.x = x + drag.off[n].dx; c.y = y + drag.off[n].dy - 10; c.fly = null; }); } drag.lx = x; }
   function up(x, y, id) {
     if (!drag || drag.id !== id) return; const d = drag; drag = null;
     if (d.moved) { const tg = (() => { drag = d; const r = dropTarget(); drag = null; return r; })(); if (tg && tryMove(d.w, tg)) return; snd.no(); return; } // cards glide back by themselves
@@ -254,9 +272,9 @@
       if (phase !== 'play' || cascade) return;
       if (id === 'sol_new') { newGame(); return; }
       if (id === 'sol_set') { phase = 'setup'; return; }
-      if (id === 'sol_undo') { const sn = undo.pop(); if (sn) { restore(sn); snd.undo(); hint = null; checkAuto(); MG.setScore(score); info(); } return; }
+      if (id === 'sol_undo') { const sn = undo.pop(); if (sn) { restore(sn); cards.forEach(k => { k.fly = null; k.rot = 0; k.lift = 0; }); noSafe = true; autoStartT = 0; snd.undo(); hint = null; checkAuto(); MG.setScore(score); info(); } return; }
       if (id === 'sol_hint') { const h = findHint(); if (h) { hint = h; hintT = 2.2; snd.hint(); if (h.stock) say('Gaddi se naya patta lo'); } else { say('Koi chaal nahi bachi. Undo ya Naya khel'); snd.no(); } return; }
-      if (id === 'sol_auto') { autoT = .01; autoOn = false; SFX.good(); }
+      if (id === 'sol_auto') { autoT = .01; autoOn = false; autoStartT = 0; SFX.good(); }
     },
     preview(c, w, h, t) {
       const cw2 = Math.round(Math.min(w * .17, 34)), ch2 = Math.round(cw2 * 1.42), x0 = w * .1;

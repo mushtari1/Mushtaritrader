@@ -25,6 +25,8 @@
   const LV = 10, HINT = 25, DIRS = [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]];
   const FOUNDC = ['#ffd75a', '#7dffb0', '#7fd8ff', '#ffa3c8', '#c9a6ff', '#ffb36b', '#a8f0e8', '#f7f08a'];
   let dName = '', mode = 'packs', lang = store.get('lafz_lang', 'ur'), pk = 0, lv = 0, daily = false, pending = null;
+  let tileK = '', tileS = {}, trayC = null, trayK = '', hintsUsed = 0;
+  const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   let N = 8, grid = [], words = [], sel = null, time = 0, coins = store.get('lafz_coins', 60), earned = 0, done = false, t = 0, hintW = -1, flash = [], bgc = null, bgk = '';
   const prog = () => store.get('lafz_prog', {});
   const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
@@ -51,7 +53,7 @@
     else { const p = PACKS[lang][pk]; list = p.w.split(' '); size = Math.min(12, 8 + Math.floor(lv / 2)); count = Math.min(12, 6 + lv);
       dirs = lv < 2 ? DIRS.slice(0, 2) : lv < 4 ? DIRS.slice(0, 3) : lv < 6 ? DIRS.slice(0, 4) : DIRS; seed = (lang === 'ur' ? 1000 : 5000) + pk * 100 + lv; }
     const b = build(list, size, count, dirs, seed); N = size; grid = b.g; words = b.out.sort((a, b2) => a.w.localeCompare(b2.w));
-    sel = null; time = 0; earned = 0; done = false; hintW = -1; flash = []; mode = 'play'; MG.setScore(0); info();
+    sel = null; time = 0; earned = 0; done = false; hintW = -1; flash = []; hintsUsed = 0; mode = 'play'; trayK = ''; MG.setScore(0); info();
   }
   function info() { MG.setInfo(daily ? 'Aaj ka puzzle · ' + dName : PACKS[lang][pk].n + ' · ' + (lv + 1) + '/' + LV); }
 
@@ -73,6 +75,7 @@
     const w = words.find(o => !o.found && (o.w === s || o.w === rs) && sameSpot(o, cells));
     if (w) { w.found = true; w.col = FOUNDC[words.filter(o => o.found).length % FOUNDC.length]; if (hintW >= 0 && words[hintW] === w) hintW = -1;
       const { cs, gx, gy } = L(); cells.forEach((p, i) => setTimeout(() => MG.parts.burst(gx + (p.c + .5) * cs, gy + (p.r + .5) * cs, 5, [w.col, '#fff'], 160, { shape: 3, r: 3, life: .6, g: 60 }), i * 30));
+      cells.forEach((p, i) => AU.knock(420 + i * 35, .14, i * .03));
       MG.add(10 + w.w.length * 2); coins += 5; earned += 5; store.set('lafz_coins', coins); SFX.combo(words.filter(o => o.found).length); MG.vibrate(15); flash.push({ w, t: 0 });
       MG.pop(w.w + '!', w.col, 24);
       if (words.every(o => o.found)) win(); }
@@ -88,15 +91,16 @@
       if (d.last !== td) { d.streak = d.last === yk ? d.streak + 1 : 1; d.last = td; store.set('lafz_daily', d); } }
     else { const p = prog(), key = lang + pk; p[key] = Math.max(p[key] || 0, lv + 1); store.set('lafz_prog', p); }
     MG.parts.confetti(110); SFX.cheer();
-    const mm = Math.floor(time / 60), ss = Math.floor(time % 60);
-    MG.over({ win: true, title: 'Sab lafz mil gaye!', sub: daily ? 'Aaj ka puzzle' : PACKS[lang][pk].n + ' · Puzzle ' + (lv + 1), lines: [['Lafz', words.length], ['Waqt', mm + ':' + String(ss).padStart(2, '0')], ['Waqt bonus', '+' + bonusT], ['Coins', '+' + earned + ' (kul ' + coins + ')']].concat(daily ? [['Din lagatar', store.get('lafz_daily', {}).streak || 1]] : []),
+    const mm = Math.floor(time / 60), ss = Math.floor(time % 60), per = time / Math.max(1, words.length), st = Math.max(1, (per <= 9 ? 3 : per <= 18 ? 2 : 1) - (hintsUsed > 1 ? 1 : 0));
+    MG.over({ win: true, stars: st, title: 'Sab lafz mil gaye!', sub: daily ? 'Aaj ka puzzle' : PACKS[lang][pk].n + ' · Puzzle ' + (lv + 1), lines: [['Lafz', words.length], ['Waqt', mm + ':' + String(ss).padStart(2, '0')], ['Waqt bonus', '+' + bonusT], ['Coins', '+' + earned + ' (kul ' + coins + ')'], ['Hint', hintsUsed ? hintsUsed + ' baar' : 'Koi nahi']].concat(daily ? [['Din lagatar', store.get('lafz_daily', {}).streak || 1]] : []),
       again: daily || lv >= LV - 1 ? 'Packs' : 'Agla puzzle ▶', againAct: daily || lv >= LV - 1 ? 'lafz_packs' : 'lafz_next', delay: 1100 });
   }
   function hint() {
     if (done) return; const left = words.map((o, i) => [o, i]).filter(x => !x[0].found); if (!left.length) return;
     if (hintW >= 0 && !words[hintW].found) { MG.pop('Chamakta harf dekho', '#fff', 18); return; }
     if (coins < HINT) { SFX.bad(); MG.pop('Coins kam hain (' + HINT + ' chahiye)', '#ff8a8a', 18); return; }
-    coins -= HINT; store.set('lafz_coins', coins); hintW = pick(left)[1]; SFX.coin(); MG.pop('Hint: -' + HINT + ' coins', '#ffd75a', 20);
+    coins -= HINT; store.set('lafz_coins', coins); hintW = pick(left)[1]; hintsUsed++; SFX.coin(); MG.pop('Hint: -' + HINT + ' coins', '#ffd75a', 20);
+    { const { cs, gx, gy } = L(), o = words[hintW]; MG.parts.burst(gx + (o.c + .5) * cs, gy + (o.r + .5) * cs, 14, ['#fff3a0', '#ffd23a', '#fff'], 150, { shape: 3, life: .7 }); }
   }
 
   /* ---------- drawing ---------- */
@@ -105,35 +109,82 @@
       const g = b.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#3a1c8a'); g.addColorStop(.6, '#1b3f8f'); g.addColorStop(1, '#0d6b7a'); b.fillStyle = g; b.fillRect(0, 0, W, H);
       b.globalAlpha = .07; b.fillStyle = '#fff'; b.font = `900 34px ${FONT}`; b.textAlign = 'center'; const L2 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; let i = 0;
       for (let y = 30; y < H; y += 58) for (let x = (y / 58 % 2) * 30; x < W + 30; x += 60) { b.save(); b.translate(x, y); b.rotate((i % 5 - 2) * .2); b.fillText(L2[(i * 7) % 26], 0, 0); b.restore(); i++; }
-      b.globalAlpha = 1; }
+      b.globalAlpha = 1; const sp = b.createRadialGradient(W / 2, H * .35, 20, W / 2, H * .4, H * .7); sp.addColorStop(0, 'rgba(255,240,200,.12)'); sp.addColorStop(1, 'rgba(0,0,0,0)'); b.fillStyle = sp; b.fillRect(0, 0, W, H); FX.vignette(b, W, H, .45); }
     c.drawImage(bgc, 0, 0, W, H);
   }
   function capsule(c, x0, y0, x1, y1, w, col) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 + (x0 === x1 && y0 === y1 ? .01 : 0), y1); c.stroke(); }
+  function glossCapsule(c, x0, y0, x1, y1, w, col, a = 1) { // a translucent coloured glass bar over the found word
+    const ang = Math.atan2(y1 - y0, x1 - x0), nx = -Math.sin(ang) * w / 2, ny = Math.cos(ang) * w / 2;
+    c.save(); c.globalAlpha = a * .26; capsule(c, x0, y0, x1, y1, w, col);
+    c.globalAlpha = a; c.strokeStyle = shade(col, -.15); c.lineWidth = 2.5; c.beginPath(); c.arc(x1, y1, w / 2, ang - Math.PI / 2, ang + Math.PI / 2); c.arc(x0, y0, w / 2, ang + Math.PI / 2, ang + Math.PI * 1.5); c.closePath(); c.stroke();
+    c.globalAlpha = a * .3; capsule(c, x0 - nx * .72, y0 - ny * .72, x1 - nx * .72, y1 - ny * .72, w * .1, '#fff'); c.restore(); }
+  function tile(ch, v, cs, dark) { // a small wooden letter tile with bevelled edges and an engraved letter, cached
+    const key = cs + ':' + DPR + ':' + (dark ? 1 : 0); if (tileK !== key) { tileK = key; tileS = {}; }
+    const id = ch + v; if (tileS[id]) return tileS[id];
+    const s = cs, cv = mkCanvas(s * DPR, s * DPR), c = cv.getContext('2d'); c.scale(DPR, DPR); const p = Math.max(1.5, s * .06), r = s * .16;
+    c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, p, p + s * .05, s - p * 2, s - p * 2, r); c.fill();
+    const base = dark ? [[176, 120, 70], [168, 112, 64], [182, 126, 76], [172, 116, 68]][v] : [[228, 186, 128], [220, 176, 118], [234, 194, 136], [224, 182, 124]][v];
+    const wd = FX.wood(s * DPR, s * DPR, base, 3 + v * 9.7 + ch.charCodeAt(0) * .37, { scale: DPR * .7, contrast: .8 });
+    c.save(); rr(c, p, p, s - p * 2, s - p * 2.6, r); c.clip(); c.drawImage(wd, 0, 0, s, s);
+    let g = c.createLinearGradient(0, p, 0, s - p); g.addColorStop(0, 'rgba(255,255,255,.4)'); g.addColorStop(.18, 'rgba(255,255,255,0)'); g.addColorStop(.8, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,25,0,.35)'); c.fillStyle = g; c.fillRect(0, 0, s, s);
+    g = c.createLinearGradient(p, 0, s - p, 0); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(.15, 'rgba(255,255,255,0)'); g.addColorStop(.85, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(60,25,0,.25)'); c.fillStyle = g; c.fillRect(0, 0, s, s);
+    c.restore(); c.strokeStyle = 'rgba(80,40,10,.45)'; c.lineWidth = 1; rr(c, p, p, s - p * 2, s - p * 2.6, r); c.stroke();
+    const fs = Math.round(s * .54); c.font = `900 ${fs}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = 'rgba(255,240,210,.7)'; c.fillText(ch, s / 2, s / 2 + 1.6); c.fillStyle = dark ? '#3a1a06' : '#4a2408'; c.fillText(ch, s / 2, s / 2 + .4); // engraved: a light lip below the dark cut
+    return tileS[id] = cv;
+  }
+  function renderTray(gx, gy, gw) {
+    const key = gx + ':' + gy + ':' + gw + ':' + DPR + ':' + daily + ':' + FX.hd(); if (trayK === key) return; trayK = key;
+    const f = 10, w = gw + f * 2, sc = FX.texScale(); trayC = mkCanvas(w * DPR, w * DPR); const c = trayC.getContext('2d'); c.scale(DPR, DPR);
+    c.save(); rr(c, 0, 0, w, w, 16); c.clip(); c.drawImage(FX.wood(w * sc, w * sc, daily ? [86, 46, 22] : [112, 64, 32], daily ? 8.8 : 4.4, { scale: sc }), 0, 0, w, w);
+    const g = c.createLinearGradient(0, 0, w, w); g.addColorStop(0, 'rgba(255,230,190,.25)'); g.addColorStop(.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.3)'); c.fillStyle = g; c.fillRect(0, 0, w, w); c.restore();
+    c.strokeStyle = daily ? '#ffd23a' : '#d9a441'; c.lineWidth = 1.4; rr(c, 4, 4, w - 8, w - 8, 13); c.stroke();
+    c.fillStyle = 'rgba(30,12,2,.55)'; rr(c, f - 3, f - 3, gw + 6, gw + 6, 8); c.fill();
+  }
   function drawPlay(c) {
     back0(c); const { cs, gx, gy, gw } = L();
     // coin and timer row
     c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, 12, MG.top + 6, 120, 34, 17); c.fill(); coinIcon(c, 32, MG.top + 23, 10); txt(c, '' + coins, 50, MG.top + 24, 17, '#ffe680', 'left', 900);
     const mm = Math.floor(time / 60), ss = Math.floor(time % 60); c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, W - 102, MG.top + 6, 90, 34, 17); c.fill(); txt(c, mm + ':' + String(ss).padStart(2, '0'), W - 57, MG.top + 24, 17, '#fff', 'center', 900);
-    txt(c, words.filter(o => o.found).length + ' / ' + words.length + ' lafz', W / 2, MG.top + 24, 15, '#fff', 'center', 900);
-    // board
-    c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, gx - 6, gy - 2, gw + 12, gw + 12, 16); c.fill();
-    const pg = c.createLinearGradient(0, gy, 0, gy + gw); pg.addColorStop(0, '#fffaf0'); pg.addColorStop(1, '#f3e6cc'); c.fillStyle = pg; rr(c, gx - 6, gy - 6, gw + 12, gw + 12, 16); c.fill();
-    for (const o of words) if (o.found) { const k = flash.find(f => f.w === o); const pulse = k ? 1 + Math.sin(k.t * 20) * .08 * (1 - k.t) : 1;
-      capsule(c, gx + (o.c + .5) * cs, gy + (o.r + .5) * cs, gx + (o.c + o.dc * (o.w.length - 1) + .5) * cs, gy + (o.r + o.dr * (o.w.length - 1) + .5) * cs, cs * .78 * pulse, o.col); }
-    if (sel) { const e = selCells(), a = e[0], b = e[e.length - 1]; capsule(c, gx + (a.c + .5) * cs, gy + (a.r + .5) * cs, gx + (b.c + .5) * cs, gy + (b.r + .5) * cs, cs * .84, 'rgba(255,120,60,.55)'); }
-    if (hintW >= 0) { const o = words[hintW], x = gx + (o.c + .5) * cs, y = gy + (o.r + .5) * cs; c.strokeStyle = `rgba(255,80,120,${.6 + .4 * Math.sin(t * 8)})`; c.lineWidth = 3; c.beginPath(); c.arc(x, y, cs * (.45 + .06 * Math.sin(t * 8)), 0, TAU); c.stroke(); }
-    const fs = Math.round(cs * .56); c.font = `900 ${fs}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; const on = new Set(selCells().map(p => p.r * 99 + p.c));
-    for (let r = 0; r < N; r++) for (let cc = 0; cc < N; cc++) { c.fillStyle = on.has(r * 99 + cc) ? '#fff' : '#22264a'; c.fillText(grid[r][cc], gx + (cc + .5) * cs, gy + (r + .5) * cs + 1); }
-    if (sel && sel.len > 1) { const s = selCells().map(p => grid[p.r][p.c]).join(''); c.fillStyle = 'rgba(0,0,0,.6)'; const tw = s.length * 14 + 30; rr(c, W / 2 - tw / 2, gy + gw + 12, tw, 30, 15); c.fill(); txt(c, s, W / 2, gy + gw + 28, 17, '#ffd75a', 'center', 900); }
-    // word list chips
-    let x = 14, y = gy + gw + 52; const ch = 30; c.font = `800 14px ${FONT}`;
-    for (const o of words) { const tw = c.measureText(o.w).width + 22; if (x + tw > W - 14) { x = 14; y += ch + 8; }
-      c.fillStyle = o.found ? o.col : 'rgba(255,255,255,.14)'; rr(c, x, y, tw, ch, 15); c.fill(); if (words[hintW] === o) { c.strokeStyle = '#ff5f8a'; c.lineWidth = 2; c.stroke(); }
-      txt(c, o.w, x + tw / 2, y + ch / 2 + 1, 14, o.found ? '#3a2a00' : '#fff', 'center', 800, false);
-      if (o.found) { c.strokeStyle = 'rgba(60,40,0,.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 9, y + ch / 2); c.lineTo(x + tw - 9, y + ch / 2); c.stroke(); } x += tw + 8; }
-    const by = H - MG.bottom - 58; UI.btn(c, 'lafz_hint', 14, by, (W - 40) / 2, 46, 'Hint  (' + HINT + ')', { px: 16 }); UI.btn(c, 'lafz_packs', 26 + (W - 40) / 2, by, (W - 40) / 2, 46, 'Packs', { ghost: true, px: 16 });
-    if (lv === 0 && !daily && pk === 0 && time < 6 && !words.some(o => o.found)) { c.globalAlpha = .6 + .4 * Math.sin(t * 4); txt(c, 'Pehle harf se aakhri harf tak ungli ghasito', W / 2, gy + gw + 28, 14, '#fff', 'center', 900); c.globalAlpha = 1; }
+    if (daily) dailyBadge(c, W / 2, MG.top + 23); else txt(c, words.filter(o => o.found).length + ' / ' + words.length + ' lafz', W / 2, MG.top + 24, 15, '#fff', 'center', 900);
+    // wooden tray and tiles
+    renderTray(gx, gy, gw); FX.drawShadow(c, gx - 10, gy - 10, gw + 20, gw + 20, 16, 12, .6, 0, 8); c.drawImage(trayC, gx - 10, gy - 10, gw + 20, gw + 20);
+    const hop = new Map(); for (const f of flash) { const n = f.w.w.length; for (let i = 0; i < n; i++) { const k = f.t * 3 - i * .08; if (k > 0 && k < 1) hop.set((f.w.r + f.w.dr * i) * 99 + f.w.c + f.w.dc * i, Math.sin(k * Math.PI)); } }
+    const on = new Set(selCells().map(p => p.r * 99 + p.c)), foundCol = new Map(); for (const o of words) if (o.found) for (let i = 0; i < o.w.length; i++) foundCol.set((o.r + o.dr * i) * 99 + o.c + o.dc * i, o.col);
+    for (let r = 0; r < N; r++) for (let cc = 0; cc < N; cc++) { const k = r * 99 + cc, h = hop.get(k) || 0, x = gx + cc * cs, y = gy + r * cs - h * cs * .22; const sp = tile(grid[r][cc], (r * 7 + cc * 3) % 4, cs, daily);
+      if (h) { const sc2 = 1 + h * .1; c.drawImage(sp, x - cs * (sc2 - 1) / 2, y - cs * (sc2 - 1) / 2, cs * sc2, cs * sc2); } else c.drawImage(sp, x, y, cs, cs);
+      const fc = foundCol.get(k); if (fc) { c.globalAlpha = .22; c.fillStyle = fc; rr(c, x + cs * .08, y + cs * .08, cs * .84, cs * .8, cs * .14); c.fill(); c.globalAlpha = 1; }
+      if (on.has(k)) { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(255,150,60,.35)'; rr(c, x + cs * .06, y + cs * .06, cs * .88, cs * .82, cs * .16); c.fill(); c.restore(); } }
+    for (const o of words) if (o.found) { const k = flash.find(f => f.w === o), a = k ? Math.min(1, k.t * 4) : 1;
+      glossCapsule(c, gx + (o.c + .5) * cs, gy + (o.r + .5) * cs, gx + (o.c + o.dc * (o.w.length - 1) + .5) * cs, gy + (o.r + o.dr * (o.w.length - 1) + .5) * cs, cs * .8, o.col, a); }
+    if (sel) { const e = selCells(), a = e[0], b = e[e.length - 1]; c.save(); c.globalCompositeOperation = 'lighter'; capsule(c, gx + (a.c + .5) * cs, gy + (a.r + .5) * cs, gx + (b.c + .5) * cs, gy + (b.r + .5) * cs, cs * .86, 'rgba(255,140,50,.35)'); c.restore(); }
+    if (hintW >= 0) { const o = words[hintW], x = gx + (o.c + .5) * cs, y = gy + (o.r + .5) * cs, k = .5 + .5 * Math.sin(t * 6);
+      c.save(); c.globalCompositeOperation = 'lighter'; c.drawImage(hintGlow, x - cs, y - cs, cs * 2, cs * 2); c.restore(); c.strokeStyle = `rgba(255,215,60,${.6 + .4 * k})`; c.lineWidth = 3; rr(c, x - cs * .46, y - cs * .46, cs * .92, cs * .92, cs * .18); c.stroke(); }
+    if (sel && sel.len > 1) { const s2 = selCells().map(p => grid[p.r][p.c]).join(''); c.fillStyle = 'rgba(0,0,0,.6)'; const tw = s2.length * 14 + 30; rr(c, W / 2 - tw / 2, gy + gw + 14, tw, 30, 15); c.fill(); txt(c, s2, W / 2, gy + gw + 30, 17, '#ffd75a', 'center', 900); }
+    // word list: tags; found ones turn the word's colour with a tick
+    let x = 14, y = gy + gw + 54; const ch = 30; c.font = `800 14px ${FONT}`;
+    for (const o of words) { const tw = c.measureText(o.w).width + (o.found ? 38 : 22); if (x + tw > W - 14) { x = 14; y += ch + 8; }
+      if (o.found) { const g = c.createLinearGradient(0, y, 0, y + ch); g.addColorStop(0, shade(o.col, .25)); g.addColorStop(1, shade(o.col, -.12)); c.fillStyle = g; } else c.fillStyle = 'rgba(255,255,255,.14)';
+      rr(c, x, y, tw, ch, 15); c.fill(); if (o.found) { c.fillStyle = 'rgba(255,255,255,.35)'; rr(c, x + 3, y + 2, tw - 6, ch * .4, 10); c.fill(); }
+      if (words[hintW] === o) { c.strokeStyle = '#ffd23a'; c.lineWidth = 2; rr(c, x, y, tw, ch, 15); c.stroke(); }
+      txt(c, o.w, x + (o.found ? tw / 2 - 8 : tw / 2), y + ch / 2 + 1, 14, o.found ? '#3a2a00' : '#fff', 'center', 800, false);
+      if (o.found) { c.strokeStyle = 'rgba(60,40,0,.55)'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x + 9, y + ch / 2); c.lineTo(x + tw - 25, y + ch / 2); c.stroke(); c.strokeStyle = '#1a5a1a'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x + tw - 20, y + ch / 2); c.lineTo(x + tw - 15, y + ch / 2 + 5); c.lineTo(x + tw - 8, y + ch / 2 - 5); c.stroke(); }
+      x += tw + 8; }
+    const by = H - MG.bottom - 58, bw = (W - 40) / 2; UI.btn(c, 'lafz_hint', 14, by, bw, 46, '      Hint', { px: 16 }); bulb(c, 14 + bw / 2 - 30, by + 23, 9); coinBadge(c, 14 + bw - 30, by + 23, HINT);
+    UI.btn(c, 'lafz_packs', 26 + bw, by, bw, 46, 'Packs', { ghost: true, px: 16 });
+    if (lv === 0 && !daily && pk === 0 && time < 6 && !words.some(o => o.found)) { c.globalAlpha = .6 + .4 * Math.sin(t * 4); txt(c, 'Pehle harf se aakhri harf tak ungli ghasito', W / 2, gy + gw + 30, 14, '#fff', 'center', 900); c.globalAlpha = 1; }
   }
+  const hintGlow = glowSprite(48, 'rgba(255,215,80,.55)');
+  function bulb(c, x, y, r) { const g = c.createRadialGradient(x - r * .3, y - r * .4, 1, x, y, r); g.addColorStop(0, '#fffbe0'); g.addColorStop(1, '#ffb000'); c.fillStyle = g; c.beginPath(); c.arc(x, y - r * .2, r, 0, TAU); c.fill(); c.fillStyle = '#6a4a1a'; c.fillRect(x - r * .45, y + r * .7, r * .9, r * .55); c.fillStyle = '#9a7a4a'; c.fillRect(x - r * .45, y + r * .82, r * .9, 1.5); c.strokeStyle = 'rgba(255,255,255,.8)'; c.lineWidth = 1.2; c.beginPath(); c.arc(x - r * .25, y - r * .45, r * .4, Math.PI, Math.PI * 1.5); c.stroke(); }
+  function coinBadge(c, x, y, n) { c.fillStyle = 'rgba(60,25,0,.35)'; rr(c, x - 20, y - 10, 40, 20, 10); c.fill(); coinIcon(c, x - 10, y, 7); txt(c, String(n), x + 7, y + 1, 11, '#3a1800', 'center', 900, false); }
+  function dailyBadge(c, x, y) { // calendar page with today's date and the day streak flame
+    const d = new Date(), st = store.get('lafz_daily', { streak: 0 }).streak || 0;
+    FX.drawShadow(c, x - 62, y - 16, 124, 32, 10, 5, .4, 0, 2); c.fillStyle = '#fffaf0'; rr(c, x - 62, y - 16, 124, 32, 10); c.fill();
+    c.fillStyle = '#e0284f'; rr(c, x - 62, y - 16, 40, 32, 10); c.fill(); c.fillRect(x - 32, y - 16, 10, 32); txt(c, String(d.getDate()), x - 42, y - 3, 14, '#fff', 'center', 900, false); txt(c, MON[d.getMonth()], x - 42, y + 9, 8, '#ffd8e0', 'center', 900, false);
+    txt(c, 'AAJ KA', x + 4, y - 6, 9, '#7a4a20', 'center', 900, false); txt(c, 'PUZZLE', x + 4, y + 7, 10, '#3a1a06', 'center', 900, false);
+    flame(c, x + 40, y + 2, 9); txt(c, String(st), x + 52, y + 2, 12, '#e05a00', 'center', 900, false);
+  }
+  function flame(c, x, y, r) { const g = c.createLinearGradient(0, y - r * 1.4, 0, y + r); g.addColorStop(0, '#ffe066'); g.addColorStop(1, '#ff4a1a'); c.fillStyle = g; c.beginPath(); c.moveTo(x, y - r * 1.4); c.bezierCurveTo(x + r * 1.1, y - r * .4, x + r * .9, y + r, x, y + r); c.bezierCurveTo(x - r * .9, y + r, x - r * 1.1, y - r * .2, x - r * .2, y - r * .6); c.quadraticCurveTo(x - r * .1, y - r * .1, x, y - r * 1.4); c.fill(); c.fillStyle = '#fff3a0'; c.beginPath(); c.ellipse(x, y + r * .4, r * .35, r * .5, 0, 0, TAU); c.fill(); }
   function coinIcon(c, x, y, r) { const g = c.createRadialGradient(x - r * .3, y - r * .3, 1, x, y, r); g.addColorStop(0, '#fff3a0'); g.addColorStop(1, '#e09a00'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.strokeStyle = '#a86a00'; c.lineWidth = 1.5; c.stroke(); txt(c, 'M', x, y + 1, r * 1.1, '#a86a00', 'center', 900, false); }
   function packRect(i) { const cw = (W - 42) / 2, chh = 74, y0 = MG.top + 206; return { x: 14 + (i % 2) * (cw + 14), y: y0 + Math.floor(i / 2) * (chh + 12), w: cw, h: chh }; }
   function drawPacks(c) {
@@ -141,7 +192,9 @@
     c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, W / 2 - 60, MG.top + 40, 120, 28, 14); c.fill(); coinIcon(c, W / 2 - 40, MG.top + 54, 9); txt(c, coins + ' coins', W / 2 + 8, MG.top + 55, 14, '#ffe680', 'center', 900);
     const bw = (W - 42) / 2; UI.btn(c, 'lafz_lang_ur', 14, MG.top + 78, bw, 40, 'Roman Urdu', { sel: lang === 'ur', ghost: lang !== 'ur', px: 15 }); UI.btn(c, 'lafz_lang_en', 28 + bw, MG.top + 78, bw, 40, 'English', { sel: lang === 'en', ghost: lang !== 'en', px: 15 });
     const d = store.get('lafz_daily', { last: 0, streak: 0 }), doneT = d.last === today();
-    UI.btn(c, 'lafz_daily', 14, MG.top + 130, W - 28, 62, doneT ? 'Aaj ka puzzle ✔' : 'AAJ KA PUZZLE  (+50 coins)', { col: '#7dff8a', col2: '#1fbf5a', px: 18, sub: doneT ? 'Kal naya puzzle! Din lagatar: ' + d.streak : 'Har din naya, 10x10, har taraf lafz' + (d.streak ? ' · Din lagatar: ' + d.streak : '') });
+    UI.btn(c, 'lafz_daily', 14, MG.top + 130, W - 28, 62, doneT ? '     Aaj ka puzzle ✔' : '     AAJ KA PUZZLE (+50)', { col: '#7dff8a', col2: '#1fbf5a', px: 17, sub: doneT ? '     Kal naya puzzle! Din lagatar: ' + d.streak : '     Har din naya, 10x10, har taraf lafz' });
+    { const x = 30, y = MG.top + 139, dt = new Date(); FX.drawShadow(c, x, y, 40, 44, 8, 4, .4, 0, 2); c.fillStyle = '#fffaf0'; rr(c, x, y, 40, 44, 8); c.fill(); c.fillStyle = '#e0284f'; rr(c, x, y, 40, 14, 8); c.fill(); c.fillRect(x, y + 8, 40, 6);
+      txt(c, MON[dt.getMonth()], x + 20, y + 7.5, 8, '#fff', 'center', 900, false); txt(c, String(dt.getDate()), x + 20, y + 29, 18, '#3a1a06', 'center', 900, false); if (d.streak) { flame(c, W - 52, MG.top + 158, 9); txt(c, String(d.streak), W - 36, MG.top + 158, 14, '#06300f', 'center', 900, false); } }
     const p = prog();
     PACKS[lang].forEach((pa, i) => { const r = packRect(i), n = p[lang + i] || 0;
       c.fillStyle = 'rgba(0,0,0,.3)'; rr(c, r.x, r.y + 4, r.w, r.h, 16); c.fill(); const g = c.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h); g.addColorStop(0, shade(pa.col, .25)); g.addColorStop(1, shade(pa.col, -.25)); c.fillStyle = g; rr(c, r.x, r.y, r.w, r.h, 16); c.fill();
@@ -157,7 +210,7 @@
     howto: ['Neeche wale lafz board mein chhupe hain: seedhe, ulte, oopar neeche ya tircha.', 'Pehle harf par ungli rakho aur aakhri harf tak ghasito, phir chhoro.', 'Har lafz: +5 coins. Puzzle poora: +20. Aaj ka puzzle: +50.', 'Phans gaye? Hint (25 coins) lafz ka pehla harf chamka deta hai.'],
     start, update(dt) { t += dt; if (mode === 'play' && !done) time += dt; flash.forEach(f => f.t += dt); flash = flash.filter(f => f.t < 1); },
     draw(c) { if (mode === 'packs') drawPacks(c); else drawPlay(c); },
-    resize() {},
+    resize() { bgk = ''; trayK = ''; },
     back() { if (mode === 'play' && !done) { mode = 'packs'; MG.setInfo('Pack chuno'); return true; } return false; },
     onButton(id) {
       if (id === 'lafz_hint') hint();
