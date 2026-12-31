@@ -197,7 +197,7 @@ body.studio > *:not(#c) { visibility: hidden !important; }
   <div class="card">
     <div id="upd" class="hide"><div id="upd-t">NAYA UPDATE AAYA HAI</div><small>Download ke baad file par tap karein &rarr; Install (Update). Aap ka data mehfooz rahega.</small></div>
     <img class="logo" src="brand/logo.svg" alt="Mushtari Flight logo">
-    <div class="kicker">Mushtari Games &middot; v2.0</div>
+    <div class="kicker">Mushtari Games &middot; v2.2</div>
     <h1>MUSHTARI<span>FLIGHT SIMULATOR</span></h1>
     <p>Jinnah Airport se uraan: poora Karachi aur sara Pakistan, Lahore se Skardu tak. Naqshe se manzil chuno, AUTO se pohncho, khud utaro.</p>
     <div class="sec">JAHAZ CHUNEIN</div>
@@ -2710,20 +2710,28 @@ function airStep(h) {
   const eff = clamp(q2, .08, 1.2), bank = bankA();
   let pT = IN.roll * K.pMax * eff, qT = IN.pitch * K.qMax * eff, rT = IN.yaw * K.rMax * eff;
   if (attOn()) {   // steady controls: bank and pitch attitude commands, coordinated turn added below
-    pT = bankCmd(IN.roll, bank, BANKMAX[planeKind] || 33, K.pMax * eff * (mission === 0 ? 1.3 : 1), mission === 0 ? 1.7 : 1.15);
-    const th = pitchA(), thC = (IN.pitch >= 0 ? IN.pitch * (PITCHMAX[planeKind] || 20) : IN.pitch * 15) * DEG + 2 * DEG * (1 - Math.abs(IN.pitch));
+    const rel = Math.abs(IN.roll) < .05;   // v2.2: stick centred -> a gentle roll back to wings level (about 2-3 s), never a snap that reads as a turn the other way
+    pT = rel ? clamp(-bank * 1.0, -14 * DEG, 14 * DEG) : bankCmd(IN.roll, bank, BANKMAX[planeKind] || 33, K.pMax * eff * 1.3, 2.6);
+    // v2.2: in a bank the nose is raised a little so lift = weight / cos(bank): a level, coordinated turn instead of a sinking slide
+    const cb = Math.max(.45, Math.cos(bank)), dA = Math.min(6, 17 / Math.max(.5, q2) * (1 / cb - 1)) * DEG;
+    const th = pitchA(), thC = (IN.pitch >= 0 ? IN.pitch * (PITCHMAX[planeKind] || 20) : IN.pitch * 15) * DEG + 2 * DEG * (1 - Math.abs(IN.pitch)) + dA
+      + clamp(-Math.asin(clamp(S.vel.y / V, -1, 1)) * 1.4, -4 * DEG, 7 * DEG) * clamp(1 - Math.abs(IN.pitch) * 3, 0, 1) * clamp(Math.abs(bank) / (8 * DEG), 0, 1);   // and in a turn with the pitch stick centred it holds the height
     qT = clamp((thC - th) * 1.3, -K.qMax * eff, K.qMax * eff) * Math.cos(bank);
   } else if (Math.abs(IN.roll) < .05 && Math.abs(bank) < 1.1) pT -= bank * .3;
-  if (Math.abs(bank) < 1.3 && !S.stall) { const w = clamp(G * Math.tan(bank) / Math.max(V, 20), -.5, .5); rT += w * Math.cos(bank); qT += w * Math.sin(bank) * .9; }
+  if (Math.abs(bank) < 1.3 && !S.stall) { const w = clamp(G * Math.tan(bank) / Math.max(V, 20), -.5, .5); rT += w * Math.cos(bank); qT += w * Math.sin(bank) * (attOn() ? 1 : .9); }
   rT += beta * 1.8 * eff;
   if (S.stall) { qT -= (aDeg - stallA()) * DEG * 2.5 + .06; pT += Math.sin(time * 1.7) * .18; }
   if (aDeg < -8) qT += (-8 - aDeg) * DEG * 2;
   { const th = pitchA(), lim = K.pLim * DEG; if (th > lim - 5 * DEG && qT > 0) qT = Math.min(qT, Math.max(0, (lim - th) * 1.2)); }   // soft nose-up limit (casual friendly)
   if (S.agl < 40) { const thMax = Math.asin(clamp((Math.max(0, S.agl) + K.gearH) / K.tailZ, 0, 1)) - 1.2 * DEG, th = pitchA(); if (th > thMax - 3 * DEG) qT = Math.min(qT, (thMax - th) * 2.5); }
-  const kr = Math.min(1, h * K.resp);
-  S.p += (pT - S.p) * kr; S.q += (qT - S.q) * kr; S.r += (rT - S.r) * kr;
+  const kr = Math.min(1, h * K.resp), krp = attOn() ? Math.min(1, h * Math.max(K.resp, 3.2)) : kr;   // v2.2: big jets answer the roll stick a little quicker in steady mode
+  S.p += (pT - S.p) * krp; S.q += (qT - S.q) * kr; S.r += (rT - S.r) * kr;
   tmp.set(S.q, -S.r, -S.p); const ang = tmp.length();
   if (ang > 1e-6) { dq.setFromAxisAngle(tmp.divideScalar(ang), ang * h); S.quat.multiply(dq).normalize(); }
+  if (attOn() && !S.stall && Math.abs(bank) < 1.2) {   // v2.2 turn assist (steady mode): stick right = the nose and the flight path swing right at once
+    const bm = (BANKMAX[planeKind] || 33) * DEG, wa = (TURNASSIST[planeKind] || 3) * DEG * clamp(.5 * bank / bm + .5 * IN.roll, -1, 1) * clamp(V / 25, 0, 1);
+    tmp.set(0, 1, 0); dq.setFromAxisAngle(tmp, -wa * h); S.quat.premultiply(dq).normalize(); S.vel.applyAxisAngle(tmp, -wa * h);
+  }
   axes();
   const th = pitchA(), bk = bankA();
   // touchdown?
@@ -3302,13 +3310,18 @@ function updAPBar() {
 function updBtns() { $('sGear').textContent = K.retract ? (S.gearDown ? 'DOWN' : 'UP') : 'FIXED'; $('sFlap').textContent = S.flaps; }
 // tilt steering (asks permission only on tap)
 let tiltOn = false, tilt0 = null, tiltX = 0, tiltY = 0;
+function scrAngle() { let a = screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 0); a = ((a % 360) + 360) % 360; return a; }
 function onOri(e) {
-  if (e.beta == null) return;
-  const a = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-  let x = e.gamma, y = e.beta;
-  if (a === 90) { x = e.beta; y = -e.gamma; } else if (a === -90 || a === 270) { x = -e.beta; y = e.gamma; } else if (a === 180) { x = -e.gamma; y = -e.beta; }
-  if (!tilt0) tilt0 = [x, y];
-  tiltX = clamp((x - tilt0[0]) / 22, -1, 1); tiltY = clamp((y - tilt0[1]) / 22, -1, 1);
+  if (e.beta == null || e.gamma == null) return;
+  // v2.2: "up" in device axes from beta/gamma (continuous even with the phone upright, where gamma jumps from -90 to +90),
+  // then turned into screen axes for portrait (0), landscape (90), upside down (180) and the other landscape (270)
+  const b = e.beta * DEG, g = e.gamma * DEG, ux = -Math.cos(b) * Math.sin(g), uy = Math.sin(b), uz = Math.cos(b) * Math.cos(g), a = scrAngle();
+  let sx = ux, sy = uy;
+  if (a === 90) { sx = -uy; sy = ux; } else if (a === 270) { sx = uy; sy = -ux; } else if (a === 180) { sx = -ux; sy = -uy; }
+  if (tilt0 && tilt0[2] !== a) tilt0 = null;   // the phone was turned round: take a new neutral
+  const x = Math.asin(clamp(-sx, -1, 1)) / DEG, y = Math.atan2(sy, uz) / DEG;   // x > 0: right side of the screen down; y > 0: top edge raised
+  if (!tilt0) tilt0 = [x, y, a];
+  tiltX = clamp((x - tilt0[0]) / 22, -1, 1); tiltY = clamp(wrapA((y - tilt0[1]) * DEG) / DEG / 22, -1, 1);
 }
 $('tTilt').addEventListener('click', async () => {
   if (tiltOn) { tiltOn = false; removeEventListener('deviceorientation', onOri); tiltX = tiltY = 0; }
@@ -3472,7 +3485,7 @@ function autopilot(dt) {
 }
 
 /* ---------- camera ---------- */
-const camPos = new V3(), camLook = new V3(), TOWER = new V3(330, GROUND + 55.5, -760);
+const CHL = { h: null }, camPos = new V3(), camLook = new V3(), TOWER = new V3(330, GROUND + 55.5, -760);
 let camInit = true, orbitA = .6;
 function applyProj() {
   const W = innerWidth, Hh = innerHeight; cam.aspect = W / Hh;
@@ -3510,6 +3523,9 @@ function updateCamera(dt) {
   } else {
     const [dist, hh] = K.chase;
     const hf = tmp.set(fwd.x, 0, fwd.z); if (hf.lengthSq() < .01) hf.set(0, 0, -1); hf.normalize();
+    { // v2.2: the chase camera trails the heading a little, so in a turn the nose is seen swinging the way the stick was pushed
+      const hN = Math.atan2(hf.x, -hf.z); if (camInit || CHL.h === null || state !== 'fly' || S.onGround) CHL.h = hN; else { CHL.h = wrapA(CHL.h + wrapA(hN - CHL.h) * Math.min(1, dt * 2.4)); const lg = wrapA(hN - CHL.h), mx = 10 * DEG; if (Math.abs(lg) > mx) CHL.h = wrapA(hN - Math.sign(lg) * mx); }
+      hf.set(Math.sin(CHL.h), 0, -Math.cos(CHL.h)); }
     const pitchF = clamp(fwd.y, -.5, .5);
     camPos.copy(P).addScaledVector(hf, -dist * Math.cos(pitchF)).add(tmp2.set(0, hh - pitchF * dist * .8, 0));
     if (state === 'crash') camPos.copy(P).add(tmp2.set(dist * .8, dist * .45, dist * .8));
@@ -3871,7 +3887,7 @@ function step(dt) {
   if (keys.ControlLeft || keys.ControlRight || keys.Minus || keys.NumpadSubtract || keys.PageDown) S.thr = clamp(S.thr - dt * .5, 0, 1);
   S.brake = !!(keys.KeyB || brakeBtn);
   if (state === 'fly') {
-    if (AP.on && (Math.abs(tx) > .4 || Math.abs(ty) > .4 || kp || kr)) apStop('Autopilot band (aap ne controls sambhale)');
+    if (AP.on && (Math.abs(tx) > .15 || Math.abs(ty) > .15 || kp || kr)) apStop('AUTO band (aap ne controls sambhale)');
     if (TCX > 1 && !tcAllowed()) { TCX = 1; flash('Waqt normal (×1)'); }
     acc += dt * TCX; const h = TCX > 1 ? 1 / 60 : 1 / 120; let nst = 0;
     while (acc >= h && nst++ < 1400) { if (window.__autopilot) { const o = autopilot(h); IN.pitch = IN.praw = o.pitch; IN.roll = o.roll; IN.yaw = o.yaw; if (mission === 3 && S.onGround) S.brake = true; } else if (AP.on) { const o = manzilAP(h); IN.pitch = IN.praw = o.pitch; IN.roll = o.roll; IN.yaw = 0; } physStep(h); acc -= h; if (state !== 'fly') break; }
@@ -4091,6 +4107,7 @@ window.__studio = (k, a, d, h) => { if (k && PLANES[k]) { usePlane(k); placeOnRu
    Free 360-degree rolls only with "Stunt: On" in the settings. ---------- */
 let STUNT = (() => { try { return localStorage.getItem('mushtariStunt') === '1'; } catch (e) { return false; } })();
 const BANKMAX = { trn: 45, tp: 35, air: 33, wide: 30, jumbo: 30 }, PITCHMAX = { trn: 25, tp: 20, air: 20, wide: 18, jumbo: 18 };
+const TURNASSIST = { trn: 3, tp: 4, air: 4.5, wide: 5, jumbo: 5 };   // v2.2: extra deg/s of heading at full stick on top of the coordinated rate
 function bankCmd(roll, bank, bMaxDeg, pMax, k) { return clamp((roll * bMaxDeg * DEG - bank) * k, -pMax, pMax); }
 function attOn() { return !STUNT && planeKind !== 'stunt' && !AP.on && !window.__autopilot; }
 { const b = $('tStunt'), lab = () => { b.textContent = 'Stunt: ' + (STUNT ? 'On' : 'Off'); }; lab();
