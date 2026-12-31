@@ -5,7 +5,7 @@
    an opponent's token (not on a star square) sends it home and gives another turn; a token reaching home
    gives another turn; an exact roll is needed to reach home. Tokens hop square by square. */
 (() => {
-  const COL = [{ n: 'Laal', c: '#e8283c' }, { n: 'Hara', c: '#1fa85a' }, { n: 'Peela', c: '#f5b400' }, { n: 'Neela', c: '#2a6de0' }];
+  const COL = [{ n: 'Laal', c: '#c8372d' }, { n: 'Hara', c: '#2b8a52' }, { n: 'Peela', c: '#e3a72a' }, { n: 'Neela', c: '#2d62b0' }]; // lacquer colours, a little muted
   // the 52-square track as [row, col], starting at Laal's start square and going clockwise
   const TRACK = []; (() => {
     const seg = (r0, c0, dr, dc, n) => { for (let i = 0; i < n; i++) TRACK.push([r0 + dr * i, c0 + dc * i]); };
@@ -66,16 +66,28 @@
     let sd = 7; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647; // felt fibres (seeded)
     for (let i = 0; i < 2600; i++) { c.fillStyle = rn() < .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.08)'; c.fillRect(rn() * W, rn() * H, 1 + rn() * 1.5, 1); }
   }
+  // seeded value noise for wood grain
+  const hsh = (x, y) => { const h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return h - Math.floor(h); };
+  const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf); return lerp(lerp(hsh(xi, yi), hsh(xi + 1, yi), u), lerp(hsh(xi, yi + 1), hsh(xi + 1, yi + 1), u), v); };
+  function woodTex(w, h, base, seed) { // sheesham-like grain: stretched noise rings + fine pores; base is [r,g,b]
+    const cv = mkCanvas(w, h), g = cv.getContext('2d'), im = g.createImageData(w, h), d = im.data;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const n = vn(x * .012 + seed, y * .09) * 1.6 + vn(x * .04, y * .3 + seed) * .4, ring = Math.sin((y * .11 + n * 6) * 1.0), k = .78 + ring * .1 + (vn(x * .3, y * 1.2 + seed) - .5) * .14 + (hsh(x, y + seed) - .5) * .05;
+      const i = (y * w + x) * 4; d[i] = base[0] * k; d[i + 1] = base[1] * k; d[i + 2] = base[2] * k; d[i + 3] = 255; }
+    g.putImageData(im, 0, 0); return cv;
+  }
   function renderBoard() {
     const S = cs * 15, pad = cs * .55; boardC = mkCanvas((S + pad * 2) * DPR, (S + pad * 2) * DPR); const c = boardC.getContext('2d'); c.scale(DPR, DPR); c.translate(pad, pad);
-    const wg = c.createLinearGradient(-pad, -pad, S + pad, S + pad); wg.addColorStop(0, '#7a3e16'); wg.addColorStop(.5, '#b06a2c'); wg.addColorStop(1, '#5e2e10'); c.fillStyle = wg; rr(c, -pad, -pad, S + pad * 2, S + pad * 2, pad * .9); c.fill();
-    c.save(); rr(c, -pad, -pad, S + pad * 2, S + pad * 2, pad * .9); c.clip(); let sd = 3; const rn = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 70; i++) { const y0 = -pad + rn() * (S + pad * 2), a = .05 + rn() * .12; c.strokeStyle = rn() < .5 ? `rgba(60,25,5,${a})` : `rgba(255,210,150,${a * .7})`; c.lineWidth = .6 + rn() * 1.4; c.beginPath(); for (let x = -pad; x <= S + pad; x += 8) c.lineTo(x, y0 + Math.sin(x * .03 + i) * 2.5 + Math.sin(x * .007 + i * 3) * 5); c.stroke(); }
+    const FW = Math.round(S + pad * 2), wood = woodTex(256, 256, [150, 86, 44], 3);
+    c.save(); rr(c, -pad, -pad, FW, FW, pad * .9); c.clip(); c.drawImage(wood, -pad, -pad, FW, FW);
+    const bev = c.createLinearGradient(-pad, -pad, S + pad, S + pad); bev.addColorStop(0, 'rgba(255,230,190,.28)'); bev.addColorStop(.5, 'rgba(255,255,255,0)'); bev.addColorStop(1, 'rgba(0,0,0,.3)'); c.fillStyle = bev; c.fillRect(-pad, -pad, FW, FW);
+    c.strokeStyle = 'rgba(255,225,180,.35)'; c.lineWidth = 2; rr(c, -pad + 1.5, -pad + 1.5, FW - 3, FW - 3, pad * .85); c.stroke();
     c.restore();
-    const tc = ['#ff2d55', '#ffd60a', '#22b46a', '#2d8cff', '#ff7a00', '#ff4fd8']; const n = 30, st = (S + pad) / n;
+    const tc = ['#a8433a', '#c9a046', '#3d7a58', '#3b64a0', '#b86a34', '#7c4a7e']; const n = 30, st = (S + pad) / n;
     for (let i = 0; i < n; i++) for (let side = 0; side < 4; side++) { c.save(); c.translate(S / 2, S / 2); c.rotate(side * Math.PI / 2); c.translate(-S / 2 - pad / 2 + i * st, -S / 2 - pad * .8); c.fillStyle = tc[(i + side) % 6]; c.beginPath(); c.moveTo(0, 0); c.lineTo(st, 0); c.lineTo(st / 2, pad * .46); c.fill(); c.fillStyle = 'rgba(255,255,255,.6)'; c.beginPath(); c.arc(st / 2, pad * .12, pad * .05, 0, TAU); c.fill(); c.restore(); }
-    c.strokeStyle = '#ffd75a'; c.lineWidth = 2; rr(c, -4, -4, S + 8, S + 8, 7); c.stroke();
-    const pg = c.createLinearGradient(0, 0, S, S); pg.addColorStop(0, '#fffaf0'); pg.addColorStop(1, '#f4ead4'); c.fillStyle = pg; rr(c, -2, -2, S + 4, S + 4, 6); c.fill();
+    c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, -5, -4, S + 10, S + 10, 8); c.fill(); // the playing panel sits a little lower than the frame
+    const brass = c.createLinearGradient(0, -5, 0, S + 5); brass.addColorStop(0, '#f2d58a'); brass.addColorStop(.5, '#b8892e'); brass.addColorStop(1, '#e7c46c'); c.strokeStyle = brass; c.lineWidth = 2.5; rr(c, -4, -4, S + 8, S + 8, 7); c.stroke();
+    c.save(); rr(c, -2, -2, S + 4, S + 4, 6); c.clip(); c.drawImage(woodTex(256, 256, [246, 228, 196], 11), -2, -2, S + 4, S + 4); c.fillStyle = 'rgba(250,244,230,.62)'; c.fillRect(-2, -2, S + 4, S + 4); c.restore();
     YARD.forEach(([r0, c0], ci) => { const x = c0 * cs, y = r0 * cs, col = COL[ci].c;
       const g = c.createLinearGradient(x, y, x + cs * 6, y + cs * 6); g.addColorStop(0, shade(col, .18)); g.addColorStop(1, shade(col, -.22)); c.fillStyle = g; rr(c, x + 1, y + 1, cs * 6 - 2, cs * 6 - 2, cs * .5); c.fill();
       c.fillStyle = 'rgba(255,255,255,.15)'; rr(c, x + 4, y + 4, cs * 6 - 8, cs * 2, cs * .4); c.fill();
@@ -83,7 +95,7 @@
       for (let k = 0; k < 4; k++) { const sx = x + (1.85 + (k % 2) * 2.3) * cs, sy = y + (1.85 + (k >> 1) * 2.3) * cs; const ng = c.createRadialGradient(sx, sy - cs * .2, 1, sx, sy, cs * .66); ng.addColorStop(0, shade(col, .7)); ng.addColorStop(1, shade(col, .35)); c.fillStyle = ng; c.beginPath(); c.arc(sx, sy, cs * .66, 0, TAU); c.fill(); c.strokeStyle = shade(col, -.1); c.lineWidth = 2; c.stroke(); }
     });
     const cell = (r, cc, fill) => { c.fillStyle = fill; c.fillRect(cc * cs + .8, r * cs + .8, cs - 1.6, cs - 1.6); };
-    TRACK.forEach(([r, cc], i) => { const owner = START.indexOf(i); cell(r, cc, owner >= 0 ? COL[owner].c : '#ffffff'); });
+    TRACK.forEach(([r, cc], i) => { const owner = START.indexOf(i); cell(r, cc, owner >= 0 ? COL[owner].c : 'rgba(255,251,242,.86)'); });
     HOMECOL.forEach((h, ci) => h.forEach(([r, cc]) => cell(r, cc, shade(COL[ci].c, .12))));
     c.strokeStyle = 'rgba(90,60,30,.28)'; c.lineWidth = 1; TRACK.concat(...HOMECOL).forEach(([r, cc]) => c.strokeRect(cc * cs + .8, r * cs + .8, cs - 1.6, cs - 1.6));
     // safe star squares: big, outlined stars that are easy to see
@@ -94,16 +106,25 @@
     const m = 6 * cs, M = 9 * cs, mid = 7.5 * cs;
     [[m, m, m, M, 0], [m, m, M, m, 1], [M, m, M, M, 2], [m, M, M, M, 3]].forEach(([x1, y1, x2, y2, ci]) => { const g = c.createLinearGradient(mid, mid, (x1 + x2) / 2, (y1 + y2) / 2); g.addColorStop(0, shade(COL[ci].c, .35)); g.addColorStop(1, COL[ci].c); c.fillStyle = g; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.lineTo(mid, mid); c.closePath(); c.fill(); });
     c.fillStyle = '#fffaf0'; c.beginPath(); c.arc(mid, mid, cs * .78, 0, TAU); c.fill(); c.strokeStyle = '#c9a227'; c.lineWidth = 2.5; c.stroke();
-    c.fillStyle = '#7a2cff'; c.font = `900 italic ${cs * .9}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M', mid, mid + 1);
+    c.fillStyle = '#5a2a8a'; c.font = `900 italic ${cs * .9}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('M', mid, mid + 1);
+    // varnish: one broad diagonal sheen and a soft inner shadow along the frame
+    c.save(); rr(c, -2, -2, S + 4, S + 4, 6); c.clip();
+    c.globalCompositeOperation = 'multiply'; c.globalAlpha = .22; c.drawImage(woodTex(256, 256, [255, 236, 205], 23), -2, -2, S + 4, S + 4); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; // lacquer over wood: grain shows through every colour
+    const sh = c.createLinearGradient(0, 0, S, S * .9); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.3, 'rgba(255,255,255,.16)'); sh.addColorStop(.38, 'rgba(255,255,255,0)'); c.fillStyle = sh; c.fillRect(0, 0, S, S);
+    c.shadowColor = 'rgba(40,20,5,.45)'; c.shadowBlur = cs * .5; c.strokeStyle = 'rgba(0,0,0,1)'; c.lineWidth = 6; rr(c, -5, -5, S + 10, S + 10, 8); c.stroke(); c.restore();
   }
   function token(c, x, y, col, r, glow, t, sq = 0) {
     if (glow) { const k = .5 + .5 * Math.sin(t * 8); c.strokeStyle = `rgba(255,255,255,${.65 + k * .35})`; c.lineWidth = 3.5; c.beginPath(); c.arc(x, y, r * (1.3 + k * .18), 0, TAU); c.stroke(); c.strokeStyle = '#ffe14d'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r * (1.55 + k * .18), 0, TAU); c.stroke(); }
     c.fillStyle = 'rgba(0,0,0,.32)'; c.beginPath(); c.ellipse(x + 1, y + r * .55, r * .95, r * .45, 0, 0, TAU); c.fill();
     c.save(); c.translate(x, y + r * .5); c.scale(1 + sq * .25, 1 - sq * .25); c.translate(-x, -(y + r * .5));
-    c.fillStyle = shade(col, -.4); c.beginPath(); c.ellipse(x, y + r * .25, r * .95, r * .6, 0, 0, TAU); c.fill();
-    const g = c.createRadialGradient(x - r * .35, y - r * .45, 1, x, y, r * 1.1); g.addColorStop(0, shade(col, .6)); g.addColorStop(.5, col); g.addColorStop(1, shade(col, -.35)); c.fillStyle = g; c.beginPath(); c.arc(x, y - r * .1, r * .9, 0, TAU); c.fill();
-    c.strokeStyle = '#fff'; c.lineWidth = Math.max(1.5, r * .16); c.beginPath(); c.arc(x, y - r * .1, r * .52, 0, TAU); c.stroke();
-    c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(x - r * .3, y - r * .5, r * .25, r * .14, -.6, 0, TAU); c.fill();
+    const g = c.createLinearGradient(x - r, 0, x + r, 0); g.addColorStop(0, shade(col, -.35)); g.addColorStop(.35, shade(col, .35)); g.addColorStop(.6, col); g.addColorStop(1, shade(col, -.5));
+    c.fillStyle = shade(col, -.5); c.beginPath(); c.ellipse(x, y + r * .42, r * .92, r * .4, 0, 0, TAU); c.fill(); // base rim
+    c.fillStyle = g; c.beginPath(); c.ellipse(x, y + r * .3, r * .9, r * .36, 0, 0, TAU); c.fill();
+    c.beginPath(); c.moveTo(x - r * .78, y + r * .28); c.quadraticCurveTo(x - r * .2, y + r * .05, x - r * .26, y - r * .5); c.lineTo(x + r * .26, y - r * .5); c.quadraticCurveTo(x + r * .2, y + r * .05, x + r * .78, y + r * .28); c.closePath(); c.fill(); // body
+    c.fillStyle = shade(col, -.25); c.beginPath(); c.ellipse(x, y - r * .5, r * .42, r * .14, 0, 0, TAU); c.fill(); // collar
+    const hg = c.createRadialGradient(x - r * .2, y - r * .98, 1, x, y - r * .8, r * .55); hg.addColorStop(0, shade(col, .65)); hg.addColorStop(.45, col); hg.addColorStop(1, shade(col, -.45)); c.fillStyle = hg; c.beginPath(); c.arc(x, y - r * .82, r * .44, 0, TAU); c.fill(); // head
+    c.fillStyle = 'rgba(255,255,255,.8)'; c.beginPath(); c.ellipse(x - r * .16, y - r * 1.0, r * .13, r * .08, -.6, 0, TAU); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.28)'; c.beginPath(); c.ellipse(x - r * .3, y - r * .05, r * .08, r * .3, .25, 0, TAU); c.fill();
     c.restore();
   }
 
@@ -224,7 +245,7 @@
     if (!feltC || feltC.width !== Math.round(W * DPR)) renderFelt();
     c.drawImage(feltC, 0, 0, W, H);
     if (phase === 'setup') return drawSetup(c, t);
-    const pad = cs * .55; c.fillStyle = 'rgba(0,0,0,.4)'; rr(c, bx - pad + 5, by - pad + 10, cs * 15 + pad * 2, cs * 15 + pad * 2, pad); c.fill();
+    const pad = cs * .55; c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 22; c.shadowOffsetY = 12; c.fillStyle = '#2a1608'; rr(c, bx - pad + 2, by - pad + 2, cs * 15 + pad * 2 - 4, cs * 15 + pad * 2 - 4, pad); c.fill(); c.restore();
     c.drawImage(boardC, bx - pad, by - pad, cs * 15 + pad * 2, cs * 15 + pad * 2);
     const ap = players[ti], over = phase === 'over';
     if (!over) { const bw = Math.min(W - 24, 300), bh = 32, y0 = MG.top + 2, sc2 = 1 + bannerK * .12; c.save(); c.translate(W / 2, y0 + bh / 2); c.scale(sc2, sc2); c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, -bw / 2, -bh / 2 + 3, bw, bh, 16); c.fill(); c.fillStyle = COL[ap.c].c; rr(c, -bw / 2, -bh / 2, bw, bh, 16); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke(); token(c, -bw / 2 + 20, 2, COL[ap.c].c, 9, false, t);

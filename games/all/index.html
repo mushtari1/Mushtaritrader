@@ -82,6 +82,25 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
 .pop{font-size:30px;font-weight:900;font-style:italic;animation:pop 1.2s ease-out forwards;text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 18px currentColor}
 @keyframes pop{0%{transform:scale(.5);opacity:0}15%{transform:scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateY(-60px);opacity:0}}
 #load{position:fixed;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;font-weight:800;background:rgba(8,4,24,.85)}
+/* ---------- splash, transitions, juice (1.5) ---------- */
+#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 70% at 50% 30%,#6b2bd9 0%,#2a1063 50%,#140a2e 85%);transition:opacity .45s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash img{width:136px;height:136px;border-radius:32px;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 40px rgba(255,170,60,.35);animation:spin .7s cubic-bezier(.2,1.5,.4,1) both}
+#splash .st{font-size:13px;font-weight:900;letter-spacing:6px;color:#ffd75a;margin-left:6px;animation:fup .6s .25s both}
+#splash .bar{width:160px;height:6px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;animation:fup .6s .35s both}
+#splash .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffd75a,#ff8a1f);animation:fill 1s .35s ease-out forwards}
+@keyframes spin{from{transform:scale(.4) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fup{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fill{to{width:100%}}
+#fade{position:fixed;inset:0;z-index:8;background:#0b0620;opacity:0;pointer-events:none}
+#fade.go{animation:fflash .42s ease-out}
+@keyframes fflash{0%{opacity:.92}100%{opacity:0}}
+.stars{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:8px 0 0;height:64px}
+.stars svg{width:48px;height:48px;opacity:0;transform:scale(.2) rotate(-40deg);animation:starIn .5s cubic-bezier(.2,1.7,.4,1) forwards;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.stars svg:nth-child(2){width:60px;height:60px;margin-bottom:6px}
+.stars svg.off{filter:none}.stars svg.off path{fill:rgba(255,255,255,.16)}
+@keyframes starIn{to{opacity:1;transform:none}}
+.bt,.pbtn,.tog button{transition:transform .08s ease}.bt:active,.pbtn:active,.tog button:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -91,7 +110,7 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
   <div id="mwrap">
     <a class="upd hide" id="upd"></a>
     <div class="logo"><div class="l1">MUSHTARI</div><div class="l2">GAMES</div><div class="l3">13 khel, ek app</div></div>
-    <div class="tog"><button id="tsnd"></button><button id="tmus"></button></div>
+    <div class="tog"><button id="tsnd"></button><button id="tmus"></button><button id="tgfx"></button></div>
     <div class="vol" id="mvol"></div>
     <div id="grid"></div>
     <a class="dl" id="dl" href="/games/all/Mushtari-Games.apk">Download APK (Android App)</a>
@@ -108,6 +127,8 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
 <div id="pops"></div>
 <div id="ov" class="ov hide"><div class="pn" id="pn"></div></div>
 <div id="load" class="hide">Load ho raha hai...</div>
+<div id="fade"></div>
+<div id="splash"><img src="icon-192.png" alt=""><div class="st">MUSHTARI GAMES</div><div class="bar"><i></i></div></div>
 
 <script>
 'use strict';
@@ -247,7 +268,7 @@ const MAJ = [0, 2, 4, 5, 7, 9, 11], MIN = [0, 2, 3, 5, 7, 8, 10], KAFI = [0, 2, 
 const cv = $('c'), ctx = cv.getContext('2d');
 let W = 0, H = 0, DPR = 1;
 function resize() {
-  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  DPR = Math.min(window.devicePixelRatio || 1, store.get('gfx', 1) ? 2 : 1.25);
   W = window.innerWidth; H = window.innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   if (cur && cur.resize) cur.resize();
@@ -276,6 +297,7 @@ const UI = {
   btn(c, id, x, y, w, h, label, o = {}) {
     const col = o.col || '#ffd75a', col2 = o.col2 || '#ff9a1a', sel = o.sel, r = o.r || 14;
     c.save();
+    if (this.press && this.press.id === id) { const a = (performance.now() - this.press.t) / 160; if (a < 1) { const k = 1 - .07 * Math.sin(a * Math.PI); c.translate(x + w / 2, y + h / 2); c.scale(k, k); c.translate(-x - w / 2, -y - h / 2); } }
     c.fillStyle = 'rgba(0,0,0,.35)'; rr(c, x, y + 4, w, h, r); c.fill();
     const g = c.createLinearGradient(0, y, 0, y + h);
     if (o.ghost && !sel) { g.addColorStop(0, 'rgba(255,255,255,.2)'); g.addColorStop(1, 'rgba(255,255,255,.08)'); }
@@ -293,8 +315,8 @@ const UI = {
 };
 class Particles {
   constructor() { this.a = []; }
-  add(p) { if (this.a.length < 700) this.a.push(Object.assign({ vx: 0, vy: 0, g: 0, life: 1, t: 0, r: 4, col: '#fff', drag: 0, spin: 0, rot: 0, shape: 0 }, p)); }
-  burst(x, y, n, col, sp = 200, o = {}) { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = sp * (.3 + Math.random() * .7); this.add(Object.assign({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.4, .9), r: rnd(2, 5), col: Array.isArray(col) ? pick(col) : col }, o)); } }
+  add(p) { if (this.a.length < (this.lite ? 260 : 700)) this.a.push(Object.assign({ vx: 0, vy: 0, g: 0, life: 1, t: 0, r: 4, col: '#fff', drag: 0, spin: 0, rot: 0, shape: 0 }, p)); }
+  burst(x, y, n, col, sp = 200, o = {}) { if (this.lite) n = Math.ceil(n * .5); for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = sp * (.3 + Math.random() * .7); this.add(Object.assign({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.4, .9), r: rnd(2, 5), col: Array.isArray(col) ? pick(col) : col }, o)); } }
   update(dt) {
     const a = this.a; let j = 0;
     for (let i = 0; i < a.length; i++) { const p = a[i]; p.t += dt; if (p.t >= p.life) continue; p.vy += p.g * dt; if (p.drag) { p.vx *= 1 - p.drag * dt; p.vy *= 1 - p.drag * dt; } p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.spin * dt; a[j++] = p; }
@@ -333,12 +355,18 @@ const MG = {
     if (nb) store.set('best_' + id, sc);
     (o.win ? SFX.win : SFX.lose)();
     state = 'over';
+    const nst = o.stars !== undefined ? o.stars : o.win ? (nb ? 3 : 2) : sc <= 0 ? 0 : nb ? 3 : prev > 0 && sc >= prev * .6 ? 2 : 1;
+    const star = (on, d) => `<svg class="${on ? '' : 'off'}" style="animation-delay:${d}ms" viewBox="0 0 24 24"><path fill="${on ? 'url(#sg)' : ''}" d="M12 1.8l3.1 6.6 7.1.9-5.2 4.9 1.4 7.1L12 17.8l-6.4 3.5 1.4-7.1-5.2-4.9 7.1-.9z"/></svg>`;
+    const starsHtml = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3a0"/><stop offset=".55" stop-color="#ffc21a"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs></svg><div class="stars">${[0, 1, 2].map(i => star(i < nst, 260 + i * 200)).join('')}</div>`;
     setTimeout(() => {
       if (state !== 'over' || !cur || cur.id !== id) return;
-      showPanel(`<div class="pt">${o.title || 'Khel Khatam'}</div><div class="ps">${o.sub || ''}</div>
-      <div class="big">${sc.toLocaleString('en-US')}</div>${nb && sc > 0 ? '<div class="nb">NAYA RECORD!</div>' : `<div class="ps">Best: ${Math.max(prev, sc).toLocaleString('en-US')}</div>`}
+      showPanel(`<div class="pt">${o.title || 'Khel Khatam'}</div><div class="ps">${o.sub || ''}</div>${starsHtml}
+      <div class="big" id="bigsc">0</div>${nb && sc > 0 ? '<div class="nb">NAYA RECORD!</div>' : `<div class="ps">Best: ${Math.max(prev, sc).toLocaleString('en-US')}</div>`}
       <div class="lines">${(o.lines || []).map(l => `<div><span>${l[0]}</span><b>${l[1]}</b></div>`).join('')}</div>
       <button class="bt go" data-a="${o.againAct || 'again'}">${o.again || 'Phir Khelo'}</button><button class="bt" data-a="home">Home</button>`);
+      const el = $('bigsc'), t0 = performance.now(), cnt = () => { const k = Math.min(1, (performance.now() - t0) / 750), e2 = 1 - Math.pow(1 - k, 3); if (el.isConnected) { el.textContent = Math.round(sc * e2).toLocaleString('en-US'); if (k < 1) requestAnimationFrame(cnt); } }; cnt();
+      for (let i = 0; i < nst; i++) setTimeout(() => { if (state === 'over') { AU.tone(660 + i * 220, .16, 'triangle', .2, 990 + i * 330); MG.vibrate(12); } }, 300 + i * 200);
+      if (o.win || (nb && sc > 0)) { parts.confetti(140); setTimeout(() => state === 'over' && parts.confetti(80), 500); }
     }, o.delay === undefined ? 700 : o.delay);
   },
   get top() { return topInset + 58; },
@@ -360,6 +388,7 @@ function refreshTog() {
   if (!$('mvol').querySelector('input')) $('mvol').innerHTML = volHtml(); else { const i = $('mvol').querySelector('input'); i.value = Math.round(AU.vol * 100); $('mvol').querySelector('b').textContent = i.value + '%'; }
   $('tsnd').innerHTML = iconSnd(AU.sound) + ' AWAZ ' + (AU.sound ? 'ON' : 'OFF'); $('tsnd').classList.toggle('off', !AU.sound);
   $('tmus').innerHTML = iconMus(AU.music) + ' MUSIC ' + (AU.music ? 'ON' : 'OFF'); $('tmus').classList.toggle('off', !AU.music);
+  $('tgfx').innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H4zM2 18h20v2H2z"/></svg> ' + (store.get('gfx', 1) ? 'HD' : 'LITE');
 }
 function howHtml(g, first) {
   return `<div class="pt">${g.name}</div><div class="ps">Kaise khelein? / How to play</div><ul class="how">${g.howto.map((h, i) => `<li><b>${i + 1}</b><span>${h}</span></li>`).join('')}</ul>
@@ -387,6 +416,10 @@ $('hpause').onclick = () => { AU.init(); SFX.tap(); pause(); };
 $('hback').onclick = () => { SFX.tap(); if (cur && cur.back && cur.back()) return; goMenu(); };
 $('tsnd').onclick = () => { AU.init(); AU.setSound(!AU.sound); refreshTog(); SFX.tap(); };
 $('tmus').onclick = () => { AU.init(); AU.setMusic(!AU.music); refreshTog(); SFX.tap(); };
+$('tgfx').onclick = () => { AU.init(); const v = store.get('gfx', 1) ? 0 : 1; store.set('gfx', v); store.set('bhaag_gfx', v); parts.lite = !v; resize(); refreshTog(); SFX.tap(); MG.vibrate(10); };
+MG.gfx = () => store.get('gfx', 1);
+// haptic tick on every HTML button
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('button,a,.gc,[data-a]')) MG.vibrate(10); }, true);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); if (AU.ctx) AU.ctx.suspend(); } else if (AU.ctx) AU.ctx.resume(); });
 
 /* ---------- in-app update check: compares the app's own versionCode (MGVC in the user agent) with version.json
@@ -425,8 +458,9 @@ const UPD = {
 $('upd').onclick = e => { e.preventDefault(); UPD.open(); };
 if (UPD.mine() >= 0) { $('ucheck').classList.remove('hide'); $('ucheck').onclick = () => { AU.init(); SFX.tap(); $('umsg').textContent = 'Check ho raha hai...'; UPD.check(true); }; }
 
+function fadeFlash() { const f = $('fade'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
 function goMenu() {
-  if (cur && cur.stop) cur.stop();
+  if (cur && cur.stop) cur.stop(); if (state !== 'menu') fadeFlash();
   cur = null; state = 'menu'; paused = false; MUS.start(MENU_MUSIC); hidePanel();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
   $('hud').classList.add('hide'); $('menu').classList.remove('hide'); $('pops').innerHTML = '';
@@ -435,7 +469,7 @@ function goMenu() {
 function startGame(g) {
   if (cur && cur.stop) cur.stop();
   const go = () => {
-    cur = g; paused = false; shake = 0; parts.a.length = 0; MG.setScore(0); MG.setInfo('Best: ' + MG.best(g.id).toLocaleString('en-US'));
+    fadeFlash(); cur = g; paused = false; shake = 0; parts.a.length = 0; MG.setScore(0); MG.setInfo('Best: ' + MG.best(g.id).toLocaleString('en-US'));
     $('hname').textContent = g.name; $('menu').classList.add('hide'); $('hud').classList.remove('hide'); $('pops').innerHTML = '';
     UI.rects = []; UI.last = []; state = 'game'; g.start(); MUS.start(g.music);
     if (!store.get('seen_' + g.id, 0) && !QS.get('test')) { paused = true; state = 'paused'; showPanel(howHtml(g, true)); }
@@ -447,7 +481,7 @@ function loadThree(cb) {
   s.onerror = () => { const t = document.createElement('script'); t.src = 'three.min.js'; t.onload = cb; t.onerror = () => { $('load').textContent = 'Is khel ke liye internet chahiye (3D)'; setTimeout(() => { $('load').classList.add('hide'); goMenu(); }, 1800); }; document.head.appendChild(t); };
   document.head.appendChild(s);
 }
-const parts = new Particles(); MG.parts = parts;
+const parts = new Particles(); MG.parts = parts; parts.lite = !MG.gfx();
 
 /* ---------------- menu ---------------- */
 const MENU_MUSIC = { bpm: 100, key: 'D', scale: MAJ, prog: [0, 5, 3, 4], arp: [0, 2, 4, 7, 4, 2, 0, null], mel: [4, null, 2, 0, null, 2, 4, 7, null, 5, 4, 2], wave: 'triangle', perc: true };
@@ -481,7 +515,7 @@ function drawMenu(t) {
 cv.addEventListener('pointerdown', e => {
   AU.init(); if (state !== 'game' || !cur) return; try { cv.setPointerCapture(e.pointerId); } catch (er) {}
   const id = UI.hit(e.clientX, e.clientY);
-  if (id !== null && cur.onButton) { SFX.click(); cur.onButton(id); return; }
+  if (id !== null && cur.onButton) { SFX.click(); MG.vibrate(10); UI.press = { id, t: performance.now() }; cur.onButton(id); return; }
   cur.down && cur.down(e.clientX, e.clientY, e.pointerId);
 });
 cv.addEventListener('pointermove', e => { if (state === 'game' && cur && cur.move) cur.move(e.clientX, e.clientY, e.pointerId); });
@@ -544,6 +578,7 @@ function drawIcon(c, S, fg) {
 <script src="js/daud.js"></script>
 <script>
 resize(); readInsets(); refreshTog();
+(() => { const sp = $('splash'); if (QS.get('test') || QS.get('icon')) { sp.remove(); return; } setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 500); }, 1250); })();
 if (QS.get('icon')) {
   const fg = QS.get('icon') === '2', S = fg ? 432 : 512; $('menu').classList.add('hide');
   cv.style.width = S + 'px'; cv.style.height = S + 'px'; cv.width = S; cv.height = S; drawIcon(ctx, S, fg);

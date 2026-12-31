@@ -5,9 +5,9 @@
    35 levels in 5 places (Clifton, Thar, Hunza, Mangrove, Raat ka Shehar), 3 stars each, level map. All drawn in code. */
 (() => {
   const GEM = [
-    { n: 'Yaqoot', c: ['#ff8fa3', '#e0284f', '#5c0a1f'] }, { n: 'Zamurrad', c: ['#8dffb8', '#16b45f', '#0a4a28'] },
-    { n: 'Neelam', c: ['#9cc8ff', '#2366e0', '#0a2466'] }, { n: 'Pukhraj', c: ['#fff1a0', '#f5b000', '#7a4600'] },
-    { n: 'Jamuni', c: ['#e2b8ff', '#9140e0', '#3a0e66'] }, { n: 'Feroza', c: ['#a8fbff', '#12b9cc', '#05545e'] }];
+    { n: 'Yaqoot', c: ['#ff9aa8', '#c81e40', '#4a0818'] }, { n: 'Zamurrad', c: ['#9ef0bc', '#14965a', '#083d22'] },
+    { n: 'Neelam', c: ['#a8c8f8', '#2456c0', '#0a1f58'] }, { n: 'Pukhraj', c: ['#fff0a8', '#e0a010', '#6a3e00'] },
+    { n: 'Jamuni', c: ['#dcbcf8', '#8040c8', '#2e0c58'] }, { n: 'Feroza', c: ['#b0f4f6', '#14a4b4', '#04484f'] }];
   const THEMES = [
     { n: 'Clifton', sub: 'Samandar kinare', a: '#f4dca8', b: '#e2b770', groove: '#b8894a', ui: '#1d8fd6' },
     { n: 'Thar', sub: 'Registan', a: '#ffc27a', b: '#e0803a', groove: '#9c4f1e', ui: '#e0702a' },
@@ -33,12 +33,15 @@
     spr.g = GEM.map(gm => { const cv = mkCanvas(S, S), c = cv.getContext('2d'), [l, m, d] = gm.c;
       const g = c.createRadialGradient(S * .38, S * .34, r * .1, S / 2, S / 2, r); g.addColorStop(0, l); g.addColorStop(.55, m); g.addColorStop(1, d);
       c.fillStyle = g; c.beginPath(); c.arc(S / 2, S / 2, r, 0, TAU); c.fill();
-      // facets: an inner hexagon table and spokes, so rolling is visible
-      c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = Math.max(1, S * .03); c.beginPath();
-      for (let i = 0; i <= 6; i++) { const a = i * TAU / 6, x = S / 2 + Math.cos(a) * r * .5, y = S / 2 + Math.sin(a) * r * .5; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke();
-      for (let i = 0; i < 6; i++) { const a = i * TAU / 6; c.beginPath(); c.moveTo(S / 2 + Math.cos(a) * r * .5, S / 2 + Math.sin(a) * r * .5); c.lineTo(S / 2 + Math.cos(a) * r * .95, S / 2 + Math.sin(a) * r * .95); c.stroke(); }
-      c.fillStyle = 'rgba(255,255,255,.16)'; c.beginPath(); for (let i = 0; i < 6; i++) { const a = i * TAU / 6; c.lineTo(S / 2 + Math.cos(a) * r * .5, S / 2 + Math.sin(a) * r * .5); } c.fill();
-      c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath(); c.moveTo(S / 2, S / 2 - r * .5); c.lineTo(S / 2 + r * .43, S / 2 - r * .25); c.lineTo(S / 2, S / 2); c.fill();
+      // brilliant cut seen from above: an octagon table, 8 star facets and 16 girdle facets, each shaded by its angle to the light (top-left)
+      const cx = S / 2, cy = S / 2, P = (a, k) => [cx + Math.cos(a) * r * k, cy + Math.sin(a) * r * k], L = a => Math.cos(a + 2.3); // light from the upper left
+      const fac = (pts, lum) => { c.fillStyle = lum > 0 ? `rgba(255,255,255,${lum * .34})` : `rgba(0,0,0,${-lum * .3})`; c.beginPath(); pts.forEach((q, j) => j ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath(); c.fill(); };
+      for (let i = 0; i < 16; i++) { const a = (i + .5) * TAU / 16; fac([P(a - TAU / 32, .97), P(a + TAU / 32, .97), P(a + (i % 2 ? -1 : 1) * TAU / 32, .62)], L(a) * (i % 2 ? .8 : -.6)); } // girdle facets
+      for (let i = 0; i < 8; i++) { const a = i * TAU / 8; fac([P(a - TAU / 16, .52), P(a + TAU / 16, .52), P(a, .78)], L(a) * .9); } // star facets
+      fac(Array.from({ length: 8 }, (_, i) => P(i * TAU / 8 + TAU / 16, .52)), .25); // table
+      c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = Math.max(.7, S * .015); c.beginPath(); for (let i = 0; i <= 8; i++) { const q = P(i * TAU / 8 + TAU / 16, .52); i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); } c.stroke();
+      for (let i = 0; i < 8; i++) { const q0 = P(i * TAU / 8 + TAU / 16, .52), q1 = P(i * TAU / 8 + TAU / 16, .97); c.beginPath(); c.moveTo(q0[0], q0[1]); c.lineTo(q1[0], q1[1]); c.stroke(); } // the spokes keep the rolling visible
+      const rim = c.createRadialGradient(cx, cy, r * .8, cx, cy, r); rim.addColorStop(0, 'rgba(0,0,0,0)'); rim.addColorStop(1, 'rgba(0,0,0,.35)'); c.fillStyle = rim; c.beginPath(); c.arc(cx, cy, r, 0, TAU); c.fill();
       return cv; });
     const cv = mkCanvas(S, S), c = cv.getContext('2d');
     const g = c.createRadialGradient(S * .34, S * .28, 0, S * .34, S * .28, r * .55); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');

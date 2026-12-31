@@ -234,6 +234,9 @@
     const ob = spin > 0 ? (t * 10 | 0) % 2 : ((t * 2 | 0) % 2); arrow(c, 38, 400, -Math.PI / 2, ob ? '#ff3fd0' : 'rgba(255,63,208,.3)');
     arrow(c, 300, 386, 0, targets.some(t => !t.down) && (t * 3 | 0) % 2 ? '#ff8a3d' : 'rgba(255,138,61,.3)');
     if (saveT > 0) { txt(c, 'BALL SAVE', 185, 655, 11, (t * 4 | 0) % 2 ? '#38e1ff' : 'rgba(56,225,255,.35)', 'center', 900, false); }
+    // chasing insert lights in the lower playfield (amber and cyan) that sweep towards the flippers
+    for (let i = 0; i < 6; i++) { const ph = ((t * 3 - i * .35) % 1 + 1) % 1, on = ph < .28, k = on ? 1 - ph / .28 : 0;
+      c.globalAlpha = on ? .4 + k * .6 : 1; light(c, 120, 560 + i * 20, 4, on ? '#ffbe50' : null, 'rgba(255,190,80,.18)'); light(c, 250, 560 + i * 20, 4, on ? '#50dcff' : null, 'rgba(80,220,255,.18)'); c.globalAlpha = 1; } // fixed colours: glowFor() caches one sprite per colour
     // star rollover
     light(c, 185, 470, 6, ball && ball.star ? '#ffffff' : null, 'rgba(255,255,255,.25)');
     // drop targets
@@ -254,16 +257,18 @@
     for (const f of flips) {
       c.save(); c.translate(f.px, f.py); c.rotate(f.a);
       c.fillStyle = 'rgba(0,0,0,.45)'; c.beginPath(); c.arc(2, 4, 9, Math.PI / 2, Math.PI * 1.5); c.lineTo(FL + 2, -1); c.arc(FL + 2, 4, 5, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
-      const g = c.createLinearGradient(0, -9, 0, 9); g.addColorStop(0, '#fff6c2'); g.addColorStop(.5, '#ffd23a'); g.addColorStop(1, '#d6670a');
-      c.fillStyle = g; c.beginPath(); c.arc(0, 0, 9, Math.PI / 2, Math.PI * 1.5); c.lineTo(FL, -5); c.arc(FL, 0, 5, -Math.PI / 2, Math.PI / 2); c.closePath(); c.fill();
-      c.strokeStyle = '#ff3fd0'; c.lineWidth = 1.5; c.stroke();
-      c.fillStyle = '#fff'; c.beginPath(); c.arc(0, 0, 3, 0, TAU); c.fill();
+      // chrome body (a banded gradient fakes the reflection of the playfield) with a red rubber edge
+      const g = c.createLinearGradient(0, -9, 0, 9); g.addColorStop(0, '#f4f6fa'); g.addColorStop(.18, '#9aa3b4'); g.addColorStop(.42, '#ffffff'); g.addColorStop(.6, '#5a6274'); g.addColorStop(.85, '#c9cfdb'); g.addColorStop(1, '#3a404e');
+      c.beginPath(); c.arc(0, 0, 9, Math.PI / 2, Math.PI * 1.5); c.lineTo(FL, -5); c.arc(FL, 0, 5, -Math.PI / 2, Math.PI / 2); c.closePath();
+      c.strokeStyle = '#b8222e'; c.lineWidth = 3.2; c.stroke(); c.fillStyle = g; c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.55)'; c.lineWidth = 1; c.beginPath(); c.moveTo(4, -6.5); c.lineTo(FL - 2, -3.6); c.stroke();
+      const pv = c.createRadialGradient(-1, -1, .5, 0, 0, 4); pv.addColorStop(0, '#fff'); pv.addColorStop(1, '#707888'); c.fillStyle = pv; c.beginPath(); c.arc(0, 0, 3.6, 0, TAU); c.fill(); c.strokeStyle = '#2a2e38'; c.lineWidth = .8; c.stroke();
       c.restore();
     }
     // plunger
     const py = 760 + (plunger ? plunger.pull * 26 : 0);
     c.strokeStyle = '#aab'; c.lineWidth = 2; c.beginPath(); for (let i = 0; i <= 10; i++) c.lineTo(369 + (i % 2 ? -8 : 8), py + 4 + i * (790 - py - 4) / 10); c.stroke();
-    const pg = c.createLinearGradient(356, 0, 382, 0); pg.addColorStop(0, '#ff3fd0'); pg.addColorStop(1, '#7a1fff'); c.fillStyle = pg; rr(c, 356, py, 26, 8, 3); c.fill();
+    const pg = c.createLinearGradient(356, 0, 382, 0); pg.addColorStop(0, '#5a6274'); pg.addColorStop(.35, '#ffffff'); pg.addColorStop(.6, '#9aa3b4'); pg.addColorStop(1, '#3a404e'); c.fillStyle = pg; rr(c, 356, py, 26, 8, 3); c.fill(); c.fillStyle = '#b8222e'; rr(c, 358, py - 2, 22, 3, 1.5); c.fill();
     if (ball && ball.inLane && ball.x > 350) { const k = plunger.pull; c.fillStyle = 'rgba(255,255,255,.15)'; rr(c, 392 - 0, 640, 6, 110, 3); c.fill(); c.fillStyle = k > .85 ? '#ff3fd0' : '#9dff4d'; rr(c, 392, 750 - 110 * k, 6, 110 * k, 3); c.fill(); }
     // ball
     if (ball) {

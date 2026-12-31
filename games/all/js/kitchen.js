@@ -260,6 +260,15 @@
     }
     for (const t of tray) if (t && t.fresh) t.fresh = Math.max(0, t.fresh - dt * 3);
   }
+  // steam over hot dishes: three soft wisps that curl upwards and fade (cold drinks and chaat have none)
+  const COLD = new Set(['lassi', 'sharbat', 'chaat', 'golgappay']);
+  function steam(c, x, y, s, t) {
+    c.save(); c.lineCap = 'round';
+    for (let k = 0; k < 3; k++) { const ph = ((t * .55 + k / 3) % 1), x0 = x + (k - 1) * s * .16, h = s * .55;
+      c.globalAlpha = Math.sin(ph * Math.PI) * .42; c.strokeStyle = '#ffffff'; c.lineWidth = Math.max(1.5, s * .05) * (1 - ph * .4);
+      c.beginPath(); for (let j = 0; j <= 8; j++) { const q = j / 8, yy = y - ph * s * .2 - q * h, xx = x0 + Math.sin(q * 5 + t * 2.4 + k * 2) * s * .06 * (q + .3); j ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke(); }
+    c.restore();
+  }
   function smoke(st, n) { for (let i = 0; i < n; i++) puffs.push({ x: st.x + st.w / 2 + rnd(-14, 14), y: st.y + st.h * .45, vx: rnd(-20, 20), vy: rnd(-60, -30), t: 0, life: 1.2, r: rnd(6, 12), col: '60,55,50', a: .6 }); }
   function updPuffs(dt) { for (const p of puffs) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.r += dt * 7; } puffs = puffs.filter(p => p.t < p.life); if (puffs.length > 120) puffs.splice(0, puffs.length - 120); }
   function endDay() {
@@ -561,7 +570,7 @@
     tray.forEach((tt, i) => { const r = L.tray[i], x = r.x + r.w / 2, y = r.y + r.h * .55;
       ell(c, x, y + r.h * .22, r.w * .44, r.h * .17, 'rgba(80,90,110,.35)'); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.5; c.stroke();
       if (hand && isTarget(hand, 'tray', i)) { if (hand.src === 'tray') c.globalAlpha = .35; glowRect(c, r, t); c.globalAlpha = 1; }
-      if (tt) { const s = Math.min(r.w, r.h) * .98; c.drawImage(dishSprite(tt.dk, s), x - s / 2, y - s * .55, s, s); if (tt.fresh) { c.globalAlpha = tt.fresh; c.drawImage(GLOW_Y, x - s * .6, y - s * .7, s * 1.2, s * 1.2); c.globalAlpha = 1; }
+      if (tt) { const s = Math.min(r.w, r.h) * .98; c.drawImage(dishSprite(tt.dk, s), x - s / 2, y - s * .55, s, s); if (!COLD.has(tt.dk)) steam(c, x, y - s * .3, s, t + i * 1.7); if (tt.fresh) { c.globalAlpha = tt.fresh; c.drawImage(GLOW_Y, x - s * .6, y - s * .7, s * 1.2, s * 1.2); c.globalAlpha = 1; }
         if (tt.garn > 0) pill(c, x, r.y + r.h - 8, D[tt.dk].steps[D[tt.dk].steps.length - 1].v + ' x' + tt.garn, '#ffe14d', '#3a1800', t, true);
         else if (!hand && custs.some(cc => cc && !cc.leaving && cc.order.some((o, j) => o === tt.dk && !cc.got[j]))) { const kk = .5 + .5 * Math.sin(t * 6); c.strokeStyle = `rgba(125,255,138,${.4 + kk * .5})`; c.lineWidth = 2.5; rr(c, r.x + 1, r.y + 1, r.w - 2, r.h - 2, 12); c.stroke(); } }
     });
@@ -616,6 +625,7 @@
     center(kind, i) { const h = rectsAll().find(a => a.kind === kind && a.i === i); return h ? { x: h.r.x + h.r.w / 2, y: h.r.y + h.r.h / 2 } : null; },
     spawn(order, slot = 0) { custs[slot] = { k: [2, 1, 5][slot] || 3, order, got: order.map(() => false), pat: 99, patMax: 99, t: 1, leaving: false, leaveT: 0, bounce: 0 }; },
     fast() { stations.forEach(st => { if (st.it && st.it.state === 'cook' && !st.it.ev) st.it.p = Math.max(st.it.p, .99); }); },
+    putTray(i, dk) { tray[i] = { dk, garn: 0, fresh: 0 }; },
     setDay(d) { store.set('kitchen_day', d); }, noBanner() { bannerT = 0; }, freeze() { spawnT = 1e9; },
     burn(i) { const it = stations[i].it; if (it) { it.state = 'ready'; it.p = 1; it.burnT = burnMax() * .8; } }
   };

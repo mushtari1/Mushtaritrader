@@ -5,7 +5,7 @@
    Bonus gems: some cells carry a sparkling star; clearing a line with one gives +50. */
 (() => {
   const N = 8;
-  const GEMS = ['#e8173f', '#14b062', '#2466f0', '#f7b512', '#a142f0', '#16c2d4'];
+  const GEMS = ['#c41a3a', '#13965a', '#2458c8', '#e0a316', '#8a3fc8', '#1aa3b4']; // ruby, emerald, sapphire, topaz, amethyst, aquamarine
   const SHAPES = [
     [[0, 0]], [[0, 0], [1, 0]], [[0, 0], [0, 1]], [[0, 0], [1, 0], [2, 0]], [[0, 0], [0, 1], [0, 2]],
     [[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 0], [0, 1], [0, 2], [0, 3]], [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]], [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4]],
@@ -29,7 +29,14 @@
     c.fillStyle = 'rgba(0,0,0,.25)'; c.beginPath(); c.moveTo(p + r * .5, s - p * 2.4); c.lineTo(s - p - r * .5, s - p * 2.4); c.lineTo(s - i, s - i); c.lineTo(i, s - i); c.fill();
     c.fillStyle = 'rgba(255,255,255,.14)'; c.beginPath(); c.moveTo(p + 1, p + r); c.lineTo(i, i); c.lineTo(i, s - i); c.lineTo(p + 1, s - p * 3); c.fill();
     c.fillStyle = 'rgba(0,0,0,.12)'; c.beginPath(); c.moveTo(s - p - 1, p + r); c.lineTo(s - i, i); c.lineTo(s - i, s - i); c.lineTo(s - p - 1, s - p * 3); c.fill();
-    const tg = c.createLinearGradient(i, i, s - i, s - i); tg.addColorStop(0, shade(col, .6)); tg.addColorStop(.6, shade(col, .12)); tg.addColorStop(1, shade(col, -.05)); c.fillStyle = tg; rr(c, i, i, s - i * 2, s - i * 2, s * .05); c.fill();
+    // table facet: light enters top-left and glows back out of the lower right, like a cut stone
+    const tg = c.createLinearGradient(i, i, s - i, s - i); tg.addColorStop(0, shade(col, .5)); tg.addColorStop(.55, shade(col, -.08)); tg.addColorStop(1, shade(col, .05)); c.fillStyle = tg; rr(c, i, i, s - i * 2, s - i * 2, s * .05); c.fill();
+    c.save(); rr(c, i, i, s - i * 2, s - i * 2, s * .05); c.clip();
+    const gl = c.createRadialGradient(s * .66, s * .68, 1, s * .66, s * .68, s * .38); gl.addColorStop(0, shade(col, .55)); gl.addColorStop(1, 'rgba(0,0,0,0)'); c.globalAlpha = .55; c.fillStyle = gl; c.fillRect(0, 0, s, s); c.globalAlpha = 1;
+    c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = s * .035; for (const o of [-.1, .14]) { c.beginPath(); c.moveTo(s * (o + .1), s); c.lineTo(s * (o + .9), 0); c.stroke(); } // two reflection streaks
+    c.strokeStyle = 'rgba(0,0,0,.14)'; c.lineWidth = 1; c.beginPath(); c.moveTo(i, i); c.lineTo(s - i, s - i); c.moveTo(s - i, i); c.lineTo(i, s - i); c.stroke(); // faint facet lines
+    c.restore();
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; rr(c, i + .5, i + .5, s - i * 2 - 1, s - i * 2 - 1, s * .05); c.stroke();
     c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.ellipse(i + s * .12, i + s * .09, s * .09, s * .04, -.6, 0, TAU); c.fill();
     c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(s - i - s * .06, s - i - s * .07, s * .025, 0, TAU); c.fill();
     return cv;
