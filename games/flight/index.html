@@ -197,7 +197,7 @@ body.studio > *:not(#c) { visibility: hidden !important; }
   <div class="card">
     <div id="upd" class="hide"><div id="upd-t">NAYA UPDATE AAYA HAI</div><small>Download ke baad file par tap karein &rarr; Install (Update). Aap ka data mehfooz rahega.</small></div>
     <img class="logo" src="brand/logo.svg" alt="Mushtari Flight logo">
-    <div class="kicker">Mushtari Games &middot; v2.2</div>
+    <div class="kicker">Mushtari Games &middot; v2.3</div>
     <h1>MUSHTARI<span>FLIGHT SIMULATOR</span></h1>
     <p>Jinnah Airport se uraan: poora Karachi aur sara Pakistan, Lahore se Skardu tak. Naqshe se manzil chuno, AUTO se pohncho, khud utaro.</p>
     <div class="sec">JAHAZ CHUNEIN</div>
@@ -676,14 +676,17 @@ if(d.y>.0){
  float n=texture2D(uDet,cp).a*.58+texture2D(uDet,cp*2.7+.37).r*.3+texture2D(uDet,cp*7.3+.61).g*.12;
  float ns=texture2D(uDet,cp+sun.xz*.03).a*.58+texture2D(uDet,cp*2.7+.37+sun.xz*.08).r*.3+.06;  // density towards the sun: self shadow
  cov=smoothstep(.6-uCl*.24,.84,n)*smoothstep(.0,.12,d.y);
- vec2 cq=d.xz/(d.y+.1)*.11+vec2(uT*.0009,0.);                                          // high cirrus streaks
- float ci=smoothstep(.55,.85,texture2D(uDet,vec2(cq.x*.35+cq.y*.2,cq.y*2.6)).r)*uCi*smoothstep(.02,.2,d.y)*(1.-cov);
+ vec2 cq=d.xz/(d.y+.1)*.11+vec2(uT*.0009,0.);                                          // v2.3 high cirrus: thin ridged filaments in patches, stretched by the wind
+ vec2 cw=vec2(cq.x*.32+cq.y*.22,cq.y*2.4);cw.x+=(texture2D(uDet,cq*.7).a-.5)*.25;
+ float fil=texture2D(uDet,cw).g*.7+texture2D(uDet,cw*2.3+.41).g*.3,pat=smoothstep(.42,.68,texture2D(uDet,cq*.45+.2).a);
+ float ci=smoothstep(.56,.86,fil)*pat*uCi*smoothstep(.03,.22,d.y)*(1.-cov);
  float sh=clamp((ns-n)*3.+.6,.25,1.);
  vec3 lit=sunc*(.35+.65*sh)*(1.+2.2*pow(max(s,0.),7.))*.55+uAmb*(.85+.3*n);
  vec3 cc=uClC*lit;
  cc=mix(cc,hazeC(d),1.-smoothstep(.0,.22,d.y));                                     // far clouds fade into the haze
  c=mix(c,cc,cov*.9);
- c=mix(c,uClC*(sunc*.5*(1.+3.*pow(max(s,0.),6.))+uAmb*1.1),ci*.5);
+ c=mix(c,uClC*(sunc*.55*(1.+3.*pow(max(s,0.),6.))+uAmb*1.1),ci*.6);
+ c=mix(c,hazeC(d),exp(-d.y*26.)*.22);                                              // a thin haze layer just above the horizon
 }
 float sd=uMoon>.5?smoothstep(.99993,.99995,s):smoothstep(.99988,.99991,s);
 float limb=uMoon>.5?(.75+.25*texture2D(uDet,(d.xz-sun.xz)*500.).r):sqrt(clamp((s-.99988)/.00012,0.,1.))*.45+.55;
@@ -2386,95 +2389,182 @@ const LMKL = [];  // night lights of the landmarks (warm points)
 lightGeo.setAttribute('position', new T.Float32BufferAttribute(LP, 3)); lightGeo.setAttribute('color', new T.Float32BufferAttribute(LC, 3));
 
 /* ---------- clouds, stars, ships ---------- */
-// v1.5 cumulus: each cloud is a cluster of lit "puff" impostors (one instanced draw for all of them). The puff atlas holds a noisy
-// density (alpha) and a bumpy sphere normal (rgb); the shader lights each puff from the sun with self-shadow towards the base,
-// sky ambient on top, ground bounce below and a silver lining when the sun is behind. Sorted back to front every few frames.
+// v2.3 cumulus: each cloud is a cluster of lit "puff" impostors, all drawn in ONE instanced call. The puff atlas (2x2 variants) is
+// made at load with FastNoiseLite (MIT): billowy cells (inverted Worley fBm) carved by simplex fBm; rgb = bumpy normal, a = density.
+// The shader lights each puff from the sun: flat darker base, bright tops, self-shadow on the side away from the sun, Beer-powder
+// dark edges, a silver lining towards the sun, sky ambient on top and ground bounce below, then the same height fog as the terrain.
+// Puffs dissolve smoothly as the camera comes close (no hard billboard edges, no popping) and a soft whiteout (a DOM layer under
+// the HUD, no extra draw call) takes over inside a cloud. Far clouds fade out before they are recycled. LOW: fewer, smaller clouds.
 const CLD = (() => {
-  const AT = 256, HA = AT / 2;
-  const im = { data: new Uint8Array(AT * AT * 4) };
+  // keep the shared seeded random sequence exactly where the v1.5 clouds left it (everything built later stays the same)
+  { const hq0 = QS[GFX].cloud2, nc = hq0 ? 34 : 18, np = hq0 ? 24 : 14; for (let i = 0; i < nc; i++) { srand(); srand(); srand(); for (let k = 0; k < np; k++) { srand(); srand(); srand(); if (k < np * .3) srand(); srand(); srand(); srand(); } srand(); srand(); } }
+  let cs = 7741; const cr = () => (cs = (cs * 48271) % 2147483647) / 2147483647, crr = (a, b) => a + cr() * (b - a);
+  const AT = 256, HA = AT / 2, im = new Uint8Array(AT * AT * 4), F = window.FastNoiseLite;
   {
+    let cell = null, sim = null;
+    if (F) {
+      cell = new F(1337); cell.SetNoiseType(F.NoiseType.Cellular); cell.SetCellularDistanceFunction(F.CellularDistanceFunction.Euclidean);
+      cell.SetCellularReturnType(F.CellularReturnType.Distance); cell.SetFractalType(F.FractalType.FBm); cell.SetFractalOctaves(3); cell.SetFrequency(4.2 / HA);
+      sim = new F(4242); sim.SetNoiseType(F.NoiseType.OpenSimplex2); sim.SetFractalType(F.FractalType.FBm); sim.SetFractalOctaves(4); sim.SetFrequency(2.6 / HA);
+    }
+    const D = new Float32Array(HA * HA), W0 = new Float32Array(HA * HA), S0 = new Float32Array(HA * HA);
     for (let q = 0; q < 4; q++) {
-      const ox = (q & 1) * HA, oy = (q >> 1) * HA, sx = q * 13.7 + 3, sz2 = q * 7.1 + 11;
-      const dens = (u, v) => { const r = Math.hypot(u, v * 1.08 + .04); const n = fbm(u * 2.6 + sx, v * 2.6 + sz2, 4) * .75 + fbm(u * 7.1 + sz2, v * 7.1 + sx, 2) * .25; return clamp((1 - r) * 1.55 + (n - .5) * 1.3 - .08, 0, 1); };
+      const ox = (q & 1) * HA, oy = (q >> 1) * HA, qx = q * 311.7, qy = q * 173.3;
+      let wmn = 1e9, wmx = -1e9;
       for (let py = 0; py < HA; py++) for (let px = 0; px < HA; px++) {
-        const u = (px + .5) / HA * 2 - 1, v = (py + .5) / HA * 2 - 1, d = dens(u, v), o = ((oy + py) * AT + ox + px) * 4;
-        const e = 2 / HA, gx = dens(u + e, v) - dens(u - e, v), gy = dens(u, v + e) - dens(u, v - e);
-        const rz = Math.sqrt(Math.max(0, 1 - u * u - v * v)); let nx = u * .8 - gx * 2.2, ny = v * .8 - gy * 2.2, nz = rz * .9 + .35; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
-        im.data[o] = (nx * .5 + .5) * 255; im.data[o + 1] = (ny * .5 + .5) * 255; im.data[o + 2] = (nz * .5 + .5) * 255; im.data[o + 3] = Math.pow(sstep(.02, .6, d), 1.2) * 255;
+        const i = py * HA + px;
+        W0[i] = cell ? cell.GetNoise(px + qx, py + qy) : fbm(px / 20 + q * 7, py / 20, 3);
+        S0[i] = sim ? sim.GetNoise(px + qy, py + qx) * .5 + .5 : fbm(px / 34 + 3 + q, py / 34 + q * 2, 4);
+        if (W0[i] < wmn) wmn = W0[i]; if (W0[i] > wmx) wmx = W0[i];
+      }
+      for (let py = 0; py < HA; py++) for (let px = 0; px < HA; px++) {
+        const i = py * HA + px, u = (px + .5) / HA * 2 - 1, v = (py + .5) / HA * 2 - 1, r = Math.hypot(u * (1 + q * .04), v * 1.06 + .03);
+        const bil = 1 - (W0[i] - wmn) / Math.max(1e-6, wmx - wmn);            // billowy: bright round cells, dark creases
+        const sh = Math.sqrt(Math.max(0, 1 - r * r));                       // thickness of a sphere seen face-on
+        D[i] = clamp(sh * 1.35 * (.45 + .75 * bil) + (S0[i] - .5) * .9 - .16 - Math.max(0, r - .72) * 1.4, 0, 1);
+      }
+      for (let py = 0; py < HA; py++) for (let px = 0; px < HA; px++) {
+        const i = py * HA + px, o = ((oy + py) * AT + ox + px) * 4, u = (px + .5) / HA * 2 - 1, v = (py + .5) / HA * 2 - 1;
+        const dx = D[py * HA + Math.min(HA - 1, px + 1)] - D[py * HA + Math.max(0, px - 1)], dy = D[Math.min(HA - 1, py + 1) * HA + px] - D[Math.max(0, py - 1) * HA + px];
+        const rz = Math.sqrt(Math.max(0, 1 - u * u - v * v)); let nx = u * .7 - dx * 9, ny = v * .7 - dy * 9, nz = rz * .8 + .3; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
+        im[o] = (nx * .5 + .5) * 255; im[o + 1] = (ny * .5 + .5) * 255; im[o + 2] = (nz * .5 + .5) * 255; im[o + 3] = Math.pow(sstep(.0, .7, D[i]), 1.25) * 255;
       }
     }
   }
-  const atlas = new T.DataTexture(im.data, AT, AT, T.RGBAFormat); atlas.generateMipmaps = true; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.needsUpdate = true;
-  const hq = QS[GFX].cloud2, NC = hq ? 34 : 18, NP = hq ? 24 : 14, N = NC * NP;
+  const atlas = new T.DataTexture(im, AT, AT, T.RGBAFormat); atlas.generateMipmaps = true; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.needsUpdate = true;
+  const NC = 34, NP = 26, N = NC * NP, LQ = { nc: 14, np: 13, sz: .78 };   // LOW uses the first 14 clouds, 13 puffs each, 0.78x size
   const base = new T.PlaneGeometry(1, 1), g = new T.InstancedBufferGeometry();
   g.index = base.index; g.setAttribute('position', base.attributes.position); g.setAttribute('uv', base.attributes.uv);
-  const iPos = new Float32Array(N * 4), iDat = new Float32Array(N * 4);
-  const aPos = new T.InstancedBufferAttribute(iPos, 4), aDat = new T.InstancedBufferAttribute(iDat, 4); aPos.setUsage(T.DynamicDrawUsage); aDat.setUsage(T.DynamicDrawUsage);
-  g.setAttribute('iPos', aPos); g.setAttribute('iDat', aDat); g.instanceCount = N;
+  const iPos = new Float32Array(N * 4), iDat = new Float32Array(N * 4), iSh = new Float32Array(N * 2);
+  const aPos = new T.InstancedBufferAttribute(iPos, 4), aDat = new T.InstancedBufferAttribute(iDat, 4), aSh = new T.InstancedBufferAttribute(iSh, 2); aPos.setUsage(T.DynamicDrawUsage); aDat.setUsage(T.DynamicDrawUsage); aSh.setUsage(T.DynamicDrawUsage);
+  g.setAttribute('iPos', aPos); g.setAttribute('iDat', aDat); g.setAttribute('iSh', aSh); g.instanceCount = N;
   const U = { uAt: { value: atlas }, sun: { value: SUN }, sunc: { value: SUNC }, uAmb: { value: new T.Color(.4, .5, .7) }, uGnd: { value: new T.Color(.2, .18, .15) }, uTint: { value: new T.Color(1, 1, 1) },
-    uFogC: { value: HOR }, uFogS: { value: FOGU.sunCol }, uFogD: { value: FOGU.sunDir }, uFogP: { value: FOGU.p }, fogD: { value: 4e-5 } };
+    uFogC: { value: HOR }, uFogS: { value: FOGU.sunCol }, uFogD: { value: FOGU.sunDir }, uFogP: { value: FOGU.p }, fogD: { value: 4e-5 }, uFar: { value: new T.Vector2(18500, 25000) } };
   const mat = new T.ShaderMaterial({
     uniforms: U, transparent: true, depthWrite: false, fog: false,
-    vertexShader: `attribute vec4 iPos,iDat;varying vec2 vUv,vP;varying vec3 vLoc,vW,vR,vU,vF;varying float vA;
+    vertexShader: `attribute vec4 iPos,iDat;attribute vec2 iSh;uniform vec2 uFar;varying vec2 vUv,vP,vSh;varying vec3 vLoc,vW,vR,vU,vF;varying float vA;
 void main(){vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),u=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
  float a=fract(iDat.w)*6.2832,ca=cos(a),sa=sin(a);vec2 p=vec2(ca*position.x-sa*position.y,sa*position.x+ca*position.y);
  vec3 w=iPos.xyz+(r*position.x+u*position.y)*iPos.w;vW=w;vLoc=iDat.xyz;
- float q=floor(iDat.w);vP=p;vUv=(p+.5)*.5+vec2(mod(q,2.),floor(q/2.))*.5;
+ float q=floor(iDat.w);vP=p;vSh=iSh;vUv=(p+.5)*.5+vec2(mod(q,2.),floor(q/2.))*.5;
  vR=r*ca-u*sa;vU=r*sa+u*ca;vF=normalize(cameraPosition-iPos.xyz);
- float dc=length(cameraPosition-iPos.xyz);vA=smoothstep(iPos.w*.35,iPos.w*1.3,dc);
+ vec3 dd=cameraPosition-iPos.xyz;float dc=length(dd);
+ vA=smoothstep(iPos.w*.28,iPos.w*1.05,dc)*(1.-smoothstep(uFar.x,uFar.y,length(dd.xz)));   // dissolve close to the camera, fade far away
  gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-    fragmentShader: `uniform sampler2D uAt;uniform vec3 sun,sunc,uAmb,uGnd,uTint,uFogC,uFogS,uFogD;uniform vec4 uFogP;uniform float fogD;varying vec2 vUv,vP;varying vec3 vLoc,vW,vR,vU,vF;varying float vA;
-void main(){vec4 t=texture2D(uAt,vUv);float al=t.a*vA*(1.-smoothstep(.42,.5,length(vP)));   // rotated corners would read the next atlas tileif(al<.01)discard;
- vec3 tn=t.rgb*2.-1.;vec3 n=normalize(normalize(vR*tn.x+vU*tn.y+vF*tn.z)*.55+normalize(vLoc+vec3(0.,.25,0.))*.75);
- float h=clamp(vLoc.y*.5+.5,0.,1.);                                        // 0 at the flat base, 1 at the top of the cloud
- float ndl=dot(n,sun),sh=smoothstep(-.9,.9,dot(normalize(vLoc+vec3(0.,.2,0.)),sun)*.8+h*.55-.25);
- vec3 v=normalize(vW-cameraPosition);float fw=pow(max(dot(v,sun),0.),6.);
- vec3 c=sunc*(max(ndl*.6+.4,0.)*sh*1.05+fw*(1.-t.a)*2.6*sh)+uAmb*(.55+.5*h)*(.8+.2*n.y)+uGnd*(1.-h)*.35;
- c*=uTint;
+    fragmentShader: `uniform sampler2D uAt;uniform vec3 sun,sunc,uAmb,uGnd,uTint,uFogC,uFogS,uFogD;uniform vec4 uFogP;uniform float fogD;varying vec2 vUv,vP,vSh;varying vec3 vLoc,vW,vR,vU,vF;varying float vA;
+void main(){vec4 t=texture2D(uAt,vUv);float al=t.a*vA*(1.-smoothstep(.4,.5,length(vP)));   // the rotated corners would read the next atlas tile
+ if(al<.004)discard;
+ vec3 tn=t.rgb*2.-1.;vec3 pn=normalize(vR*tn.x+vU*tn.y+vF*tn.z);
+ vec3 cn=normalize(vLoc*vec3(1.,1.25,1.)+vec3(0.,.3,0.));                    // the cloud's own rounded shape
+ vec3 n=normalize(pn*.65+cn*.55);
+ float h=clamp(vLoc.y*.5+.5,0.,1.);                                          // 0 at the flat base, 1 at the top
+ float sv=vSh.x,av=vSh.y;                                                    // sun / sky light reaching the puff through the other puffs (CPU)
+ float ndl=max(dot(n,sun)*.5+.5,0.);
+ float pw=1.-exp(-t.a*4.);                                                   // Beer-powder: dense centres a touch darker towards the sun
+ vec3 v=normalize(vW-cameraPosition);float mu=dot(v,sun);
+ float g=.6,ph=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5)*.2;                           // Henyey-Greenstein forward scattering: silver lining
+ float edge=1.-t.a;
+ vec3 c=sunc*(sv*(.22+.9*ndl)*mix(1.,pw,.3)*1.35+ph*edge*(.3+.7*sv)*1.6)
+   +uAmb*(.38+.72*av)*(.84+.16*n.y)*(1.05+1.3*(1.-smoothstep(0.,.3,sun.y)))+uGnd*(1.-h)*.32*(1.2-av);
+ c*=mix(.7,1.,smoothstep(.0,.4,h))*uTint;                                   // a slightly darker, flat base
  vec3 fr=vW-cameraPosition;float L=length(fr),k=uFogP.x,a=clamp(k*fr.y,-30.,30.),hf=abs(a)>1e-3?(1.-exp(-a))/a:1.,dd=fogD*L;
  float tau=exp(-k*max(cameraPosition.y-uFogP.y,-300.))*hf*(dd+dd*dd*uFogP.w);
  vec3 dh=normalize(vec3(fr.x,0.,fr.z)+vec3(1e-5,0.,0.));
  c=mix(c,uFogC+uFogS*pow(max(dot(dh,uFogD),0.),6.),max(1.-exp(-tau*vec3(.78,1.,1.32)),vec3(smoothstep(.75,1.,L*uFogP.z))));
- gl_FragColor=vec4(c,al*.92);}`
+ gl_FragColor=vec4(c,al*.94);}`
   });
   const mesh = new T.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 1; scene.add(mesh);
-  // clouds: centre (x, z), base height over the ground, size; puffs in a dome with a flat base
+  // clouds: a flat base of wide puffs, a rounded dome above it and a few towers on the bigger ones
   const C = [];
   for (let i = 0; i < NC; i++) {
-    const a = sr(0, 6.28), r = Math.sqrt(sr(0, 1)) * 25000, W = sr(450, 1300), puffs = [];
+    const a = crr(0, 6.28), r = Math.sqrt(crr(0, 1)) * 25000, W = crr(480, 1350), tall = crr(0, 1), puffs = [];
     for (let k = 0; k < NP; k++) {
-      const ang = sr(0, 6.28), rr = Math.sqrt(sr(0, 1)), hz = Math.sqrt(Math.max(0, 1 - rr * rr)) * sr(.25, 1);
-      const lx = Math.cos(ang) * rr, lz = Math.sin(ang) * rr * .75, ly = k < NP * .3 ? sr(0, .12) : hz;
-      puffs.push([lx, ly, lz, (k < NP * .3 ? sr(.42, .6) : sr(.3, .55) * (1.1 - ly * .35)), Math.floor(sr(0, 4)) + srand()]);
+      const bse = k < NP * .26, ang = crr(0, 6.28), rr = Math.sqrt(crr(0, 1)) * (bse ? 1 : .82);
+      const lx = Math.cos(ang) * rr, lz = Math.sin(ang) * rr * .75;
+      const dome = Math.sqrt(Math.max(0, 1 - rr * rr)) * crr(.45, 1) * (1 + tall * .5);
+      const ly = bse ? crr(0, .08) : Math.min(1, dome * .9 + .08);
+      const sz = bse ? crr(.36, .5) : crr(.34, .54) * (1.12 - ly * .4);
+      puffs.push([lx, ly, lz, sz, Math.floor(crr(0, 4)) + cr()]);
     }
-    C.push({ x: 1500 + Math.cos(a) * r, z: 7000 + Math.sin(a) * r, hb: sr(1000, 1700), W, H: W * sr(.45, .75), y0: 0, puffs, grounded: false });
+    C.push({ x: 1500 + Math.cos(a) * r, z: 7000 + Math.sin(a) * r, hb: crr(1000, 1700), W, H: W * crr(.45, .8) * (1 + tall * .3), y0: 0, puffs, grounded: false });
   }
   const P = new Float32Array(N * 9);   // world x, y, z, size, loc x, y, z, atlas, dist
   const ord = new Uint32Array(N).map((_, i) => i);
-  let tick = 0;
-  function place(c) {
+  let tick = 0, nAct = N, low = false;
+  function place(c, ci) {
     c.y0 = c.hb + Math.max(0, meshH(c.x, c.z)) * .85;
-    c.puffs.forEach((p, k) => { const o = (C.indexOf(c) * NP + k) * 9; P[o] = c.x + p[0] * c.W; P[o + 1] = c.y0 + p[1] * c.H; P[o + 2] = c.z + p[2] * c.W; P[o + 3] = p[3] * c.W * 1.25; P[o + 4] = p[0]; P[o + 5] = p[1] * 2 - 1; P[o + 6] = p[2]; P[o + 7] = p[4]; });
+    const s = low ? LQ.sz : 1;
+    c.puffs.forEach((p, k) => { const o = (ci * NP + k) * 9; P[o] = c.x + p[0] * c.W * s; P[o + 1] = c.y0 + p[1] * c.H * s; P[o + 2] = c.z + p[2] * c.W * s; P[o + 3] = p[3] * c.W * 1.3 * s; P[o + 4] = p[0]; P[o + 5] = p[1] * 2 - 1; P[o + 6] = p[2]; P[o + 7] = p[4]; });
+    light(ci);
+  }
+  // light through the cloud: optical depth towards the sun and towards the sky, summed over the chords of the other puffs
+  const SH = new Float32Array(N * 2), sunL = new V3(2, 0, 0);
+  function light(ci) {
+    const np = low ? LQ.np : NP, b0 = ci * NP, sg = 1.15 / (C[ci].W * .5 * (low ? LQ.sz : 1));
+    for (let k = 0; k < NP; k++) {
+      const o = (b0 + k) * 9; let ts = 0, tu = 0;
+      for (let j = 0; j < np; j++) { if (j === k) continue;
+        const q = (b0 + j) * 9, vx = P[q] - P[o], vy = P[q + 1] - P[o + 1], vz = P[q + 2] - P[o + 2], r = P[q + 3] * .36, r2 = r * r, l2 = vx * vx + vy * vy + vz * vz;
+        const t = vx * SUN.x + vy * SUN.y + vz * SUN.z; if (t > 0) { const d2 = l2 - t * t; if (d2 < r2) ts += 2 * Math.sqrt(r2 - d2); }
+        if (vy > 0) { const d2 = l2 - vy * vy; if (d2 < r2) tu += 2 * Math.sqrt(r2 - d2); } }
+      SH[(b0 + k) * 2] = Math.exp(-ts * sg); SH[(b0 + k) * 2 + 1] = Math.exp(-tu * sg * .55);
+    }
   }
   C.forEach(place);
-  const A = { mesh, mat, U, C };
-  let lx = 1e9, lz = 1e9;
-  A.update = (cp, force) => {
+  const act = i => !low || ((i / NP | 0) < LQ.nc && i % NP < LQ.np);
+  // whiteout inside a cloud: a soft layer between the 3D view and the HUD, coloured like the lit cloud
+  const fogEl = document.createElement('div'); fogEl.id = 'cfog';
+  fogEl.style.cssText = 'position:fixed;inset:0;pointer-events:none;opacity:0;will-change:opacity';
+  cv.insertAdjacentElement('afterend', fogEl);
+  const fc = new T.Color(), A = { mesh, mat, U, C, inside: 0, fogEl };
+  let lx = 1e9, lz = 1e9, fcs = '';
+  A.setLow = q => { if (q === low) return; low = q; for (const c of C) c.grounded = false; A.update(cam.position, true); };
+  A.relight = () => { sunL.copy(SUN); C.forEach((c, ci) => light(ci)); A.update(cam.position, true); };
+  A.update = (cp, force, dt) => {
     let mv = false;
+    if (sunL.dot(SUN) < .9995) { sunL.copy(SUN); C.forEach((c, ci) => light(ci)); mv = true; }
     const jump = Math.hypot(cp.x - lx, cp.z - lz) > 3000; lx = cp.x; lz = cp.z;   // a new mission or a teleport: do not start inside a cloud
-    for (const c of C) {
+    C.forEach((c, ci) => {
       if (jump && Math.hypot(c.x - cp.x, c.z - cp.z) < c.W * 1.4) { c.x += (c.x >= cp.x ? 1 : -1) * c.W * 3; c.grounded = false; }
       let m = false;
       if (c.x - cp.x > 26000) { c.x -= 52000; m = true; } else if (cp.x - c.x > 26000) { c.x += 52000; m = true; }
       if (c.z - cp.z > 26000) { c.z -= 52000; m = true; } else if (cp.z - c.z > 26000) { c.z += 52000; m = true; }
-      if (m || !c.grounded) { place(c); c.grounded = true; mv = true; }
+      if (m || !c.grounded) { place(c, ci); c.grounded = true; mv = true; }
+    });
+    // how deep in a cloud is the camera? (only the puffs of clouds that are close)
+    let dens = 0;
+    C.forEach((c, ci) => {
+      if (low && ci >= LQ.nc) return;
+      const s = low ? LQ.sz : 1;
+      if (Math.abs(cp.x - c.x) > c.W * 1.6 * s || Math.abs(cp.z - c.z) > c.W * 1.6 * s || cp.y < c.y0 - c.W * .5 || cp.y > c.y0 + c.H * 1.4 * s + c.W * .5) return;
+      { const ex = (cp.x - c.x) / (c.W * s * .92), ez = (cp.z - c.z) / (c.W * s * .7), ey = (cp.y - c.y0) / (c.H * s);   // the cloud's body (a flat-based dome)
+        dens += sstep(1, .5, Math.hypot(ex, ez, (ey - .32) / .62)) * sstep(-.06, .1, ey) * 2.4; }
+      for (let k = 0; k < (low ? LQ.np : NP); k++) {
+        const o = (ci * NP + k) * 9, rad = P[o + 3] * .36, d = Math.hypot(P[o] - cp.x, P[o + 1] - cp.y, P[o + 2] - cp.z) / rad;
+        if (d < 2.2) { const w = 1 - d / 2.2; dens += w * w * 1.6; }   // optical depth around the camera: puffs overlap softly
+      }
+    });
+    dens = 1 - Math.exp(-dens);
+    const kf = dt === undefined ? 1 : Math.min(1, dt * 3.5);
+    A.inside += (dens - A.inside) * kf; if (A.inside < .003) A.inside = 0;
+    const op = A.inside * .9;
+    if (op > 0) {
+      fc.copy(SUNC).multiplyScalar(.35 + .25 * Math.max(0, SUN.y)).add(U.uAmb.value).multiply(U.uTint.value).multiplyScalar(1.2);
+      { const l = fc.r * .3 + fc.g * .59 + fc.b * .11; fc.r += (l - fc.r) * .5; fc.g += (l - fc.g) * .5; fc.b += (l - fc.b) * .5; }   // light inside a cloud is scattered many times: much less coloured
+      fc.r = Math.min(1, fc.r); fc.g = Math.min(1, fc.g); fc.b = Math.min(1, fc.b); fc.convertLinearToSRGB();
+      const rgb = `${Math.round(fc.r * 255)},${Math.round(fc.g * 255)},${Math.round(fc.b * 255)}`;
+      if (rgb !== fcs) { fcs = rgb; fogEl.style.background = `radial-gradient(ellipse at 50% 45%,rgba(${rgb},.82) 0%,rgba(${rgb},1) 75%)`; }
     }
+    const os = op.toFixed(3); if (fogEl.style.opacity !== os) fogEl.style.opacity = os;
     if (!force && !mv && (tick++ % 3)) return;
-    for (let i = 0; i < N; i++) { const o = i * 9, dx = P[o] - cp.x, dy = P[o + 1] - cp.y, dz = P[o + 2] - cp.z; P[o + 8] = dx * dx + dy * dy + dz * dz; }
+    let n = 0;
+    for (let i = 0; i < N; i++) { const o = i * 9, dx = P[o] - cp.x, dy = P[o + 1] - cp.y, dz = P[o + 2] - cp.z; P[o + 8] = act(i) ? dx * dx + dy * dy + dz * dz : -1; }
     ord.sort((a, b) => P[b * 9 + 8] - P[a * 9 + 8]);
-    for (let i = 0; i < N; i++) { const o = ord[i] * 9; iPos[i * 4] = P[o]; iPos[i * 4 + 1] = P[o + 1]; iPos[i * 4 + 2] = P[o + 2]; iPos[i * 4 + 3] = P[o + 3]; iDat[i * 4] = P[o + 4]; iDat[i * 4 + 1] = P[o + 5]; iDat[i * 4 + 2] = P[o + 6]; iDat[i * 4 + 3] = P[o + 7]; }
-    aPos.needsUpdate = true; aDat.needsUpdate = true;
+    for (let i = 0; i < N; i++) { const o = ord[i] * 9; if (P[o + 8] < 0) break; n++; iPos[i * 4] = P[o]; iPos[i * 4 + 1] = P[o + 1]; iPos[i * 4 + 2] = P[o + 2]; iPos[i * 4 + 3] = P[o + 3]; iDat[i * 4] = P[o + 4]; iDat[i * 4 + 1] = P[o + 5]; iDat[i * 4 + 2] = P[o + 6]; iDat[i * 4 + 3] = P[o + 7]; const so = ord[i] * 2; iSh[i * 2] = SH[so]; iSh[i * 2 + 1] = SH[so + 1]; }
+    g.instanceCount = nAct = n;
+    aPos.needsUpdate = true; aDat.needsUpdate = true; aSh.needsUpdate = true;
   };
+  A.setLow(GFX !== 'high');
   return A;
 })();
 const clouds = [];
@@ -3930,7 +4020,7 @@ function step(dt) {
     sky.scale.setScalar(Math.max(1, far * .9 / 30000)); stars.scale.setScalar(Math.max(1, far * .85 / 25300));
     scene.fog.density = TD.fogD; waterMat.uniforms.fogD.value = scene.fog.density; FOGU.p.z = 1 / cam.far;
     if (ATM.tick(cp.y)) atmApply();
-    CLD.update(cp); CLD.U.fogD.value = scene.fog.density;
+    CLD.update(cp, false, dt); CLD.U.fogD.value = scene.fog.density;
     for (const c of clouds) { let mv = false; if (c.position.x - cp.x > 26000) { c.position.x -= 52000; mv = true; } else if (cp.x - c.position.x > 26000) { c.position.x += 52000; mv = true; } if (c.position.z - cp.z > 26000) { c.position.z -= 52000; mv = true; } else if (cp.z - c.position.z > 26000) { c.position.z += 52000; mv = true; }
       if (mv) { c.userData.y0 = c.userData.y0 || c.position.y; c.position.y = c.userData.y0 + Math.max(0, meshH(c.position.x, c.position.z)); } } }
   water.position.set(Math.round(cam.position.x / 100) * 100, 0, Math.round(cam.position.z / 100) * 100);
@@ -3957,7 +4047,7 @@ function setupGfx() {
   const sm = q.shadow; if (sunL.shadow.mapSize.x !== sm) { sunL.shadow.mapSize.set(sm, sm); if (sunL.shadow.map) { sunL.shadow.map.dispose(); sunL.shadow.map = null; } }
   for (const s of document.querySelectorAll('.gfxT')) s.textContent = 'Graphics: ' + (GFX === 'high' ? 'HIGH' : 'LOW');
 }
-function setGfx(q, auto) { GFX = q; setupGfx(); if (MD && MD.lod !== (q === 'high' ? 'high' : 'low')) { const v = MD.root.visible; usePlane(planeKind); MD.root.visible = v || state !== 'menu'; } try { saveSet(); } catch (e) {} if (auto) flash('Graphics: LOW (tez chalne ke liye)'); }
+function setGfx(q, auto) { GFX = q; setupGfx(); if (typeof CLD !== 'undefined') CLD.setLow(q !== 'high'); if (MD && MD.lod !== (q === 'high' ? 'high' : 'low')) { const v = MD.root.visible; usePlane(planeKind); MD.root.visible = v || state !== 'menu'; } try { saveSet(); } catch (e) {} if (auto) flash('Graphics: LOW (tez chalne ke liye)'); }
 function renderFrame() {
   skyMat.uniforms.uT.value = time;
   if (rtRefl && cam.position.y > 0) {
