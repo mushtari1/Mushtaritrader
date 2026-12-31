@@ -326,6 +326,7 @@
       if (!hit) continue;
       if (!atCenter) { if (lane === o.l) { lane = prevLane; stumble(); } continue; } // ran into its side while changing lane: bounce back
       o.hit = true; if (crash(o.kind)) return;
+      if (o.kind === 'block') { o.m.visible = false; o.dead = true; R.spark(laneXof(o.l), 1.5, zR - 1, 0xfff0c0, 14); R.spark(laneXof(o.l), 1, zR - 1, 0xb0a090, 8, true); } // shield (or god) smashes the truck away: never run through it
     }
     obs = obs.filter(o => !o.dead);
     // coins
@@ -372,10 +373,14 @@
       if (dead) kid.g.position.y = 0;
       const st = Math.sin(R.phase) > 0; if (!air && !dead && slideT === 0 && gfxHigh && st !== R.lastStep) { R.lastStep = st; R.spark(laneX + (st ? .1 : -.1), .1, zR + .2, [0xc8b090, 0xf2d79b, 0x8c7a5a, 0xa09080, 0x404050][wi], 2, true); }
       if (hitFlash > 0 && !dead) kid.g.visible = Math.floor(t * 20) % 2 === 0;
-      const ch = R.chacha, cz = dead ? zR + 1.8 : zR + lerp(13, 3.4, chachaK); ch.g.visible = chachaK > .03 || dead; ch.g.position.set(dead ? laneX + 1.1 : laneX * .6 + 1.3, 0, cz); ch.g.rotation.set(0, 0, 0);
+      const ch = R.chacha, cz = dead ? zR + 1.8 : zR + lerp(10, 3.0, chachaK); ch.g.visible = dead || cz < zR + 4.6; // only once he is in front of the camera (no stray broom at the screen edge) ch.g.position.set(dead ? laneX + 1.1 : laneX * .6 + 1.3, 0, cz); ch.g.rotation.set(0, 0, 0);
       if (ch.glb) { ch.play(dead ? 'Idle' : 'Run', dead ? 1 : rate * .9); if (ch.g.visible) ch.mixer.update(rdt); }
       else { const cp = dead ? P.POSE.idle(t * 2) : P.POSE.run(R.phase * .9 + 1); cp.uaR = 2.0 + Math.sin(t * 7) * .5; cp.elR = .6; P.applyPose(ch, cp, .45); }
-      cam.position.set(laneX * .55, 3.5 + y * .35, zR + 6.4); cam.lookAt(laneX * .55, 1.3, zR - 9);
+      // keep the camera out of trucks: lift above any truck that overlaps the camera in depth and sideways (lane changes, after a hit)
+      const cx = laneX * .55, cz2 = zR + 6.4; let lift = 0;
+      for (const o of obs) { if (o.kind !== 'block' || !o.m.visible) continue; const z1 = o.z + o.f + 2.2, z0 = o.z + o.f - o.len - 2.2; if (cz2 < z0 || cz2 - 3 > z1) continue; if (Math.abs(laneXof(o.l) - cx) < 2.1) lift = Math.max(lift, 1.4); }
+      R.camLift = (R.camLift || 0) + (lift - (R.camLift || 0)) * Math.min(1, rdt * 6);
+      cam.position.set(cx, 3.5 + y * .35 + R.camLift, cz2); cam.lookAt(cx, 1.3 - R.camLift * .3, zR - 9);
       R.sun.position.set(laneX - 5, 13, zR + 3); R.sun.target.position.set(laneX, 0, zR - 5);
       R.shield.visible = pw.dhaal > 0 && !dead; R.shield.position.set(laneX, y + 1.05, zR); R.shield.material.opacity = .18 + .08 * Math.sin(t * 6);
       R.blob.visible = !gfxHigh; R.blob.position.set(laneX, .02, zR); R.blob.scale.setScalar(1 - Math.min(.5, y * .15));
@@ -428,5 +433,5 @@
   window.__bhaag = { s: () => ({ mode, dist: Math.round(dist), speed: +speed.toFixed(1), lane, y: +y.toFixed(2), slide: slideT > 0, coins, dead, obs: obs.length, cns: cns.length, pw: Object.assign({}, pw), world: WORLDS[worldAt(dist)].n }),
     start: () => startRun(), act, setDist: d => { dist = d; nextRow = d + 30; obs.forEach(o => o.m.visible = false); obs = []; cns = []; R.segs.forEach((s, i) => { s.w = -1; placeSeg(s, -d - i * SEG + SEG); }); },
     obsAhead: () => obs.filter(o => o.z < -dist).map(o => ({ kind: o.kind, l: o.l, dz: +(-dist - o.z).toFixed(1) })).sort((a, b) => a.dz - b.dz).slice(0, 6), power: k => { pw[k] = k === 'dhaal' ? 1 : POWS[k].d; },
-    god: v => { window.__bhaagGod = v; }, R: () => R, girl: v => { girl = v; } };
+    god: v => { window.__bhaagGod = v; }, R: () => R, addObs: (k, l, dz) => addObs(k, l, -dist - dz), camInside: () => { const c = R.camera.position; return obs.some(o => o.kind === 'block' && o.m.visible && Math.abs(c.x - laneXof(o.l)) < 1.1 && c.y < 3.05 && c.z < o.z + o.f + .1 && c.z > o.z + o.f - o.len - .1); }, girl: v => { girl = v; } };
 })();
