@@ -266,6 +266,18 @@ function plateMat() {
 })();
 plateM = new THREE.MeshStandardMaterial({ map: tex, color: new THREE.Color(.62, .62, .62), roughness: .55, metalness: 0, envMapIntensity: .5 }); return plateM;
 }
+// a player's own number plate: the same atlas layout with the custom text in every slot (one material per text)
+const plateMats = {};
+function plateMatText(t) {
+  t = String(t || '').toUpperCase().slice(0, 9); if (!t) return plateMat(); if (plateMats[t]) return plateMats[t];
+  const c = document.createElement('canvas'); c.width = 512; c.height = 640; const x = c.getContext('2d');
+  for (let i = 0; i < 10; i++) { const ox = (i % 2) * 256, oy = Math.floor(i / 2) * 128;
+    for (const r of [0, 64]) { const y = oy + r; x.fillStyle = '#f4f5f2'; x.fillRect(ox + 2, y + 2, 252, 60); x.strokeStyle = '#111'; x.lineWidth = 3; x.strokeRect(ox + 5, y + 5, 246, 54); x.fillStyle = '#121212'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      let fs = 34; x.font = `800 ${fs}px Arial, sans-serif`; while (x.measureText(t).width > 228 && fs > 16) { fs -= 2; x.font = `800 ${fs}px Arial, sans-serif`; } x.fillText(t, ox + 128, y + 27); x.font = '700 10px Arial, sans-serif'; x.fillText('MUSHTARI', ox + 128, y + 51); } }
+  const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 4;
+  return plateMats[t] = new THREE.MeshStandardMaterial({ map: tex, color: new THREE.Color(.62, .62, .62), roughness: .55, metalness: 0, envMapIntensity: .5 });
+}
+function carSetPlate(car, t) { if (car && car.plateMesh) car.plateMesh.material = t ? plateMatText(t) : plateMat(); }
 function carPlateGeo(i, rearRow) {
   const g = new THREE.PlaneGeometry(.52, .118), u = g.attributes.uv.array, ox = (i % 2) * 256, oy = Math.floor(i / 2) * 128 + (rearRow ? 64 : 0);
   for (let k = 0; k < u.length; k += 2) { u[k] = (ox + 2 + u[k] * 252) / 512; u[k + 1] = 1 - (oy + 2 + (1 - u[k + 1]) * 60) / 640; }
@@ -334,11 +346,11 @@ const CAR_SPECS = {
     beltF: .9, beltR: 1.02, noseW: .66, tailW: .66, roofW: .6, cowlW: .76, deckW: .72, cl: .16, fl: .26, rl: .36, noseR: .4, tailR: .36, side: [[1.55, 2.46], [2.56, 3.2]], seams: [1.5, 2.51, 3.27], handles: [2.34, 3.13], mirZ: 1.64,
     lamp: { kind: 'swept', len: .46, v0: .46, v1: .67, inner: .3 }, tail: { kind: 'wrap', len: .38, v0: .44, v1: .6, inner: .42 }, grille: { k: 'hex', a: .3, b0: .36, b1: .58, frame: true }, intake: { a: .6, b0: .04, b1: .15 }, fog: true, fbar: .64, warp: { p: .085, e: .035, l: .012, h: .045, pr: .14, er: .05, lr: .015, k: .018 }, fplateB: .26, rplateB: .52, chromeBelt: true, chromeHandle: true, chromeTail: true, fin: true,
     paint: '#ecebe6', metal: .25, rough: .17 },
-  // 4.70 x 1.80 x 1.42, wb 2.73, 225/40 R18: low nose, long sloping fastback roof into a short deck
-  raftaar: { L: 4.7, W: 1.8, H: 1.42, wr: .32, tyreW: .225, rimK: 'lp', gap: .03, axF: .97, axR: 3.7, rim: 'alloyB', cal: '#c0141c', noseH: .6, hoodF: .7, hoodC: .88, zCowl: 1.58, zRoofF: 2.32, roofH: 1.42, roofDrop: .05, zRoofR: 3.28, zDeck: 4.22, deckH: 1.0, tailH: .97, rear: 'notch', wsBow: .64, crown: .05,
-    beltF: .88, beltR: .99, noseW: .56, tailW: .66, roofW: .6, cowlW: .74, deckW: .72, cl: .13, fl: .21, rl: .33, noseR: .38, tailR: .3, side: [[1.63, 2.52], [2.62, 3.62]], dloRise: .03, seams: [1.58, 2.57, 3.62], handles: [2.4, 3.22], mirZ: 1.72,
-    lamp: { kind: 'slim', len: .64, v0: .46, v1: .63, inner: .34 }, tail: { kind: 'wrap', len: .34, v0: .45, v1: .57, inner: .45, bar: true }, grille: { k: 'hex', a: .5, b0: .18, b1: .42, frame: true }, intake: { a: .62, b0: .04, b1: .13, side: true }, fplateB: .3, rplateB: .4, warp: { p: 0.156, e: 0.096, l: .04, h: .03, pr: .18, er: .07, lr: .02, k: .02 }, spoiler: 'lip', exhaust: 2, splitter: true, diffuser: true,
-    paint: '#1f4e8c', metal: .7, rough: .14 },
+  // 4.62 x 1.84 x 1.32, wb 2.70, 245/35 R19: 2-door sporty coupe, low nose, short glasshouse, long fastback into a ducktail and a rear wing (our own shape)
+  raftaar: { L: 4.62, W: 1.84, H: 1.32, wr: .33, tyreW: .245, rimK: 'lp', gap: .028, axF: .98, axR: 3.68, rim: 'alloyB', cal: '#e0b015', noseH: .56, hoodF: .66, hoodC: .84, zCowl: 1.62, zRoofF: 2.42, roofH: 1.32, roofDrop: .04, zRoofR: 3.02, zDeck: 4.3, deckH: .96, tailH: .94, rear: 'notch', wsBow: .66, crown: .05,
+    beltF: .85, beltR: .95, noseW: .58, tailW: .7, roofW: .56, cowlW: .74, deckW: .74, cl: .12, fl: .2, rl: .32, noseR: .4, tailR: .32, side: [[1.68, 3.02], [3.1, 3.5]], dloRise: .06, seams: [1.62, 3.06], handles: [2.86], mirZ: 1.76,
+    lamp: { kind: 'slim', len: .6, v0: .44, v1: .58, inner: .36 }, tail: { kind: 'wrap', len: .3, v0: .46, v1: .56, inner: .5, bar: true }, grille: { k: 'hex', a: .52, b0: .14, b1: .36, frame: true }, intake: { a: .66, b0: .03, b1: .14, side: true }, fplateB: .27, rplateB: .4, warp: { p: 0.16, e: 0.1, l: .04, h: .03, pr: .16, er: .07, lr: .02, k: .03 }, spoiler: 'wing', exhaust: 2, splitter: true, diffuser: true,
+    paint: '#1e5bc6', metal: .7, rough: .13 },
   // 4.50 x 1.85 x 1.70, wb 2.68, 225/60 R18: boxy-modern crossover with cladding and rails
   shaheen: { L: 4.5, W: 1.85, H: 1.7, wr: .364, tyreW: .225, rimK: 'mp', gap: .045, axF: .93, axR: 3.61, rim: 'alloyA', noseH: .84, hoodF: .96, hoodC: 1.08, zCowl: 1.38, zRoofF: 2.08, roofH: 1.67, roofDrop: .02, zRoofR: 3.82, zDeck: 4.36, deckH: 1.16, tailH: 1.08, rear: 'hatch', crown: .03,
     beltF: 1.08, beltR: 1.16, noseW: .68, tailW: .76, roofW: .7, cowlW: .8, deckW: .7, cl: .2, fl: .38, rl: .45, noseR: .36, tailR: .3, side: [[1.44, 2.38], [2.48, 3.2], [3.28, 3.9]], seams: [1.4, 2.43, 3.24], handles: [2.28, 3.08], mirZ: 1.54,
@@ -412,6 +424,7 @@ function carDesign(id, paint, q) {
   if (S.fin) parts.push(geoSw(new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), S.roofCol ? 'roof' : 'paint', M4(0, roofY - .02, gz(S.zRoofR - .18), 0, 0, 0, .035, .06, .13)));
   if (S.rails) for (const sd of [1, -1]) { const k = S.rails === 'chrome' ? 'rail' : 'black'; parts.push(geoSw(new THREE.BoxGeometry(.04, .04, S.zRoofR - S.zRoofF - .2), k, M4(sd * (S.roofW - .07), roofY + .05, gz((S.zRoofF + S.zRoofR) / 2)))); for (const z of [S.zRoofF + .12, S.zRoofR - .1]) parts.push(geoSw(new THREE.BoxGeometry(.05, .06, .1), 'black', M4(sd * (S.roofW - .07), roofY + .02, gz(z)))); }
   if (S.spoiler === 'lip') parts.push(geoSw(new THREE.BoxGeometry(1.25, .025, .1), 'gblk', M4(0, S.deckH + .02, gz(S.L - .08), -.25)));
+  if (S.spoiler === 'wing') { const y = S.deckH, z = gz(S.L - .2); for (const sd of [1, -1]) parts.push(geoSw(new THREE.BoxGeometry(.035, .2, .12), 'gblk', M4(sd * .5, y + .09, z + .02, -.15))); parts.push(geoSw(new THREE.BoxGeometry(1.52, .03, .28), 'gblk', M4(0, y + .2, z + .03, .1))); for (const sd of [1, -1]) parts.push(geoSw(new THREE.BoxGeometry(.02, .1, .32), 'gblk', M4(sd * .76, y + .19, z + .03))); }
   if (S.spoiler === 'roof') parts.push(geoSw(new THREE.BoxGeometry(S.roofW * 2 - .08, .035, .22), S.roofCol ? 'roof' : 'paint', M4(0, roofY - .04, gz(S.zRoofR + .06), .12)));
   if (S.exhaust) for (const sd of [1, -1]) parts.push(geoSw(new THREE.CylinderGeometry(.045, .045, .12, 12).rotateX(Math.PI / 2), 'chrome', M4(sd * .45, S.rl + .05, gz(S.L) + .02)));
   if (S.steps) for (const sd of [1, -1]) parts.push(geoSw(new THREE.BoxGeometry(.17, .04, S.axR - S.axF - archR * 2 - .1), S.rails === 'chrome' ? 'rail' : 'black', M4(sd * (W2 - .07), S.cl + .1, gz((S.axF + S.axR) / 2))));
@@ -552,11 +565,11 @@ function carMake(id, opts) {
   opts = opts || {}; const d = carDesign(id, opts.paint, opts.quality), g = new THREE.Group(); g.rotation.order = 'YXZ';
   const body = new THREE.Group(); g.add(body);
   const inner = new THREE.Group(); inner.position.y = d.lift; body.add(inner);
-  inner.add(new THREE.Mesh(d.geo, d.mats || d.mat)); inner.add(new THREE.Mesh(d.plateGeo, plateMat()));
+  const bodyMesh = new THREE.Mesh(d.geo, d.mats || d.mat), plateMesh = new THREE.Mesh(d.plateGeo, opts.plate ? plateMatText(opts.plate) : plateMat()); inner.add(bodyMesh); inner.add(plateMesh);
   const tailMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, .06, .04) });
   if (d.tailGeo) inner.add(new THREE.Mesh(d.tailGeo, tailMat));
   if (opts.scene) opts.scene.add(g);
-  return { id, g, body, paintMat: d.bodyMat || d.mat, tailMat, wheels: d.wheels, wr: d.wr, ww: d.ww, tk: d.tk, rim: d.rim, calCol: d.calCol, tailP: d.tailP, headP: d.headP, hood: d.hood, roof: d.roof, eye: d.eye, L: d.L, W: d.S.W, H: d.S.H, design: d };
+  return { id, g, body, inner, bodyMesh, plateMesh, paintMat: d.bodyMat || d.mat, tailMat, wheels: d.wheels, wr: d.wr, ww: d.ww, tk: d.tk, rim: d.rim, calCol: d.calCol, tailP: d.tailP, headP: d.headP, hood: d.hood, roof: d.roof, eye: d.eye, L: d.L, W: d.S.W, H: d.S.H, design: d };
 }
 let aoT = null;
 function aoTexture() { if (aoT) return aoT; aoT = (function () { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.filter = 'blur(9px)'; x.fillStyle = '#000'; x.beginPath(); x.moveTo(30, 18); x.arcTo(110, 18, 110, 110, 18); x.arcTo(110, 110, 18, 110, 18); x.arcTo(18, 110, 18, 18, 18); x.arcTo(18, 18, 110, 18, 18); x.fill(); const t = new THREE.CanvasTexture(c); return t; })(); return aoT; }
@@ -580,7 +593,7 @@ function carDump(id) {
   return { id, S, zs, secs: zs.map(z => carSec(P, S, z)), V: CAR_V, half: zs.map(z => P.half(z)), top: zs.map(z => P.top(z)), belt: zs.map(z => P.belt(z)) };
 }
 window.MushtariCars = {
-  version: '2.1', ids: Object.keys(CAR_SPECS), specs: CAR_SPECS, plates: CAR_PLATES,
+  version: '3.0', ids: Object.keys(CAR_SPECS), specs: CAR_SPECS, plates: CAR_PLATES, setPlate: carSetPlate, plateMat: plateMatText,
   config(o) { Object.assign(CFG, o || {}); return CFG; },
   design: carDesign, make: carMake, wheels, aoTexture, aoAdd: carAOAdd, _dump: carDump
 };

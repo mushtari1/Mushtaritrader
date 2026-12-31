@@ -661,6 +661,28 @@
 
           </div>
 
+          <style>
+            #apps-wrap{width:100%;display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+            #apps-col{flex:1 1 420px;max-width:560px;min-width:0;display:flex;flex-direction:column;gap:10px}
+            #apps-col>*{max-width:560px}
+            #games-video,#games-update{background:#0b0b0b;border:2px solid #d4af37;border-radius:16px;padding:10px;box-shadow:0 0 22px rgba(212,175,55,.35)}
+            #games-video{flex:1 1 260px;min-width:240px;max-width:560px}
+            #games-update{width:100%;max-width:1000px}
+            .gv-title{text-align:center;font-weight:900;font-size:15px;color:#d4af37;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;text-shadow:0 0 10px rgba(212,175,55,.45)}
+            .gv-fig{margin:0;min-width:0}
+            .gv-big{width:min(100%,300px);margin:0 auto}
+            .gv-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+            .gv-row-up{margin-top:0}
+            .gv-row-up .gv-fig{width:100%;max-width:280px;justify-self:center}
+            .gv-screen{position:relative;aspect-ratio:9/16;border-radius:14px;border:2px solid #d4af37;background:#000;overflow:hidden;box-shadow:0 0 14px rgba(212,175,55,.45)}
+            .gv-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+            .gv-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:2px solid #fff;background:rgba(212,175,55,.92);color:#0b0b0b;font-size:24px;line-height:1;padding-left:5px;cursor:pointer;box-shadow:0 0 18px rgba(0,0,0,.6)}
+            .gv-screen.on .gv-play{display:none}
+            .gv-cap{text-align:center;font-weight:900;font-size:12px;color:#d4af37;text-transform:uppercase;margin-top:5px;line-height:1.2}
+            .gv-cap span{display:block;font-size:10px;color:#fff;letter-spacing:.5px}
+          </style>
+          <div id="apps-wrap">
+          <div id="apps-col">
           <div id="news-hl" style="max-width:560px;width:100%">
             <!-- 2027 USD NEWS CALENDAR MINI CARD (user 2026-12-29: above the apps, highlighted; first placed 2026-12-27: "Mushtari Accounts ke barabar mein jagah khaali hai, wahan calendar laga do") -->
             <a href="#calendar" id="cal-banner" class="news-pulse" onclick="window.switchView('FOREX_FACTORY');setTimeout(()=>document.getElementById('view-forex-factory')?.scrollIntoView({behavior:'smooth'}),150);return false;"
@@ -746,8 +768,8 @@
             style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#0b0b0b;border:2px solid #d4af37;border-radius:14px;padding:8px 12px;box-shadow:0 0 18px rgba(212,175,55,.35);max-width:560px">
             <img src="/games/racer/icon-192.png" alt="Mushtari Racer" style="width:56px;height:56px;border-radius:12px;flex:none">
             <span style="display:flex;flex-direction:column;flex:1;min-width:0">
-              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Racer · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle">GAME</span></span>
-              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">v2.0: Motorway Grand Prix, 8 gaadiyon ki race. Free, bina internet bhi</span>
+              <span class="font-hud" style="font-weight:900;font-size:15px;color:#d4af37;text-transform:uppercase">Mushtari Racer · App <span style="background:#16c784;color:#04140d;border-radius:6px;padding:1px 6px;font-size:10px;vertical-align:middle;white-space:nowrap">NAYA 3.0</span></span>
+              <span class="font-mono" style="font-size:11px;color:#fff;font-weight:700">v3.0: Rs wallet, garage, apni number plate, damage aur repair, din/shaam/raat motorway. Free, bina internet bhi</span>
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
           </a>
@@ -782,6 +804,35 @@
             </span>
             <span class="font-hud" style="flex:none;background:#d4af37;color:#0b0b0b;font-weight:900;font-size:13px;border-radius:10px;padding:8px 12px">INSTALL →</span>
           </a>
+          </div>
+          <!-- MUSHTARI GAMES VIDEO SCREENS (user 2026-12-31: "is ke barabar mein jagah khaali hai, idhar 3 screen laga do"): beside the apps list on wide screens, under it on phones -->
+          <aside id="games-video" aria-label="Mushtari Games video">
+            <div class="gv-title font-hud">🎬 Mushtari Games · Video</div>
+            <figure class="gv-fig gv-big"><div class="gv-screen"><video controls playsinline muted preload="none" poster="/videos/games/mushtari-games-promo.jpg" src="/videos/games/mushtari-games-promo.mp4"></video><button type="button" class="gv-play" aria-label="Video chalayein">&#9654;</button></div><figcaption class="gv-cap font-hud">Mushtari Games<span>sab games ek jagah</span></figcaption></figure>
+            <div class="gv-row">
+              <figure class="gv-fig "><div class="gv-screen"><video controls playsinline muted preload="none" poster="/videos/games/karachi-5-teaser.jpg" src="/videos/games/karachi-5-teaser.mp4"></video><button type="button" class="gv-play" aria-label="Video chalayein">&#9654;</button></div><figcaption class="gv-cap font-hud">Mushtari Karachi 5.0<span>jald aa rahi hai</span></figcaption></figure>
+              <figure class="gv-fig "><div class="gv-screen"><video controls playsinline muted preload="none" poster="/videos/games/racer-3-promo-vo.jpg" src="/videos/games/racer-3-promo-vo.mp4"></video><button type="button" class="gv-play" aria-label="Video chalayein">&#9654;</button></div><figcaption class="gv-cap font-hud">Mushtari Racer 3.0<span>naya update</span></figcaption></figure>
+            </div>
+          </aside>
+          </div>
+          <!-- NAYA UPDATE: 2 screens under the apps list (user 2026-12-31). The Karachi slot uses the 5.0 teaser for now: replace karachi-5-teaser with the full Karachi 5.0 promo (720x1280 copy + poster in /videos/games/) once 5.0 is out -->
+          <section id="games-update" aria-label="Naya update video">
+            <div class="gv-title font-hud">🔥 Naya Update</div>
+            <div class="gv-row gv-row-up">
+              <figure class="gv-fig "><div class="gv-screen"><video controls playsinline muted preload="none" poster="/videos/games/karachi-5-teaser.jpg" src="/videos/games/karachi-5-teaser.mp4"></video><button type="button" class="gv-play" aria-label="Video chalayein">&#9654;</button></div><figcaption class="gv-cap font-hud">Mushtari Karachi<span>update</span></figcaption></figure>
+              <figure class="gv-fig "><div class="gv-screen"><video controls playsinline muted preload="none" poster="/videos/games/racer-teaser.jpg" src="/videos/games/racer-teaser.mp4"></video><button type="button" class="gv-play" aria-label="Video chalayein">&#9654;</button></div><figcaption class="gv-cap font-hud">Mushtari Racer<span>update</span></figcaption></figure>
+            </div>
+          </section>
+          <script>
+            (function(){
+              var vs=document.querySelectorAll('#games-video video,#games-update video');
+              vs.forEach(function(v){
+                var box=v.parentNode, b=box.querySelector('.gv-play');
+                b.addEventListener('click',function(){ v.muted=false; var p=v.play(); if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){});}); });
+                v.addEventListener('play',function(){ box.classList.add('on'); if(v.muted&&!v.dataset.u){v.dataset.u=1;v.muted=false;} vs.forEach(function(o){ if(o!==v&&!o.paused)o.pause(); }); try{gtag('event','games_video',{v:(v.getAttribute('src')||'').split('/').pop()})}catch(e){} });
+              });
+            })();
+          </script>
 
           <!-- MERCHANT FAMILY / MUSHTARI FAMILY: 3 boxes (Instagram, YouTube, Websites) with picture + QR (tap QR to enlarge) -->
           <script>
