@@ -48,7 +48,7 @@ body.gun .pad.foot{grid-template-areas:". f" "j g" "k p"}
 #bP{grid-area:p;width:78px;height:78px;border-color:#ffd56a;background:#e7b84a40;font-size:16px}
 #bK{grid-area:k;border-color:#ff6a45;background:#ff5a3c40}
 #bJ{grid-area:j;border-color:#9fd8ff;background:#4fb1ff30}
-#bG{grid-area:g;border-color:#7dffa8;background:#2fc06a40}
+#bG{grid-area:g;border-color:#7dffa8;background:#2fc06a40}#bG.near{background:#2fc06acc;box-shadow:0 0 0 3px #7dffa8,0 0 18px #7dffa8}
 #bG2{grid-area:g;width:70px;border-color:#7dffa8;background:#2fc06a40}
 #bH{grid-area:h;width:58px;height:58px;border-color:#ffe27a;font-size:13px}
 #bHB{grid-area:hb;width:64px;height:58px;border-radius:16px;border-color:#9fd8ff;background:#4fb1ff30;font-size:13px}
@@ -109,7 +109,7 @@ body.cut #cut{display:block}
 .mi{display:flex;gap:10px;align-items:center;padding:8px 6px;border-top:1px solid #ffffff14}
 .mi b{font:18px 'Russo One',sans-serif;color:#ffe2a0;min-width:30px;text-align:center}
 .mi .tx{flex:1;font-weight:600;font-size:15px;line-height:1.2}.mi .tx small{display:block;opacity:.7;font-size:13px}
-.mi.lock{opacity:.45}.mi.done b{color:#7dffa8}
+.mi.lock{opacity:.62}.mi.done b{color:#7dffa8}.mi small.lk{display:block;color:#ffb27a;margin-top:2px}
 .mi button{min-height:38px;padding:0 12px;border-radius:19px;border:0;background:var(--gold);color:#1d1606;font:700 14px Rajdhani,sans-serif;cursor:pointer}
 .mi button.g{background:#2b3440;color:#fff;border:1px solid #fff3}
 #boss{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);width:min(52vw,300px);display:none;text-align:center;font:700 14px Rajdhani,sans-serif;text-shadow:0 1px 3px #000}
@@ -167,6 +167,11 @@ body.foot .pad.side{display:flex}
  .pad{right:8px;gap:7px}.pad.foot{grid-template-columns:56px 62px}.pad .btn{width:56px;height:56px;font-size:13px}#bP{width:62px;height:62px}
  .pad.drive{grid-template-columns:56px 62px;grid-template-areas:"h g" "hb a" "b a"}.pad.drive #bH,.pad.drive #bHB,.pad.drive #bB{width:56px;height:56px}.pad.drive #bG2{width:62px;height:56px}.pad.drive #bA{width:62px;height:119px}#spd{bottom:calc(214px + env(safe-area-inset-bottom))}
  .pad.side{bottom:calc(142px + env(safe-area-inset-bottom))}#hint{bottom:calc(150px + env(safe-area-inset-bottom))}}
+/* v5.2: FIRE fits its grid cell on narrow phones (5.1 drew it 78 px wide in a 62 px column, cut off at the right edge);
+   the mission timer sits under the button rows in portrait instead of on top of MUSIC / AWAAZ; pads never scroll or zoom */
+.pad,.pad .btn{touch-action:none;-webkit-touch-callout:none}
+@media (max-width:420px){body.gun .pad.foot #bFire{width:62px;height:56px;font-size:12px}}
+@media (orientation:portrait){#tmr{top:calc(196px + env(safe-area-inset-top));font-size:22px;padding:2px 12px;border-radius:10px;background:#0c1220aa;white-space:nowrap}}
 /* life: energy bar, KAAM / KHANA buttons, food menu, chai mini game */
 .hpw::before{content:'SEHAT';position:absolute;right:124px;margin-top:-4px;font:700 9px Rajdhani,sans-serif;color:#fffc;letter-spacing:.5px}
 .hpw{position:relative}.enw::before{content:'TAQAT'}
@@ -277,7 +282,7 @@ body.fly .pad.fly{display:grid}.pad.fly{grid-template-columns:70px 70px;grid-tem
 <div class="panel" id="start">
   <div class="card">
     <div id="updBox" hidden style="margin:0 0 10px"><a id="updBtn" href="#" style="display:block;background:linear-gradient(#f2cf5b,#d4a72c);color:#2a1f00;font-weight:800;padding:10px 12px;border-radius:10px;text-decoration:none;text-align:center;letter-spacing:.3px"></a><div style="font-size:12px;opacity:.85;margin-top:5px;text-align:center">Download ke baad file par tap karein → Install (Update). Aap ka data mehfooz rahega.</div></div>
-    <div class="kicker">Mushtari Games · v5.1</div>
+    <div class="kicker">Mushtari Games · v5.2</div>
     <h1>MUSHTARI KARACHI</h1>
     <p>Karachi jaisa shehar ghoomo: Sea View ka samandar, Saddar ki market, Teen Talwar Chowk aur flyover. Kisi bhi gaari, rickshaw, bike ya bus ke paas ja kar <b>GAARI</b> dabao aur chala lo. Ladai sirf mukkon se, koi zakhmi nahi hota, log chakkar kha kar bhaag jaate hain!</p>
     <div class="keys"><div>Joystick: chalo / steering</div><div>PUNCH, KICK, JUMP</div><div>GAARI: baitho / utro</div><div>GAS, BRAKE, HAND brake, HORN</div><div>Daayein taraf ungli ghuma kar camera</div><div class="pc">Computer: WASD/Arrows, Space, J, K, F, Shift, H</div></div>
@@ -6300,6 +6305,51 @@ function coastNear(x, z, maxR = 500) {
 // classes: 1 motorway 2 trunk 3 primary 4 secondary 5 tertiary 6 unclassified 10-14 links 18 busway
 const RKIND = k => (k <= 4 || (k >= 10 && k <= 12)) ? 'main' : 'side';
 const RSPEED = { 1: 24, 2: 19, 3: 16, 4: 14, 5: 12, 6: 10, 10: 14, 11: 13, 12: 12, 13: 11, 14: 10, 18: 12 };
+/* v5.2: flyover clearance. Where a raised road crosses over another road its deck is lifted, with a smooth ramp, to at least
+   BR_CLEAR above the road below: the deck underside (1 m under the road surface) then clears the tallest vehicle (a bus,
+   3.4 m) with room to spare. 5.1 had crossings with a deck 3-5 m up that stopped cars and buses dead under the flyover. */
+const BR_CLEAR = 6.6, BR_SLOPE = .11, BR_R = 75;
+const BRFIX = (() => {
+  const list = [], grid = new Map(), keys = new Set();
+  const add = c => { const key = Math.round(c.x) + ',' + Math.round(c.z) + ',' + Math.round(c.lo); if (keys.has(key)) return; keys.add(key); list.push(c); const k = Math.floor(c.x / 200) * 65536 + Math.floor(c.z / 200); let a = grid.get(k); if (!a) grid.set(k, a = []); a.push(c); };
+  // crossings among a set of polylines [{ p, y }]: a raised road over another road less than BR_CLEAR below it
+  const scan = roads => {
+    const segs = [], C = 60, G = new Map();
+    for (const r of roads) { const n = r.p.length / 2; for (let i = 0; i < n - 1; i++) { const s = { r, ax: r.p[i * 2], az: r.p[i * 2 + 1], bx: r.p[i * 2 + 2], bz: r.p[i * 2 + 3], ya: r.y ? r.y[i] : 0, yb: r.y ? r.y[i + 1] : 0 }; segs.push(s);
+      for (let gx = Math.floor(Math.min(s.ax, s.bx) / C); gx <= Math.floor(Math.max(s.ax, s.bx) / C); gx++) for (let gz = Math.floor(Math.min(s.az, s.bz) / C); gz <= Math.floor(Math.max(s.az, s.bz) / C); gz++) { const k = gx * 65536 + gz; let a = G.get(k); if (!a) G.set(k, a = []); a.push(s); } } }
+    for (const s of segs) {
+      if (!s.r.y || Math.max(s.ya, s.yb) < 1.5) continue;
+      const seen = new Set();
+      for (let gx = Math.floor(Math.min(s.ax, s.bx) / C); gx <= Math.floor(Math.max(s.ax, s.bx) / C); gx++) for (let gz = Math.floor(Math.min(s.az, s.bz) / C); gz <= Math.floor(Math.max(s.az, s.bz) / C); gz++) for (const o of G.get(gx * 65536 + gz) || []) {
+        if (o.r === s.r || seen.has(o)) continue; seen.add(o);
+        const d1x = s.bx - s.ax, d1z = s.bz - s.az, d2x = o.bx - o.ax, d2z = o.bz - o.az, den = d1x * d2z - d1z * d2x; if (Math.abs(den) < 1e-9) continue;
+        const t = ((o.ax - s.ax) * d2z - (o.az - s.az) * d2x) / den, u = ((o.ax - s.ax) * d1z - (o.az - s.az) * d1x) / den; if (t < 0 || t > 1 || u < 0 || u > 1) continue;
+        const h = s.ya + (s.yb - s.ya) * t, ho = o.ya + (o.yb - o.ya) * u;
+        if (h - ho < 2 || h - ho >= BR_CLEAR) continue;   // a junction at the same level, or already high enough
+        add({ x: s.ax + d1x * t, z: s.az + d1z * t, need: ho + BR_CLEAR, lo: ho });
+      }
+    }
+  };
+  scan(GD.roads);
+  return { list, scan, near(x, z) { const gx = Math.floor(x / 200), gz = Math.floor(z / 200), res = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const c of grid.get((gx + i) * 65536 + gz + j) || []) if (Math.hypot(c.x - x, c.z - z) < BR_R) res.push(c); return res; } };
+})();
+// lift one raised polyline (p: [x,z,...], y: heights) where it passes over a crossing; returns { p, y } (new arrays when changed)
+function brLift(p, y) {
+  if (!y || !BRFIX.list.length) return { p, y };
+  const n = p.length / 2; let hit = false;
+  for (let i = 0; i < n && !hit; i++) if (y[i] > 1.5 && BRFIX.near(p[i * 2], p[i * 2 + 1]).length) hit = true;
+  if (!hit) return { p, y };
+  const P = [], Y = [];
+  for (let i = 0; i < n; i++) {
+    P.push(p[i * 2], p[i * 2 + 1]); Y.push(y[i]);
+    if (i < n - 1) { const ax = p[i * 2], az = p[i * 2 + 1], bx = p[i * 2 + 2], bz = p[i * 2 + 3], L = Math.hypot(bx - ax, bz - az);
+      if (L > 6 && (BRFIX.near(ax, az).length || BRFIX.near(bx, bz).length || BRFIX.near((ax + bx) / 2, (az + bz) / 2).length)) { const k = Math.ceil(L / 5); for (let j = 1; j < k; j++) { P.push(ax + (bx - ax) * j / k, az + (bz - az) * j / k); Y.push(y[i] + (y[i + 1] - y[i]) * j / k); } } }
+  }
+  const m = P.length / 2;
+  for (let i = 0; i < m; i++) { if (Y[i] < 1.5) continue; for (const c of BRFIX.near(P[i * 2], P[i * 2 + 1])) { if (Y[i] < c.lo + 1.5) continue; const w = c.need - BR_SLOPE * Math.hypot(P[i * 2] - c.x, P[i * 2 + 1] - c.z); if (w > Y[i]) Y[i] = w; } }
+  return { p: Float32Array.from(P), y: Float32Array.from(Y) };
+}
+for (const r of GD.roads) if (r.y) { const q = brLift(r.p, r.y); r.p = q.p; r.y = q.y; }
 const ROADS = GD.roads.map((r, i) => ({ id: i, k: r.k, kind: RKIND(r.k), w: r.w, ow: r.ow, lanes: r.lanes, p: r.p, y: r.y, cls: r.k <= 2 ? 't' : r.k === 3 ? 'p' : 's' }));
 const NODES = [], EDGES = [], NMAP = new Map();
 const nkey = (x, z) => Math.round(x * 4) + ',' + Math.round(z * 4);
@@ -7181,7 +7231,8 @@ function groundMat(map) {
   m.customProgramCacheKey = () => 'groundT'; m._hz = true;
   return m;
 }
-const matBridge = matB.clone(); matBridge.side = T.DoubleSide;
+// v5.2: flyovers in plain concrete (5.1 reused the facade atlas here, which smeared windows and shop signs along the deck sides)
+const matBridge = new T.MeshStandardMaterial({ vertexColors: true, roughness: .92, metalness: 0, side: T.DoubleSide, envMapIntensity: .6 });
 const vegMat = new T.MeshLambertMaterial({ vertexColors: true });
 const lampMat = new T.MeshStandardMaterial({ color: '#e8e4d8', emissive: new T.Color('#ffa848'), emissiveIntensity: 0, roughness: .5 });
 const glowMat = new T.MeshBasicMaterial({ color: '#ff9a3c', map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
@@ -8827,6 +8878,7 @@ function parseTile(name, b64) {
   const B = [], Rd = [], A = [], L = [], P = [];
   for (let n = r.v(), i = 0; i < n; i++) { const c = r.b(), h = r.v() / 2, p = r.pts(ox, oz, .25); B.push({ cls: c & 15, fl: c >> 4, h, p }); }
   for (let n = r.v(), i = 0; i < n; i++) { const k = r.b(), w = r.b() / 4, f = r.b(), p = r.pts(ox, oz, .25); let y = null; if (f & 2) { y = new Float32Array(p.length / 2); for (let j = 0; j < y.length; j++) y[j] = r.v() / 4; } Rd.push({ k, w, ow: !!(f & 1), br: !!(f & 2), lanes: (f >> 2) & 7, lay: ((f >> 5) & 3) - 1, p, y }); }
+  BRFIX.scan(Rd.filter(q => q.k <= 14 || q.k === 18)); for (const q of Rd) if (q.y) { const l = brLift(q.p, q.y); q.p = l.p; q.y = l.y; }   // v5.2: flyover clearance, also for the small bridges only in the tile data
   for (let n = r.v(), i = 0; i < n; i++) { const c = r.b(), rings = []; for (let m = r.v(), j = 0; j < m; j++) rings.push(r.pts(ox, oz, 1)); A.push({ c, rings }); }
   for (let n = r.v(), i = 0; i < n; i++) { const k = r.b(), p = r.pts(ox, oz, .5); L.push({ k, p }); }
   for (let n = r.v(), i = 0; i < n; i++) { const k = r.b(), x = ox + r.i() * .5, z = oz + r.i() * .5; P.push({ k, x, z }); }
@@ -9045,6 +9097,8 @@ function* buildTile(t) {
   for (const r of d.R) if (VEH_R(r)) { const n = r.p.length / 2; for (let i = 0; i < n; i++) { const kk = jkey(r.p[i * 2], r.p[i * 2 + 1]); let o = jk.get(kk); if (!o) jk.set(kk, o = { n: 0, hw: [], x: r.p[i * 2], z: r.p[i * 2 + 1] }); o.n++; o.hw.push(r.w / 2); } }
   const junc = r => { const out = [], n = r.p.length / 2; for (let i = 0; i < n; i++) { const o = jk.get(jkey(r.p[i * 2], r.p[i * 2 + 1])); if (o && o.n >= 2) { let m = 0, self = false; for (const h of o.hw) { if (!self && Math.abs(h - r.w / 2) < 1e-3) { self = true; continue; } m = Math.max(m, h); } out.push({ x: o.x, z: o.z, r: m }); } } return out; };
   const brSegs = []; t.park = [];
+  // v5.2: a pillar never stands on the carriageway of a road that passes under the flyover (5.1 put some in the middle of it)
+  const roadBelow = (px, pz, py, self) => { for (const r2 of d.R) { if (r2 === self || !VEH_R(r2)) continue; const n2 = r2.p.length / 2; for (let i = 0; i < n2 - 1; i++) { const ax = r2.p[i * 2], az = r2.p[i * 2 + 1], bx = r2.p[i * 2 + 2], bz = r2.p[i * 2 + 3]; if (Math.max(ax, bx) < px - 30 || Math.min(ax, bx) > px + 30 || Math.max(az, bz) < pz - 30 || Math.min(az, bz) > pz + 30) continue; const q = closestOnSeg(px, pz, ax, az, bx, bz); if (q.d < r2.w / 2 + 1.8) { const y2 = r2.y ? r2.y[i] + (r2.y[i + 1] - r2.y[i]) * q.t : 0; if (y2 < py - 2.5) return true; } } } return false; };
   for (const r of d.R) {
     if (!VEH_R(r)) continue;
     const P = arrP(r.p, r.y), hw = r.w / 2, y0 = RLEV[r.k] || .05, main = r.k <= 5 || (r.k >= 10 && r.k <= 14), J = junc(r);
@@ -9058,7 +9112,7 @@ function* buildTile(t) {
         band(gBr, P, hw, hw + .25, .95, 8, L3('#d8d2c6')); band(gBr, P, -hw - .25, -hw, .95, 8, L3('#d8d2c6'));
         // pillars
         let acc = 12;
-        for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let s = acc; while (s < L) { const tt = s / L, px = a[0] + (b[0] - a[0]) * tt, pz = a[1] + (b[1] - a[1]) * tt, py = a[2] + (b[2] - a[2]) * tt; if (py > 3.2) { const ang = Math.atan2(b[0] - a[0], b[1] - a[1]); gBr.add(BOX, M4(px, (py - 1) / 2, pz, Math.min(hw * 1.2, 5), py - 1, 1.6, ang), L3('#a8a297'), UVW); addColl([[px - 1, pz - 1], [px + 1, pz - 1], [px + 1, pz + 1], [px - 1, pz + 1]], py - 1.2, 'pillar', t.coll); } s += 30; } acc = s - L; }
+        for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); let s = acc; while (s < L) { const tt = s / L, px = a[0] + (b[0] - a[0]) * tt, pz = a[1] + (b[1] - a[1]) * tt, py = a[2] + (b[2] - a[2]) * tt; if (py > 3.2 && !roadBelow(px, pz, py, r)) { const ang = Math.atan2(b[0] - a[0], b[1] - a[1]); gBr.add(BOX, M4(px, (py - 1) / 2, pz, Math.min(hw * 1.2, 5), py - 1, 1.6, ang), L3('#a8a297'), UVW); addColl([[px - 1, pz - 1], [px + 1, pz - 1], [px + 1, pz + 1], [px - 1, pz + 1]], py - 1.2, 'pillar', t.coll); } s += 30; } acc = s - L; }
       }
       for (let i = 0; i < P.length - 1; i++) brSegs.push([P[i][0], P[i][1], P[i + 1][0], P[i + 1][1], P[i][2] + y0, P[i + 1][2] + y0, hw]);
     }
@@ -9149,8 +9203,12 @@ function* buildTile(t) {
   const FBQ = [new FB(), new FB(), new FB(), new FB()], gP = new GB(), isNear = near(); t.det = 0;
   let cnt = 0;
   namedMark(t, d);
+  // v5.2: an OSM building drawn right on a flyover (the bridge structure mapped as a building) is left out: it blocked the road below
+  const brPts = []; for (const r of d.R) if (r.y && VEH_R(r)) { const n = r.p.length / 2; for (let i = 0; i < n - 1; i++) { if (Math.max(r.y[i], r.y[i + 1]) < 3) continue; const ax = r.p[i * 2], az = r.p[i * 2 + 1], bx = r.p[i * 2 + 2], bz = r.p[i * 2 + 3], L = Math.hypot(bx - ax, bz - az); for (let s2 = 0; s2 <= L; s2 += 3) brPts.push(ax + (bx - ax) * s2 / (L || 1), az + (bz - az) * s2 / (L || 1)); } }
+  const onBridge = b => { if (!brPts.length) return false; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < b.p.length; i += 2) { x0 = Math.min(x0, b.p[i]); x1 = Math.max(x1, b.p[i]); z0 = Math.min(z0, b.p[i + 1]); z1 = Math.max(z1, b.p[i + 1]); }
+    for (let i = 0; i < brPts.length; i += 2) { const x = brPts[i], z = brPts[i + 1]; if (x > x0 && x < x1 && z > z0 && z < z1 && inRingF(x, z, b.p)) return true; } return false; };
   for (const b of d.B) {
-    if (excluded(b.p[0], b.p[1])) continue;
+    if (excluded(b.p[0], b.p[1]) || onBridge(b)) continue;
     if (b.roofCol === undefined) { b.roofCol = null; const n = b.p.length / 2; if (n > 3 && Math.hypot(b.p[0] - EXPO[0], b.p[1] - EXPO[1]) < 420) { let a = 0; for (let i = 0; i < n; i++) { const j = (i + 1) % n; a += b.p[i * 2] * b.p[j * 2 + 1] - b.p[j * 2] * b.p[i * 2 + 1]; } if (Math.abs(a) / 2 > 2500) b.roofCol = L3('#2a62b8'); } }   // the big expo halls: blue roofs
     const cx = b.p[0], cz = b.p[1], q = (cx - ox > TS / 2 ? 1 : 0) + (cz - oz > TS / 2 ? 2 : 0);
     buildBuildingF(FBQ[q], gP, b, t, high, isNear);
@@ -9682,7 +9740,7 @@ function worldLimit(o, r, y, prev, who) {
   const tb = t && t.brg && t.brg.length ? (XBRG.length ? t.brg.concat(XBRG) : t.brg) : XBRG;
   if (tb.length) for (const s of tb) {
     const q = closestOnSeg(o.x, o.z, s[0], s[1], s[2], s[3]); if (q.d > s[6] + r + .5) continue; const h = lerp(s[4], s[5], q.t);
-    if (h > .9 && h < 5.2 && y < h - .9 && q.t > 0 && q.t < 1) { const L = Math.hypot(s[2] - s[0], s[3] - s[1]) || 1, nx = (s[3] - s[1]) / L, nz = -(s[2] - s[0]) / L, side = ((o.x - s[0]) * nx + (o.z - s[1]) * nz) >= 0 ? 1 : -1, push = (s[6] + .5 + r) - q.d; if (push > 0) { o.x += nx * side * push; o.z += nz * side * push; return true; } }
+    if (h > .9 && h < y + 5.4 && y < h - .9 && q.t > 0 && q.t < 1) { const L = Math.hypot(s[2] - s[0], s[3] - s[1]) || 1, nx = (s[3] - s[1]) / L, nz = -(s[2] - s[0]) / L, side = ((o.x - s[0]) * nx + (o.z - s[1]) * nz) >= 0 ? 1 : -1, push = (s[6] + .5 + r) - q.d; if (push > 0) { o.x += nx * side * push; o.z += nz * side * push; return true; } }
   }
   if (who === 'veh') {   // cars stop at the water's edge (an invisible kerb along every quay and shore): no rolling deeper into the water
     const gN = groundBase(o.x, o.z);
@@ -10871,7 +10929,8 @@ function peopleMat(piv, low) {
         vec3 ic = vec3(1.);
         if (reg < .5) ic = unpackC(iC.z); else if (reg < 1.5) ic = unpackC(iC.x); else if (reg < 2.5) ic = unpackC(iC.y); else if (reg < 3.5) ic = unpackC(iD.x);
         else if (reg < 4.5) ic = unpackC(iC.w); else if (reg < 5.5) ic = unpackC(iD.y); else if (reg > 6.5) ic = unpackC(iD.z);
-        vColor *= ic; vSkin = reg < .5 ? 1. : 0.; vReg = reg;`);
+        vColor *= ic; vSkin = reg < .5 ? 1. : 0.; vReg = reg;
+        if (reg < .5 && position.y > piv[2].y + .112 && position.z < piv[2].z - .012) { vColor = color * unpackC(iC.w) * .92; vSkin = 0.; vReg = 4.; }   // v5.2: scalp at the back of the head takes the hair colour (the ragged hair edge read as a mask)`);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vSkin; varying float vReg; varying vec3 vObjP;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSkin; varying float vReg; varying vec3 vObjP;')
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
@@ -11452,9 +11511,10 @@ const PARKED = [];   // [type, x, z, heading]
   kerb('suv', PLACE.dha, 0); kerb('taxi', PLACE.empress, 10); kerb('busA', PLACE.civil, 0); kerb('pickup', PLACE.lyari, 0); kerb('sports', PLACE.gizri, 0); kerb('van', PLACE.korangi, 0);
 }
 const POLV = ['police', 'police', 'pbike'];
+const GRABT = ['hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'sedan'];   // v5.2: real cars that stand in for a parked (decor) car the player takes
 const APTV = ['taxi', 'sedan', 'hatch2', 'suv', 'lsedan', 'hatch', 'taxi', 'suv'];   // airport kerb cars (APTL): 5 on the departures loop, 3 on the arrivals loop
 const STORYV = ['van', 'sedan', 'sedan', 'sedan', 'sedan', 'bike', 'rick', 'rick', 'bike', 'rick', 'bike', 'taxi', 'busA', 'pickup'];   // last 5: work vehicles (KAAM)
-const vCount = {}; for (const [t, n] of PLAN) vCount[t] = (vCount[t] || 0) + n; for (const p of PARKED) vCount[p[0]] = (vCount[p[0]] || 0) + 1; for (const t of STORYV) vCount[t] = (vCount[t] || 0) + 1; for (const t of POLV) vCount[t] = (vCount[t] || 0) + 1; for (const t of APTV) vCount[t] = (vCount[t] || 0) + 1; vCount.rick += 1;
+const vCount = {}; for (const [t, n] of PLAN) vCount[t] = (vCount[t] || 0) + n; for (const p of PARKED) vCount[p[0]] = (vCount[p[0]] || 0) + 1; for (const t of STORYV) vCount[t] = (vCount[t] || 0) + 1; for (const t of POLV) vCount[t] = (vCount[t] || 0) + 1; for (const t of APTV) vCount[t] = (vCount[t] || 0) + 1; vCount.rick += 1; for (const t of GRABT) vCount[t] = (vCount[t] || 0) + 1;
 const _c0 = new T.Color();
 const VMESH = {};
 // glossy car paint (instance colour) + a trim mesh (glass, lights, rubber, chrome from the props atlas) per vehicle type
@@ -11577,6 +11637,36 @@ const RIVAL = newVeh('rick'); RIVAL.hidden = true; RIVAL.driver = true;
 const SVEH = STORYV.map(t => { const v = newVeh(t); v.hidden = true; v.story = true; v.x = 3000; v.z = 3000; return v; });
 const POLU = POLV.map(t => { const v = newVeh(t); v.hidden = true; v.police = true; v.noEnter = true; v.x = 3200; v.z = 3200; v.colL = new T.Color('#f4f5f6').convertSRGBToLinear(); return v; });
 const APTVEH = APTV.map(t => { const v = newVeh(t); v.hidden = true; v.aptCar = true; v.driver = true; v.x = 3600; v.z = 3600; return v; });
+/* v5.2: every parked car on the map can be taken. Parked cars are instanced decoration (XPARK + tile t.park spots); GAARI next to
+   one hides that spot and puts a real car of the same type and colour in its place, then the player gets in. */
+const GRABV = GRABT.map(t => { const v = newVeh(t); v.hidden = true; v.grab = true; v.sleep = true; v.x = 3800; v.z = 3800; return v; });
+function parkType(c) { let r = c[3]; for (let i = 0; i < PARK.types.length; i++) { if (r < PARK.w[i]) return PARK.types[i]; r -= PARK.w[i]; } return PARK.types[0]; }
+function parkedNear(maxD) {
+  let best = null, bd = maxD;
+  const chk = c => { if (c.took) return; const dx = PL.x - c[0], dz = PL.z - c[1]; if (Math.abs(dx) > 9 || Math.abs(dz) > 9) return; const fx = Math.sin(c[2]), fz = Math.cos(c[2]), al = dx * fx + dz * fz, lt = dx * fz - dz * fx;
+    const d = Math.hypot(Math.max(0, Math.abs(al) - 2.1), Math.max(0, Math.abs(lt) - .9)); if (d < bd && Math.abs(groundAt(c[0], c[1], PL.y + 1) - PL.y) < 1.6) { bd = d; best = c; } };
+  for (const c of XPARK) chk(c);
+  for (const t of TILES.values()) if (t.park && t.st >= 3) for (const c of t.park) chk(c);
+  return best;
+}
+function takeParked(c) {
+  const ty = parkType(c), far = g => Math.hypot(g.x - PL.x, g.z - PL.z);
+  const v = GRABV.find(g => g.type === ty && g.hidden) || GRABV.filter(g => g.type === ty && PL.veh !== g && far(g) > 80).sort((a, b) => far(b) - far(a))[0];
+  if (!v) return null;
+  if (v.spot) v.spot.took = false;
+  c.took = true; v.spot = c; v.hidden = false; v.sleep = false; v.ai = false; v.driver = false; v.player = false; v.parked0 = true;
+  v.x = c[0]; v.z = c[1]; v.h = c[2]; v.y = groundAt(c[0], c[1], PL.y + 1); v.vx = v.vz = v.spd = 0; v.dmg = 0; v.steer = 0;
+  v.colL = new T.Color(CARCOL[Math.floor(c[3] * 997) % CARCOL.length]).convertSRGBToLinear();
+  if (typeof RZPARK !== 'undefined' && RZPARK && RZPARK[ty]) { const gl = RZPARK[ty], gm = gl[Math.floor(c[3] * 7919) % gl.length]; if (!RZV.on || RZV.M[gm]) { v.gm = gm; if (RZDIM[gm]) v.gseat = RZDIM[gm][2]; } }
+  PARK.key = ''; PARK.t = 0;
+  return v;
+}
+const GLOW = { t: 0, on: false };
+function gaariGlow(dt) {
+  GLOW.t -= dt; if (GLOW.t > 0) return; GLOW.t = .3;
+  const on = PL.mode === 'foot' && state === 'play' && !!(nearestVehicle(3.5) || airNear() || parkedNear(4));
+  if (on !== GLOW.on) { GLOW.on = on; $('bG').classList.toggle('near', on); }
+}
 
 /* =================== people =================== */
 const NP = QLVL === 'LOW' ? 206 : QLVL === 'ULTRA' ? 286 : 246;   // 4.3: +30 airport passengers; v5.0: +40 street walkers on MED/HIGH
@@ -11701,6 +11791,7 @@ const PARK = { types: ['hatch2', 'hatch', 'sedan', 'suv'], w: [.38, .27, .23, .1
 function parkPaint() { for (const t in PARK.m) PARK.m[t].b.material = matPaint; }
 const _pm = new T.Matrix4(), _pm2 = new T.Matrix4(), _pq = new T.Quaternion(), _pv3 = new T.Vector3(), _ps3 = new T.Vector3(), _pe = new T.Euler();
 function parkUpdate(px, pz, dt) {
+  gaariGlow(dt);
   PARK.t -= dt; if (PARK.t > 0) return; PARK.t = .8;
   if (RZV.on) return rzvPark(px, pz);
   const list = [];
@@ -11710,6 +11801,7 @@ function parkUpdate(px, pz, dt) {
   list.sort((a, b) => a[0] - b[0]);
   for (const t in PARK.m) PARK.m[t].n = 0; let wn = 0;
   for (const [, c] of list) {
+    if (c.took) continue;   // v5.2: this one was taken (a real car stands in for it)
     let r = c[3], ty = PARK.types[0]; for (let i = 0; i < PARK.types.length; i++) { if (r < PARK.w[i]) { ty = PARK.types[i]; break; } r -= PARK.w[i]; }
     const M = PARK.m[ty]; if (M.n >= (QHIGH ? PARK.cap : 32)) continue;
     _pe.set(0, c[2], 0); _pq.setFromEuler(_pe); _pm.compose(_pv3.set(c[0], groundAt(c[0], c[1], 1) + .02, c[1]), _pq, _ps3.set(1, 1, 1));
@@ -11805,11 +11897,19 @@ const endPtr = e => {
 cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr); cv.addEventListener('lostpointercapture', endPtr);
 cv.addEventListener('contextmenu', e => e.preventDefault());
 const BTN = { gas: false, brake: false, hand: false };
+// v5.2: one hold handler for every on-screen button: pointer events with capture, plus a touch-event fallback for phone
+// WebViews that do not deliver pointer events to a second finger; each press is counted once, so a button can be held while
+// the other thumb is on the joystick (multi-touch), and the canvas never sees these touches
 function btn(id, down, up) {
-  const el = $(id);
-  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); el.classList.add('on'); try { el.setPointerCapture(e.pointerId); } catch (_) {} audioInit(); down && down(); });
-  const off = () => { el.classList.remove('on'); up && up(); };
-  el.addEventListener('pointerup', off); el.addEventListener('pointercancel', off); el.addEventListener('lostpointercapture', off);
+  const el = $(id); let pid = null, tid = null;
+  const on = () => { if (el.classList.contains('on')) return false; el.classList.add('on'); audioInit(); down && down(); return true; };
+  const off = () => { pid = tid = null; if (!el.classList.contains('on')) return; el.classList.remove('on'); up && up(); };
+  el.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pid = e.pointerId; try { el.setPointerCapture(e.pointerId); } catch (_) {} on(); });
+  const pOff = e => { if (pid !== null && e.pointerId !== pid) return; if (tid !== null) { pid = null; return; } off(); };
+  el.addEventListener('pointerup', pOff); el.addEventListener('pointercancel', pOff); el.addEventListener('lostpointercapture', pOff);
+  el.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); const t = e.changedTouches[0]; if (t && tid === null) tid = t.identifier; on(); }, { passive: false });
+  const tOff = e => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === tid) { tid = null; if (pid === null) off(); } };
+  el.addEventListener('touchend', tOff, { passive: false }); el.addEventListener('touchcancel', tOff, { passive: false });
   el.addEventListener('contextmenu', e => e.preventDefault());
   el.addEventListener('click', e => e.preventDefault());
 }
@@ -11982,23 +12082,33 @@ function toggleVehicle() {
   if (PL.mode === 'air') { airExit(); return; }
   if (PL.veh) { exitVehicle(); return; }
   const ac = airNear(); if (ac) { airEnter(ac); return; }
-  const v = nearestVehicle(2.6);
+  let v = nearestVehicle(3.5);
+  if (!v) { const c = parkedNear(4); if (c) v = takeParked(c); }
   if (v) enterVehicle(v); else flash('Koi gaari paas nahi', 'Kisi gaari, bike ya rickshaw ke paas jao', 900);
 }
 const CIRC = { car: [-1, 1], rickshaw: [-.5, .55], bus: [-3.9, -1.3, 1.3, 3.9], bike: [0] };
 function vCircles(v) { const k = v.P.kind, r = k === 'bike' ? .5 : v.P.wid / 2 + .05, f = CIRC[k] || [0], m = k === 'car' ? (v.P.len / 2 - v.P.wid / 2) : 1; return f.map(o => [o * m, r]); }
+// v5.2: the car the player drives is quicker (AI traffic and story chasers keep the old tuning). Cars about +45% top speed
+// and +35% pull (capped near 185 km/h), bikes/rickshaws/buses a smaller boost; a little more grip to stay stable.
+function playerP(P) {
+  if (P._pb && P._pb.src === P) return P._pb;
+  const k = P.kind, car = k !== 'bike' && k !== 'rickshaw' && k !== 'bus', fm = car ? 1.45 : k === 'bus' ? 1.2 : 1.18, fa = car ? 1.35 : k === 'bus' ? 1.2 : 1.18;
+  const q = Object.assign({}, P, { max: Math.min(P.max * fm, car ? 51 : P.max * fm), acc: P.acc * fa, brk: P.brk * 1.15, grip: P.grip * (car ? 1.12 : 1.06), src: P });
+  q.launch = car ? 1.2 : 1.08;   // quicker first gear: extra pull below 40 km/h
+  return (P._pb = q);
+}
 function vehStep(v, inp, dt) {
-  const P = v.P, k = P.kind;
+  const P = v.player ? playerP(v.P) : v.P, k = P.kind;
   let fx = Math.sin(v.h), fz = Math.cos(v.h);
   let vf = v.vx * fx + v.vz * fz, vl = v.vx * -fz + v.vz * fx;
   const sand = onBeach(v.x, v.z);
-  if (inp.thr > 0) { if (vf < -.5) vf += P.brk * inp.thr * dt; else vf += P.acc * inp.thr * dt * Math.max(.05, 1 - Math.pow(Math.max(0, vf) / (P.max * (sand ? .45 : 1)), 2)); }
+  if (inp.thr > 0) { if (vf < -.5) vf += P.brk * inp.thr * dt; else vf += P.acc * (P.launch && vf < 11 ? P.launch : 1) * inp.thr * dt * Math.max(.05, 1 - Math.pow(Math.max(0, vf) / (P.max * (sand ? .45 : 1)), 2)); }
   if (inp.brk > 0) { if (vf > .5) vf -= P.brk * inp.brk * dt; else vf = Math.max(-Math.min(8, P.max * .3), vf - P.acc * .6 * inp.brk * dt); }
   if (!inp.thr && !inp.brk) vf -= Math.sign(vf) * Math.min(Math.abs(vf), (v.player ? 1.6 : 6) * dt);
   vf -= vf * (.04 + (sand ? .55 : 0)) * dt;
   if (inp.hand) vf -= Math.sign(vf) * Math.min(Math.abs(vf), 4.5 * dt);
   v.steer += (inp.steer - v.steer) * Math.min(1, dt * (k === 'bus' ? 4 : 8));
-  const sp = clamp(vf / 5, -1, 1), hi = 1 - .45 * clamp(Math.abs(vf) / P.max, 0, 1);
+  const sp = clamp(vf / 5, -1, 1), hi = (1 - .45 * clamp(Math.abs(vf) / P.max, 0, 1)) / (v.player ? 1 + Math.max(0, Math.abs(vf) - 24) / 30 : 1);   // v5.2: calmer steering at the new top speeds
   let yr = -v.steer * P.turn * sp * hi * (inp.hand ? 1.5 : 1);
   if (k === 'rickshaw') yr += Math.sin(time * 6.5 + v.wob) * .22 * clamp(Math.abs(vf) / 8, 0, 1);
   v.h += yr * dt;
@@ -12355,7 +12465,7 @@ MK.parcel.position.set(PARCEL_START[0], 0, PARCEL_START[1]); MK.race.position.se
 const MIS = { kind: null, t: 0, target: null, cool: 0, reward: 0, rpath: null, rs: 0, cd: 0 };
 let money = 0;
 function addMoney(n, why) { money += n; flash('+Rs ' + n, why, 1600); coinSnd(); save(); }
-function save() { const d = { money, coins: COINS.map(c => c.got ? 1 : 0), story: STORY.done, energy: window.__LIFE ? Math.round(window.__LIFE.energy) : 80 }; try { localStorage.setItem('mushtariKarachi', JSON.stringify(d)); } catch (e) {} window.claude?.hot?.snapshot?.(() => d); }
+function save() { const d = { v: 52, money, coins: COINS.map(c => c.got ? 1 : 0), story: STORY.done, fd: STORY.fd || {}, energy: window.__LIFE ? Math.round(window.__LIFE.energy) : 80 }; try { localStorage.setItem('mushtariKarachi', JSON.stringify(d)); } catch (e) {} window.claude?.hot?.snapshot?.(() => d); }
 // shortest road route (binary heap; one-way streets respected)
 function dijkstra(a, b) { let p = dijkstra0(a, b); if (!p.length && a !== b) { RT_SOFT = true; p = dijkstra0(a, b); RT_SOFT = false; } return p; }
 function dijkstra0(a, b) {
@@ -12571,7 +12681,7 @@ function engineUpdate() {
   if (!AC || !ENG.g) return;
   const t = AC.currentTime, v = PL.veh;
   if (!v || !soundOn) { ENG.g.gain.setTargetAtTime(0, t, .08); return; }
-  const sf = clamp(Math.abs(v.spd) / v.P.max, 0, 1), th = keys.KeyW || keys.ArrowUp || BTN.gas || jy < -.3 ? 1 : 0, k = v.P.kind;
+  const sf = clamp(Math.abs(v.spd) / (v.player ? playerP(v.P) : v.P).max, 0, 1), th = keys.KeyW || keys.ArrowUp || BTN.gas || jy < -.3 ? 1 : 0, k = v.P.kind;
   let f1, fc, vol, putt = 0, pf = 10, o2 = 2.01;
   if (k === 'bike') { f1 = 70 + 230 * sf + 30 * th; fc = 900 + 2600 * sf; vol = .09 + .05 * th; o2 = 1.5; }
   else if (k === 'rickshaw') { f1 = 42 + 70 * sf + 10 * th; fc = 700 + 900 * sf; vol = .14; putt = .85; pf = 9 + 18 * sf + 4 * th; o2 = 1.98; }
@@ -12702,7 +12812,7 @@ function cameraStep(dt) {
   } else if (!v && camManualT <= 0 && PL.spd > 1.5) {
     if (Math.abs(wrapA(PL.h - camYaw)) < 1.2) camYaw += wrapA(PL.h - camYaw) * Math.min(1, dt * .9);
   }
-  camDist += (camDistT - camDist) * Math.min(1, dt * 3);
+  { const pv = PL.veh && PL.mode !== 'air' && PL.mode !== 'foot' ? PL.veh : null, want = camDistT + (pv ? clamp((Math.abs(pv.spd || 0) - 14) / 30, 0, 1) * 1.6 : 0); camDist += (want - camDist) * Math.min(1, dt * 3); }   // v5.2: pulls back a little at speed
   const cp = Math.cos(camPitch), d = camDist * (innerWidth < innerHeight ? 1.22 : 1);
   let tx = x - Math.sin(camYaw) * cp * d, ty = y + Math.sin(camPitch) * d + (v ? .6 : .2), tz = z - Math.cos(camYaw) * cp * d;
   for (let k = 1; k <= 8; k++) { const f = k / 8; _cp.set(lerp(x, tx, f), lerp(y, ty, f), lerp(z, tz, f)); if (solidAt(_cp.x, _cp.z, _cp.y)) { const f2 = Math.max(.15, (k - 1.3) / 8); tx = lerp(x, tx, f2); ty = lerp(y, ty, f2); tz = lerp(z, tz, f2); break; } }
@@ -12710,7 +12820,7 @@ function cameraStep(dt) {
   camPos.set(tx, ty, tz); cam.position.lerp(camPos, 1 - Math.exp(-dt * (v ? 10 : 14)));
   if (shakeT > 0) { shakeT -= dt; cam.position.x += (Math.random() - .5) * shakeT * .6; cam.position.y += (Math.random() - .5) * shakeT * .6; }
   cam.lookAt(x, y + .2, z);
-  const fov = 62 + (v ? clamp(Math.abs(v.spd) / v.P.max, 0, 1) * 10 : 0) + (innerWidth < innerHeight ? 8 : 0);
+  const fov = 62 + (v ? clamp(Math.abs(v.spd) / (v.player ? playerP(v.P) : v.P).max, 0, 1) * 10 : 0) + (innerWidth < innerHeight ? 8 : 0);
   if (Math.abs(cam.fov - fov) > .1) { cam.fov += (fov - cam.fov) * Math.min(1, dt * 3); cam.updateProjectionMatrix(); }
 }
 
@@ -12802,6 +12912,7 @@ function writePlayer(dt) {
     else { _ppose[P.uaRX] = -.9 - 1.6 * k; _ppose[P.faR] = -1.7 * (1 - k) - .2; _ppose[P.chX] = -.15 * k; }
   } else if (PL.comboT > 0) poseAct(_ppose, 'fight', time);
   if (GUN.has && GUN.aimT > 0 && !a) { aimPose(_ppose); if (PL.recoil > 0) { _ppose[PPOSE.uaRX] -= .25; _ppose[PPOSE.faR] -= .3; } }
+  else if (GUN.has && !a && PL.mode === 'foot' && !PL.swim) { _ppose[PPOSE.uaRX] = -.55; _ppose[PPOSE.uaRZ] = .06; _ppose[PPOSE.faR] = -.8; }   // v5.2: pistol held ready in the right hand
   if (PL.hurtT > 0) poseAct(_ppose, 'stagger', time);
   if (PL.downT > 0) poseAct(_ppose, 'down', time);
   if (LIFE.pose || LIFE.carry || CGM.on) lifePose(_ppose);
@@ -13629,9 +13740,10 @@ function missionList() {
   MISSIONS.forEach((m, i) => {
     const n = i + 1, done = STORY.done >= n || !!(STORY.fd && STORY.fd[n]), next = STORY.done + 1 === n, lock = n > STORY.done + 1 && !m.free;
     const d = document.createElement('div'); d.className = 'mi' + (done ? ' done' : '') + (lock ? ' lock' : '');
-    d.innerHTML = '<b>' + (done ? '✓' : n) + '</b><div class="tx">' + m.title + '<small>' + m.sub + ' · Rs ' + m.reward.toLocaleString('en-US') + '</small></div>';
+    // v5.2: a locked card says why (lock + which mission first), a finished one shows a tick and "Dobara khelo"
+    d.innerHTML = '<b>' + (done ? '✓' : lock ? '🔒' : n) + '</b><div class="tx">' + m.title + '<small>' + m.sub + ' · Rs ' + m.reward.toLocaleString('en-US') + '</small>' + (lock ? '<small class="lk">🔒 Pehle mission ' + (STORY.done + 1) + ' poora karo (' + MISSIONS[STORY.done].title + ')</small>' : '') + '</div>';
     if (!lock) {
-      const go = document.createElement('button'); go.type = 'button'; go.textContent = done ? 'Dobara' : 'Shuru karo'; go.addEventListener('click', () => startMission(n)); d.appendChild(go);
+      const go = document.createElement('button'); go.type = 'button'; go.textContent = done ? 'Dobara khelo' : 'Shuru karo'; go.addEventListener('click', () => startMission(n)); d.appendChild(go);
       if (next && !STORY.cur) { const w = document.createElement('button'); w.type = 'button'; w.className = 'g'; w.textContent = 'Nishaan'; w.addEventListener('click', () => { $('mlist').classList.remove('on'); flash('Gulabi nishaan tak jao', MISSIONS[i].title, 1800); }); d.appendChild(w); }
     }
     rows.appendChild(d);
@@ -13682,7 +13794,7 @@ const MSTART = [
     ], () => {
       const tb = STORY.tbike; placeVeh(tb, ...TP(-270, -227.4), THd(Math.PI / 2), '#1a1a1a', '#b8302a');
       tb.follow = roadRoute([TP(-230, -225), PLACE.empress, PLACE.jamshed, PLACE.tariq], tb); tb.follow.s = 0;
-      STORY.stage = 'chase'; STORY.t = 0; STORY.far = 0; objective('Bike par baitho aur chor ko pakdo!', 'Uske bilkul paas pahuncho'); clearTarget();
+      STORY.stage = 'chase'; STORY.t = 0; STORY.far = 0; STORY.tired = false; objective('Bike par baitho aur chor ko pakdo!', 'Uske bilkul paas pahuncho'); clearTarget();
     });
   },
   // 4. Rickshaw race against Kaloo
@@ -13796,11 +13908,12 @@ const MUPD = [
   dt => {
     const s = STORY.stage, tb = STORY.tbike;
     if (s !== 'chase') return;
-    const ended = followStep(tb, dt, 18.5);
     const ref = PL.veh || PL, d = Math.hypot(ref.x - tb.x, ref.z - tb.z);
+    const ended = STORY.tired || followStep(tb, dt, d > 90 ? 12 : d > 45 ? 15.5 : 17.5);   // v5.2: the thief eases off when you fall behind
+    if (ended && !STORY.tired) { STORY.tired = true; tb.follow = null; tb.spd = 0; tb.vx = tb.vz = 0; say(tb, 'Haaf gaya...', 2); }   // end of his route: he gives up and waits
     STORY.far = d > 170 ? STORY.far + dt : 0;
     if (!PL.veh && STORY.t > 4 && d > 40) hintText = 'Laal bike paas khari hai: GAARI dabao';
-    if (STORY.t > 150 || ended || STORY.far > 5) { tb.follow = null; return failMission('Chor bhaag gaya!'); }
+    if (STORY.t > 180 || STORY.far > 8) { tb.follow = null; return failMission('Chor bhaag gaya!'); }
     if (d < 4.5 && PL.veh) {
       STORY.stage = 'cut'; clearTarget(); tb.follow = null; tb.spd = 0; tb.vx = tb.vz = 0; tb.driver = false; tb.lean = 1.3; tb.sleep = true; tb.noEnter = false;
       const fx = Math.sin(tb.h), fz = Math.cos(tb.h), c = actorAt('chor', tb.x - fz * 1.4, tb.z + fx * 1.4, tb.h + Math.PI); c.pose = 'down'; c.dt0 = 0;
@@ -13821,13 +13934,13 @@ const MUPD = [
       setTarget(STORY.race.pts[STORY.race.pts.length - 1][0], STORY.race.pts[STORY.race.pts.length - 1][1]); actorHide('bilal');
     } else if (s === 'count') {
       const before = Math.ceil(STORY.cd); STORY.cd -= dt; const now = Math.ceil(STORY.cd);
-      if (now !== before) { if (now > 0) { flash(String(now), 'Rickshaw race', 700); tone(440, 440, .15, 'square', .06); } else { flash('Chalo!', 'Gol Chakkar tak pehle pahuncho', 900); tone(880, 880, .3, 'square', .07); STORY.stage = 'race'; STORY.t = 0; STORY.obj = 'Race: Gol Chakkar tak'; } }
+      if (now !== before) { if (now > 0) { flash(String(now), 'Rickshaw race', 700); tone(440, 440, .15, 'square', .06); } else { flash('Chalo!', 'Gol Chakkar tak pehle pahuncho', 900); tone(880, 880, .3, 'square', .07); STORY.stage = 'race'; STORY.t = 0; STORY.obj = 'Race: Gol Chakkar tak'; { const C = STORY.race.cum; STORY.raceT = Math.max(170, (C && C.length ? C[C.length - 1] : 0) / 7); } } }
     } else if (s === 'race') {
-      const ended = followStep(k, dt, 13.8), T = STORY.tgt;
+      const kd = Math.hypot(k.x - v.x, k.z - v.z), ended = followStep(k, dt, kd > 60 ? 9 : 11.5), T = STORY.tgt;   // v5.2: Kaloo is beatable in Bilal's rickshaw (max 17 m/s)
       if (!inV(v)) hintText = 'Rickshaw mein wapas baitho!';
       if (inV(v) && pdist(T[0], T[1]) < 9) { k.follow = null; STORY.stage = 'done'; actorAt('bilal', T[0] + 2, T[1] + 2, 0); ACTORS.bilal.pose = 'cheer'; passMission(); }
       else if (ended) { k.follow = null; failMission('Kaloo pehle pahunch gaya!'); }
-      else if (STORY.t > 170) { k.follow = null; failMission('Waqt khatam!'); }
+      else if (STORY.t > (STORY.raceT || 170)) { k.follow = null; failMission('Waqt khatam!'); }   // v5.2: the limit follows the race length (a 3 km race could not be finished in 170 s)
     }
   },
   dt => {
@@ -14411,7 +14524,19 @@ const pistolG = gbOf(g => {
   g.add(BOX, M4(0, -.06, -.025, .028, .095, .042, 0, .28), gr, PW); g.add(BOX, M4(0, -.03, .012, .006, .03, .03), dk, PW);   // grip and trigger guard
 });
 const gunMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: .45, metalness: .5 });
-const GUNM = []; for (let i = 0; i < 7; i++) { const m = new T.Mesh(pistolG, gunMat); m.visible = false; m.castShadow = true; scene.add(m); GUNM.push(m); }
+const GUNM = []; for (let i = 0; i < 7; i++) { const m = new T.Mesh(pistolG, gunMat); m.visible = false; m.castShadow = true; if (!i) m.scale.setScalar(1.45); scene.add(m); GUNM.push(m); }   // v5.2: the player's pistol drawn a bit larger so it reads in the hand on a phone
+// v5.2: lock-on marker over the target FIRE will hit (mobile auto-aim)
+const AIMM = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); x.strokeStyle = '#ff3a2a'; x.lineWidth = 9; x.beginPath(); x.arc(64, 64, 40, 0, 7); x.stroke(); x.lineWidth = 7; for (const [a, b, c2, d] of [[64, 6, 64, 36], [64, 92, 64, 122], [6, 64, 36, 64], [92, 64, 122, 64]]) { x.beginPath(); x.moveTo(a, b); x.lineTo(c2, d); x.stroke(); }
+  const s = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: false, transparent: true, fog: false })); s.scale.set(.75, .75, 1); s.renderOrder = 6; s.visible = false; scene.add(s); return s; })();
+// the target auto-aim picks: standing enemies within 26 m in a 35 degree cone ahead (line of sight from the gun), else the
+// nearest within 12 m anywhere (the player turns round to it)
+function gunTarget() {
+  let best = null, bd = 26; const fx = Math.sin(PL.h), fz = Math.cos(PL.h);
+  for (const e of GUN.en) { if (e.st === 'down' || e.st === 'out') continue; const dx = e.x - PL.x, dz = e.z - PL.z, d = Math.hypot(dx, dz);
+    if (d > bd || (dx * fx + dz * fz) / (d || 1) < .82 || !los(PL.x, PL.z, e.x, e.z, 1.2)) continue; bd = d; best = e; }
+  if (!best) { bd = 12; for (const e of GUN.en) { if (e.st === 'down' || e.st === 'out') continue; const d = Math.hypot(e.x - PL.x, e.z - PL.z); if (d < bd && los(PL.x, PL.z, e.x, e.z, 1.2)) { bd = d; best = e; } } }
+  return best;
+}
 // muzzle flashes and tracers (small, brief)
 const MFL = []; for (let i = 0; i < 6; i++) { const s = new T.Sprite(sprMat(glowTex, '#ffd890', true)); s.scale.setScalar(.45); s.visible = false; scene.add(s); MFL.push({ s, t: 0 }); }
 const TRC = []; { const g = new T.BoxGeometry(1, 1, 1); g.translate(0, 0, .5); for (let i = 0; i < 8; i++) { const m = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#fff3b0', transparent: true, opacity: .85, depthWrite: false })); m.visible = false; scene.add(m); TRC.push({ m, t: 0 }); } }
@@ -14445,26 +14570,21 @@ function gunEnd() {
   for (const e of GUN.en) { scene.remove(e.tag, e.ring); e.stars.g.visible = false; } GUN.en.length = 0;
   for (const m of GUNM) m.visible = false;
 }
-function los(x0, z0, x1, z1) { const dx = x1 - x0, dz = z1 - z0, d = Math.hypot(dx, dz), n = Math.floor(d / 1.2); for (let i = 1; i < n; i++) { const k = i / n; if (solidAt(x0 + dx * k, z0 + dz * k, .05)) return false; } return true; }
+function los(x0, z0, x1, z1, y) { const dx = x1 - x0, dz = z1 - z0, d = Math.hypot(dx, dz), n = Math.floor(d / 1.2); for (let i = 1; i < n; i++) { const k = i / n; if (solidAt(x0 + dx * k, z0 + dz * k, y === undefined ? .05 : y)) return false; } return true; }
 // FIRE: auto-aim at the nearest standing enemy in front; otherwise the shot goes ahead and stops (it never affects anyone else)
 function gunFire() {
   if (GUN.own && !GUN.en.length) return gunFreeFire();
   if (!GUN.has || PL.mode !== 'foot' || PL.downT > 0 || state !== 'play' || CUT.on) return;
-  for (const h of HOLY) if (Math.hypot(PL.x - h.x, PL.z - h.z) < h.r) return;   // never near a masjid
+  for (const h of HOLY) if (Math.hypot(PL.x - h.x, PL.z - h.z) < h.r) { if (!GUN.holyT || time > GUN.holyT) { GUN.holyT = time + 2; flash('Masjid ke paas goli nahi', 'Thora door jao, phir FIRE', 1400); } return; }   // never near a masjid
   if (GUN.reloadT > 0 || GUN.cd > 0) return;
   if (GUN.ammo <= 0) { gunReload(); return; }
-  let best = null, bd = 42; const fx = Math.sin(PL.h), fz = Math.cos(PL.h);
-  for (const e of GUN.en) {
-    if (e.st === 'down' || e.st === 'out') continue; const dx = e.x - PL.x, dz = e.z - PL.z, d = Math.hypot(dx, dz);
-    if (d > bd || (dx * fx + dz * fz) / (d || 1) < .2 || !los(PL.x, PL.z, e.x, e.z)) continue; bd = d; best = e;
-  }
-  if (!best) for (const e of GUN.en) { if (e.st === 'down' || e.st === 'out') continue; const d = Math.hypot(e.x - PL.x, e.z - PL.z); if (d < 9 && d < bd && los(PL.x, PL.z, e.x, e.z)) { bd = d; best = e; } }   // close behind: turn round
+  const best = gunTarget();
   if (best) PL.h = Math.atan2(best.x - PL.x, best.z - PL.z);
   GUN.ammo--; GUN.cd = .28; GUN.aimT = 1.1; PL.recoil = .12;
   const hp = handPos(PL.x, PL.y, PL.z, PL.h), mx = hp[0] + Math.sin(PL.h) * .2, mz = hp[2] + Math.cos(PL.h) * .2;
   mflash(mx, hp[1] + .03, mz); pewSnd(true); shakeT = .05;
   let tx, ty, tz;
-  if (best && Math.random() < .88) { tx = best.x; ty = best.y + 1.2; tz = best.z; gunHitEnemy(best); }
+  if (best) { tx = best.x; ty = best.y + 1.2; tz = best.z; gunHitEnemy(best); }   // v5.2: a locked target is always hit (phones have no fine aim)
   else {   // a miss, or nothing to aim at: the shot flies ahead and stops at the first wall or person (no effect on them)
     const ex = best ? best.x + rnd(-1.5, 1.5) : PL.x + Math.sin(PL.h) * 30, ez = best ? best.z + rnd(-1.5, 1.5) : PL.z + Math.cos(PL.h) * 30;
     let k = 1; const dx = ex - mx, dz = ez - mz, L = Math.hypot(dx, dz) || 1;
@@ -14476,7 +14596,7 @@ function gunFire() {
 }
 function gunReload() { if (GUN.reloadT > 0 || GUN.spare <= 0 || GUN.ammo >= GUN.clip) return; GUN.reloadT = 1.3; tone(300, 300, .05, 'square', .04); tone(500, 500, .05, 'square', .04, .9); }
 function gunHitEnemy(e) {
-  e.hp--; spark(e.x, e.y + 1.3, e.z); e.flinch = .25;
+  e.hp -= e.guard ? 1.5 : 1; spark(e.x, e.y + 1.3, e.z); e.flinch = .25;
   if (e.hp <= 0) { e.st = 'down'; e.t = 0; e.tag.material = TAG_B; GUN.kos++; if (STORY.stage === 'clear') STORY.obj = 'Dakuon ko behosh karo: ' + GUN.kos + '/' + GUN.need; say(e, pick(['Uff... chakkar!', 'Bas bas!', 'Hai...']), 1.6); tone(600, 200, .35, 'triangle', .06); }
   else if (Math.random() < .4) say(e, pick(['Aah!', 'Oye!', 'Chhupo!']), 1.2);
 }
@@ -14492,17 +14612,18 @@ function gunStep(dt) {
   for (const k of TRC) if (k.t > 0) { k.t -= dt; if (k.t <= 0) k.m.visible = false; }
   if (document.body.classList.contains('gun') !== GUN.has) document.body.classList.toggle('gun', GUN.has);
   if (GUN.has) { const b = $('bFire'), tx = GUN.reloadT > 0 ? 'RELOAD' : 'FIRE ' + GUN.ammo; if (b.textContent !== tx) b.textContent = tx; b.hidden = PL.mode !== 'foot'; }
+  { const tg = GUN.has && PL.mode === 'foot' && GUN.en.length ? gunTarget() : null; AIMM.visible = !!tg; if (tg) AIMM.position.set(tg.x, tg.y + 1.25, tg.z); GUN.lock = tg; }
   // enemies: take cover, look at the player, shoot now and then (toy shots: health only)
   for (const e of GUN.en) {
     e.t += dt; if (e.flinch > 0) e.flinch -= dt;
-    if (e.st === 'down') { e.pitch = -Math.PI / 2 * Math.min(1, e.t / .35); e.stars.g.visible = true; e.stars.g.position.set(e.x + Math.sin(e.h + Math.PI) * .9, e.y + .55, e.z + Math.cos(e.h + Math.PI) * .9); e.stars.g.children.forEach((s, k) => { const a = time * 4 + k * 2.1; s.position.set(Math.cos(a) * .3, Math.sin(time * 6 + k) * .05, Math.sin(a) * .3); }); if (e.t > 2.6) { e.st = 'out'; e.stars.g.visible = false; puff(e.x, e.y + .4, e.z, '#d8d2c6', 1.6); puff(e.x, e.y + .8, e.z, '#e8e4da', 1.2); scene.remove(e.tag, e.ring); } continue; }
+    if (e.st === 'down') { e.pitch = -Math.PI / 2 * Math.min(1, e.t / .35); e.stars.g.visible = true; e.stars.g.position.set(e.x + Math.sin(e.h + Math.PI) * .9, e.y + .55, e.z + Math.cos(e.h + Math.PI) * .9); e.stars.g.children.forEach((s, k) => { const a = time * 4 + k * 2.1; s.position.set(Math.cos(a) * .3, Math.sin(time * 6 + k) * .05, Math.sin(a) * .3); }); if (e.t > 3.2) { e.st = 'out'; e.stars.g.visible = false; } continue; }   // v5.2: stays lying BEHOSH (no blood, no vanishing)
     if (e.st === 'out') continue;
     const dx = PL.x - e.x, dz = PL.z - e.z, d = Math.hypot(dx, dz), see = d < 34 && PL.mode === 'foot' && los(e.x, e.z, PL.x, PL.z);
     if (see) { e.h += wrapA(Math.atan2(dx, dz) - e.h) * Math.min(1, dt * 5); e.st = 'fight'; }
     if (e.guard) {   // security guards: walk up and grab / push (no weapons), stop when knocked out
       if (e.st === 'fight') { const st = d > 1.25 ? Math.min(d - 1.2, 3.1 * dt) : 0; if (st > 0) { const c = collide(e.x + dx / d * st, e.z + dz / d * st, .3); e.x = c.x; e.z = c.z; e.spd = 3.1; } else e.spd = 0;
         e.h += wrapA(Math.atan2(dx, dz) - e.h) * Math.min(1, dt * 6); e.ph = locoStep(e.ph, e.spd, dt); e.cd -= dt;
-        if (d < 1.5 && e.cd <= 0 && PL.mode === 'foot') { e.cd = rnd(1.1, 1.8); e.flinch = 0; gunHurt(6, e); say(e, pick(['Ruko! Chor!', 'Pakro isse!', 'Bhaagne na paaye!']), 1.2); punchSnd(false); } }
+        if (d < 1.5 && e.cd <= 0 && PL.mode === 'foot') { e.cd = rnd(1.6, 2.4); e.flinch = 0; gunHurt(4, e); say(e, pick(['Ruko! Chor!', 'Pakro isse!', 'Bhaagne na paaye!']), 1.2); punchSnd(false); } }
       e.y = groundAt(e.x, e.z, e.y + 1); continue;
     }
     // small side steps around the home spot
@@ -14527,18 +14648,18 @@ function gunRender() {
   if (GUN.has && PL.mode === 'foot') {   // the player's pistol: in the raised hand while aiming, at the hip otherwise
     const m = GUNM[0], aim = GUN.aimT > 0, h = PL.h, fx = Math.sin(h), fz = Math.cos(h);
     if (aim) { const p = handPos(PL.x, PL.y, PL.z, h); m.position.set(p[0], p[1] + (PL.recoil > 0 ? .03 : 0), p[2]); m.rotation.set(PL.recoil > 0 ? -.35 : 0, h, 0, 'YXZ'); }
-    else { m.position.set(PL.x + fz * .26 + fx * .02, PL.y + .93, PL.z - fx * .26 + fz * .02); m.rotation.set(Math.PI / 2, h, 0, 'YXZ'); }
+    else { m.position.set(PL.x + fz * .19 + fx * .42, PL.y + 1.05, PL.z - fx * .19 + fz * .42); m.rotation.set(.28, h, 0, 'YXZ'); }   // v5.2: in the hand (ready pose), not at the hip
     m.visible = true;
   }
   for (const e of GUN.en) {
-    if (e.st === 'out') continue;
     poseLoco(_ppose, e.ph, e.spd, 0, time + e.x);
-    if (e.st === 'down') poseAct(_ppose, 'down', time);
+    if (e.st === 'out') e.pitch = -Math.PI / 2;
+    if (e.st === 'down' || e.st === 'out') poseAct(_ppose, 'down', time);
     else if (e.st === 'fight' && !e.guard) { aimPose(_ppose); if (e.flinch > 0) poseAct(_ppose, 'stagger', time); }
     else if (e.guard && e.flinch > 0) poseAct(_ppose, 'stagger', time);
-    _ep.set(e.pitch, e.h, 0); _qp.setFromEuler(_ep); _mb.compose(_pp.set(e.x, e.y + (e.st === 'down' ? .14 * Math.min(1, -e.pitch / 1.2) : 0), e.z), _qp, _sp.set(1, 1, 1));
+    _ep.set(e.pitch, e.h, 0); _qp.setFromEuler(_ep); _mb.compose(_pp.set(e.x, e.y + (e.st === 'down' || e.st === 'out' ? .14 * Math.min(1, -e.pitch / 1.2) : 0), e.z), _qp, _sp.set(1, 1, 1));
     pplPut(e.look, _mb, _ppose, Math.hypot(e.x - cam.position.x, e.z - cam.position.z) * .5);
-    e.tag.position.set(e.x, e.y + 2.35, e.z); e.ring.position.set(e.x, e.y + .05, e.z); e.ring.visible = e.st !== 'down';
+    e.tag.position.set(e.x, e.y + (e.st === 'out' || e.st === 'down' ? 1.1 : 2.35), e.z); e.ring.position.set(e.x, e.y + .05, e.z); e.ring.visible = e.st !== 'down' && e.st !== 'out';
     if (e.st === 'fight' && e.gun) { const p = handPos(e.x, e.y, e.z, e.h); e.gun.position.set(p[0], p[1], p[2]); e.gun.rotation.set(0, e.h, 0, 'YXZ'); e.gun.visible = true; }
   }
 }
@@ -14924,27 +15045,62 @@ const gearGeo = gbOf(g => {
     for (const dz of [-1.5, 0, 1.5]) for (const dx of [-.42, .42]) g.add(CYL12, M4(s * 4.6 + dx, .62, -1 + dz, .62, .42, .62, 0, 0, Math.PI / 2), ADark, PW); }
   g.add(CYL8, M4(0, 2.3, 25, .16, 3.6, .16), AGrey, PW); for (const dx of [-.3, .3]) g.add(CYL12, M4(dx, .5, 25, .5, .34, .5, 0, 0, Math.PI / 2), ADark, PW);
 });
-// small high-wing propeller plane (the one you fly), along +z, wheels at y = 0
+// v5.2: small two-seat trainer (our own design, no real type or markings), along +z (nose), wheels at y = 0:
+// round tapered fuselage (lathe), low wing with dihedral and rounded tips, fin + tailplane, spats over the wheels;
+// the glass canopy is its own mesh (AIRGLASS) and the propeller spins with a blur disc
+const latheZ = (prof, seg, fy) => { const g = new T.LatheGeometry(prof.map(q => new T.Vector2(q[0], q[1])), seg); g.rotateX(Math.PI / 2); if (fy) { const P = g.attributes.position; for (let i = 0; i < P.count; i++) P.setY(i, P.getY(i) + fy(P.getZ(i), P.getY(i))); g.computeVertexNormals(); } return g; };
+const PFUSE = latheZ([[0, -4.75], [.1, -4.7], [.22, -4.2], [.36, -3.2], [.5, -2.1], [.64, -1.0], [.74, 0], [.78, .9], [.77, 1.8], [.7, 2.5], [.58, 3.0], [.42, 3.3], [.2, 3.48], [0, 3.52]], 16,
+  (z, y) => (z < -.6 ? .22 * Math.pow((-.6 - z) / 4.1, 1.6) : 0) + (y < 0 ? y * -.12 : 0));
+const PSTRIPE = latheZ([[.795, -1.6], [.795, 3.0]], 16);
+const AIRGLASS = new T.MeshStandardMaterial({ color: '#16242e', roughness: .06, metalness: .85, transparent: true, opacity: .88, envMapIntensity: 1.6 });
+const planeGlassGeo = (() => { const g = new T.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2); g.scale(.6, .55, 1.25); g.translate(0, 2.0, .75); return g; })();
 const planeGeo = gbOf(g => {
-  g.add(CYL12, M4(0, 1.45, 0, .72, 6.6, .72, 0, Math.PI / 2), AW, PW); g.add(SPH, M4(0, 1.45, 3.3, .72, .72, 1.1), AW, PW); g.add(CONE8, M4(0, 1.6, -4.6, .6, 3.2, .45, 0, -Math.PI / 2), AW, PW);
-  g.add(BOX, M4(0, 1.85, 1.4, 1.35, .55, 1.9), AWin, PW);   // cabin windows
-  g.add(BOX, M4(0, 2.35, .9, 11, .14, 1.6), AW, PW); g.add(BOX, M4(0, 2.43, .9, 11.05, .03, .4), AG, PW);   // wing + green stripe
-  for (const s of [-1, 1]) { g.add(BOX, M4(s * 1.3, 1.75, .9, .08, 1.2, .1, 0, 0, s * .55), AGrey, PW); g.add(CYL12, M4(s * 1.0, .32, .4, .32, .22, .32, 0, 0, Math.PI / 2), ADark, PW); g.add(BOX, M4(s * .8, .6, .4, .08, .7, .08, 0, 0, s * .5), AGrey, PW); }
-  g.add(BOX, M4(0, 1.7, -5.6, 3.6, .1, 1.1), AW, PW); g.add(BOX, M4(0, 2.5, -5.7, .1, 1.6, 1.3, 0, -.35), AG, PW);
-  g.add(CYL12, M4(0, .3, 3.2, .26, .18, .26, 0, 0, Math.PI / 2), ADark, PW); g.add(BOX, M4(0, .75, 3.2, .07, .7, .07), AGrey, PW);
-  g.add(BOX, M4(0, 1.08, -.2, .05, .14, 6.4), AG, PW); g.add(SPH, M4(0, 1.45, 4.35, .2, .2, .25), ADark, PW);
+  const Y = 1.45, wy = Y - .55;
+  g.add(PFUSE, M4(0, Y, 0), AW, PW);
+  g.add(PSTRIPE, M4(0, Y - .02, 0, 1, .16, 1), AG, PW);   // green cheatline band round the nose section
+  g.add(SPH, M4(0, Y + .52, -.35, .52, .3, 1.0), AW, PW);   // canopy fairing behind the glass
+  for (const s of [-1, 1]) {
+    g.add(wingG(s, [.55, 1.55, -.15], [5.4, 1.05, .05], wy, wy + .42, .2, .09), new T.Matrix4(), AW, PW);             // wing, 4 deg dihedral, tapered
+    g.add(SPH, M4(s * 5.42, wy + .42, .55, .12, .085, .52), AG, PW);                                                   // rounded green tip
+    g.add(BOX, M4(s * 3.2, wy + .33, .02, 2.2, .04, .14, 0, 0, s * .085), AG, PW);                                    // aileron line
+    g.add(wingG(s, [.12, -3.55, -4.55], [1.75, -3.85, -4.5], Y + .28, Y + .34, .09, .05), new T.Matrix4(), AW, PW);   // tailplane
+    g.add(SPH, M4(s * 1.77, Y + .34, -4.2, .06, .05, .33), AG, PW);
+    // main gear: leg, wheel, spat
+    g.add(BOX, M4(s * 1.15, .62, .45, .08, .78, .16, 0, 0, s * .32), AGrey, PW);
+    g.add(CYL12, M4(s * 1.38, .3, .45, .3, .14, .3, 0, 0, Math.PI / 2), ADark, PW);
+    g.add(SPH, M4(s * 1.38, .36, .45, .16, .3, .52), AG, PW);
+  }
+  { const P = []; solid8([[0, Y + .5, -3.3], [0, Y + .5, -4.7], [0, Y + 1.85, -4.75], [0, Y + 1.85, -4.15], [.14, Y + .5, -3.3], [.14, Y + .5, -4.7], [.08, Y + 1.85, -4.75], [.08, Y + 1.85, -4.15]].map(q => [q[0] - .07, q[1], q[2]]), P); g.add(geoOf(P), new T.Matrix4(), AG, PW); }   // fin
+  g.add(BOX, M4(0, Y + 1.2, -4.45, .16, .5, .5), AW, PW);
+  // nose gear + wheel + spat, spinner
+  g.add(CYL8, M4(0, .72, 2.55, .05, .9, .05), AGrey, PW); g.add(CYL12, M4(0, .26, 2.6, .26, .12, .26, 0, 0, Math.PI / 2), ADark, PW); g.add(SPH, M4(0, .32, 2.6, .12, .26, .42), AG, PW);
+  g.add(CONE8, M4(0, Y, 3.72, .24, .45, .24, 0, Math.PI / 2), AG, PW);
+  g.add(BOX, M4(0, Y - .62, -.5, .06, .06, 3.6), AGd, PW);   // belly line
 });
-const propGeo = gbOf(g => { g.add(BOX, M4(0, 0, 0, 2.0, .16, .05), ADark, PW); });
-// generic helicopter, along +z, skids at y = 0
+const propGeo = gbOf(g => { for (const a of [0, Math.PI]) g.add(BOX, M4(Math.cos(a) * .52, Math.sin(a) * .52, 0, 1.0, .13, .03, 0, 0, a), ADark, PW); g.add(CYL8, M4(0, 0, 0, .1, .12, .1, 0, Math.PI / 2), AGrey, PW); });
+const propDiscG = new T.CircleGeometry(1.08, 24);
+// v5.2: generic light helicopter (no real type), along +z, skids at y = 0: rounded cabin (lathe), glass nose, tapered tail boom
+// with fin and small tailplane, skids with cross tubes and upturned toes, rotor mast
+const HBODY = latheZ([[0, -1.9], [.5, -1.75], [.9, -1.2], [1.12, -.4], [1.15, .5], [1.05, 1.3], [.82, 1.9], [.5, 2.25], [0, 2.38]], 16, (z, y) => (y < 0 ? y * -.18 : 0) + (z > 1 ? -.12 * (z - 1) : 0));
+const heliGlassGeo = (() => { const g = new T.SphereGeometry(1, 14, 8, -Math.PI / 2, Math.PI, 0, Math.PI * .62); g.scale(1.02, 1.0, 1.18); g.rotateX(.25); g.translate(0, 1.75, 1.05); return g; })();
 const heliGeo = gbOf(g => {
-  g.add(SPH, M4(0, 1.65, .5, 1.25, 1.2, 2.0), AW, PW); g.add(SPH, M4(0, 1.75, 1.35, 1.05, .9, 1.25), AWin, PW);
-  g.add(CYL8, M4(0, 1.9, -3.2, .26, 4.2, .26, 0, Math.PI / 2), AW, PW); g.add(BOX, M4(0, 2.5, -5.2, .1, 1.3, .9, 0, -.3), AG, PW); g.add(BOX, M4(0, 1.95, -4.9, 1.4, .08, .5), AW, PW);
-  g.add(BOX, M4(0, 1.2, .5, 2.55, .22, 3.2), AG, PW);
-  for (const s of [-1, 1]) { g.add(BOX, M4(s * .9, .06, .4, .1, .1, 3.6), AGrey, PW); g.add(BOX, M4(s * .78, .4, 1.3, .07, .75, .07, 0, 0, s * .3), AGrey, PW); g.add(BOX, M4(s * .78, .4, -.6, .07, .75, .07, 0, 0, s * .3), AGrey, PW); }
-  g.add(CYL8, M4(0, 3.0, .4, .16, .55, .16), ADark, PW);
+  g.add(HBODY, M4(0, 1.6, .3, 1, 1.02, 1), AW, PW);
+  g.add(BOX, M4(0, 1.05, .3, 2.0, .12, 3.0), AG, PW);                                          // green belly band
+  for (const s of [-1, 1]) g.add(BOX, M4(s * 1.13, 1.55, .25, .04, .18, 2.4), AG, PW);        // side stripe
+  g.add(CONE8, M4(0, 1.95, -4.0, .34, 4.6, .3, 0, -Math.PI / 2), AW, PW);                      // tapered tail boom
+  { const P = []; solid8([[0, 1.9, -5.7], [0, 1.9, -6.4], [0, 3.1, -6.6], [0, 3.1, -6.15], [.1, 1.9, -5.7], [.1, 1.9, -6.4], [.06, 3.1, -6.6], [.06, 3.1, -6.15]].map(q => [q[0] - .05, q[1], q[2]]), P); g.add(geoOf(P), new T.Matrix4(), AG, PW); }
+  g.add(BOX, M4(0, 1.98, -5.5, 1.5, .06, .42), AW, PW); g.add(BOX, M4(0, 1.3, -6.2, .06, .6, .35, 0, .3), AG, PW);
+  g.add(SPH, M4(0, 2.62, -.1, .62, .34, 1.1), AW, PW);                                         // engine cowling
+  for (const s of [-1, 1]) {
+    g.add(CYL8, M4(s * .95, .07, .35, .06, 3.5, .06, 0, Math.PI / 2), AGrey, PW);             // skid
+    g.add(CYL8, M4(s * .95, .2, 2.2, .06, .5, .06, 0, Math.PI / 2 - .6), AGrey, PW);          // upturned toe
+    for (const z of [1.15, -.55]) g.add(CYL8, M4(s * .82, .55, z, .05, .95, .05, 0, 0, s * .32), AGrey, PW);
+  }
+  for (const z of [1.15, -.55]) g.add(CYL8, M4(0, .9, z, .05, 1.5, .05, 0, 0, Math.PI / 2), AGrey, PW);
+  g.add(CYL8, M4(0, 3.08, .3, .12, .5, .12), ADark, PW); g.add(CYL8, M4(0, 3.3, .3, .24, .12, .24), AGrey, PW);
 });
-const rotorGeo = gbOf(g => { g.add(BOX, M4(0, 0, 0, 9.4, .05, .28), ADark, PW); g.add(BOX, M4(0, 0, 0, .28, .05, 9.4), ADark, PW); });
-const tailRotorGeo = gbOf(g => { g.add(BOX, M4(0, 0, 0, .05, 1.5, .14), ADark, PW); });
+const rotorGeo = gbOf(g => { for (let k = 0; k < 2; k++) g.add(BOX, M4(0, 0, 0, 9.6, .04, .26, k * Math.PI / 2), ADark, PW); g.add(SPH, M4(0, .04, 0, .22, .12, .22), AGrey, PW); });
+const tailRotorGeo = gbOf(g => { g.add(BOX, M4(0, 0, 0, .05, 1.5, .12), ADark, PW); g.add(BOX, M4(0, 0, 0, .05, .12, 1.5), ADark, PW); });
 const rotorDiscM = new T.MeshBasicMaterial({ color: '#202428', transparent: true, opacity: .16, depthWrite: false, side: T.DoubleSide });
 /* v4.3: the realistic airliner "Baaz" (3D aircraft model by amvlab, CC BY 4.0, github.com/amvlab/aircraft-models, modified:
    our name, repainted, re-oriented and scaled), shared with Mushtari Flight. Nose along +z, wheels at y = 0. Gates and the
@@ -15251,9 +15407,10 @@ const HOSP = (() => {
 function makeCraft(kind) {
   const grp = new T.Group(), body = new T.Mesh(kind === 'plane' ? planeGeo : heliGeo, airPaint); body.castShadow = true; grp.add(body);
   let rot = null, rot2 = null, disc = null;
-  if (kind === 'plane') { livery(grp, 0, .73, 1.3, -1.6, 4.2, .55); rot = new T.Mesh(propGeo, airPaint); rot.position.set(0, 1.45, 4.45); grp.add(rot); }
-  else { livery(grp, 0, 1.27, 1.55, .2, 3.4, .45); rot = new T.Mesh(rotorGeo, airPaint); rot.position.set(0, 3.3, .4); grp.add(rot); disc = new T.Mesh(new T.CircleGeometry(4.7, 28), rotorDiscM); disc.rotation.x = -Math.PI / 2; disc.position.set(0, 3.31, .4); grp.add(disc);
-    rot2 = new T.Mesh(tailRotorGeo, airPaint); rot2.position.set(.18, 2.3, -5.3); grp.add(rot2); }
+  grp.add(new T.Mesh(kind === 'plane' ? planeGlassGeo : heliGlassGeo, AIRGLASS));
+  if (kind === 'plane') { livery(grp, 0, .72, 1.5, -1.25, 2.3, .34); rot = new T.Mesh(propGeo, airPaint); rot.position.set(0, 1.45, 3.62); grp.add(rot); disc = new T.Mesh(propDiscG, rotorDiscM.clone()); disc.position.set(0, 1.45, 3.66); grp.add(disc); }
+  else { livery(grp, 0, 1.18, 1.62, -.1, 2.1, .3); rot = new T.Mesh(rotorGeo, airPaint); rot.position.set(0, 3.4, .3); grp.add(rot); disc = new T.Mesh(new T.CircleGeometry(4.8, 28), rotorDiscM); disc.rotation.x = -Math.PI / 2; disc.position.set(0, 3.42, .3); grp.add(disc);
+    rot2 = new T.Mesh(tailRotorGeo, airPaint); rot2.position.set(.16, 2.35, -6.25); grp.add(rot2); }
   scene.add(grp);
   return { kind, grp, rot, rot2, disc, x: 0, y: 0, z: 0, yaw: 0, pitch: 0, roll: 0, V: 0, vx: 0, vy: 0, vz: 0, thr: 0, spin: 0, ground: true, home: null, maxY: 0, airT: 0, landedOK: false };
 }
@@ -15395,11 +15552,12 @@ function airNear() { if (PL.mode !== 'foot') return null; let best = null, bd = 
 function airEnter(c) {
   if (STORY.cur && c.kind !== 'boat' && !(STORY.cur.air && STORY.cur.air === c.kind)) { flash('Mission ke dauran nahi', 'Pehle mission khatam karo', 1400); return; }
   if (c.kind !== 'boat') policeClear(true); if (LIFE.job) endJob('Kaam chhor kar udaan'); PL.swim = PL.wade = false; PL.climb = null;
-  AIR.c = c; PL.mode = 'air'; PL.air = c; c.thr = 0; c.ground = true; c.maxY = 0; c.airT = 0; AIR.rewardOK = true;
+  AIR.c = c; PL.mode = 'air'; PL.air = c; c.thr = 0; c.ground = true; c.maxY = 0; c.airT = 0; AIR.rewardOK = true; c.climbT = 0;
+  if (c.kind === 'plane') c.thr = .6; else if (c.kind === 'boat') c.thr = .45;   // v5.2: engines already running, the craft moves without any button
   document.body.classList.remove('foot', 'drive'); document.body.classList.add('fly'); doorSnd(); audioInit();
   $('bFU').textContent = c.kind !== 'heli' ? 'TEZ' : 'UPAR'; $('bFD').textContent = c.kind !== 'heli' ? 'AAHISTA' : 'NEECHE';
   if (c.kind === 'boat') { flash((c.bt ? c.bt.name : 'Kashti') + ': TEZ dabao', 'Joystick se mudo · AAHISTA se peeche · UTRO: jetty ya kinare par', 2400); camYaw = c.yaw; return; }
-  flash(c.kind === 'plane' ? 'Jahaz: TEZ dabao, phir joystick upar' : 'Helicopter: UPAR dabao', c.kind === 'plane' ? 'Raftaar 110 km/h par joystick upar kheencho' : 'Joystick se aage/peeche aur mudo', 2600);
+  flash(c.kind === 'plane' ? 'Jahaz khud tez ho raha hai' : 'Helicopter: UPAR dabao', c.kind === 'plane' ? '110 km/h par joystick upar karo' : 'Ya joystick aage karo: helicopter udega', 2600);
   camYaw = c.yaw;
 }
 function airExit(force) {
@@ -15434,13 +15592,15 @@ function airGroundY(x, z, y) { return Math.max(groundAt(x, z, y), roofAt(x, z) >
 function airStep(dt, ix, iy) {
   const c = AIR.c; if (!c || AIR.crashT > 0) return;
   if (c.kind === 'boat') { boatStep(c, dt, ix, iy); return; }
-  const up = BTN.fu, dn = BTN.fd;
+  if (c.climbT > 0) c.climbT -= dt;
+  const up = BTN.fu || c.climbT > 0, dn = BTN.fd;
   if (c.kind === 'plane') {
-    if (up) c.thr = Math.min(1, c.thr + dt * .55); if (dn) c.thr = Math.max(0, c.thr - dt * .55);
+    if (up) c.thr = Math.min(1, c.thr + dt * .9); if (dn) c.thr = Math.max(0, c.thr - dt * .9);
+    if (c.ground && Math.abs(iy) > .25 && !dn) c.thr = Math.min(1, c.thr + dt * .8);   // v5.2: joystick up or down on the runway also opens the throttle
     const stall = 27;
     // controls: roll and pitch with auto-level
     c.roll += (ix * (c.ground ? 0 : 1.0) - c.roll) * Math.min(1, dt * 2.2);
-    if (c.ground) { if (c.V > 30 && iy > .2) c.pitch += iy * .5 * dt; c.pitch += (Math.max(0, c.pitch) * .96 - c.pitch); c.pitch = clamp(c.pitch, 0, .25); if (c.V < 30) c.pitch *= Math.exp(-dt * 3); }
+    if (c.ground) { if (c.V > 30 && iy > .2) c.pitch += iy * .9 * dt; else if (c.V > 38 && c.thr > .5) c.pitch += .12 * dt; c.pitch += (Math.max(0, c.pitch) * .96 - c.pitch); c.pitch = clamp(c.pitch, 0, .25); if (c.V < 30) c.pitch *= Math.exp(-dt * 3); }
     else { c.pitch += iy * .75 * dt; if (Math.abs(iy) < .1) c.pitch += (.004 - c.pitch) * Math.min(1, dt * .6); c.pitch = clamp(c.pitch, -.55, .6); if (c.V < stall) c.pitch -= (stall - c.V) * .025 * dt; }
     const yawRate = c.ground ? ix * .45 * Math.min(1, c.V / 8) : 9.81 * Math.tan(c.roll) / Math.max(c.V, 22);
     c.yaw += yawRate * dt;
@@ -15452,8 +15612,9 @@ function airStep(dt, ix, iy) {
     c.spin += dt * (8 + c.thr * 60);
   } else {
     // helicopter: rotor spins up, UPAR/NEECHE climb, joystick forward/back and turn, hover when idle
-    c.spin += dt * 30 * c.thr; c.thr = Math.min(1, c.thr + dt * (up || !c.ground ? .5 : -.15)); c.thr = Math.max(c.thr, c.ground ? 0 : .8);
-    const lift = c.thr > .75, wantVy = !lift ? -2 : up ? 6 : dn ? -4.5 : 0;
+    const go = c.ground && iy > .3 && !dn;   // v5.2: joystick forward on the pad also spools up and lifts off
+    c.spin += dt * 30 * c.thr; c.thr = Math.min(1, c.thr + dt * (up || go ? 1.3 : !c.ground ? .5 : -.15)); c.thr = Math.max(c.thr, c.ground ? 0 : .8);
+    const lift = c.thr > .75, wantVy = !lift ? -2 : up || go ? 6 : dn ? -4.5 : 0;
     c.vy += (wantVy - c.vy) * Math.min(1, dt * 2);
     const fwd = c.ground ? 0 : iy * 42, side = 0;
     c.yaw -= -ix * (c.ground ? 0 : 1.2) * dt;
@@ -15501,7 +15662,9 @@ function airStep(dt, ix, iy) {
   const kmh = Math.round((c.kind === 'plane' ? c.V : hs) * 3.6), alt = Math.max(0, Math.round(c.y - groundAt(c.x, c.z, 1e9)));
   const t = (c.kind === 'plane' ? 'Jahaz' : 'Helicopter') + ' · ' + kmh + ' km/h · Unchai ' + alt + ' m · ' + (c.kind === 'plane' ? 'Taqat ' + Math.round(c.thr * 100) + '%' : c.ground ? 'Zameen par' : 'Hawa mein');
   if ($('flyhud').textContent !== t) $('flyhud').textContent = t;
-  if (c.kind === 'plane' && c.ground && c.V < 1 && c.thr < .05) hintText = 'TEZ dabao (raftaar 110 km/h par joystick upar) · UTRO se bahar';
+  if (c.kind === 'plane' && c.ground && c.V < 31) hintText = c.thr < .05 ? 'TEZ dabao · UTRO se bahar' : 'Jahaz khud tez ho raha hai, 110 km/h par joystick upar karo';
+  else if (c.kind === 'plane' && c.ground && iy <= .2) hintText = 'Ab joystick upar karo!';
+  else if (c.kind === 'heli' && c.ground && c.thr < .75) hintText = 'UPAR dabao ya joystick aage: helicopter udega';
 }
 let airSndT = 0;
 function airSound(c, dt) { airSndT -= dt; if (airSndT > 0 || !AC) return; airSndT = c.kind === 'plane' ? .12 : .09; const v = c.kind === 'plane' ? .015 + c.thr * .03 : c.thr * .035; if (v > .003) { tone(c.kind === 'plane' ? 70 + c.thr * 60 : 34, c.kind === 'plane' ? 72 + c.thr * 60 : 30, .14, 'sawtooth', v); if (c.kind === 'heli') noise(.07, v * 1.4, 'lowpass', 300); } }
@@ -15529,18 +15692,19 @@ function airRender(dt) {
     if (c.kind === 'boat') { c.grp.position.set(c.x, c.y, c.z); c.grp.rotation.set(-c.pitch, c.yaw, -c.roll, 'YXZ'); if (c !== AIR.c && Math.hypot(c.x - PL.x, c.z - PL.z) > 1800 && (c.x !== c.home.x || c.z !== c.home.z)) { craftHome(c); c.y = SEA; } return; }
     if (c !== AIR.c && Math.hypot(c.x - PL.x, c.z - PL.z) > 1800 && (c.x !== c.home.x || c.z !== c.home.z)) craftHome(c);
     c.grp.position.set(c.x, c.y, c.z); c.grp.rotation.set(-c.pitch, c.yaw, -c.roll, 'YXZ');
-    if (c.kind === 'boat') return; if (c.kind === 'plane') c.rot.rotation.z = c.spin; else { c.rot.rotation.y = c.spin; c.rot2.rotation.x = c.spin * 1.7; c.disc.material.opacity = Math.min(.22, c.thr * .25); }
+    if (c.kind === 'boat') return; if (c.kind === 'plane') { c.rot.rotation.z = c.spin; c.disc.material.opacity = c.thr > .05 ? .1 + c.thr * .12 : 0; c.rot.visible = c.thr < .5; } else { c.rot.rotation.y = c.spin; c.rot2.rotation.x = c.spin * 1.7; c.disc.material.opacity = Math.min(.22, c.thr * .25); }
     const show = c.ground && c !== AIR.c && Math.hypot(c.x - PL.x, c.z - PL.z) < 120; UDAAN[i].visible = show; if (show) UDAAN[i].position.set(c.x, c.y + (c.kind === 'plane' ? 4.6 : 5), c.z);
   });
   const c = AIR.c;
   if (c && KPD) {   // the pilot in the seat
     _ae.set(-c.pitch, c.yaw, -c.roll); _aq.setFromEuler(_ae); _am.compose(_av.set(c.x, c.y, c.z), _aq, _as);
-    _amd.makeTranslation(c.kind === 'plane' ? -.3 : c.kind === 'boat' ? 0 : -.45, (c.kind === 'plane' ? 1.05 : c.kind === 'boat' ? 1.15 : 1.2) - PHIP.m, c.kind === 'plane' ? 1.4 : c.kind === 'boat' ? -2.6 : 1.1); _amm.multiplyMatrices(_am, _amd);
+    _amd.makeTranslation(c.kind === 'plane' ? -.28 : c.kind === 'boat' ? 0 : -.45, (c.kind === 'plane' ? 1.05 : c.kind === 'boat' ? 1.15 : 1.2) - PHIP.m, c.kind === 'plane' ? .85 : c.kind === 'boat' ? -2.6 : 1.1); _amm.multiplyMatrices(_am, _amd);
     poseAct(_ppose.fill(0), 'drive', time); pplPut(PLOOK, _amm, _ppose, 0);
   }
 }
 function airMapDots(dot) { for (const c of CRAFTS) if (c !== AIR.c) dot(c.x, c.z, c.kind === 'boat' ? '#5aa8ff' : '#5ae0ff', 3.8, true); if (typeof boatMissionDots === 'function') boatMissionDots(dot); }
-btn('bFU', () => BTN.fu = true, () => BTN.fu = false); btn('bFD', () => BTN.fd = true, () => BTN.fd = false); btn('bFX', () => airExit());
+// v5.2: a short tap counts too: TEZ adds throttle at once, UPAR climbs for a moment
+btn('bFU', () => { BTN.fu = true; const c = AIR.c; if (c) { if (c.kind === 'heli') c.climbT = .9; else c.thr = Math.min(1, Math.max(c.thr, 0) + .15); } }, () => BTN.fu = false); btn('bFD', () => BTN.fd = true, () => BTN.fd = false); btn('bFX', () => airExit());
 
 /* --- missions 8 and 9 (open from the mission list at any time) --- */
 // a stranded man on the roof of a plain 11-storey block in Clifton
@@ -15655,16 +15819,64 @@ for (const d of [DOCK_K, DOCK_M]) {
   d.land = [e[0] - ux * .8, e[1] - uz * .8];
 }
 const BOATPAINT = new T.MeshStandardMaterial({ vertexColors: true, roughness: .6, metalness: .05 });
-function hullGeo(L, W, H, cols) {   // a tapered wooden hull with a painted band, deck, cabin
+/* v5.2: proper boat hulls (5.1 stacked boxes). A hull is a set of cross-sections from the transom (t = 0) to the bow (t = 1):
+   the half-beam narrows to a point at the stem, the sheer line rises towards the bow and the keel sweeps up into the stem.
+   Each section runs from the keel to the gunwale through painted bands (antifouling, topsides, stripes), then a wooden deck
+   with plank lines, a raised gunwale rim and a transom. Around 1-2k triangles a boat. */
+function boatHull(g, o) {
+  const L = o.L, W = o.W, H = o.H, N = o.n || 14, bands = o.bands, sh = o.sheer || .45, tr = o.transom || .8;
+  const half = t => W / 2 * (t < .5 ? tr + (1 - tr) * Math.sin(t / .5 * Math.PI / 2) : Math.pow(Math.cos((t - .5) / .5 * Math.PI / 2), .8));
+  const top = t => H + sh * t * t, keel = t => (o.rocker || .12) * Math.pow(t, 3) * H * 3;
+  const pt = (t, u, s) => { const w = half(t), yk = keel(t), yt = top(t), x = s * w * (1 - Math.pow(1 - u, 2.2)), y = yk + (yt - yk) * u; return [x, y, -L / 2 + L * t]; };
+  const T0 = []; for (let i = 0; i <= N; i++) T0.push(Math.pow(i / N, .85));
+  for (const s of [-1, 1]) for (const [u0, u1, col] of bands) for (let i = 0; i < N; i++) {
+    const a = pt(T0[i], u0, s), b = pt(T0[i + 1], u0, s), c = pt(T0[i + 1], u1, s), d = pt(T0[i], u1, s);
+    g.quadToward(a, b, c, d, [0, 0, 1, 1], col, s * W * 3, (a[1] + c[1]) / 2, a[2]);
+  }
+  // transom: flat stern panel, painted like the bands
+  for (const [u0, u1, col] of bands) { const a = pt(0, u0, -1), b = pt(0, u0, 1), c = pt(0, u1, 1), d = pt(0, u1, -1); g.quadToward(a, b, c, d, [0, 0, 1, 1], col, 0, (a[1] + c[1]) / 2, -L * 3); }
+  // deck and plank lines (a little under the gunwale)
+  const dk = o.deck, dy = -.1;
+  for (let i = 0; i < N; i++) { const t0 = T0[i], t1 = T0[i + 1], a = pt(t0, .985, -1), b = pt(t1, .985, -1), c = pt(t1, .985, 1), d = pt(t0, .985, 1); for (const q of [a, b, c, d]) q[1] += dy; g.quadToward(a, b, c, d, [0, 0, 1, 1], dk, (a[0] + c[0]) / 2, 99, (a[2] + c[2]) / 2); }
+  const plank = tint(dk, .72);
+  for (const f of [-.66, -.33, 0, .33, .66]) for (let i = 0; i < N - 1; i++) { const t0 = T0[i], t1 = T0[i + 1], w0 = half(t0) * .96, w1 = half(t1) * .96; if (Math.abs(f) * w1 < .05 && f) continue;
+    const y0 = top(t0) + dy + .012, y1 = top(t1) + dy + .012, z0 = -L / 2 + L * t0, z1 = -L / 2 + L * t1, x0 = f * w0, x1 = f * w1;
+    g.quadToward([x0 - .018, y0, z0], [x1 - .018, y1, z1], [x1 + .018, y1, z1], [x0 + .018, y0, z0], [0, 0, 1, 1], plank, x0, 99, z0); }
+  // gunwale rim (a raised rail along both sides and over the transom)
+  const rim = o.rim || tint(bands[bands.length - 1][2], .8);
+  for (const s of [-1, 1]) for (let i = 0; i < N; i++) { const a = pt(T0[i], 1, s), b = pt(T0[i + 1], 1, s), dx = b[0] - a[0], dy2 = b[1] - a[1], dz = b[2] - a[2], l = Math.hypot(dx, dy2, dz);
+    g.add(BOX, M4((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + .06, (a[2] + b[2]) / 2, .1, .14, l + .04, Math.atan2(dx, dz), -Math.atan2(dy2, Math.hypot(dx, dz))), rim, PW); }
+  { const a = pt(0, 1, -1), b = pt(0, 1, 1); g.add(BOX, M4(0, a[1] + .06, a[2], b[0] - a[0] + .1, .14, .1), rim, PW); }
+  { const p = pt(1, 1, 1); g.add(CYL8, M4(0, p[1] + .12, p[2] - .05, .07, .3, .07), rim, PW); }   // stem head
+  return { pt, half, top, T0 };
+}
+function hullGeo(L, W, H, cols, opt) {   // a Karachi wooden launch / fishing boat: painted hull, plank deck, cabin, canopy on posts, benches, tyre fenders, flag
   return gbOf(g => {
-    const [hull, band, deck, cab, roof] = cols.map(L3);
-    for (let k = 0; k < 6; k++) { const t = k / 6, z = -L / 2 + L * (t + 1 / 12), w = W * (k < 4 ? 1 : k === 4 ? .78 : .45); g.add(BOX, M4(0, H * .45, z, w, H * .9, L / 6 + .02), hull, PW); g.add(BOX, M4(0, H * .82, z, w + .04, H * .16, L / 6 + .03), band, PW); }
-    g.add(BOX, M4(0, H * .3, L / 2 + .2, W * .2, H * .6, .6, 0, -.5), hull, PW);
-    g.add(BOX, M4(0, H * .92, -L * .05, W * .9, .06, L * .82), deck, PW);
-    g.add(BOX, M4(0, H + .55, -L * .12, W * .62, 1.1, L * .3), cab, PW); g.add(BOX, M4(0, H + 1.15, -L * .12, W * .72, .08, L * .36), roof, PW);
-    for (const s of [-1, 1]) g.add(BOX, M4(s * W * .32, H + .75, -L * .12, .03, .45, L * .22), L3('#26323c'), PW);
+    const [hull, band, deck, cab, roof] = cols.map(L3), dark = L3('#3a2a22'), red = L3('#b8302a');
+    const h = boatHull(g, { L, W, H, deck, rim: tint(band, .85), sheer: H * .5, bands: [[0, .3, dark], [.3, .5, red], [.5, .7, hull], [.7, .8, band], [.8, .9, hull], [.9, 1, band]] });
+    const dY = z => h.top((z + L / 2) / L) - .1;
+    // cabin (wheelhouse) a little aft of the middle, with dark windows
+    const cz = -L * .12, cw = W * .56, cl = L * .22, ch = 1.15, y0 = dY(cz);
+    g.add(BOX, M4(0, y0 + ch / 2, cz, cw, ch, cl), cab, PW);
+    for (const s of [-1, 1]) for (let k = 0; k < 2; k++) g.add(BOX, M4(s * (cw / 2 + .01), y0 + ch * .64, cz - cl * .22 + k * cl * .44, .03, .36, cl * .32), L3('#22303a'), PW);
+    g.add(BOX, M4(0, y0 + ch * .64, cz + cl / 2 + .01, cw * .7, .36, .03), L3('#22303a'), PW);
+    // canopy roof on thin posts over the passenger deck (the Manora ferries), benches under it
+    const c0 = -L * .42, c1 = L * .22, rw = W * .84, ry = y0 + 2.0;
+    g.add(BOX, M4(0, ry, (c0 + c1) / 2, rw, .07, c1 - c0), roof, PW); g.add(BOX, M4(0, ry - .08, (c0 + c1) / 2, rw + .06, .1, c1 - c0 + .06), tint(roof, .8), PW);
+    for (const s of [-1, 1]) for (let k = 0; k <= 3; k++) { const z = c0 + .15 + (c1 - c0 - .3) * k / 3, yy = dY(z); g.add(CYL8, M4(s * (rw / 2 - .06), (yy + ry) / 2, z, .035, ry - yy, .035), L3('#d8d4c8'), PW); }
+    for (const z of [c0 + .5, c0 + 1.3]) { const yy = dY(z); g.add(BOX, M4(0, yy + .42, z, W * .7, .07, .38), tint(deck, .85), PW); for (const s of [-1, 1]) g.add(BOX, M4(s * W * .3, yy + .2, z, .06, .4, .3), dark, PW); }
+    for (const s of [-1, 1]) { const z = c1 - .6, yy = dY(z); g.add(BOX, M4(s * (W * .5 - .5), yy + .4, z + .1, .5, .07, 1.2), tint(deck, .85), PW); }
+    // tyre fenders hanging on both sides
+    for (const s of [-1, 1]) for (const t of [.3, .52, .72]) { const p = h.pt(t, .78, s); g.add(TYREG, M4(p[0] + s * .07, p[1], p[2], .32, .32, .32, Math.PI / 2), L3('#1c1c1e'), PW); }
+    // flag pole at the bow with a small green and white pennant, a mast light on the roof
+    { const p = h.pt(.93, 1, 1), yy = p[1]; g.add(CYL8, M4(0, yy + .8, p[2] - .2, .03, 1.6, .03), L3('#d8d4c8'), PW);
+      g.add(BOX, M4(0, yy + 1.42, p[2] - .2 - .36, .02, .34, .62), L3('#1f7a3a'), PW); g.add(BOX, M4(0, yy + 1.42, p[2] - .2 - .04, .021, .34, .12), L3('#f4f2ea'), PW); }
+    g.add(CYL8, M4(0, ry + .25, cz, .05, .5, .05), L3('#d8d4c8'), PW); g.add(SPH, M4(0, ry + .52, cz, .08, .08, .08), L3('#f8e8a0'), PW);
+    // stern: rudder post and a coil of rope
+    { const p = h.pt(0, .5, 1); g.add(BOX, M4(0, p[1] - .2, p[2] - .12, .08, H * .8, .35), dark, PW); }
   });
 }
+const TYREG = new T.TorusGeometry(1, .34, 6, 12);
 const launchGeo = hullGeo(8.5, 2.6, 1.1, ['#f4f2ea', '#1f5aa8', '#a8805a', '#f4f2ea', '#d83a2a']);
 const fishGeoA = hullGeo(11, 3.2, 1.3, ['#2a7a9a', '#f0c020', '#8a6040', '#f4f0e4', '#2a7a9a']), fishGeoB = hullGeo(10, 3, 1.2, ['#e8e4d8', '#c82a2a', '#8a6040', '#3a9a5a', '#e8e4d8']);
 const shipGeo = gbOf(g => {   // a generic cargo ship: long hull, deck containers, bridge at the stern
@@ -15695,18 +15907,19 @@ const BOATTAG = (() => { const s = new T.Sprite(new T.SpriteMaterial({ map: text
 const BTYPE = { launch: { acc: 7.5, drag: .045, turn: 1, hl: 4.4, hw: 1.4, name: 'Launch', tag: 'LAUNCH', cam: 12 }, speed: { acc: 13, drag: .05, turn: 1.25, hl: 3.1, hw: 1.1, name: 'Speedboat', tag: 'SPEEDBOAT', cam: 10 },
   row: { acc: 2.4, drag: .07, turn: 1.4, hl: 2.3, hw: .9, name: 'Kashti', tag: 'KASHTI', cam: 8 } };
 BOAT.bt = BTYPE.launch; BOAT.tag = BOATTAG;
-const speedGeo = gbOf(g => {   // a small fibreglass speedboat: pointed white hull, red band, windscreen, outboard motor
+const speedGeo = gbOf(g => {   // v5.2: a small fibreglass speedboat: pointed white hull with a red stripe, windscreen, seats, outboard motor
   const wh = L3('#f2f2ee'), rd = L3('#c8302a'), dk = L3('#24282c'), gl = L3('#3a5a70'), st = L3('#d8d0c0');
-  for (let k = 0; k < 6; k++) { const t = k / 6, z = -2.8 + 5.6 * (t + 1 / 12), w = 2.1 * (k < 3 ? 1 : k === 3 ? .9 : k === 4 ? .66 : .32); g.add(BOX, M4(0, .4, z, w, .8, .95), wh, PW); g.add(BOX, M4(0, .66, z, w + .03, .12, .96), rd, PW); }
-  g.add(BOX, M4(0, .82, -.6, 1.8, .05, 3.6), st, PW); g.add(BOX, M4(0, 1.12, .55, 1.5, .5, .06, 0, -.5), gl, PW);
-  g.add(BOX, M4(-.35, 1.0, -.3, .5, .35, .5), dk, PW); g.add(BOX, M4(0, .95, -1.6, 1.6, .3, .5), dk, PW);
-  g.add(BOX, M4(0, .75, -3.05, .45, .9, .45), dk, PW); g.add(BOX, M4(0, .2, -3.15, .12, .7, .12), dk, PW);
+  const h = boatHull(g, { L: 5.6, W: 2.1, H: .85, deck: st, rim: L3('#d8d8d4'), sheer: .3, transom: .92, rocker: .06, bands: [[0, .35, L3('#2a3a4a')], [.35, .62, wh], [.62, .74, rd], [.74, 1, wh]] });
+  const y = h.top(.5) - .1;
+  g.add(BOX, M4(0, y + .32, .55, 1.5, .5, .05, 0, -.5), gl, PW); g.add(BOX, M4(0, y + .12, .75, 1.6, .25, .5), wh, PW);
+  g.add(BOX, M4(-.35, y + .25, -.3, .55, .45, .55), dk, PW); g.add(BOX, M4(.35, y + .25, -.3, .55, .45, .55), dk, PW); g.add(BOX, M4(0, y + .22, -1.5, 1.6, .35, .5), dk, PW);
+  g.add(BOX, M4(0, y + .3, -3.0, .42, .7, .42), dk, PW); g.add(BOX, M4(0, y - .3, -3.08, .12, .8, .12), dk, PW); g.add(BOX, M4(0, y + .62, -3.0, .46, .12, .5), rd, PW);
 });
-const rowGeo = gbOf(g => {   // a wooden rowing boat with benches and oars
+const rowGeo = gbOf(g => {   // v5.2: a wooden rowing boat: pointed at both ends, blue band, three thwarts, oars
   const wd = L3('#9a6a3a'), bd = L3('#2a7aa8'), dk = L3('#6a4a2a'), ye = L3('#e8c030');
-  for (let k = 0; k < 6; k++) { const t = k / 6, z = -2.1 + 4.2 * (t + 1 / 12), w = 1.6 * (k === 0 ? .7 : k < 4 ? 1 : k === 4 ? .75 : .4); g.add(BOX, M4(0, .3, z, w, .6, .72), wd, PW); g.add(BOX, M4(0, .55, z, w + .03, .1, .73), bd, PW); }
-  g.add(BOX, M4(0, .4, 0, 1.3, .04, 3.2), dk, PW); for (const z of [-1, .2, 1.2]) g.add(BOX, M4(0, .55, z, 1.4, .06, .3), dk, PW);
-  for (const s of [-1, 1]) g.add(BOX, M4(s * 1.15, .55, .1, .06, .05, 2.6, s * .5, 0, s * .25), ye, PW);
+  const h = boatHull(g, { L: 4.4, W: 1.55, H: .62, n: 12, deck: dk, rim: L3('#e8c030'), sheer: .22, transom: .55, rocker: .2, bands: [[0, .45, L3('#5a4030')], [.45, .75, wd], [.75, .88, bd], [.88, 1, wd]] });
+  for (const t of [.3, .5, .7]) { const z = -2.2 + 4.4 * t, w = h.half(t) * 1.8; g.add(BOX, M4(0, h.top(t) - .08, z, w, .06, .26), dk, PW); }
+  for (const s of [-1, 1]) g.add(BOX, M4(s * .95, h.top(.5) + .02, .1, .06, .05, 2.6, s * .45, 0, s * .2), ye, PW);
 });
 const fishLGeo = hullGeo(9.5, 2.8, 1.2, ['#e8c020', '#c8302a', '#8a6040', '#2a8a9a', '#c8302a']);
 const polGeo = hullGeo(8.5, 2.6, 1.1, ['#f4f6f8', '#1f4ab8', '#8a8e94', '#f4f6f8', '#1f4ab8']);
@@ -15772,8 +15985,10 @@ const WAKE = (() => { const c = mkCanvas(64, 64), x = c.getContext('2d'), g = x.
   for (let i = 0; i < 18; i++) { const m = new T.Mesh(geo, new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false, opacity: 0 })); m.visible = false; scene.add(m); list.push({ m, a: 0 }); }
   return { list, i: 0, t: 0 }; })();
 function boatStep(c, dt, ix, iy) {
-  const up = BTN.fu, dn = BTN.fd, bt = c.bt || BTYPE.launch;
+  if (c.climbT > 0) c.climbT -= dt;
+  const up = BTN.fu || c.climbT > 0, dn = BTN.fd, bt = c.bt || BTYPE.launch;
   if (up) c.thr = Math.min(1, c.thr + dt * 1.2); if (dn) c.thr = Math.max(-.35, c.thr - dt * .8);
+  if (!up && !dn && Math.abs(iy) > .3) c.thr = clamp(c.thr + iy * dt * .8, -.35, 1);   // v5.2: joystick forward / back is throttle too
   const fwd = c.vx * Math.sin(c.yaw) + c.vz * Math.cos(c.yaw);
   c.yaw -= ix * dt * (.25 + Math.min(1, Math.abs(fwd) / 6) * .7) * Math.sign(fwd || 1) * -1 * bt.turn;
   let acc = c.thr * bt.acc - bt.drag * fwd * Math.abs(fwd); const nf = fwd + acc * dt;
@@ -15784,7 +15999,16 @@ function boatStep(c, dt, ix, iy) {
   let hit = false; for (const [ox, oz] of [[fx * bt.hl, fz * bt.hl], [fz * bt.hw, -fx * bt.hw], [-fz * bt.hw, fx * bt.hw], [-fx * bt.hl * .9, -fz * bt.hl * .9]]) if (!isSea(nx + ox, nz + oz)) hit = 'shore';
   for (const o of MOORED) if (Math.hypot(nx - o.x, nz - o.z) < o.r * (o.big ? 1 : 1) + 2.5 && (!o.big || Math.abs((nx - o.x) * Math.cos(o.m.rotation.y) - (nz - o.z) * Math.sin(o.m.rotation.y)) < 11)) hit = 'boat';
   c.hit = hit;
-  if (hit) { if (hs > 4 && (AIR.msg || 0) <= 0) { AIR.msg = 1.5; shakeT = .25; crashSnd(5); flash('Dhak!', 'Kinare ya kashti se takra gaye', 900); } c.vx *= -.25; c.vz *= -.25; c.thr *= .3; }
+  if (hit) { if (hs > 4 && (AIR.msg || 0) <= 0) { AIR.msg = 1.5; shakeT = .25; crashSnd(5); flash('Dhak!', 'Kinare ya kashti se takra gaye', 900); c.thr *= .6; }
+    if (hit === 'shore') {   // v5.2: slide along the shore and turn the bow back to open water (the boat never sticks to the bank)
+      const R = bt.hl + 3; let gx = 0, gz = 0; for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; if (isSea(c.x + Math.sin(a) * R, c.z + Math.cos(a) * R)) { gx += Math.sin(a); gz += Math.cos(a); } }
+      const gl = Math.hypot(gx, gz);
+      if (gl > .01) { const ux = gx / gl, uz = gz / gl, vn = c.vx * ux + c.vz * uz; if (vn < 0) { c.vx -= 1.2 * vn * ux; c.vz -= 1.2 * vn * uz; }
+        c.vx += ux * 2.5 * dt; c.vz += uz * 2.5 * dt; const tx = -uz, tz = ux, sg = fx * tx + fz * tz >= 0 ? 1 : -1;
+        c.yaw += wrapA(Math.atan2(tx * sg + ux * .6, tz * sg + uz * .6) - c.yaw) * Math.min(1, dt * 1.6);
+        const mx = c.x + c.vx * dt + ux * .04, mz = c.z + c.vz * dt + uz * .04; if (isSea(mx + fx * bt.hl * .5, mz + fz * bt.hl * .5)) { c.x = mx; c.z = mz; } }
+      else { c.vx *= -.25; c.vz *= -.25; }
+    } else { c.vx *= -.25; c.vz *= -.25; } }
   else { c.x = nx; c.z = nz; }
   c.V = Math.abs(nf); c.ground = true;
   // waves: bob, pitch and roll; the bow lifts with speed
@@ -15870,7 +16094,7 @@ MSTART.push(quick => {
   const f = HEIST.f; tpPlayer(...HEIST.start, Math.atan2(f.ux, f.uz)); setDay(.62); policeClear(true);
   HEIST.bagM.visible = true; HEIST.alarm.visible = false; HEIST.got = false;
   gunEnd(); GUN.en = HEIST.guards.map(([a, b], i) => { const p = HEIST.F.P(a, HEIST.B(b)), e = newEnemy(p[0], p[1], i); e.look = GUARD_LOOK[i % 2]; e.tag.material = TAG_GD; e.guard = true; e.gun = null; e.h = Math.atan2(HEIST.door[0] - p[0], HEIST.door[1] - p[1]); return e; });
-  GUN.need = 0; GUN.kos = 0; GUN.failMsg = 'Guards ne pakad liya! Dobara koshish karo';
+  GUN.need = 0; GUN.kos = 0; GUN.failMsg = 'Guards ne pakad liya! Dobara koshish karo'; PL.hp = 100; PL.downT = 0;
   STORY.stage = 'go'; objective('Bank mein ghuso aur counter se thaila uthao', 'Guards ko mukke ya pistol se behosh karo'); setTarget(...HEIST.door);
   gunGive();
 });
@@ -15880,13 +16104,15 @@ MUPD.push(dt => {
   else if (s === 'alarm') {
     H.alarm.material.color.set(Math.floor(time * 5) % 2 ? '#ff2a1a' : '#401010');
     STORY.sirT = (STORY.sirT || 0) - dt; if (STORY.sirT <= 0) { STORY.sirT = .8; tone(880, 660, .35, 'square', .025); tone(660, 880, .35, 'square', .025, .4); }
-    if (pdist(...H.bag) < 2.6) {
+    { const up = GUN.en.filter(e => e.st !== 'down' && e.st !== 'out').length; hintText = up ? 'Guards ' + up + ' baqi · FIRE (laal nishaan par lagegi) ya mukka · sehat ' + Math.max(0, Math.round(PL.hp)) + '%' : 'Sab guards behosh! Counter par thaila uthao'; }
+    if (pdist(...H.bag) < 3.6) {
       H.bagM.visible = false; H.got = true; coinSnd(); gunEnd(); GUN.failMsg = null; STORY.stage = 'chase'; STORY.t = 0; clearTarget();
       flash('Thaila mil gaya!', 'Police aa rahi hai: gali ya flyover ke neeche chhupo', 2400); objective('Police se bacho', 'Nazar se door jao ya chhupne ki jagah par ruko');
-      setTimeout(() => { if (STORY.stage === 'chase') policeHeat(.75, PL.x, PL.z); }, 1500);
+      setTimeout(() => { if (STORY.stage === 'chase') policeHeat(.6, PL.x, PL.z); }, 1500);
     }
   } else if (s === 'chase') {
     H.alarm.material.color.set(Math.floor(time * 5) % 2 ? '#ff2a1a' : '#401010');
+    if (WANT.on) hintText = WANT.seen ? 'Police dekh rahi hai: gali mein mudo, nazar se door jao' : 'Chhup jao: flyover ke neeche ya gali mein ruko';
     if (STORY.t > 4 && !WANT.on) { STORY.stage = 'safe'; H.alarm.visible = false; flash('Police ne peecha chhor diya', 'Ab garage tak pahuncho', 2000); objective('Purane garage tak pahuncho', 'Naqshe par hara nishaan'); setTarget(...H.safe); }
   } else if (s === 'safe') {
     if (WANT.on) { STORY.stage = 'chase'; STORY.t = 5; clearTarget(); objective('Police phir peeche hai! Bacho', 'Chhupo ya door jao'); }
@@ -16332,6 +16558,7 @@ function rzvPark(px, pz) {
   list.sort((a, b) => a[0] - b[0]);
   const cnt = {}, out = [];
   for (const [, c] of list) {
+    if (c.took) continue;
     let r = c[3], ty = PARK.types[0]; for (let i = 0; i < PARK.types.length; i++) { if (r < PARK.w[i]) { ty = PARK.types[i]; break; } r -= PARK.w[i]; }
     if ((cnt[ty] = (cnt[ty] || 0) + 1) > (QHIGH ? PARK.cap : 32)) continue;
     const gl = RZPARK[ty], gm = gl[Math.floor(c[3] * 7919) % gl.length];
@@ -16823,7 +17050,7 @@ const WELCOME_RS = 10000; // user 2026-12-30: every new player gets starting mon
 function start(data) {
   let fresh = false; try { fresh = !localStorage.getItem('mushtariKarachi') && !(data && data.money != null); } catch (e) {}
   if (fresh) setTimeout(() => { flash('+Rs ' + WELCOME_RS.toLocaleString('en-US'), 'Khush aamdeed! Mushtari Karachi ka tohfa', 4000); coinSnd(); save(); }, 2500);
-  try { const s = JSON.parse(localStorage.getItem('mushtariKarachi') || 'null') || data || {}; money = fresh ? WELCOME_RS : (+s.money || 0); STORY.done = clamp(+s.story || 0, 0, MISSIONS.length); if (s.energy != null) LIFE.energy = clamp(+s.energy, 10, 100); if (s.coins) s.coins.forEach((g, i) => { if (COINS[i]) COINS[i].got = !!g; }); } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem('mushtariKarachi') || 'null') || data || {}; money = fresh ? WELCOME_RS : (+s.money || 0); STORY.done = clamp(+s.story || 0, 0, MISSIONS.length); if (s.fd && typeof s.fd === 'object') STORY.fd = Object.assign({}, s.fd); /* v5.2: finished free missions are kept too; 5.1 saves carry over as they are */ if (s.energy != null) LIFE.energy = clamp(+s.energy, 10, 100); if (s.coins) s.coins.forEach((g, i) => { if (COINS[i]) COINS[i].got = !!g; }); } catch (e) {}
   if (location.protocol === 'file:' && /android_asset/.test(location.href)) $('dl').classList.add('hide');  // inside the Android app
   setupShadows(); hazeAll(); cloudGeo.setDrawRange(0, (QHIGH ? NCL : NCL_LOW) * 6); blobMat.opacity = QHIGH ? .55 : 1;
   syncToggles(); resize();
@@ -16853,7 +17080,5 @@ function start(data) {
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 }
 </script>
-<script src="/gate-config.js" defer></script>
-<script src="/gate.js" defer></script>
 </body>
 </html>
