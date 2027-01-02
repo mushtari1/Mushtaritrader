@@ -7,6 +7,9 @@ shop fronts, signs, effects, sound and music made in the page) is our own work.
 - © OpenStreetMap contributors, Open Database Licence (ODbL), https://www.openstreetmap.org/copyright. Roads, road names,
   building footprints and levels, coast, parks, rail, bridges, place names, food place names and positions. The credit is
   shown on the start menu and on the full map.
+- v5.4: `kdata/poi.js` = positions and categories of shops, banks, ATMs, restaurants, schools, hospitals, masjids and other
+  places from OpenStreetMap (ODbL), fetched through the Overpass API on 2027-01-02. Only generic category words are shown,
+  never brand names. The facade shader, rooftop clutter, wires and shop fronts of v5.4 are procedural (our own work).
 - Google Open Buildings v3 (https://sites.research.google/open-buildings/), CC BY 4.0 (and ODbL): extra building footprints,
   credited as "Google Open Buildings (CC BY 4.0)" on the start menu and on the full map.
 
@@ -57,3 +60,12 @@ are drawn in code.
 
 ## Fonts
 - Rajdhani and Russo One (SIL Open Font Licence), loaded from Google Fonts on the web; system fonts are used offline.
+
+Version 5.5 added no third-party files. The street ambience ("gali ka shor": traffic, horns, rickshaw and motorbike engines,
+bus air brakes, the market murmur, generator hum, cart squeak, hawker bell, pressure-cooker whistle, chai spoon, waves, gulls,
+crickets and far dogs) is synthesized in the page with the Web Audio API from oscillators and noise: no recordings, no samples,
+no voices or speech (the murmur is filtered noise and buzz with random formants, unintelligible by design), no songs. The
+street life (thela carts, khokhas, kiosks, plastic chairs, benches, pigeons, dogs, litter) is our own geometry made by script,
+and the wall murals are our own procedural canvas drawings (truck-art style borders, florals, peacock, parrots, sea waves,
+kites, a star lattice): no text, no brands and no copy of any real mural. The people use the MakeHuman mesh and the
+Quaternius clips listed above.

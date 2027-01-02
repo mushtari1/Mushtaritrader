@@ -73,7 +73,7 @@ h1{font:clamp(38px,10vw,70px)/1.02 'Russo One',sans-serif;margin:0;color:#fff;te
 .keys{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:14px;font-weight:700;margin-top:6px}
 .keys div{background:#000b;border:1px solid #fff3;border-radius:10px;padding:5px 10px;text-shadow:none}
 .keys.m div{border-color:#e7b84a66;color:#ffe2a0}
-.opts{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .opts .tog{min-height:42px;padding:0 16px;font-size:15px;border-radius:21px}
 .go{margin-top:14px;min-height:52px;padding:12px 42px;border:0;border-radius:999px;background:var(--gold);color:#1d1606;font:700 22px Rajdhani,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0008}
 .dl{display:inline-block;margin-top:12px;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--gold);color:#ffe2a0;font-weight:700;text-decoration:none;background:#0008}
@@ -281,15 +281,15 @@ body.fly .pad.fly{display:grid}.pad.fly{grid-template-columns:70px 70px;grid-tem
 </div>
 <div class="panel" id="start">
   <div class="card">
-    <div id="updBox" hidden style="margin:0 0 10px"><a id="updBtn" href="#" style="display:block;background:linear-gradient(#f2cf5b,#d4a72c);color:#2a1f00;font-weight:800;padding:10px 12px;border-radius:10px;text-decoration:none;text-align:center;letter-spacing:.3px"></a><div style="font-size:12px;opacity:.85;margin-top:5px;text-align:center">Download ke baad file par tap karein → Install (Update). Aap ka data mehfooz rahega.</div></div>
-    <div class="kicker">Mushtari Games · v5.3</div>
+    <div id="updBox" hidden style="margin:0 0 10px"><a id="updBtn" href="#" style="display:block;background:linear-gradient(#f2cf5b,#d4a72c);color:#2a1f00;font-weight:800;padding:10px 12px;border-radius:10px;text-decoration:none;text-align:center;letter-spacing:.3px"></a><div id="updNotes" style="font-size:12px;opacity:.9;margin-top:6px;text-align:center"></div><div style="font-size:12px;opacity:.85;margin-top:5px;text-align:center">Download ke baad file par tap karein → Install (Update). Aap ka data mehfooz rahega.</div></div>
+    <div class="kicker">Mushtari Games · v5.5</div>
     <h1>MUSHTARI KARACHI</h1>
     <p>Karachi jaisa shehar ghoomo: Sea View ka samandar, Saddar ki market, Teen Talwar Chowk aur flyover. Kisi bhi gaari, rickshaw, bike ya bus ke paas ja kar <b>GAARI</b> dabao aur chala lo. Ladai sirf mukkon se, koi zakhmi nahi hota, log chakkar kha kar bhaag jaate hain!</p>
     <div class="keys"><div>Joystick: chalo / steering</div><div>PUNCH, KICK, JUMP</div><div>GAARI: baitho / utro</div><div>GAS, BRAKE, HAND brake, HORN</div><div>Daayein taraf ungli ghuma kar camera</div><div class="pc">Computer: WASD/Arrows, Space, J, K, F, Shift, H</div></div>
     <div class="keys m"><div>Kahani: Faraz, Chacha Rafiq aur Bilal ke saath 6 missions</div><div>Aur missions: godown, jahaz, helicopter, kashti ki sair, bank ka daka</div><div>Airport se jahaz udao, Keamari se kashti chalao</div><div>Burns Road, Boat Basin, Bolton Market: KHANA khao</div><div>10 sone ke Mushtari sikkay dhoondo</div><div>Bike se parcel pahunchao · Rickshaw race</div></div>
-    <div class="opts"><button class="tog" id="mMusic" type="button">Music: On</button><button class="tog" id="mSound" type="button">Awaaz: On</button><button class="tog" id="mQ" type="button">Graphics: HIGH</button></div>
+    <div class="opts"><button class="tog" id="mMusic" type="button">Music: On</button><button class="tog" id="mSound" type="button">Awaaz: On</button><button class="tog" id="mAmb" type="button">Gali ka shor: 100%</button><button class="tog" id="mQ" type="button">Graphics: HIGH</button></div>
     <div class="gorow"><button class="go" id="go" type="button">Khelna shuru karo</button><button class="go" id="story" type="button">Kahani mode (6 missions)</button></div>
-    <div><a class="dl" id="dl" href="https://mushtaritrader.com/games/karachi/Mushtari-Karachi.apk?v=13">Android app download karein (APK)</a></div>
+    <div><a class="dl" id="dl" href="https://mushtaritrader.com/games/karachi/Mushtari-Karachi.apk?v=15">Android app download karein (APK)</a></div>
     <div class="osmc">Karachi ki asli sarkein: © OpenStreetMap contributors (ODbL) · Imaratein: Google Open Buildings (CC BY 4.0) · 3D aircraft model by amvlab (CC BY 4.0), modified · Chalne phirne ki harkatein: Quaternius Universal Animation Library (CC0) · meshoptimizer (MIT)</div>
   </div>
 </div>
@@ -300,7 +300,7 @@ body.fly .pad.fly{display:grid}.pad.fly{grid-template-columns:70px 70px;grid-tem
 (function () {
   var m = /MGVC\/(\d+)/.exec(navigator.userAgent || ''); if (!m) return;
   var mine = +m[1], KEY = 'mk_upd', box = document.getElementById('updBox'), btn = document.getElementById('updBtn');
-  function show(v) { if (!v || !(+v.versionCode > mine) || !v.apk) return; btn.textContent = 'NAYA UPDATE AAYA HAI: v' + (v.versionName || v.versionCode) + ' \u00b7 Dabayein'; btn.href = v.apk; box.hidden = false; }
+  function show(v) { if (!v || !(+v.versionCode > mine) || !v.apk) return; btn.textContent = 'NAYA UPDATE AAYA HAI: v' + (v.versionName || v.versionCode) + ' \u00b7 Dabayein'; btn.href = v.apk; box.hidden = false; if (v.notes) { var n = document.getElementById('updNotes'); if (n) n.textContent = 'Naya kya hai: ' + v.notes; } }
   var c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { c = null; }
   if (c && c.v) show(c.v);
   if (c && Date.now() - c.t < 6 * 3600 * 1000) return;
@@ -974,6 +974,7 @@ if(typeof module==="object"&&module.exports)module.exports=POSTPROCESSING;
 ;try{if(window.require&&window.require.toString().indexOf('window.THREE')>=0)delete window.require;}catch(e){}</script>
 <script>window.KG=function(b,n){window.__G=[b,n]};</script>
 <script src="kdata/g.js"></script>
+<script src="kdata/poi.js"></script>
 <script src="kdata/people.js"></script>
 <script src="kdata/anim.js"></script>
 <script>
@@ -5678,9 +5679,9 @@ vec3 outgoingLight =`);
   const TOD = [   // hour, sun colour, sun intensity, hemi sky, hemi ground, hemi int, fog colour, fog density, exposure, warmth, bloom threshold, god rays
     [0, 0x8ea6d8, 0.10, 0x1a2440, 0x0c0c10, 0.25, 0x141a28, 0.0040, 1.15, -0.03, 0.55, 0.0],
     [5.5, 0xffb27a, 0.6, 0x5a6a90, 0x302820, 0.30, 0x8a7f86, 0.0045, 1.05, 0.05, 0.75, 0.9],
-    [7.5, 0xffd8a8, 2.2, 0xa8c4ea, 0x7a6a58, 0.30, 0xd6cbb8, 0.0032, 1.0, 0.05, 0.94, 0.35],
-    [12, 0xfff3e2, 3.0, 0xcfe0f5, 0x8a7a66, 0.30, 0xd9d2c2, 0.0024, 1.0, 0.03, 0.96, 0.1],
-    [16.5, 0xffe2b8, 2.7, 0xbcd2ee, 0x857360, 0.30, 0xdcccb0, 0.0028, 1.0, 0.05, 0.95, 0.3],
+    [7.5, 0xffd6a2, 2.4, 0xa8c2e4, 0x7a6a58, 0.30, 0xd6c8b0, 0.0035, 1.0, 0.07, 0.94, 0.35],
+    [12, 0xfff0da, 3.3, 0xcfdcec, 0x8e7c66, 0.30, 0xd8cdb6, 0.0029, 1.0, 0.05, 0.96, 0.1],   // v5.4: a stronger sun, warmer dusty haze
+    [16.5, 0xffdfb0, 2.95, 0xbccfe6, 0x887460, 0.30, 0xdac8a8, 0.0032, 1.0, 0.07, 0.95, 0.3],
     [18.3, 0xff9a52, 1.2, 0x7a7aa0, 0x4a3828, 0.32, 0xc79a78, 0.0042, 1.05, 0.08, 0.78, 1.0],
     [19.5, 0x6a7ab8, 0.15, 0x2a3458, 0x141418, 0.26, 0x2a2c3c, 0.0042, 1.12, -0.02, 0.6, 0.15],
     [24, 0x8ea6d8, 0.10, 0x1a2440, 0x0c0c10, 0.25, 0x141a28, 0.0040, 1.15, -0.03, 0.55, 0.0],
@@ -7193,15 +7194,122 @@ const matF = matB.clone();
 const NOISE_GLSL = `float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1., 0.)), f.x), mix(h21(i + vec2(0., 1.)), h21(i + 1.), f.x), f.y); }`;
 const FVU = { value: QLVL === 'LOW' ? 0 : 1 };   // v4.3 facade variety (off on LOW: plain walls, cheaper)
+/* v5.4 Karachi facade shader: every residential wall (flats, houses, old Saddar fronts) is drawn procedurally per pixel, so it is
+   sharp at any distance and costs no texture or draw call: Karachi plaster colours per building, a window grid in whole bays with
+   real depth (parallax reveals, frames, dark glass that reflects the sky), wooden shutters (some open, some closed), iron grilles,
+   painted AC boxes with drip stains, rain streaks under the sills and from the roof edge, darker ground-floor grime, lit rooms by day
+   and many more at night. Shop shutters get their own colours; flat roofs get lime-wash, grey cement, tar patches and water stains. */
+const PFU = { pfQ: { value: QLVL === 'LOW' ? 0 : 1 }, pfNight: { value: 0 }, pfSky: { value: HOR }, pfZen: { value: ZEN } };
+const PF_GLSL = `
+uniform float pfQ; uniform float pfNight; uniform vec3 pfSky; uniform vec3 pfZen; varying float vTop;
+vec3 kPal(float h) {   // Karachi plaster: off-white, cream, pale yellow, pista green, sky blue, faded pink, grey cement, beige, lime white, mint, dirty grey
+  float k = floor(h * 11.);
+  vec3 c = vec3(.90, .88, .82);
+  if (k > .5) c = vec3(.91, .84, .68); if (k > 1.5) c = vec3(.92, .82, .52); if (k > 2.5) c = vec3(.70, .81, .60); if (k > 3.5) c = vec3(.60, .76, .86);
+  if (k > 4.5) c = vec3(.89, .70, .68); if (k > 5.5) c = vec3(.66, .66, .63); if (k > 6.5) c = vec3(.86, .77, .62); if (k > 7.5) c = vec3(.94, .92, .86);
+  if (k > 8.5) c = vec3(.76, .85, .76); if (k > 9.5) c = vec3(.74, .72, .67);
+  return c * c;   // to linear (about gamma 2)
+}
+vec3 kShut(float h) { float k = floor(h * 6.); vec3 c = vec3(.17, .36, .24); if (k > .5) c = vec3(.36, .22, .12); if (k > 1.5) c = vec3(.18, .30, .46); if (k > 2.5) c = vec3(.30, .45, .30); if (k > 3.5) c = vec3(.46, .30, .18); if (k > 4.5) c = vec3(.22, .40, .44); return c * c; }
+float pfWin(vec2 p, float ww, float y0, float y1, float arch) {   // signed distance to the opening in cell units (< 0 inside)
+  float hw = ww * .5, d = max(abs(p.x - .5) - hw, max(y0 - p.y, p.y - y1));
+  if (arch > .5) { float yc = y1 - hw; if (p.y > yc) d = max(length(vec2(p.x - .5, p.y - yc)) - hw, y0 - p.y); }
+  return d;
+}`;
+const PF_MAIN = `
+  if (pfRes > .5) {
+    float seed = floor(vBS * 1000. + .5) * .0917, bh1 = h21(vec2(seed, 1.1)), bh2 = h21(vec2(seed, 2.3)), bh3 = h21(vec2(seed, 3.9)), bh4 = h21(vec2(seed, 5.3));
+    float old = abs(pfTi - 6.) < .5 ? 1. : 0., bung = abs(pfTi - 7.) < .5 ? 1. : 0.;
+    vec3 base = (old > .5 && bh2 < .5 ? vColor.rgb * diffuse * vec3(1.02, .98, .9) : kPal(fract(bh1 + bh4 * .37))) * (.72 + .16 * bh2);
+    float bx = vUvR.x * 4., bi = floor(bx), cx = fract(bx), yy = vWp.y - .45, fi = floor(yy / 3.1), cy = fract(yy / 3.1), top = vTop > .5 ? vTop : 80.;
+    float ww = old > .5 ? .40 + bh3 * .08 : bung > .5 ? .40 + bh3 * .12 : .42 + bh3 * .2, y0w = old > .5 ? .18 : .3, y1w = old > .5 ? .86 : .72 + bh4 * .08, arch = old;
+    float hb = h21(vec2(bi * 1.37 + seed, fi * 2.11 + 1.3)), hb2 = h21(vec2(bi * 3.1 - seed, fi * 1.7 + 7.7)), colH = h21(vec2(bi + seed * 3., 9.1));
+    bool fitF = fi >= 0. && (fi + 1.) * 3.1 + .2 < top;
+    bool hasWin = fitF && !(bung > .5 && mod(bi + fi, 2.) > .5 && bh2 < .6) && cx > .004;
+    bool stair = colH < .1 && bung < .5 && old < .5;
+    if (stair) { ww = .16; y0w = .42; y1w = .7; }
+    float shutP = old > .5 ? .8 : bung > .5 ? .12 : .45, grP = bung > .5 ? .92 : old > .5 ? .15 : (bh2 > .5 ? .7 : .2);
+    bool closed = hb < shutP * .45, openS = !closed && hb < shutP, grille = hb2 > 1. - grP || stair;
+    vec3 shc = kShut(fract(bh3 * 3.7 + (h21(vec2(bi, fi + seed)) < .2 ? .5 : 0.)));
+    vec3 Nw = normalize((vec4(normalize(vNormal), 0.) * viewMatrix).xyz), Tw = vec3(-Nw.z, 0., Nw.x), Vw = normalize(cameraPosition - vWp);
+    vec3 Vt = vec3(dot(Vw, Tw), Vw.y, max(dot(Vw, Nw), .12));
+    vec2 P = vec2(cx, cy), Pb = P - (pfQ > .5 ? Vt.xy / Vt.z * (old > .5 ? .34 : .2) / vec2(3.2, 3.1) : vec2(0.));
+    vec3 col = base; float met = 0., rou = .93, plas = 1.; vec3 em = vec3(0.);
+    float sx = vUvR.x * 12.8, sdS = hasWin ? pfWin(P, ww, y0w, y1w, arch) : 1.;
+    bool inX = abs(cx - .5) < ww * .5 + .045;
+    if (hasWin && inX && cy > y0w - .04 && cy < y0w) col = base * 1.14;                                   // sill ledge, lit on top
+    if (hasWin && inX && cy > y0w - .07 && cy <= y0w - .04) col = base * .5;                               // its shadow
+    if (hasWin && old < .5 && !stair && bh2 > .4 && abs(cx - .5) < ww * .5 + .09) {                       // concrete chajja over the window
+      if (cy > y1w + .045 && cy < y1w + .085) col = base * 1.18; else if (cy > y1w && cy <= y1w + .045) col = base * .48; }
+    if (old > .5 && cy > .9) col = base * (cy > .96 ? .62 : 1.1);                                          // cornice band on old fronts
+    if (cy < .022 && fi > 0.) col *= .78;                                                                  // floor slab line
+    if (hasWin && openS && !stair && cy > y0w && cy < y1w && abs(cx - .5) > ww * .5 && abs(cx - .5) < ww) {   // open shutter leaves beside the window
+      float sl = fract(cy * 3.1 / .07); col = shc * (.7 + .4 * smoothstep(.1, .6, sl)); if (abs(abs(cx - .5) - ww * .75) > ww * .24) col *= .55; rou = .75; plas = 0.;
+    }
+    if (hasWin && !stair && old < .5 && hb2 > .74 && cy < y0w - .07 && cy > y0w - .2 && cx > .58 && cx < .86) {   // painted split AC box under the sill
+      float vl = fract((cy - y0w) * 3.1 / .045); col = vec3(.56, .56, .53) * (.85 + .2 * step(.5, vl)); if (cx > .8) col *= .8; rou = .6; plas = 0.;
+    } else if (hasWin && !stair && old < .5 && hb2 > .74 && cy <= y0w - .2 && cx > .6 && cx < .84) {              // its drip stain
+      float d = (y0w - .2 - cy) * 3.1; col *= 1. - .55 * exp(-d * .9) * smoothstep(.3, .7, vn(vec2(sx * 9., 2.))); }
+    if (sdS < 0.) {   // inside the opening: reveal, frame, glass or closed shutters (seen at depth)
+      float sdB = pfWin(Pb, ww, y0w, y1w, arch); plas = 0.;
+      if (sdB > 0.) { col = base * (Pb.y < y0w ? .9 : Pb.y > y1w - .02 || (arch > .5 && Pb.y > y1w - ww * .5) ? .38 : .6); rou = .95; plas = 1.; }
+      else if (sdB > -.02) { col = stair ? base * .5 : bh4 < .5 ? vec3(.62, .62, .6) : shc * .8; rou = .55; }
+      else if (closed) { float sl = fract(Pb.y * 3.1 / .065); col = shc * (.62 + .45 * smoothstep(.05, .55, sl)); if (abs(Pb.x - .5) < .008) col *= .35; rou = .72; }
+      else {
+        float lit = step(hb2, .035) + step(hb2, .5) * pfNight; vec3 lamp = mix(vec3(1., .72, .42), vec3(.85, .9, 1.), step(.8, h21(vec2(hb, 3.3))));
+        vec3 inC = vec3(.016, .018, .022); if (h21(vec2(hb2, 5.1)) < .4 && abs(Pb.x - .5) > ww * .1) inC = kShut(hb) * .35 + vec3(.05, .03, .02);   // curtains inside
+        col = inC; rou = .06; met = 0.;
+        vec3 Rf = reflect(-Vw, Nw); float fr = .1 + .55 * pow(1. - Vt.z, 3.);
+        vec3 refl = mix(vec3(.05, .05, .045), mix(pfSky, pfZen, clamp(Rf.y * 1.6, 0., 1.)), smoothstep(-.05, .2, Rf.y));
+        em = refl * fr * .55 * (1. - pfNight * .85) + lamp * min(lit, 1.) * (.22 + pfNight * .95) * (.6 + .4 * h21(vec2(bi, fi * 3.)));
+        if (Pb.y > y1w - .1) col *= .6;
+      }
+      if (grille) { float gx = fract((P.x - .5 + ww * .5) / ww * (stair ? 3. : 6.)), gy = fract((P.y - y0w) / (y1w - y0w) * 3.); if (gx < .09 || gy < .05) { col = vec3(.03, .03, .03); met = .35; rou = .5; em *= .1; } }
+    }
+    if (plas > .5) {   // weathering on the plaster
+      if (pfQ > .5) {
+        if (hasWin && cy < y0w - .07 && abs(cx - .5) < ww * .6) { float d = (y0w - .07 - cy) * 3.1; col *= 1. - .5 * smoothstep(.3, .8, vn(vec2(sx * 7., 1.7 + seed))) * exp(-d * 1.1); }   // rain streaks under the sill
+        float dT = top - vWp.y; col *= 1. - .5 * smoothstep(.3, .75, vn(vec2(sx * 2.1 + seed, 0.))) * exp(-max(dT, 0.) * .3);                                 // streaks from the roof edge
+        float st = vn(vec2(sx * 1.6 + seed, vWp.y * .07)) * vn(vec2(sx * .35 - seed, vWp.y * .03)); col *= 1. - .28 * smoothstep(.22, .6, st);
+        col *= .86 + .22 * vn(vec2(sx * .12 + seed, vWp.y * .1));                                                                                           // sun-faded patches
+      }
+      col *= mix(vec3(.55, .5, .44), vec3(1.), smoothstep(.15, 1.5 + vn(vec2(sx * 1.3, 3.)) * .9, vWp.y));                                                   // ground-floor grime and splash
+    }
+    diffuseColor.rgb = col; metalnessFactor = met; roughnessFactor = rou; pfE = em; pfP = plas; pfA = 1.;
+  } else if (pfShop > .5) {   // shop row: closed shutters in their own paint, dirt at the foot
+    float bx = vUvR.x * 4., bi = floor(bx), cx = fract(bx), seed = floor(vBS * 1000. + .5) * .0917, hb = h21(vec2(bi * 2.3 + seed, 4.4));
+    if (hb < .32 && vWp.y < 3.45) {
+      vec3 sc = kShut(fract(hb * 7.3)) * 1.35; if (hb < .1) sc = vec3(.34, .34, .33);
+      float rib = fract(vWp.y / .09); vec3 col = sc * (.7 + .4 * smoothstep(.1, .6, rib));
+      if (cx < .03 || cx > .97) col = vec3(.08); if (vWp.y > 3.1) col = sc * .5;
+      if (abs(cx - .5) < .025 && vWp.y < .35 && vWp.y > .12) col = vec3(.35, .28, .1);
+      col *= mix(vec3(.5, .45, .4), vec3(1.), smoothstep(.0, 1.3, vWp.y)) * (.8 + .3 * vn(vec2(vUvR.x * 40., vWp.y * .8)));
+      diffuseColor.rgb = col; metalnessFactor = .3; roughnessFactor = .55; pfA = 1.; pfP = 0.;
+    } else diffuseColor.rgb *= mix(vec3(.62, .58, .52), vec3(1.), smoothstep(.0, 1.2, vWp.y));
+  } else if (pfRoof > .5) {   // flat roofs: lime-wash, grey cement, dark stained or tar-black, water stains and patches
+    float seed = floor(vBS * 1000. + .5) * .0917, rt = h21(vec2(seed, 8.8)), n1 = vn(vWp.xz * .16 + seed), n2 = vn(vWp.xz * .7 - seed);
+    vec3 rc = rt < .32 ? vec3(.58, .57, .53) : rt < .62 ? vec3(.30, .29, .27) : rt < .8 ? vec3(.2, .18, .16) : vec3(.40, .33, .27);
+    rc *= .86 + .26 * n1; if (n1 * n2 > .42 && pfQ > .5) rc *= .72;
+    rc *= .9 + .16 * vn(vWp.xz * 2.2);
+    diffuseColor.rgb = rc * vColor.rgb; roughnessFactor = .95; metalnessFactor = 0.; pfA = 1.; pfP = .6;
+  }`;
+
 matF.onBeforeCompile = sh => {
-  Object.assign(sh.uniforms, RZT.u); sh.uniforms.fvOn = FVU;
-  sh.vertexShader = sh.vertexShader.replace('#include <uv_pars_vertex>', '#include <uv_pars_vertex>\nattribute vec2 atl; varying vec2 vTl; varying vec2 vUvR; varying vec3 vWp; varying float vUp; varying float vBS;')
-    .replace('#include <uv_vertex>', '#include <uv_vertex>\nvTl = atl; vUvR = uv; vUp = normal.y;\n#ifdef USE_INSTANCING\nvec2 bq_ = fract(instanceMatrix[3].xz * vec2(.1031, .1030)); bq_ += dot(bq_, bq_.yx + 33.33); vBS = fract((bq_.x + bq_.y) * bq_.x);\n#elif defined(USE_COLOR)\nvec3 bc_ = fract(color.rgb * vec3(97.31, 61.17, 83.53)); bc_ += dot(bc_, bc_.yzx + 19.19); vBS = fract((bc_.x + bc_.y) * bc_.z);\n#else\nvBS = .9;\n#endif')
+  Object.assign(sh.uniforms, RZT.u, PFU); sh.uniforms.fvOn = FVU;
+  sh.vertexShader = sh.vertexShader.replace('#include <uv_pars_vertex>', '#include <uv_pars_vertex>\nattribute vec2 atl; attribute float atop; varying float vTop; varying vec2 vTl; varying vec2 vUvR; varying vec3 vWp; varying float vUp; varying float vBS;')
+    .replace('#include <uv_vertex>', '#include <uv_vertex>\nvTop = atop; vTl = atl; vUvR = uv; vUp = normal.y;\n#ifdef USE_INSTANCING\nvec2 bq_ = fract(instanceMatrix[3].xz * vec2(.1031, .1030)); bq_ += dot(bq_, bq_.yx + 33.33); vBS = fract((bq_.x + bq_.y) * bq_.x);\n#elif defined(USE_COLOR)\nvec3 bc_ = fract(color.rgb * vec3(97.31, 61.17, 83.53)); bc_ += dot(bc_, bc_.yzx + 19.19); vBS = fract((bc_.x + bc_.y) * bc_.z);\n#else\nvBS = .9;\n#endif')
     .replace('#include <project_vertex>', '#include <project_vertex>\nvWp = (modelMatrix * vec4(transformed, 1.)).xyz;');
-  sh.fragmentShader = sh.fragmentShader.replace('#include <uv_pars_fragment>', 'vec2 vUv; varying vec2 vTl; varying vec2 vUvR; varying vec3 vWp; varying float vUp; varying float vBS;\n' + NOISE_GLSL + '\nvec2 atlasUV(vec2 tl, vec2 r){ vec2 f = fract(r); const float P = .0117; return vec2((tl.x + P + f.x * (1. - 2. * P)) * .25, 1. - (tl.y + P + (1. - f.y) * (1. - 2. * P)) * .25); }')
-    .replace('void main() {', 'float vVar, vDk; vec2 rzDN;\nuniform float fvOn;\nuniform float rzOn; uniform sampler2D rzD1, rzD2, rzN1, rzN2, rzN3;\nvoid main() {\n float vq_ = floor(vTl.x * .25 + .01); vDk = floor(vq_ * .25 + .01); vVar = vq_ - vDk * 4.; rzDN = vec2(0.); vUv = atlasUV(vec2(vTl.x - vq_ * 4., vTl.y), vUvR);')
+  sh.fragmentShader = sh.fragmentShader.replace('#include <uv_pars_fragment>', 'vec2 vUv; varying vec2 vTl; varying vec2 vUvR; varying vec3 vWp; varying float vUp; varying float vBS;\n' + NOISE_GLSL + PF_GLSL + '\nvec2 atlasUV(vec2 tl, vec2 r){ vec2 f = fract(r); const float P = .0117; return vec2((tl.x + P + f.x * (1. - 2. * P)) * .25, 1. - (tl.y + P + (1. - f.y) * (1. - 2. * P)) * .25); }')
+    .replace('void main() {', 'float vVar, vDk; vec2 rzDN; float pfA = 0., pfP = 1.; vec3 pfE = vec3(0.);\nuniform float fvOn;\nuniform float rzOn; uniform sampler2D rzD1, rzD2, rzN1, rzN2, rzN3;\nvoid main() {\n float vq_ = floor(vTl.x * .25 + .01); vDk = floor(vq_ * .25 + .01); vVar = vq_ - vDk * 4.; rzDN = vec2(0.); vUv = atlasUV(vec2(vTl.x - vq_ * 4., vTl.y), vUvR);')
     .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
-      if (vUp < .5 && metalnessFactor >= .45 && !(metalnessFactor < .49 && roughnessFactor < .6)) {   // recessed windows: parallax reveal (side and top jambs seen at an angle) and a soft top shadow
+      {
+        vec2 tlp_ = vec2(vTl.x - floor(vTl.x * .25 + .01) * 4., vTl.y); float pfTi = floor(tlp_.y + .01) * 4. + floor(tlp_.x + .01);
+        float pfRes = vUp < .5 && (pfTi < 1.5 || abs(pfTi - 6.) < .5 || abs(pfTi - 7.) < .5) ? 1. : 0.;
+        float pfShop = vUp < .5 && (abs(pfTi - 4.) < .5 || abs(pfTi - 5.) < .5) ? 1. : 0.;
+        float pfRoof = vUp > .5 && abs(pfTi - 8.) < .5 ? 1. : 0.;
+        ${PF_MAIN}
+      }
+      if (pfA < .5 && vUp < .5 && metalnessFactor >= .45 && !(metalnessFactor < .49 && roughnessFactor < .6)) {   // recessed windows: parallax reveal (side and top jambs seen at an angle) and a soft top shadow
         vec3 Nw = normalize((vec4(normalize(vNormal), 0.) * viewMatrix).xyz), Tw = vec3(-Nw.z, 0., Nw.x), Vw = normalize(cameraPosition - vWp);
         vec3 Vt = vec3(dot(Vw, Tw), Vw.y, max(dot(Vw, Nw), .12));
         vec2 off = -Vt.xy / Vt.z * .2 / vec2(12.8, 12.4);
@@ -7213,7 +7321,7 @@ matF.onBeforeCompile = sh => {
           diffuseColor.rgb = wc * (.45 + .25 * clamp(Vt.y * -2. + .5, 0., 1.)); metalnessFactor = 0.; roughnessFactor = .9;
         } else if (mUp < .45) { diffuseColor.rgb *= .7; roughnessFactor = min(1., roughnessFactor + .15); }
       }
-      if (metalnessFactor < .45 && vUp < .5) {   // plaster weathering: grime at the foot, rain streaks, sun-faded patches (not on glass)
+      if (pfA < .5 && metalnessFactor < .45 && vUp < .5) {   // plaster weathering: grime at the foot, rain streaks, sun-faded patches (not on glass)
         float s = vUvR.x * 12.8, y = vWp.y, sd = floor(vWp.x * .05) * 7.1 + floor(vWp.z * .05) * 3.7;
         float grime = 1. - .34 * (1. - smoothstep(0., 2.4, y));
         float st = vn(vec2(s * 1.4 + sd, y * .11)) * vn(vec2(s * .37 - sd, y * .045 + sd));
@@ -7222,14 +7330,14 @@ matF.onBeforeCompile = sh => {
         vec3 tintc = mix(vec3(1.), vec3(1.05, .99, .9), bl) * (.9 + .18 * vn(vec2(s * .21, y * .2 + sd)));
         diffuseColor.rgb *= tintc * grime * streak;
         roughnessFactor = min(1., roughnessFactor + .1);
-      } else if (vUp > .5) { float n = vn(vWp.xz * .35); diffuseColor.rgb *= .82 + .3 * n; }
-      if (vUp < .5 && vVar > .5) {
+      } else if (vUp > .5 && pfA < .5) { float n = vn(vWp.xz * .35); diffuseColor.rgb *= .82 + .3 * n; }
+      if (pfA < .5 && vUp < .5 && vVar > .5) {
         float fy = vWp.y, sx = vUvR.x * 12.8;
         if (vVar < 1.5 && metalnessFactor < .45) { if (mod(floor(fy / 3.1), 2.) > .5) diffuseColor.rgb *= vec3(.88, .9, .94); if (fy < 3.5) diffuseColor.rgb *= .78; }   // two-tone floors, darker plinth
         else if (vVar > 1.5 && vVar < 2.5 && metalnessFactor >= .45) { float gx = fract(sx * 5.), gy = fract(fy * 2.6); if (gx < .14 || gy < .1) { diffuseColor.rgb = vec3(.78, .8, .78); metalnessFactor = 0.; roughnessFactor = .55; } }   // window grills
         else if (vVar > 2.5 && metalnessFactor < .45) { float by = fy / .46, row = floor(by), bx = sx / .92 + mod(row, 2.) * .5; float m = step(.9, fract(by)) + step(.94, fract(bx)); diffuseColor.rgb *= m > .5 ? .74 : .92 + .12 * h21(vec2(floor(bx), row)); }   // stone blocks
       }
-      if (fvOn > .5 && vUp < .5 && metalnessFactor < .45 && !(metalnessFactor > .37 && roughnessFactor < .6) && vWp.y > 3.5) {   // v4.3 facade variety, one look per building (seeded by its paint)
+      if (pfA < .5 && fvOn > .5 && vUp < .5 && metalnessFactor < .45 && !(metalnessFactor > .37 && roughnessFactor < .6) && vWp.y > 3.5) {   // v4.3 facade variety, one look per building (seeded by its paint)
         float bh = vBS, fy = vWp.y, sx = vUvR.x * 12.8, fl = fract((fy - 3.6) / 3.1);
         diffuseColor.rgb *= vec3(1. + (h21(vec2(bh, 1.3)) - .5) * .14, 1. + (h21(vec2(bh, 2.7)) - .5) * .08, 1. + (h21(vec2(bh, 4.1)) - .5) * .14);
         if (bh < .34) { if (fl < .05) diffuseColor.rgb *= 1.2; else if (fl < .18) diffuseColor.rgb *= .52 + .4 * (fl - .05) / .13; }   // concrete chajja sunshades over every floor
@@ -7247,11 +7355,14 @@ matF.onBeforeCompile = sh => {
         float d = shut ? a1.a : dk < .5 ? .5 : dk < 1.5 ? a2.r : dk < 2.5 ? a1.r : dk < 3.5 ? a1.g : dk < 4.5 ? a1.b : dk < 5.5 ? a2.g : a2.b;
         vec2 nn = shut ? n2.zw : dk < 2.5 ? n1.xy : dk < 3.5 ? n1.zw : dk < 4.5 ? n2.xy : dk < 5.5 ? n3.xy : n3.zw;
         float k = glass || (dk < .5 && !shut) ? 0. : shut ? .9 : dk < 1.5 ? .5 : dk < 2.5 ? .7 : dk < 4.5 ? .92 : .75;
+        if (pfA > .5) { glass = false; k = pfP * (dk > 3.5 && dk < 4.5 ? .8 : .55); }
         diffuseColor.rgb *= mix(1., d * 2., k);
         rzDN = (nn * 2. - 1.) * k;
         if (dk > 2.5 && dk < 3.5 && !glass) roughnessFactor = max(roughnessFactor, .85);
       }`)
+    .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n  if (pfA > .5) totalEmissiveRadiance = pfE;')
     .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      if (pfA > .5) normal = normalize(vNormal);   // v5.4: the procedural facade ignores the old atlas bumps (no glitter on glass)
       if (rzOn > .5 && dot(rzDN, rzDN) > 1e-5) {
         vec3 upV = normalize((viewMatrix * vec4(0., 1., 0., 0.)).xyz), Tt, Bt;
         if (vUp > .5) { Tt = normalize((viewMatrix * vec4(1., 0., 0., 0.)).xyz); Bt = normalize((viewMatrix * vec4(0., 0., 1., 0.)).xyz); }
@@ -8625,17 +8736,17 @@ const TW = 12.8, TH = 12.4, DET_CAP = 1400;
 
 // facade builder: positions, normals, colours, uv in tile units, atlas tile per vertex
 class FB {
-  constructor() { this.p = []; this.n = []; this.uv = []; this.c = []; this.t = []; this.ix = []; this.vc = 0; }
-  v(x, y, z, nx, ny, nz, u, w, c, tl) { this.p.push(x, y, z); this.n.push(nx, ny, nz); this.uv.push(u, w); this.c.push(c[0], c[1], c[2]); const t0 = tl % 16; this.t.push(t0 % 4 + 4 * Math.floor(tl / 16), Math.floor(t0 / 4)); return this.vc++; }   // tl = tile + 16 * variant + 64 * detail kind
+  constructor() { this.p = []; this.n = []; this.uv = []; this.c = []; this.t = []; this.h = []; this.ix = []; this.vc = 0; this.top = 0; }
+  v(x, y, z, nx, ny, nz, u, w, c, tl) { this.p.push(x, y, z); this.n.push(nx, ny, nz); this.uv.push(u, w); this.c.push(c[0], c[1], c[2]); this.h.push(this.top); const t0 = tl % 16; this.t.push(t0 % 4 + 4 * Math.floor(tl / 16), Math.floor(t0 / 4)); return this.vc++; }   // tl = tile + 16 * variant + 64 * detail kind
   wall(ax, az, bx, bz, y0, y1, u0, u1, v0, v1, c, tl) {   // outward normal = (uz,-ux) of a->b
-    const L = Math.hypot(bx - ax, bz - az) || 1, nx = (bz - az) / L, nz = -(bx - ax) / L;
+    const L = Math.hypot(bx - ax, bz - az) || 1, nx = (bz - az) / L, nz = -(bx - ax) / L; this.top = y1;   // v5.4: wall top height per vertex (roof-edge rain streaks, no half windows under the roof)
     const a = this.v(ax, y0, az, nx, 0, nz, u0, v0, c, tl), b = this.v(bx, y0, bz, nx, 0, nz, u1, v0, c, tl), cc = this.v(bx, y1, bz, nx, 0, nz, u1, v1, c, tl), d = this.v(ax, y1, az, nx, 0, nz, u0, v1, c, tl);
     this.ix.push(a, cc, b, a, d, cc);
   }
   build() {
     const g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(this.n, 3));
-    g.setAttribute('uv', new T.Float32BufferAttribute(this.uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('atl', new T.Float32BufferAttribute(this.t, 2));
+    g.setAttribute('uv', new T.Float32BufferAttribute(this.uv, 2)); g.setAttribute('color', new T.Float32BufferAttribute(this.c, 3)); g.setAttribute('atl', new T.Float32BufferAttribute(this.t, 2)); g.setAttribute('atop', new T.Float32BufferAttribute(this.h, 1));
     g.setIndex(this.vc > 65535 ? new T.Uint32BufferAttribute(this.ix, 1) : new T.Uint16BufferAttribute(this.ix, 1)); g.computeBoundingSphere(); return g;
   }
 }
@@ -8655,7 +8766,7 @@ function buildBuildingF(fb, gp, b, tile, high, near) {
   for (let i = 0; i < n; i++) {
     const j = (i + 1) % n, ax = p[i * 2], az = p[i * 2 + 1], bx = p[j * 2], bz = p[j * 2 + 1], L = Math.hypot(bx - ax, bz - az);
     if (L < .05) continue;
-    const u0 = (s + uo) / TW, u1 = (s + uo + L) / TW; s += L;
+    const nb = Math.round(L / 3.2), ub = Math.floor(s / 3.2 + uo * 4) / 4, u0 = nb ? ub : .002, u1 = nb ? ub + nb / 4 : .002; s += L;   // v5.4: whole window bays per wall (a wall under 1.6 m stays blank)
     let y0 = 0;
     if (st.shop && L > 3 && H > 4.5) { const row = Math.floor(hsh(i, Math.round(cx)) * 4); fb.wall(ax, az, bx, bz, 0, 3.6, u0, u1, (3 - row) / 4 + .004, (4 - row) / 4 - .004, col, (r < .5 ? 4 : 5) + 64 * DKD.plaster); y0 = 3.6; }
     if (st.modern && H > 5.5) {   // modern bungalow: plaster ground floor, glass upper floor behind a white band
@@ -8676,8 +8787,22 @@ function buildBuildingF(fb, gp, b, tile, high, near) {
     const i = li, j = (i + 1) % n, ax = p[i * 2], az = p[i * 2 + 1], bx = p[j * 2], bz = p[j * 2 + 1], L = lng, ux = (bx - ax) / L, uz = (bz - az) / L, nx = uz, nz = -ux, ang = Math.atan2(nx, nz);
     if (st.shop && L > 5 && H > 4.5 && near) {
       const k = Math.max(1, Math.min(3, Math.floor(L / 6)));
-      for (let q = 0; q < k; q++) { const t = (q + .5) / k, w = Math.min(L / k - .8, 6); gp.add(BOX, M4(ax + ux * L * t + nx * .2, 4.15, az + uz * L * t + nz * .2, w, 1.0, .25, ang), WHITE, UVW, f => f === 4 ? SIGNS[Math.floor(hsh(q, Math.round(cx * 3)) * SIGNS.length)] : null); }
-      if (zone === 'old' && r < .6) gp.add(BOX, M4(ax + ux * L / 2 + nx * 1.1, 3.25, az + uz * L / 2 + nz * 1.1, L - .3, .08, 2.3, ang, .32), WHITE, AWN[Math.floor(r * 4)]);
+      const gsb = tile.gS2 || (tile.gS2 = new GB());
+      for (let q = 0; q < k; q++) { const t = (q + .5) / k, w = Math.min(L / k - .8, 6); gsb.add(BOX, M4(ax + ux * L * t + nx * .2, 4.15, az + uz * L * t + nz * .2, w, 1.0, .25, ang), WHITE, SHOPSIGN.blank, f => f === 4 ? SHOPSIGN.uv(Math.floor(hsh(q, Math.round(cx * 3)) * SHOPSIGN.n)) : null); }
+      if ((zone === 'old' && r < .6) || (QHEAVY && r < .5)) gsb.add(BOX, M4(ax + ux * L / 2 + nx * 1.1, 3.25, az + uz * L / 2 + nz * 1.1, L - .3, .08, 2.3, ang, .32), WHITE, SHOPSIGN.awn(Math.floor(r * 16)));
+    }
+    if (QHEAVY && st.shop && near && H > 4.5) {   // v5.4: boards, awnings and projecting boards on every street-facing shop wall
+      const gsb = tile.gS2 || (tile.gS2 = new GB());
+      for (let w = 0; w < n; w++) { if (w === li) continue;
+        const w2 = (w + 1) % n, wx = p[w * 2], wz = p[w * 2 + 1], vx = p[w2 * 2] - wx, vz = p[w2 * 2 + 1] - wz, WL = Math.hypot(vx, vz); if (WL < 4) continue;
+        const ux2 = vx / WL, uz2 = vz / WL, nx2 = uz2, nz2 = -ux2, an2 = Math.atan2(nx2, nz2), e = nearestEdge(wx + vx / 2 + nx2 * 4, wz + vz / 2 + nz2 * 4); if (!e || e.d > e.e.hw + 5) continue;
+        const k2 = Math.max(1, Math.min(3, Math.floor(WL / 5)));
+        for (let q = 0; q < k2; q++) { const t2 = (q + .5) / k2, bw = Math.min(WL / k2 - .8, 6); gsb.add(BOX, M4(wx + ux2 * WL * t2 + nx2 * .2, 4.15, wz + uz2 * WL * t2 + nz2 * .2, bw, 1.0, .25, an2), WHITE, SHOPSIGN.blank, f => f === 4 ? SHOPSIGN.uv(Math.floor(hsh(q + w * 7, Math.round(cx * 3)) * SHOPSIGN.n)) : null); }
+        const hw2 = hsh(w * 13, Math.round(cz * 3));
+        if (hw2 < .5) gsb.add(BOX, M4(wx + ux2 * WL / 2 + nx2 * 1.1, 3.25, wz + uz2 * WL / 2 + nz2 * 1.1, WL - .3, .08, 2.3, an2, .32), WHITE, SHOPSIGN.awn(Math.floor(hw2 * 16 + w)));
+        if (hw2 > .62 && H > 7.5) { const t3 = .15 + hw2 * .6; gsb.add(BOX, M4(wx + ux2 * WL * t3 + nx2 * .85, 5.6, wz + uz2 * WL * t3 + nz2 * .85, .08, .5, 1.6, an2), WHITE, SHOPSIGN.blank, f => f < 2 ? SHOPSIGN.uv(Math.floor(hw2 * 97) % SHOPSIGN.n) : null);
+          gp.add(BOX, M4(wx + ux2 * WL * t3 + nx2 * .85, 5.9, wz + uz2 * WL * t3 + nz2 * .85, .04, .04, 1.7, an2), L3('#3a3a3a'), PW); }
+      }
     }
     if (st.cols && L > 10 && near) {   // portico: columns two floors high, an entablature band and a pediment in the middle
       const k = Math.max(3, Math.floor(L / 3.4)), ch = Math.min(H - 1.5, 8.2), stc = tint(col, 1.08);
@@ -8699,6 +8824,8 @@ function buildBuildingF(fb, gp, b, tile, high, near) {
         }
       }
     }
+    if (near && QHEAVY && roof54(gp, b, tile, p, n, cx, cz, H, lng, li, st, col, zone)) {}   // v5.4: dense rooftops on HIGH / ULTRA
+    else {
     if (b.cls !== 4 && b.cls !== 8 && H > 5 && H < 40 && (r < .8 || st.flats) && near) {
       const tc = r < .3 ? L3('#1e1f22') : L3('#3a5aa0'), tx = cx + (r - .2) * 3, tz = cz + (r - .25) * 4;
       if (inRingF(tx, tz, p)) { gp.add(CYL6, M4(tx, H + .8, tz, .9, 1.6, .9), tc, PW); gp.add(CYL6, M4(tx, H + 1.65, tz, .5, .12, .5), tint(tc, 1.4), PW); }
@@ -8744,6 +8871,7 @@ function buildBuildingF(fb, gp, b, tile, high, near) {
         const [ex, ez] = at((h1 - .5) * lng * .6, -(1.0)); if (inRingF(ex, ez, p)) { gp.add(BOX, M4(ex, H + .35, ez, .35, .6, .85, ang), L3('#d8d6d0'), PW); gp.add(BOX, M4(ex - nx * .18, H + .35, ez - nz * .18, .02, .45, .5, ang), L3('#4a4a4a'), PW); tile.rdet += 2; }
       }
     }
+    }
   }
   // house plots: boundary wall with a gate on the street side; industrial sheds: a pitched roof
   if (near && ((b.fl & 4) || st.bung) && H < 12 && tile.det < DET_CAP) {
@@ -8752,7 +8880,7 @@ function buildBuildingF(fb, gp, b, tile, high, near) {
     const P0 = [ax + nx * o, az + nz * o], P1 = [bx + nx * o, bz + nz * o], gw = Math.min(3.2, L * .4), m0 = L / 2 - gw / 2, m1 = L / 2 + gw / 2;
     if (L > 6 && L < 40 && clear((P0[0] + P1[0]) / 2, (P0[1] + P1[1]) / 2) && clear(P0[0], P0[1]) && clear(P1[0], P1[1])) {
       const seg = (s0, s1) => { const x0 = P0[0] + ux * s0, z0 = P0[1] + uz * s0, x1 = P0[0] + ux * s1, z1 = P0[1] + uz * s1, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, l = s1 - s0;
-        gp.add(BOX, M4(mx, .95, mz, .22, 1.9, l, ang), wc, PW); gp.add(BOX, M4(mx, 1.95, mz, .3, .1, l + .05, ang), tint(wc, .8), PW);
+        gp.add(BOX, M4(mx, .95, mz, .22, 1.9, l, ang), wc, PW); gp.add(BOX, M4(mx, 1.95, mz, .3, .1, l + .05, ang), tint(wc, .8), PW); (tile.mw || (tile.mw = [])).push([x0, z0, x1, z1, nx, nz, 0]);   // v5.5: wall faces for the street murals
         addColl([[x0 - nx * .15, z0 - nz * .15], [x1 - nx * .15, z1 - nz * .15], [x1 + nx * .15, z1 + nz * .15], [x0 + nx * .15, z0 + nz * .15]], 2, 'wall', tile.coll); };
       seg(-.1, m0); seg(m1, L + .1);
       for (const [x0, z0] of [[ax, az], [bx, bz]]) { const mx = x0 + nx * o / 2, mz = z0 + nz * o / 2; gp.add(BOX, M4(mx, .95, mz, o, 1.9, .22, ang), wc, PW); addColl([[x0, z0], [x0 + nx * o, z0 + nz * o], [x0 + nx * o + ux * .2, z0 + nz * o + uz * .2], [x0 + ux * .2, z0 + uz * .2]], 2, 'wall', tile.coll); }
@@ -8777,6 +8905,63 @@ function buildBuildingF(fb, gp, b, tile, high, near) {
   const fp = []; for (let i = 0; i < n; i++) fp.push([p[i * 2], p[i * 2 + 1]]);
   addColl(fp, H + par, 'b', tile.coll);
 }
+/* v5.4 (HIGH / ULTRA): dense Karachi rooftops that read from the air: water tanks on almost every roof (black, blue, white, some on
+   steel stands, some concrete), the mumty, dish antennas, solar rows, TV masts, washing lines, tin shades on poles, charpais and
+   junk, AC outdoor units. All merged into the tile's props mesh (no new draw calls); deterministic per building; capped per tile. */
+const RC54 = { tk: ['#17181b', '#1d1e21', '#2a4f8c', '#e4e1d8', '#d9cfb8'].map(L3), pole: L3('#7a7a78'), rust: L3('#8a5a3a'), tin: L3('#8e969a'), blueT: L3('#3a6aa8'),
+  sol: L3('#18243c'), wire: L3('#bdbdbd'), wood: L3('#6a4a2a'), junk: ['#7a6a58', '#5a5a5e', '#8a7a60', '#4a5a6a', '#9a8a70'].map(L3), ac: L3('#d8d6d0'), acD: L3('#4a4a4a'),
+  cl: ['#c83a3a', '#f2f0ea', '#3a5a9a', '#e8c040', '#5a8a4a', '#8a3a6a', '#e07a2a', '#2a8a8a'].map(L3), dish: L3('#e4e2dc'), dishD: L3('#3a3c40'), door: [L3('#3a4a5a'), L3('#5a3a26'), L3('#2f5a3a')] };
+function roof54(gp, b, tile, p, n, cx, cz, H, lng, li, st, col, zone) {
+  if (b.cls === 4 || b.cls === 8 || b.cls === 5 || H < 3 || H > 75 || st.t === 2 || st.t === 3 || !(lng > 3)) return false;
+  if ((tile.rdet = tile.rdet || 0) > 16000) return false;   // over the budget of the tile: the plain 5.3 tank instead
+  const i = li, j = (i + 1) % n, ux = (p[j * 2] - p[i * 2]) / lng, uz = (p[j * 2 + 1] - p[i * 2 + 1]) / lng, nx = uz, nz = -ux, ang = Math.atan2(ux, uz);
+  let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+  for (let k = 0; k < n; k++) { const dx = p[k * 2] - cx, dz = p[k * 2 + 1] - cz, A = dx * ux + dz * uz, B = -(dx * nx + dz * nz); a0 = Math.min(a0, A); a1 = Math.max(a1, A); b0 = Math.min(b0, B); b1 = Math.max(b1, B); }
+  const at = (s0, s1) => [cx + ux * s0 - nx * s1, cz + uz * s0 - nz * s1];
+  let sd = (Math.floor(hsh(Math.round(cx * 3.1), Math.round(cz * 2.7)) * 2147483000) % 2147483646) + 1;
+  const R = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const spot = (m) => { for (let k = 0; k < 4; k++) { const A = a0 + m + R() * Math.max(0, a1 - a0 - 2 * m), B = b0 + m + R() * Math.max(0, b1 - b0 - 2 * m), q = at(A, B);
+      if (inRingF(q[0] + ux * m, q[1] + uz * m, p) && inRingF(q[0] - ux * m, q[1] - uz * m, p) && inRingF(q[0] + nx * m, q[1] + nz * m, p) && inRingF(q[0] - nx * m, q[1] - nz * m, p)) return q; } return null; };
+  const area = (a1 - a0) * (b1 - b0), res = st.t === 0 || st.t === 1 || st.t === 6 || st.t === 7, house = st.bung || (b.fl & 4) || st.t === 7, wallC = tint(col, .95);
+  let parts = 0; const y = H + (H > 5 && b.cls !== 8 && b.cls !== 4 ? 0 : 0);
+  const tank = (q, yb) => { const t = R(), c = RC54.tk[Math.floor(t * RC54.tk.length)], d = 1.05 + R() * .4, h = 1.25 + R() * .45;
+    if (t > .9) { gp.add(BOX, M4(q[0], yb + .6, q[1], 1.8, 1.2, 1.5, ang), L3c(.55, .54, .5), PW); parts += 1; return; }   // concrete tank
+    gp.add(CYL8, M4(q[0], yb + h / 2, q[1], d / 2, h, d / 2), c, PW); gp.add(CYL8, M4(q[0], yb + h * .55, q[1], d / 2 + .03, .08, d / 2 + .03), tint(c, .8), PW);
+    gp.add(CYL8, M4(q[0], yb + h + .06, q[1], d * .22, .12, d * .22), tint(c, 1.25), PW); parts += 3; };
+  if (H > 6 && lng > 5 && area > 30) {   // mumty (stair head room), sometimes with a tank on top
+    const q = spot(1.8); if (q) { const mw = 2.3 + R() * .9, md = 2.5, mh = 2.4;
+      gp.add(BOX, M4(q[0], y + mh / 2, q[1], md, mh, mw, ang), wallC, PW); gp.add(BOX, M4(q[0], y + mh + .06, q[1], md + .35, .12, mw + .35, ang), tint(wallC, .75), PW);
+      gp.add(BOX, M4(q[0] + nx * (md / 2 + .01), y + 1.0, q[1] + nz * (md / 2 + .01), .04, 2.0, .9, ang), RC54.door[Math.floor(R() * 3)], PW); parts += 3;
+      if (R() < .75) tank([q[0] - ux * .4, q[1] - uz * .4], y + mh + .12); }
+  }
+  const nT = Math.min(5, 1 + Math.floor(area / 85)) - (R() < .15 ? 1 : 0);
+  for (let k = 0; k < nT && parts < 60; k++) { const q = spot(1.0); if (!q) continue;
+    if (R() < .3) { const hs = 1.1 + R() * .5; for (const [sa, sb] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]) gp.add(BOX, M4(q[0] + ux * sa + nx * sb, y + hs / 2, q[1] + uz * sa + nz * sb, .06, hs, .06, ang), RC54.pole, PW);
+      gp.add(BOX, M4(q[0], y + hs, q[1], 1.3, .08, 1.3, ang), RC54.pole, PW); parts += 5; tank(q, y + hs + .04); } else tank(q, y); }
+  if (R() < .62) { const nd = R() < .3 ? 2 : 1; for (let k = 0; k < nd; k++) { const q = spot(.7); if (!q) continue; const dd = .35 + R() * .25;   // dish antennas, facing south
+    gp.add(CYL6, M4(q[0], y + .45, q[1], .035, .9, .035), RC54.pole, PW); gp.add(CYL12, M4(q[0], y + .95, q[1] - .05, dd, .04, dd, 0, -1.0), R() < .6 ? RC54.dish : RC54.dishD, PW); parts += 2; } }
+  if (R() < (house ? .6 : .28) && area > 25) { const q = spot(1.6); if (q) { const k = 2 + Math.floor(R() * 4);   // a row of solar panels on a frame, tilted south
+    for (let m = 0; m < k; m++) { const px = q[0] + (m - (k - 1) / 2) * 1.1, pz = q[1]; gp.add(BOX, M4(px, y + .6, pz, 1.02, .05, 1.65, 0, .4), RC54.sol, PW); gp.add(BOX, M4(px, y + .3, pz + .55, .05, .6, .05), RC54.pole, PW); } parts += k * 2; } }
+  if (res && R() < .5 && lng > 6) { const q0 = spot(1.2), q1 = spot(1.2);   // washing line with clothes
+    if (q0 && q1) { const L = Math.hypot(q1[0] - q0[0], q1[1] - q0[1]); if (L > 2.5 && L < 14) { const a2 = Math.atan2(q1[0] - q0[0], q1[1] - q0[1]);
+      for (const q of [q0, q1]) gp.add(BOX, M4(q[0], y + .9, q[1], .05, 1.8, .05), RC54.pole, PW);
+      gp.add(BOX, M4((q0[0] + q1[0]) / 2, y + 1.76, (q0[1] + q1[1]) / 2, .015, .015, L, a2), RC54.wire, PW);
+      const nc = Math.floor(L / .75); for (let k = 0; k < nc; k++) { if (R() < .2) continue; const t = (k + .5) / nc, w = .35 + R() * .4, h = .45 + R() * .5;
+        gp.add(BOX, M4(q0[0] + (q1[0] - q0[0]) * t, y + 1.75 - h / 2, q0[1] + (q1[1] - q0[1]) * t, .02, h, w, a2), RC54.cl[Math.floor(R() * RC54.cl.length)], PW); parts++; }
+      parts += 3; } } }
+  if (R() < .28 && H > 6) { const q = spot(.5); if (q) { const mh = 3 + R() * 2;   // old TV antenna mast
+    gp.add(CYL6, M4(q[0], y + mh / 2, q[1], .03, mh, .03), RC54.pole, PW); for (let k = 0; k < 3; k++) gp.add(BOX, M4(q[0], y + mh - .2 - k * .45, q[1], .03, .03, 1.4 - k * .3, ang + .6), RC54.pole, PW); parts += 4; } }
+  if (R() < .22 && area > 40) { const q = spot(2.0); if (q) { const w = 3 + R() * 1.5, d = 2.5 + R(), h = 2.1, c = R() < .5 ? RC54.rust : R() < .5 ? RC54.tin : RC54.blueT;   // tin shade on poles
+    for (const [sa, sb] of [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]]) gp.add(BOX, M4(q[0] + ux * sa * w + nx * sb * d, y + h / 2 - sb * .15, q[1] + uz * sa * w + nz * sb * d, .07, h - sb * .3, .07, ang), RC54.pole, PW);
+    gp.add(BOX, M4(q[0], y + h, q[1], d + .3, .05, w + .3, ang, 0, .1), c, PW); parts += 5; } }
+  if (R() < .45) { const nk = 1 + Math.floor(R() * 3); for (let k = 0; k < nk; k++) { const q = spot(.9); if (!q) continue;   // charpai and junk
+    if (R() < .4) { gp.add(BOX, M4(q[0], y + .4, q[1], .9, .06, 1.9, ang + R()), RC54.wood, PW); gp.add(BOX, M4(q[0], y + .2, q[1], .8, .4, 1.8, ang), tint(RC54.wood, .6), PW); parts += 2; }
+    else { const w = .5 + R() * .9, h = .3 + R() * .8; gp.add(BOX, M4(q[0], y + h / 2, q[1], w, h, .5 + R() * .7, ang + R() * .5), RC54.junk[Math.floor(R() * 5)], PW); parts++; } } }
+  if (R() < .55) { const na = 1 + Math.floor(R() * 3); for (let k = 0; k < na; k++) { const q = spot(.6); if (!q) continue;   // AC outdoor units
+    gp.add(BOX, M4(q[0], y + .33, q[1], .35, .62, .85, ang), RC54.ac, PW); gp.add(BOX, M4(q[0] - nx * .18, y + .33, q[1] - nz * .18, .02, .45, .5, ang), RC54.acD, PW); parts += 2; } }
+  tile.rdet += parts; return true;
+}
+const L3c = (r, g, b) => [r, g, b];
 const SIGNS = []; for (let t = 10; t <= 11; t++) for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) SIGNS.push(tileUV(t, [c / 2, r / 4, (c + 1) / 2, (r + 1) / 4]));
 const AWN = []; for (let r = 0; r < 4; r++) AWN.push(tileUV(12, [0, r / 4, 1, (r + 1) / 4]));
 
@@ -8838,7 +9023,7 @@ obMat.onBeforeCompile = (sh, rr) => {
   sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 obV; attribute vec4 obA; varying vec4 obSh;')
     .replace('vTl = atl; vUvR = uv;', `
       vec3 obS = vec3(length(instanceMatrix[0].xyz), length(instanceMatrix[1].xyz), length(instanceMatrix[2].xyz));
-      float obL = obV.z < .5 ? obS.x : obS.z, obU = obV.y * obL / 12.8 + fract(instanceMatrix[3].x * .137 + instanceMatrix[3].z * .071) * 9.;
+      float obL = obV.z < .5 ? obS.x : obS.z, obU = obV.y * max(1., floor(obL / 3.2 + .5)) * .25 + floor(fract(instanceMatrix[3].x * .137 + instanceMatrix[3].z * .071) * 36.) * .25; vTop = instanceMatrix[3].y + obS.y;
       float obCode = obA.x; vec2 obUV = vec2(obU, 0.);
       if (obV.w > 2.5) { obCode = obA.z; vec4 wq = instanceMatrix * vec4(position.x, 1., position.z, 1.); obUV = wq.xz / vec2(12.8, 12.4); }
       obSh = obA.y >= 0. && obV.w < 2.5 ? vec4(${dec('obA.y')}, 3.6, (3. - mod(obA.w, 4.)) / 4. + .004) : vec4(-1., 0., 0., 0.);
@@ -8939,8 +9124,9 @@ function* buildOBNear(t) {
   const meshes = [];
   for (const f of FBQ) if (f.vc) { const m = new T.Mesh(f.build(), matF); m.castShadow = QHIGH; m.receiveShadow = QHIGH; scene.add(m); meshes.push(m); }
   if (gp.vc) { const m = new T.Mesh(gp.build(), matP); m.castShadow = QHIGH; scene.add(m); meshes.push(m); }
+  if (proxy.gS2 && proxy.gS2.vc) { const m = new T.Mesh(proxy.gS2.build(), SHOPSIGN.mat); scene.add(m); meshes.push(m); }
   const fpc = coll.filter(c => c.tag === 'b'), keep = coll.filter(c => c.tag !== 'b'); removeColl(fpc);   // footprints already collide as boxes
-  t.obNear = { meshes, coll: keep };
+  t.obNear = { meshes, coll: keep, mw: proxy.mw || null };
   for (const m of t.obFar || []) m.visible = false;
 }
 function disposeOBNear(t) {
@@ -9074,7 +9260,7 @@ const RLEV = { 1: .075, 2: .072, 3: .069, 4: .066, 5: .063, 10: .06, 11: .06, 12
 const MW = L3('#ecebe4'), MY = L3('#e8c430');
 
 /* ---------- build one tile (generator: does a slice of work per call) ---------- */
-let QDET = QHIGH;
+let QDET = QHIGH, QHEAVY = QLVL === 'HIGH' || QLVL === 'ULTRA';   // v5.4: HIGH / ULTRA get the dense rooftops and street life
 /* ---------- gap filler: OSM has no footprints for many built-up Karachi blocks.  Along streets in built-up
    areas, empty frontage gets plain generic houses / small flats (marked gen:true), never in parks, water,
    graveyards, pitches, parking, industry or open plots far from any mapped building. ---------- */
@@ -9123,6 +9309,7 @@ function fillGaps(d) {
   d.nGen = made;
 }
 function* buildTile(t) {
+  t.mw = null; t.poles = null; t.g55 = null; galiDropTile(t.key);   // v5.5 street life: walls, poles and street segments of this tile
   const d = t.d, ox = d.ox, oz = d.oz, high = QDET, near = () => Math.hypot(ox + 500 - PL.x, oz + 500 - PL.z) < 900;
   fillGaps(d);
   const add = (geo, mat, opt) => { const m = new T.Mesh(geo, mat); if (opt && opt.shadow) m.castShadow = true; if (opt && opt.recv) m.receiveShadow = QHIGH; scene.add(m); t.meshes.push(m); return m; };
@@ -9300,7 +9487,7 @@ function* buildTile(t) {
   if (gRail.vc) add(gRail.build(), matRail, { recv: true });
   yield;
   // ---- buildings (4 quarter meshes for culling) ----
-  const FBQ = [new FB(), new FB(), new FB(), new FB()], gP = new GB(), isNear = near(); t.det = 0;
+  const FBQ = [new FB(), new FB(), new FB(), new FB()], gP = new GB(), isNear = QHEAVY || near(); t.det = 0; t.rdet = 0;   // v5.4: HIGH / ULTRA give every tile the near detail (rooftops, wires); far tiles hide it through farHide, and a tile first built far away never got it when the player came close
   let cnt = 0;
   namedMark(t, d);
   // v5.2: an OSM building drawn right on a flyover (the bridge structure mapped as a building) is left out: it blocked the road below
@@ -9369,6 +9556,32 @@ function* buildTile(t) {
   for (const p of d.P) if (p.k === 6 && free(p.x, p.z) && lamps.length < 400) { const q = nearestRoadT(d, p.x, p.z, 25); lamps.push([p.x, p.z, q ? Math.atan2(q.x - p.x, q.z - p.z) : 0]); }
   t.lamps = null;
   if (!high && lamps.length > 140) lamps.length = 140;
+  if (isNear && QHEAVY) {   // v5.4: overhead wires on concrete poles along the streets, with service drops to the buildings (HIGH / ULTRA, near tiles only)
+    const wp = [], sag = (a, b, dp) => { let px = a[0], py = a[1], pz = a[2]; for (let q = 1; q <= 8; q++) { const u = q / 8, x = a[0] + (b[0] - a[0]) * u, z = a[2] + (b[2] - a[2]) * u, y = a[1] + (b[1] - a[1]) * u - dp * 4 * u * (1 - u); wp.push(px, py, pz, x, y, z); px = x; py = y; pz = z; } };
+    const PC = L3c(.36, .35, .33), PCd = L3c(.2, .2, .19);
+    for (const r of d.R) {
+      if (!VEH_R(r) || r.y || r.w > 18 || r.k < 3 || wp.length > 90000) continue;
+      const n = r.p.length / 2, hw = r.w / 2, side = hsh(Math.round(r.p[0]), Math.round(r.p[1])) < .5 ? 1 : -1, dha = zoneOf(r.p[0], r.p[1]) === 'dha'; if (dha && hsh(Math.round(r.p[1]), 7) < .6) continue;
+      let prev = null, acc = 8;
+      for (let i = 0; i < n - 1; i++) {
+        const ax = r.p[i * 2], az = r.p[i * 2 + 1], bx = r.p[i * 2 + 2], bz = r.p[i * 2 + 3], L = Math.hypot(bx - ax, bz - az); if (L < .5) continue;
+        const ux = (bx - ax) / L, uz = (bz - az) / L, nx = uz * side, nz = -ux * side, ry = Math.atan2(ux, uz); let sp = acc;
+        for (; sp < L; sp += 26 + hsh(i, Math.round(sp)) * 6) {
+          const o = hw + .75, px = ax + ux * sp + nx * o, pz = az + uz * sp + nz * o; if (!free(px, pz)) { prev = null; continue; }
+          const H = 7.4 + hsh(Math.round(px), Math.round(pz)) * 1.4;
+          gP.add(BOX, M4(px, H / 2, pz, .24, H, .24, ry), PC, PW); gP.add(BOX, M4(px, H - .45, pz, 1.5, .1, .1, ry), PCd, PW); (t.poles || (t.poles = [])).push(px, pz);
+          if (hsh(Math.round(px * 3), Math.round(pz)) < .3) gP.add(CYL8, M4(px + nx * .3, H - 1.5, pz + nz * .3, .26, .75, .26, 0), L3c(.42, .43, .4), PW);   // pole transformer / junction box
+          if (prev) { const k = 3 + Math.floor(hsh(Math.round(px * 2), Math.round(pz * 2)) * 4); for (let w = 0; w < k; w++) { const off = -.65 + 1.3 * (w % 3) / 2, dy = w > 2 ? -.35 - .25 * (w - 3) : 0; sag([prev[0] + prev[3] * off, prev[1] - .45 + dy, prev[2] + prev[4] * off], [px + nx * off, H - .45 + dy, pz + nz * off], .35 + .3 * (w % 2) + (w > 2 ? .5 : 0)); } }
+          const drops = hsh(Math.round(px * 1.3), Math.round(pz * .7)) * 3.2; for (let w = 0; w < drops; w++) {   // service drops across and to this side
+            const across = w % 2 === 0, d2 = across ? -(2 * o + 1.2) : 2.2, along = (w - 1) * 2.5, qx = px + nx * d2 + ux * along, qz = pz + nz * d2 + uz * along;
+            sag([px, H - .6 - w * .15, pz], [qx, 4.6 + hsh(w, Math.round(qx)) * 2.5, qz], across ? .9 : .3); }
+          prev = [px, H, pz, nx, nz];
+        }
+        acc = sp - L;
+      }
+    }
+    if (wp.length) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(wp, 3)); const m = new T.LineSegments(g, WIRE_MAT); scene.add(m); t.meshes.push(m); (t.farHide || (t.farHide = [])).push(m); }
+  }
   inst(lampPoleGeo, vegMat, lamps, (o, s, c) => { o.position.set(s[0], 0, s[1]); o.rotation.set(0, s[2], 0); c.setRGB(1, 1, 1); });
   inst(lampHeadGeo, lampMat, lamps, (o, s, c) => { o.position.set(s[0], 0, s[1]); o.rotation.set(0, s[2], 0); c.setRGB(1, 1, 1); });
   if (high) inst(glowGeo, glowMat, lamps, (o, s, c) => { o.position.set(s[0] + Math.sin(s[2]) * 2.4, .11, s[1] + Math.cos(s[2]) * 2.4); o.scale.set(13, 1, 13); c.setRGB(1, 1, 1); });
@@ -9444,6 +9657,8 @@ function* buildTile(t) {
   if (gBB.vc) (t.farHide || (t.farHide = [])).push(add(gBB.build(), BBS.mat, {}));
   if (gP.vc) (t.farHide || (t.farHide = [])).push(add(gP.build(), matP, { shadow: true, recv: true }));
   if (t.gS) { if (t.gS.vc) (t.farHide || (t.farHide = [])).push(add(t.gS.build(), FSIGN.mat, {})); t.gS = null; }
+  if (high && POI.n) poiFronts(t, d, t.gS2 || (t.gS2 = new GB()));   // v5.4: real OSM shops at their real spots
+  if (t.gS2) { if (t.gS2.vc) (t.farHide || (t.farHide = [])).push(add(t.gS2.build(), SHOPSIGN.mat, {})); t.gS2 = null; }
   t.st = 3; t.mlist = t.meshes.slice();
   for (const m of t.meshes) if (m.material && !m.material._hz && !m.material.isShaderMaterial) { hazeMat(m.material); m.material._hz = true; }
 }
@@ -9544,6 +9759,116 @@ const FSIGN = (() => {
   const mat = new T.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new T.Color('#ffffff'), emissiveIntensity: .05 });
   return { idx, uv, mat, blank: uv(63) };
 })();
+/* v5.4 shop boards: one atlas of generic shop words (Urdu on top, English below; no real names, brands or logos), striped awnings and
+   street banners. Drawn on the tile's board mesh (Lambert, glows a little at night). 5.3 drew the shop boards and awnings with the
+   facade atlas coordinates on the props atlas, so they showed stripes and bulbs instead of words. */
+const WIRE_MAT = new T.LineBasicMaterial({ color: '#161514', fog: true });   // v5.4 overhead wires
+const SHOPSIGN = (() => {
+  const N = [['Karyana Store', 'کریانہ اسٹور'], ['Medical Store', 'میڈیکل اسٹور'], ['Chai Hotel', 'چائے ہوٹل'], ['Tailor', 'ٹیلر ماسٹر'], ['Mobile Shop', 'موبائل شاپ'],
+    ['General Store', 'جنرل اسٹور'], ['Hardware Store', 'ہارڈویئر اسٹور'], ['Cloth House', 'کلاتھ ہاؤس'], ['Shoe Shop', 'جوتوں کی دکان'], ['Hair Salon', 'حجام'],
+    ['Photo State', 'فوٹو اسٹیٹ'], ['Electronics', 'الیکٹرانکس'], ['Bakery', 'بیکری'], ['Mithai Ghar', 'مٹھائی گھر'], ['Pan Shop', 'پان شاپ'], ['Milk Shop', 'دودھ کی دکان'],
+    ['Fruit Shop', 'فروٹ شاپ'], ['Tyre Shop', 'ٹائر شاپ'], ['Auto Parts', 'آٹو پارٹس'], ['Printing Press', 'پرنٹنگ پریس'], ['Dry Cleaners', 'ڈرائی کلینرز'],
+    ['Crockery Store', 'کراکری اسٹور'], ['Sports Shop', 'اسپورٹس شاپ'], ['Book Depot', 'بک ڈپو'], ['Tea Stall', 'ٹی اسٹال'], ['Electrician', 'الیکٹریشن'],
+    ['Computer Centre', 'کمپیوٹر سینٹر'], ['Optician', 'عینک والا'], ['Bangle Store', 'چوڑی والا'], ['Kabab House', 'کباب ہاؤس'], ['Steel Works', 'اسٹیل ورکس'],
+    ['Plumber', 'پلمبر'], ['Juice Corner', 'جوس کارنر'], ['Dawakhana', 'دواخانہ'], ['Rice Dealer', 'چاول والا'], ['Paint House', 'پینٹ ہاؤس'],
+    // 36+: generic words for real OpenStreetMap shops and places (v5.4; never a brand or company name)
+    ['Bank', 'بینک'], ['ATM', 'اے ٹی ایم'], ['Restaurant', 'ریسٹورنٹ'], ['Cafe', 'کیفے'], ['Fast Food', 'فاسٹ فوڈ'], ['Petrol Pump', 'پیٹرول پمپ'],
+    ['School', 'اسکول'], ['College', 'کالج'], ['Hospital', 'ہسپتال'], ['Clinic', 'کلینک'], ['Masjid', 'مسجد'], ['Super Store', 'سپر اسٹور'],
+    ['Jewellers', 'جیولرز'], ['Beauty Parlour', 'بیوٹی پارلر'], ['Furniture', 'فرنیچر'], ['Office', 'دفتر'], ['Ice Cream', 'آئس کریم'], ['Car Showroom', 'کار شوروم'],
+    ['Stationery', 'اسٹیشنری'], ['Shop', 'دکان'], ['Post Office', 'ڈاک خانہ'], ['Police', 'پولیس'], ['Dentist', 'ڈینٹسٹ'], ['Gift Shop', 'گفٹ شاپ'],
+    ['Church', 'گرجا گھر'], ['Mandir', 'مندر'], ['Park', 'پارک'], ['Boutique', 'بوتیک']];
+  const BG = ['#c62f2f', '#1f7a3f', '#1d4f9c', '#e8b520', '#f4f1e8', '#7a2a8a', '#e06a1a', '#0d8a8a', '#2a2a2a', '#a01e50', '#3a6a1a', '#f2d23a'];
+  const W = 1024, cw = 256, ch = 48, c = mkCanvas(W, W), x = c.getContext('2d'), at = n => [(n % 4) * cw, Math.floor(n / 4) * ch];
+  N.forEach(([en, ur], n) => {
+    const [cx, cy] = at(n), bg = BG[(n * 5) % BG.length], lt = bg === '#f4f1e8' || bg === '#e8b520' || bg === '#f2d23a', fg = lt ? ['#b0201c', '#163f86', '#145c2c'][n % 3] : '#ffffff';
+    const g = x.createLinearGradient(0, cy, 0, cy + ch); g.addColorStop(0, bg); g.addColorStop(1, tintHex(bg, .78)); x.fillStyle = g; x.fillRect(cx, cy, cw, ch);
+    x.strokeStyle = fg; x.lineWidth = 2; x.strokeRect(cx + 3, cy + 3, cw - 6, ch - 6);
+    x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+    let f = 22; x.font = f + 'px "Noto Nastaliq Urdu","Noto Naskh Arabic","Noto Sans Arabic",serif'; while (x.measureText(ur).width > cw * .84 && f > 9) { f--; x.font = f + 'px "Noto Nastaliq Urdu","Noto Naskh Arabic","Noto Sans Arabic",serif'; }
+    x.fillText(ur, cx + cw / 2, cy + ch * .34);
+    const E = en.toUpperCase(); f = 15; x.font = '700 ' + f + 'px Rajdhani,"Arial Narrow",Arial,sans-serif'; while (x.measureText(E).width > cw * .86 && f > 7) { f--; x.font = '700 ' + f + 'px Rajdhani,"Arial Narrow",Arial,sans-serif'; }
+    x.fillText(E, cx + cw / 2, cy + ch * .77);
+    x.fillStyle = 'rgba(40,30,20,.18)'; for (let k = 0; k < 5; k++) x.fillRect(cx + Math.random() * cw, cy + ch * .6 + Math.random() * ch * .4, 2 + Math.random() * 3, 4 + Math.random() * 9);   // rust drips
+  });
+  const sets = [['#c8302a', '#f4efe4'], ['#1f7a3f', '#f4efe4'], ['#1d4f9c', '#f2c94a'], ['#e06a1a', '#fff3d8'], ['#6a2a7a', '#f4efe4'], ['#2a7a8a', '#f4efe4'], ['#8a6a2a', '#e8d8a8'], ['#2a2a2a', '#c8302a']];
+  sets.forEach((st, k) => { const [cx, cy] = at(64 + k); for (let i = 0; i < 16; i++) { x.fillStyle = st[i % 2]; x.fillRect(cx + i * 16, cy, 16, ch); } x.fillStyle = 'rgba(0,0,0,.2)'; x.fillRect(cx, cy + ch - 8, cw, 8); });
+  const ban = [['Khush Aamdeed', 'خوش آمدید', '#1f7a3f'], ['Mubarak Ho', 'مبارک ہو', '#c62f2f'], ['Bazaar', 'بازار', '#1d4f9c'], ['Sasta Bazaar', 'سستا بازار', '#e06a1a']];
+  ban.forEach(([en, ur, bg], k) => { const [cx, cy] = at(72 + k); x.fillStyle = bg; x.fillRect(cx, cy, cw, ch); x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '22px "Noto Nastaliq Urdu","Noto Naskh Arabic",serif'; x.fillText(ur, cx + cw * .3, cy + ch * .5); x.font = '700 17px Rajdhani,Arial,sans-serif'; x.fillText(en.toUpperCase(), cx + cw * .72, cy + ch * .5);
+    x.fillStyle = '#f2d23a'; x.fillRect(cx, cy, cw, 3); x.fillRect(cx, cy + ch - 3, cw, 3); });
+  for (let k = 0; k < 4; k++) {   // 76-79: glass shop fronts (frames, lit shelves, a door), for the real OSM shops
+    const [cx, cy] = at(76 + k); x.fillStyle = '#1a1c1e'; x.fillRect(cx, cy, cw, ch);
+    const g = x.createLinearGradient(0, cy, 0, cy + ch); g.addColorStop(0, ['#e8dcc0', '#d8e4ea', '#f0e0c8', '#e0e0d8'][k]); g.addColorStop(1, ['#8a7a5a', '#6a7a88', '#9a7a5a', '#7a7a70'][k]); x.fillStyle = g; x.fillRect(cx + 4, cy + 4, cw - 8, ch - 8);
+    for (let r = 0; r < 3; r++) { x.fillStyle = 'rgba(60,50,40,.5)'; x.fillRect(cx + 6, cy + 12 + r * 11, cw - 12, 2); for (let i = 0; i < 20; i++) { x.fillStyle = BG[(i * 3 + r + k) % BG.length]; x.fillRect(cx + 8 + i * 12, cy + 6 + r * 11, 8, 6); } }
+    x.fillStyle = '#2a2c2e'; for (let i = 0; i <= 4; i++) x.fillRect(cx + i * (cw - 4) / 4, cy, 4, ch); x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.moveTo(cx + 20, cy + ch); x.lineTo(cx + 60, cy); x.lineTo(cx + 80, cy); x.lineTo(cx + 40, cy + ch); x.fill();
+  }
+  x.fillStyle = '#2a2622'; x.fillRect(3 * cw, 20 * ch, cw, ch);   // cell 83: plain dark (back and edges)
+  const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; tx.minFilter = T.LinearMipmapLinearFilter;
+  const uv = i => { const u0 = (i % 4) / 4, v1 = 1 - Math.floor(i / 4) * ch / W; return [u0 + .002, v1 - ch / W + .002, u0 + .25 - .002, v1 - .002]; };
+  const mat = new T.MeshLambertMaterial({ map: tx, emissiveMap: tx, emissive: new T.Color('#ffffff'), emissiveIntensity: .05 });
+  return { n: 36, nAll: N.length, words: N, uv, mat, blank: uv(83), awn: k => uv(64 + (k % 8)), ban: k => uv(72 + (k % 4)), front: k => uv(76 + (k % 4)) };
+})();
+/* v5.4 real shops and places from OpenStreetMap (© OpenStreetMap contributors, ODbL): every shop / bank / ATM / restaurant / cafe /
+   pharmacy / school / hospital / office POI at its real position (Karachi-wide for shops and amenities, offices in Clifton). In 3D each
+   one becomes a ground-floor glass shop front with a board in the right building, facing the nearest street; on the full map and the
+   minimap a small category icon. Boards carry generic category words only (Bank, ATM, Pharmacy ...), never a brand or company name. */
+const KPOI_D = (window.__POI && window.__POI.d) || "";   // kdata/poi.js: dx*2, dz*2 (delta from the previous entry), category (SHOPSIGN word index), flags (1 = public place name)
+const KPOI_N = (window.__POI && window.__POI.n) || [];   // names of public places only (parks, masjids in Clifton), in the order of the flagged entries
+const POI = (() => {
+  const a = KPOI_D ? KPOI_D.split(',').map(Number) : [], n = a.length / 4, X = new Float32Array(n), Z = new Float32Array(n), C = new Uint8Array(n), NM = new Array(n), grid = new Map(); let ni = 0;
+  let ax = 0, az = 0; for (let i = 0; i < n; i++) { ax += a[i * 4]; az += a[i * 4 + 1]; X[i] = ax / 2; Z[i] = az / 2; C[i] = a[i * 4 + 2]; if (a[i * 4 + 3] & 1) NM[i] = KPOI_N[ni++];
+    const k = Math.floor(X[i] / TS) + '_' + Math.floor(Z[i] / TS); let L = grid.get(k); if (!L) grid.set(k, L = []); L.push(i); }
+  return { n, X, Z, C, NM, grid };
+})();
+// map look per category: colour, letter, shown when zoomed out
+const POIG = (() => { const g = [], def = ['#8a5a2a', '', 0];   // plain shops: a dot only
+  for (let i = 0; i < 64; i++) g.push(def);
+  const set = (ids, v) => ids.forEach(i => g[i] = v);
+  set([36, 37], ['#1d4f9c', i => i === 36 ? 'B' : 'A', 1]); set([38, 39, 40, 29, 2, 24, 32, 52, 12, 13], ['#d0402a', 'R', 0]); set([41], ['#2a2a2a', 'P', 1]);
+  set([1, 33, 45, 58], ['#1f8a4a', '+', 0]); set([44], ['#d02a2a', 'H', 1]); set([42, 43], ['#c89a10', 'S', 1]); set([46, 60, 61], ['#0d8a8a', 'M', 1]);
+  set([51, 56, 57], ['#5a5a7a', 'O', 0]); set([62], ['#2f8a3a', 'P', 1]); set([0, 5, 47, 15, 16, 34], ['#7a5a2a', 'K', 0]);
+  return g.map(v => [v[0], typeof v[1] === 'function' ? null : v[1], v[2], v[1]]); })();
+function drawPOIs(x, P, s, view, mini) {
+  if (!POI.n || s < .35) return;
+  const all = s >= 1.1, placed = [], lab = s >= 2.4 && !mini; let cnt = 0;
+  x.save(); x.textAlign = 'center'; x.textBaseline = 'middle';
+  for (let i = 0; i < POI.n; i++) {
+    const X = POI.X[i], Z = POI.Z[i]; if (X < view[0] || X > view[2] || Z < view[1] || Z > view[3]) continue;
+    const c = POI.C[i], g = POIG[c]; if (!all && !g[2]) continue; if (mini && !g[2] && s < 1.5) continue;
+    const p = P(X, Z), r = (all ? 6 : 5) - (g[1] || c === 36 || c === 37 ? 0 : 2); if (placed.some(q => Math.abs(q[0] - p[0]) < r * 2.2 && Math.abs(q[1] - p[1]) < r * 2.2)) continue;
+    placed.push(p); if (++cnt > (all ? 420 : 160)) break;
+    x.fillStyle = g[0]; x.strokeStyle = '#fff'; x.lineWidth = 1.4; x.beginPath(); x.arc(p[0], p[1], r, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = '#fff'; x.font = 'bold ' + (r + 3) + 'px Rajdhani,Arial,sans-serif'; const L = c === 36 ? 'B' : c === 37 ? 'A' : g[1]; if (L) x.fillText(L, p[0], p[1] + .5);
+    if (lab || (POI.NM[i] && s >= 1.1 && !mini)) { const t = POI.NM[i] || SHOPSIGN.words[c][0]; x.font = 'bold 11px Rajdhani,Arial,sans-serif'; x.textAlign = 'left'; x.lineWidth = 3; x.strokeStyle = '#000b'; x.strokeText(t, p[0] + r + 3, p[1]); x.fillStyle = '#fff'; x.fillText(t, p[0] + r + 3, p[1]); x.textAlign = 'center'; }
+  }
+  x.restore();
+}
+// 3D: the shop front of each POI of a tile, on the wall of its building that faces the nearest street
+function poiFronts(t, d, gS) {
+  const L = POI.grid.get(t.key); if (!L) return 0;
+  const bb = []; for (const b of d.B) { const p = b.p; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); z0 = Math.min(z0, p[i + 1]); z1 = Math.max(z1, p[i + 1]); } bb.push([x0, x1, z0, z1, b]); }
+  if (d.OB) for (let i = 0; i < d.OB.n; i++) { const p = obRing(d.OB, i), H = obStyle(d.OB, i).H; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let k = 0; k < p.length; k += 2) { x0 = Math.min(x0, p[k]); x1 = Math.max(x1, p[k]); z0 = Math.min(z0, p[k + 1]); z1 = Math.max(z1, p[k + 1]); } bb.push([x0, x1, z0, z1, { p, h: H, cls: 0 }]); }
+  const used = new Map(); let made = 0;
+  for (const i of L) {
+    const c = POI.C[i]; if (c === 41 || c === 46 || c === 60 || c === 61 || c === 62) continue;   // fuel canopies, places of worship and parks are built elsewhere
+    const px = POI.X[i], pz = POI.Z[i]; let best = null, bd = 14;
+    for (const q of bb) { if (px < q[0] - 14 || px > q[1] + 14 || pz < q[2] - 14 || pz > q[3] + 14) continue; const b = q[4], p = b.p, n = p.length / 2;
+      const inside = inRingF(px, pz, p);
+      for (let k = 0; k < n; k++) { const j = (k + 1) % n, ax = p[k * 2], az = p[k * 2 + 1], bx = p[j * 2], bz = p[j * 2 + 1], Lw = Math.hypot(bx - ax, bz - az); if (Lw < 2.2) continue;
+        const cs = closestOnSeg(px, pz, ax, az, bx, bz), fl = inRingF((ax + bx) / 2 + (bz - az) / Lw * .4, (az + bz) / 2 - (bx - ax) / Lw * .4, p) ? -1 : 1, nx = fl * (bz - az) / Lw, nz = -fl * (bx - ax) / Lw, e = nearestEdge(cs.x + nx * 5, cs.z + nz * 5), street = e && e.d < e.e.hw + 7;
+        const sc = cs.d * (inside ? .6 : 1) + (street ? 0 : 25); if (sc < bd) { bd = sc; best = { b, ax, az, bx, bz, Lw, nx, nz, t: cs.t, key: b.p[0] + ',' + k }; } } }
+    if (!best) continue;
+    const { b, ax, az, bx, bz, Lw, nx, nz, key } = best, ux = (bx - ax) / Lw, uz = (bz - az) / Lw, ang = Math.atan2(nx, nz), w = Math.min(Lw - .3, 4.2);
+    const taken = used.get(key) || []; let s0 = clamp(best.t * Lw, w / 2 + .15, Lw - w / 2 - .15);
+    for (let tries = 0; tries < 6 && taken.some(q => Math.abs(q - s0) < w); tries++) s0 = (s0 + w + .2) % Math.max(w, Lw - w / 2); if (taken.some(q => Math.abs(q - s0) < w * .8)) continue;
+    taken.push(s0); used.set(key, taken);
+    const cx = ax + ux * s0, cz = az + uz * s0, H = b.h || 6, sy = Math.min(3.35, Math.max(1.6, H - .9));
+    gS.add(BOX, M4(cx + nx * .07, Math.min(1.45, sy / 2 - .1), cz + nz * .07, w, Math.min(2.7, sy - .5), .1, ang), WHITE, SHOPSIGN.blank, f => f === 4 ? SHOPSIGN.front(i) : null);
+    gS.add(BOX, M4(cx + nx * .16, sy + .32, cz + nz * .16, w + .2, .72, .14, ang), WHITE, SHOPSIGN.blank, f => f === 4 ? SHOPSIGN.uv(c) : null);
+    made++;
+  }
+  return made;
+}
 // pick a board for a place: a name of its cuisine that no stall within 150 m already shows
 function foodPick(ty, x, z) {
   const a = FNAMES[ty], k0 = Math.floor(hsh(Math.round(x * 3), Math.round(z * 3)) * a.length) % a.length;
@@ -9764,7 +10089,7 @@ function fuelCanopy(g, t, x, z, ang) {
   for (const lx of [-2.5, 2.5]) { p = P(lx, .8, 0); g.add(BOX, M4(p[0], p[1], p[2], .7, 1.6, .5, ang), L3('#e8e4dc'), PW); p = P(lx, 1.25, .26); g.add(BOX, M4(p[0], p[1], p[2], .5, .4, .02, ang), L3('#2a2a2a'), PW); addColl([[P(lx - .4, 0, -.3)[0], P(lx - .4, 0, -.3)[2]], [P(lx + .4, 0, -.3)[0], P(lx + .4, 0, -.3)[2]], [P(lx + .4, 0, .3)[0], P(lx + .4, 0, .3)[2]], [P(lx - .4, 0, .3)[0], P(lx - .4, 0, .3)[2]]], 1.6, 'pump', t.coll); }
 }
 function disposeTile(t) {
-  disposeOBNear(t); if (OBNEAR.t === t) OBNEAR.gen = null; t.obFar = null;
+  disposeOBNear(t); if (OBNEAR.t === t) OBNEAR.gen = null; t.obFar = null; t.mw = t.poles = t.g55 = null; galiDropTile(t.key);
   for (const m of t.meshes) { scene.remove(m); if (m.geometry) m.geometry.dispose(); if (m.isInstancedMesh) m.dispose(); }
   t.meshes.length = 0; if (t.gtex) t.gtex.dispose(); if (t.gmat) t.gmat.dispose();
   removeColl(t.coll);
@@ -11168,7 +11493,7 @@ function clipLoco(out, ph, v, turn, t) {
 const KPD = window.KPEOPLE || null;
 const PSETS = {};
 if (KPD) {
-  const caps = { m0: 5, m1: 16, m2: 70, f0: 4, f1: 12, f2: 50 };
+  const caps = QHIGH ? { m0: 6, m1: 20, m2: 86, f0: 5, f1: 16, f2: 62 } : { m0: 5, m1: 16, m2: 70, f0: 4, f1: 12, f2: 50 };   // v5.5: room for the people at the stalls
   for (const k in caps) { const s = new PeopleSet(KPD, k[0], +k[1], caps[k]); s.mesh.castShadow = false; s.mesh.receiveShadow = true; scene.add(s.mesh); PSETS[k] = s; }
 }
 const PHIP = KPD ? { m: KPD.m0.piv[0][1], f: KPD.f0.piv[0][1] } : { m: .9, f: .84 };
@@ -11679,7 +12004,7 @@ const PARKED = [];   // [type, x, z, heading]
   kerb('suv', PLACE.dha, 0); kerb('taxi', PLACE.empress, 10); kerb('busA', PLACE.civil, 0); kerb('pickup', PLACE.lyari, 0); kerb('sports', PLACE.gizri, 0); kerb('van', PLACE.korangi, 0);
 }
 const POLV = ['police', 'police', 'pbike'];
-const GRABT = ['hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'sedan'];   // v5.2: real cars that stand in for a parked (decor) car the player takes
+const GRABT = ['hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'sedan', 'hatch2', 'hatch', 'sedan', 'suv', 'hatch2', 'hatch', 'sedan', 'hatch2'];   // v5.4: a bigger pool (Boat Basin has dozens of cars side by side)   // v5.2: real cars that stand in for a parked (decor) car the player takes
 const APTV = ['taxi', 'sedan', 'hatch2', 'suv', 'lsedan', 'hatch', 'taxi', 'suv'];   // airport kerb cars (APTL): 5 on the departures loop, 3 on the arrivals loop
 const STORYV = ['van', 'sedan', 'sedan', 'sedan', 'sedan', 'bike', 'rick', 'rick', 'bike', 'rick', 'bike', 'taxi', 'busA', 'pickup'];   // last 5: work vehicles (KAAM)
 const vCount = {}; for (const [t, n] of PLAN) vCount[t] = (vCount[t] || 0) + n; for (const p of PARKED) vCount[p[0]] = (vCount[p[0]] || 0) + 1; for (const t of STORYV) vCount[t] = (vCount[t] || 0) + 1; for (const t of POLV) vCount[t] = (vCount[t] || 0) + 1; for (const t of APTV) vCount[t] = (vCount[t] || 0) + 1; vCount.rick += 1; for (const t of GRABT) vCount[t] = (vCount[t] || 0) + 1;
@@ -11819,10 +12144,11 @@ function parkedNear(maxD) {
 }
 function takeParked(c) {
   const ty = parkType(c), far = g => Math.hypot(g.x - PL.x, g.z - PL.z);
-  const v = GRABV.find(g => g.type === ty && g.hidden) || GRABV.filter(g => g.type === ty && PL.veh !== g && far(g) > 80).sort((a, b) => far(b) - far(a))[0];
+  const v = GRABV.find(g => g.type === ty && g.hidden) || GRABV.filter(g => g.type === ty && PL.veh !== g && far(g) > 80).sort((a, b) => far(b) - far(a))[0]
+    || GRABV.filter(g => g.type === ty && PL.veh !== g).sort((a, b) => (a.usedT || 0) - (b.usedT || 0))[0];   // v5.4: never refuse: reuse the car taken longest ago (5.3 said 'Koi gaari paas nahi' once 2-3 cars of a type were taken nearby)
   if (!v) return null;
   if (v.spot) v.spot.took = false;
-  c.took = true; v.spot = c; v.hidden = false; v.sleep = false; v.ai = false; v.driver = false; v.player = false; v.parked0 = true;
+  c.took = true; v.spot = c; v.usedT = performance.now(); v.hidden = false; v.sleep = false; v.ai = false; v.driver = false; v.player = false; v.parked0 = true;
   v.x = c[0]; v.z = c[1]; v.h = c[2]; v.y = groundAt(c[0], c[1], PL.y + 1); v.vx = v.vz = v.spd = 0; v.dmg = 0; v.steer = 0;
   v.colL = new T.Color(CARCOL[Math.floor(c[3] * 997) % CARCOL.length]).convertSRGBToLinear();
   if (typeof RZPARK !== 'undefined' && RZPARK && RZPARK[ty]) { const gl = RZPARK[ty], gm = gl[Math.floor(c[3] * 7919) % gl.length]; if (!RZV.on || RZV.M[gm]) { v.gm = gm; if (RZDIM[gm]) v.gseat = RZDIM[gm][2]; } }
@@ -12901,6 +13227,141 @@ function horn() {
   for (const p of PEDS) if (!p.hidden && p.mode === 'walk' && Math.hypot(p.x - PL.x, p.z - PL.z) < 10 && Math.random() < .3) { p.jumpT = .5; if (Math.random() < .4) say(p, pick(['Kya hai?', 'Arre bas karo!', 'Dara diya!'])); }
 }
 function hornAt(v) { const d = Math.hypot(v.x - PL.x, v.z - PL.z), g = clamp(1 - d / 80, 0, 1) * .06; if (g < .005) return; const f = v.P.kind === 'bus' ? 300 : v.P.kind === 'rickshaw' ? 620 : v.P.kind === 'bike' ? 560 : 420; tone(f, f, .35, 'square', g); tone(f * 1.25, f * 1.25, .35, 'square', g * .7); }
+/* =================== v5.5 "gali ka shor": street ambience, synthesized here with Web Audio (no recordings, no voices) ===================
+   Beds that crossfade with where you are: traffic (rumble, tyre hiss, engines coming and going) near the busy roads; an
+   unintelligible market murmur (pitched buzz and noise through wandering formant filters, then low-passed and blurred: no words,
+   no language) and a generator hum where the OSM shops are dense; waves near the sea; crickets at night. Events on top, placed
+   at a real source where there is one (a car, a rickshaw, a thela, a khokha, the coast) and panned and muffled by distance:
+   distant horns, a rickshaw's two-stroke putter, motorbike passes, bus air brakes, a thela's squeaky wheel and hand bell, a
+   pressure-cooker whistle from a house, a chai spoon on a glass, gulls by day and dogs barking far away at night.
+   makeAmb(ctx, dest) works on any audio context, so the same mix can be rendered offline for a sound check. */
+function makeAmb(ctx, dest) {
+  const sr = ctx.sampleRate, A = { ctx, w: { tr: 0, mk: 0, gen: 0, sea: 0, nt: 0, res: 0, pan: 0 }, next: {}, voices: [], src: null };
+  let seed = 12345; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const mkBuf = (sec, kind) => { const n = Math.floor(sr * sec), b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let l = 0, b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < n; i++) { const w = R() * 2 - 1; if (kind === 'brown') { l = (l + .02 * w) / 1.02; d[i] = l * 3.5; } else if (kind === 'pink') { b0 = .99765 * b0 + w * .099; b1 = .963 * b1 + w * .2965; b2 = .57 * b2 + w * 1.0527; d[i] = (b0 + b1 + b2 + w * .1848) * .2; } else d[i] = w; }
+    return b; };
+  const WN = mkBuf(4.3, 'white'), PN = mkBuf(5.1, 'pink'), BN = mkBuf(6.7, 'brown');
+  const gain = v => { const g = ctx.createGain(); g.gain.value = v; return g; };
+  const biq = (type, f, q) => { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q !== undefined) b.Q.value = q; return b; };
+  const osc = (type, f) => { const o = ctx.createOscillator(); o.type = type; o.frequency.value = f; return o; };
+  const panN = v => { if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = v; return p; } const g = gain(1); g.pan = { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime() {} }; return g; };
+  const loop = (buf, t0) => { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.start(t0 || 0, R() * buf.duration * .9); return s; };
+  const out = gain(0), hp = biq('highpass', 48, .7); out.connect(hp).connect(dest); A.out = out;
+  const t0 = ctx.currentTime;
+  // traffic bed: low rumble and tyre hiss, swelling slowly as traffic comes and goes
+  A.trG = gain(0); { const sw = gain(.7), lfo = osc('sine', .06), lg = gain(.3); lfo.connect(lg).connect(sw.gain); lfo.start(t0); sw.connect(A.trG); A.trG.connect(out);
+    const rum = gain(.45); loop(BN, t0).connect(biq('lowpass', 240, .7)).connect(rum).connect(sw); const hiss = gain(.26); loop(PN, t0).connect(biq('bandpass', 1100, .5)).connect(hiss).connect(sw);
+    const eg = gain(.05), e1 = osc('sawtooth', 43), e2 = osc('sawtooth', 61.5); e1.connect(eg); e2.connect(eg); eg.connect(biq('lowpass', 180, .8)).connect(sw); e1.start(t0); e2.start(t0); }
+  // market murmur: 7 unintelligible "voices" (a buzz at speaking pitch plus breath noise through two wandering formants)
+  A.mkG = gain(0); { const lp = biq('lowpass', 1500, .5), dl = ctx.createDelay(.2), fb = gain(.32); dl.delayTime.value = .071; lp.connect(A.mkG); lp.connect(dl); dl.connect(fb).connect(dl); fb.connect(A.mkG); A.mkG.connect(out);
+    for (let v = 0; v < 7; v++) { const f0 = 105 + R() * 120, o = osc('sawtooth', f0), og = gain(.16), ng = gain(.5), f1 = biq('bandpass', 500, 4), f2 = biq('bandpass', 1400, 6), vg = gain(0), pn = panN(R() * 1.4 - .7);
+      o.connect(og); og.connect(f1); og.connect(f2); const ns = loop(PN, t0); ns.connect(ng); ng.connect(f1); ng.connect(f2); f1.connect(vg); f2.connect(vg); vg.connect(pn).connect(lp); o.start(t0);
+      A.voices.push({ o, f0, f1, f2, vg, t: t0 + R(), talk: R() * 2 }); } }
+  // generator hum (load-shedding): 50 Hz family with a mechanical rattle
+  A.genG = gain(0); { const a = osc('sawtooth', 100), b = osc('sine', 50), c = osc('square', 150), g1 = gain(.5), g2 = gain(.8), g3 = gain(.12), lp = biq('lowpass', 420, 1.2), am = gain(.85), lfo = osc('sine', 7.3), lg = gain(.15);
+    a.connect(g1).connect(lp); b.connect(g2).connect(lp); c.connect(g3).connect(lp); lfo.connect(lg).connect(am.gain); lp.connect(am).connect(A.genG); const rn = gain(.08); loop(WN, t0).connect(biq('bandpass', 2400, 3)).connect(rn).connect(am); A.genG.connect(out);
+    for (const o of [a, b, c, lfo]) o.start(t0); }
+  // sea: a low rumble and a wash that swell with each wave (about 9 s), panned towards the coast
+  A.seaG = gain(0); A.seaP = panN(0); { const sw = gain(.55), lfo = osc('sine', .11), lg = gain(.45); lfo.connect(lg).connect(sw.gain); lfo.start(t0);
+    const rum = gain(.5); loop(BN, t0).connect(biq('lowpass', 320, .6)).connect(rum).connect(sw); const wash = gain(.6); loop(WN, t0).connect(biq('bandpass', 700, .45)).connect(wash).connect(sw); sw.connect(A.seaP).connect(A.seaG); A.seaG.connect(out); }
+  // crickets: three chirping voices (a high tone pulsed fast, in bursts)
+  A.crG = gain(0); { A.crG.connect(out); for (let k = 0; k < 3; k++) { const c = osc('sine', 4300 + k * 310 + R() * 120), g1 = gain(.5), m1 = osc('square', 26 + k * 4), l1 = gain(.5), g2 = gain(.5), m2 = osc('square', 1.1 + k * .37), l2 = gain(.5), pn = panN(k - 1);
+    m1.connect(l1).connect(g1.gain); m2.connect(l2).connect(g2.gain); c.connect(g1).connect(g2).connect(pn).connect(A.crG); for (const o of [c, m1, m2]) o.start(t0); } }
+  // ---- events ----
+  const ev = (t, p, d, lpf) => { const lp = biq('lowpass', Math.min(16000, (lpf || 14000) / (1 + d / 18)) + 400), pn = panN(clamp(p, -1, 1)), g = gain(1 / (1 + d / 14)); lp.connect(g).connect(pn).connect(out); return { i: lp, p: pn }; };
+  const env = (g, t, a, hold, rel, v) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.setValueAtTime(v, t + a + hold); g.gain.exponentialRampToValueAtTime(.0001, t + a + hold + rel); };
+  const E = {
+    horn(t, p, d) { const k = R(), n = k < .5 ? 1 : k < .85 ? 2 : 3, f = [340, 410, 470, 520, 620][Math.floor(R() * 5)], e = ev(t, p, d, 3000);
+      for (let i = 0; i < n; i++) { const tt = t + i * (.16 + R() * .12), L = .12 + R() * (i === n - 1 ? .45 : .12), g = gain(0), a = osc('square', f), b = osc('square', f * 1.26); a.connect(g); b.connect(g); g.connect(e.i); env(g, tt, .01, L, .05, .035); a.start(tt); b.start(tt); a.stop(tt + L + .1); b.stop(tt + L + .1); } },
+    rick(t, p, d) { const L = 3.4, e = ev(t, p, d, 5000), o = osc('sawtooth', 52), am = gain(0), lf = osc('square', 23), lg = gain(.5), g = gain(0), bp = biq('bandpass', 650, .9);
+      o.frequency.setValueAtTime(58, t); o.frequency.linearRampToValueAtTime(49, t + L); lf.frequency.setValueAtTime(25, t); lf.frequency.linearRampToValueAtTime(21, t + L); am.gain.value = .5; lf.connect(lg).connect(am.gain);
+      o.connect(bp).connect(am).connect(g).connect(e.i); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + L * .5); g.gain.linearRampToValueAtTime(0, t + L);
+      e.p.pan.setValueAtTime(clamp(p - .6, -1, 1), t); e.p.pan.linearRampToValueAtTime(clamp(p + .6, -1, 1), t + L); o.start(t); lf.start(t); o.stop(t + L + .05); lf.stop(t + L + .05); },
+    bike(t, p, d) { const L = 2.6, e = ev(t, p, d, 6000), o = osc('sawtooth', 120), o2 = osc('square', 240), g = gain(0), lp = biq('lowpass', 1400, 1.5);
+      o.frequency.setValueAtTime(128, t); o.frequency.linearRampToValueAtTime(152, t + L * .45); o.frequency.linearRampToValueAtTime(104, t + L); o2.frequency.setValueAtTime(256, t); o2.frequency.linearRampToValueAtTime(300, t + L * .45); o2.frequency.linearRampToValueAtTime(208, t + L);
+      const g2 = gain(.3); o.connect(lp); o2.connect(g2).connect(lp); lp.connect(g).connect(e.i); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + L * .45); g.gain.linearRampToValueAtTime(0, t + L);
+      e.p.pan.setValueAtTime(clamp(p - .8, -1, 1), t); e.p.pan.linearRampToValueAtTime(clamp(p + .8, -1, 1), t + L); o.start(t); o2.start(t); o.stop(t + L + .05); o2.stop(t + L + .05); },
+    brake(t, p, d) { const e = ev(t, p, d, 12000); for (const [dt, L, v] of [[0, .75, .07], [.9, .28, .04]]) { const s = ctx.createBufferSource(); s.buffer = WN; const hp = biq('highpass', 2600, .7), g = gain(0); s.connect(hp).connect(g).connect(e.i); env(g, t + dt, .015, L * .3, L, v); s.start(t + dt, R() * 3); s.stop(t + dt + L * 1.4 + .1); } },
+    squeak(t, p, d) { const e = ev(t, p, d, 9000), n = 3 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { const tt = t + i * (.5 + R() * .12), f = 1900 + R() * 600, o = osc('triangle', f), g = gain(0); o.frequency.setValueAtTime(f, tt); o.frequency.linearRampToValueAtTime(f + 350, tt + .09); o.connect(g).connect(e.i); env(g, tt, .01, .04, .06, .022); o.start(tt); o.stop(tt + .2); } },
+    bell(t, p, d) { const e = ev(t, p, d, 12000), f0 = 950 + R() * 350, n = 3 + Math.floor(R() * 4); for (let i = 0; i < n; i++) { const tt = t + i * (.26 + (i % 2) * .06); for (const [m, v] of [[1, .05], [2.32, .03], [4.25, .018], [6.63, .01]]) { const o = osc('sine', f0 * m), g = gain(0); o.connect(g).connect(e.i); env(g, tt, .003, 0, .5 / Math.sqrt(m) + .2, v); o.start(tt); o.stop(tt + 1); } } },
+    cooker(t, p, d) { const e = ev(t, p, d, 9000), L = 1.6 + R() * 1.2, f = 2750 + R() * 300, o = osc('sine', f), vib = osc('sine', 6), vg = gain(25), g = gain(0); vib.connect(vg).connect(o.frequency); o.connect(g).connect(e.i);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.012, t + .4); g.gain.linearRampToValueAtTime(.03, t + L); g.gain.exponentialRampToValueAtTime(.0001, t + L + .5);
+      const s = ctx.createBufferSource(); s.buffer = WN; const bp = biq('bandpass', f, 18), ng = gain(0); s.connect(bp).connect(ng).connect(e.i); env(ng, t, .3, L, .6, .25); o.start(t); vib.start(t); s.start(t, R() * 3); for (const x of [o, vib, s]) x.stop(t + L + 1); },
+    clink(t, p, d) { const e = ev(t, p, d, 16000), n = 2 + Math.floor(R() * 3); for (let i = 0; i < n; i++) { const tt = t + i * (.11 + R() * .05); for (const [f, v] of [[3150, .03], [4870, .018], [6520, .01]]) { const o = osc('sine', f * (1 + R() * .02)), g = gain(0); o.connect(g).connect(e.i); env(g, tt, .002, 0, .18, v); o.start(tt); o.stop(tt + .3); } } },
+    gull(t, p, d) { const e = ev(t, p, d, 9000), n = 1 + Math.floor(R() * 3); for (let i = 0; i < n; i++) { const tt = t + i * (.45 + R() * .2), o = osc('sawtooth', 1500), vib = osc('sine', 28), vg = gain(60), bp = biq('bandpass', 1800, 2), g = gain(0);
+      o.frequency.setValueAtTime(1350, tt); o.frequency.linearRampToValueAtTime(2050, tt + .1); o.frequency.linearRampToValueAtTime(1150, tt + .38); vib.connect(vg).connect(o.frequency); o.connect(bp).connect(g).connect(e.i); env(g, tt, .02, .12, .25, .07); o.start(tt); vib.start(tt); o.stop(tt + .5); vib.stop(tt + .5); } },
+    dog(t, p, d) { const e = ev(t, p, d, 2400), n = 2 + Math.floor(R() * 3), f0 = 380 + R() * 160, dl = ctx.createDelay(.5), fb = gain(.28); dl.delayTime.value = .19; e.i.connect(dl); dl.connect(fb).connect(dl); fb.connect(e.p);
+      for (let i = 0; i < n; i++) { const tt = t + i * (.32 + R() * .2), o = osc('sawtooth', f0), bp = biq('bandpass', 750, 2.2), g = gain(0); o.frequency.setValueAtTime(f0 * 1.15, tt); o.frequency.exponentialRampToValueAtTime(f0 * .7, tt + .14); o.connect(bp).connect(g).connect(e.i); env(g, tt, .008, .03, .12, .09);
+        const s = ctx.createBufferSource(); s.buffer = WN; const ng = gain(.25); s.connect(ng).connect(bp); o.start(tt); o.stop(tt + .3); s.start(tt, R() * 3); s.stop(tt + .3); } },
+    flutter(t, p, d) { const e = ev(t, p, d, 8000); for (let i = 0; i < 14; i++) { const tt = t + i * .055 + R() * .02, s = ctx.createBufferSource(); s.buffer = WN; const bp = biq('bandpass', 900 + R() * 900, 1.2), g = gain(0); s.connect(bp).connect(g).connect(e.i); env(g, tt, .004, .01, .04, .05 * (1 - i / 16)); s.start(tt, R() * 3); s.stop(tt + .1); } },
+  };
+  A.E = E;
+  // weights -> bed gains (smooth crossfades)
+  A.set = (w, t) => { Object.assign(A.w, w); const W = A.w, tc = 1.2;
+    A.trG.gain.setTargetAtTime(.1 * W.tr, t, tc); A.mkG.gain.setTargetAtTime(.38 * W.mk, t, tc); A.genG.gain.setTargetAtTime(.02 * W.gen, t, tc);
+    A.seaG.gain.setTargetAtTime(.11 * W.sea, t, tc); A.crG.gain.setTargetAtTime(.006 * W.nt * (1 - .65 * W.tr) * (1 - .5 * W.mk), t, tc); A.seaP.pan.setTargetAtTime(clamp(W.pan || 0, -.8, .8), t, .4); };
+  // schedule events and murmur syllables up to t + .6 s; where(kind) -> { p: pan, d: metres } or null
+  const rate = W => ({ horn: .45 * W.tr, rick: .08 * W.tr, bike: .1 * W.tr, brake: .035 * W.tr, squeak: .06 * W.mk + (W.cart || 0) * .12, bell: .05 * W.mk + (W.cart || 0) * .05, cooker: .018 * (W.mk * .4 + W.res * .6) * (1 - W.nt * .5),
+    clink: (W.khokha || 0) * .25 + .03 * W.mk, gull: .14 * W.sea * (1 - W.nt), dog: .07 * W.nt * (.4 + .6 * W.res) });
+  A.tick = (t, where) => {
+    const W = A.w, rt = rate(W);
+    for (const k in rt) { const r = rt[k]; if (r < .002) { A.next[k] = undefined; continue; } if (A.next[k] === undefined) A.next[k] = t + (-Math.log(1 - R()) / r) * .5;
+      if (t >= A.next[k]) { A.next[k] = t + Math.max(.6, -Math.log(1 - R()) / r); const s = where ? where(k) : { p: R() * 1.6 - .8, d: 20 + R() * 60 }; if (s) E[k](t + .05 + R() * .2, s.p, s.d); } }
+    // murmur: bursts of "talk" (formants jump syllable by syllable), then pauses
+    const on = W.mk > .02;
+    for (const v of A.voices) {
+      if (!on) { v.t = t; continue; }
+      while (v.t < t + .6) {
+        if (v.talk <= 0) { const pause = .3 + R() * 1.6; v.vg.gain.setTargetAtTime(0, v.t, .05); v.t += pause; v.talk = .8 + R() * 2.5; continue; }
+        const L = .09 + R() * .17, a1 = 280 + R() * 520, a2 = 900 + R() * 1300, lv = .25 + R() * .75;
+        v.f1.frequency.setTargetAtTime(a1, v.t, .03); v.f2.frequency.setTargetAtTime(a2, v.t, .03); v.o.frequency.setTargetAtTime(v.f0 * (.9 + R() * .25), v.t, .05);
+        v.vg.gain.setTargetAtTime(lv, v.t, .025); v.vg.gain.setTargetAtTime(lv * .25, v.t + L * .7, .03); v.t += L; v.talk -= L;
+      }
+    }
+  };
+  A.flutter = () => {};
+  return A;
+}
+let AMB = null, ambVol = 1, ambT = 0;
+try { const s = JSON.parse(localStorage.getItem('mushtariKarachiOpts') || '{}'); if (typeof s.amb === 'number') ambVol = clamp(s.amb, 0, 1.5); } catch (e) {}
+function ambInit() { if (!AC || AMB) return; try { AMB = makeAmb(AC, sfxG); AMB.flutter = (x, z) => { const s = ambWhere3(x, z); if (AC && state === 'play') AMB.E.flutter(AC.currentTime + .02, s.p, s.d); }; } catch (e) { AMB = null; console.warn('amb', e && e.message); } }
+// pan (-1 left .. 1 right on screen) and distance of a point from the camera
+function ambWhere3(x, z) { const dx = x - cam.position.x, dz = z - cam.position.z, d = Math.hypot(dx, dz) || 1; cam.getWorldDirection(_a5v); const rx = -_a5v.z, rz = _a5v.x, rl = Math.hypot(rx, rz) || 1; return { p: (dx * rx + dz * rz) / rl / d, d }; }
+const _a5v = new T.Vector3();
+function ambWhere(k) {
+  const rnd1 = () => Math.random() * Math.PI * 2, far = (d0, d1) => { const a = rnd1(), d = d0 + Math.random() * (d1 - d0); return ambWhere3(cam.position.x + Math.cos(a) * d, cam.position.z + Math.sin(a) * d); };
+  if (k === 'horn' || k === 'rick' || k === 'bike' || k === 'brake') {
+    const want = k === 'rick' ? 'rickshaw' : k === 'bike' ? 'bike' : k === 'brake' ? 'bus' : null; let best = null, bd = 1e9;
+    for (const v of VEH) { if (v.hidden || v.player || !v.ai || (want && v.P.kind !== want)) continue; const d = Math.hypot(v.x - cam.position.x, v.z - cam.position.z); if (d < 110 && d < bd * (.6 + Math.random() * .8)) { bd = d; best = v; } }
+    if (best) return ambWhere3(best.x, best.z);
+    const q = nearestEdge(cam.position.x, cam.position.z); if (q && q.d < 140) { const s = (Math.random() - .5) * 160; return ambWhere3(q.x + q.e.ux * s, q.z + q.e.uz * s); }
+    return far(60, 160);
+  }
+  if ((k === 'squeak' || k === 'bell') && GALI) { const m = GALI.movers.find(m => m.m.visible), c = GALI.carts; if (k === 'squeak' && m) return ambWhere3(m.m.position.x, m.m.position.z); if (c.length) { const p = c[Math.floor(Math.random() * c.length)]; return ambWhere3(p.x, p.z); } return far(20, 70); }
+  if (k === 'clink' && GALI && GALI.khokha.length) { let best = null, bd = 1e9; for (const p of GALI.khokha) { const d = Math.hypot(p[0] - cam.position.x, p[2] - cam.position.z); if (d < bd) { bd = d; best = p; } } if (best && bd < 45) return ambWhere3(best[0], best[2]); }
+  if (k === 'gull') { const c = coastNear(cam.position.x, cam.position.z, 400); if (c) return ambWhere3(c.x + (Math.random() - .5) * 60, c.z + (Math.random() - .5) * 60); return null; }
+  if (k === 'dog') return far(90, 240);
+  if (k === 'cooker') return far(14, 45);
+  return far(20, 60);
+}
+function ambStep(dt) {
+  if (!AC || !soundOn) { if (AMB) AMB.out.gain.setTargetAtTime(0, AC ? AC.currentTime : 0, .3); return; }
+  if (!AMB) ambInit(); if (!AMB) return;
+  ambT -= dt; if (ambT > 0) return; ambT = .25;
+  const t = AC.currentTime, x = cam.position.x, z = cam.position.z, alt = cam.position.y - groundAt(x, z, cam.position.y);
+  const q = nearestEdge(x, z), de = q ? Math.max(0, q.d - q.e.hw) : 999, cf = q ? (q.e.r.k <= 2 ? 1 : q.e.r.k <= 4 ? .85 : .65) : 0;
+  let nv = 0; for (const v of VEH) if (!v.hidden && v.ai && Math.abs(v.x - x) < 60 && Math.abs(v.z - z) < 60) nv++;
+  const nt = NIGHTF, tr = clamp(cf * clamp(1 - de / 110, 0, 1) + Math.min(.35, nv * .05), 0, 1) * (1 - .45 * nt);
+  let carts = 0, kh = 0; if (GALI) { for (const p of GALI.carts) if (Math.abs(p.x - x) < 40 && Math.abs(p.z - z) < 40) carts++; for (const m of GALI.movers) if (m.m.visible && Math.hypot(m.m.position.x - x, m.m.position.z - z) < 35) carts += 2; for (const p of GALI.khokha) if (Math.hypot(p[0] - x, p[2] - z) < 30) kh = 1; }
+  const mk = clamp(mktAt(x, z) * 1.1 + carts * .06, 0, 1) * (1 - .2 * nt), gcell = hsh(Math.floor(x / 120), Math.floor(z / 120)) < .6 ? 1 : 0;
+  const cd = coastDist(), sea = clamp(1 - cd / 170, 0, 1), c = cd < 300 ? coastNear(x, z, 300) : null, sp = c ? ambWhere3(c.x, c.z).p : 0;
+  const up = clamp(1 - (alt - 25) / 70, 0, 1), boat = PL.mode === 'air' && PL.air && PL.air.kind === 'boat', inAir = PL.mode === 'air' && !boat;
+  const k = (inAir ? .15 : 1) * up;
+  AMB.set({ tr: tr * k * (boat ? .3 : 1), mk: mk * k * (boat ? .2 : 1), gen: mk * (.35 + .65 * nt) * gcell * k, sea: Math.max(sea, boat ? .8 : 0) * (inAir ? .3 : 1), nt: nt * k, res: (1 - tr) * (1 - sea) * k, pan: sp, cart: Math.min(1, carts * .3) * k, khokha: kh * k }, t);
+  AMB.out.gain.setTargetAtTime(state === 'play' ? 1.3 * ambVol * (PL.veh ? .55 : 1) : 0, t, .6);   // quieter under the engine
+  if (state === 'play') AMB.tick(t, ambWhere);
+}
 /* original light background music: a desi-flavoured loop in D (dholak-like drums, drone, flute-like tune) */
 const BPM = 96, S16 = 60 / BPM / 4;
 const ROOT = [50, 55, 57, 55];
@@ -12938,17 +13399,18 @@ function musicStop() { clearInterval(mTimer); mTimer = null; }
 document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else AC.resume(); });
 const RAIN = { on: false, f: 0, last: -1 };   // monsoon toggle (f eases 0..1)
 var RZBOOT = false, RZE_READY = false;   // realism pack started / HDRI light loaded (vars: read before the pack module runs)
-function saveOpts() { try { localStorage.setItem(OPTKEY, JSON.stringify({ music: musicOn, sound: soundOn, q: QLVL.toLowerCase(), qv: 2 })); } catch (e) {} }
+function saveOpts() { try { localStorage.setItem(OPTKEY, JSON.stringify({ music: musicOn, sound: soundOn, amb: ambVol, q: QLVL.toLowerCase(), qv: 2 })); } catch (e) {} }
 function setMusic(on) { musicOn = on; saveOpts(); if (on) { audioInit(); if (state === 'play') musicStart(); } else musicStop(); syncToggles(); }
 function setSound(on) { soundOn = on; saveOpts(); if (sfxG) sfxG.gain.value = on ? 1 : 0; syncToggles(); }
 function syncToggles() {
-  $('mMusic').textContent = 'Music: ' + (musicOn ? 'On' : 'Off'); $('mSound').textContent = 'Awaaz: ' + (soundOn ? 'On' : 'Off');
+  $('mMusic').textContent = 'Music: ' + (musicOn ? 'On' : 'Off'); $('mSound').textContent = 'Awaaz: ' + (soundOn ? 'On' : 'Off'); $('mAmb').textContent = 'Gali ka shor: ' + (ambVol > 0 ? Math.round(ambVol * 100) + '%' : 'Band');
   $('tMusic').classList.toggle('off', !musicOn); $('tSound').classList.toggle('off', !soundOn);
   $('tDay').textContent = dayT > .62 ? 'DIN' : 'SHAAM';
   const ql = QLVL === 'MEDIUM' ? 'MED' : QLVL; $('tQ').textContent = ql; $('mQ').textContent = 'Graphics: ' + QLVL;
   $('tRain').textContent = RAIN.on ? 'BARISH' : 'SOOKHA'; $('tRain').classList.toggle('off', !RAIN.on);
 }
 $('mMusic').addEventListener('click', () => setMusic(!musicOn)); $('mSound').addEventListener('click', () => setSound(!soundOn));
+$('mAmb').addEventListener('click', () => { const L = [1, .6, .3, 0]; ambVol = L[(L.indexOf(ambVol) + 1) % L.length]; saveOpts(); syncToggles(); });   // v5.5 street ambience volume (AWAAZ off mutes it too)
 const nextQ = () => { AUTOQ.on = false; setQuality(QORDER[(QORDER.indexOf(QLVL) + 1) % QORDER.length]); };   // a choice by hand ends the auto step-down
 $('mQ').addEventListener('click', nextQ); btn('tQ', nextQ); btn('tRain', () => setRain(!RAIN.on));
 btn('tMusic', () => setMusic(!musicOn)); btn('tSound', () => setSound(!soundOn)); btn('tDay', () => setDay(dayT > .62 ? .22 : .86));
@@ -12956,7 +13418,7 @@ btn('tMusic', () => setMusic(!musicOn)); btn('tSound', () => setSound(!soundOn))
 /* =================== day and evening =================== */
 let dayT = .64, dayClock = 0, envT = -1;   // v5.0: the game starts in the warm late afternoon (was .58)
 // v5.0: Karachi palette: a dusty, slightly milky day sky, a gold (not pink) golden hour with a soft blue-grey zenith, a deep blue night
-const DAYC = { hor: [new T.Color('#b2c6d6'), new T.Color('#eab47c'), new T.Color('#24304a')], zen: [new T.Color('#5288c2'), new T.Color('#4d6c9c'), new T.Color('#081126')], sun: [new T.Color('#fff0d4'), new T.Color('#ffae58'), new T.Color('#7a74a8')], sky: [new T.Color('#c8d4dc'), new T.Color('#c0a888'), new T.Color('#263252')], gnd: [new T.Color('#8f7c62'), new T.Color('#7a5a40'), new T.Color('#1a1820')] };
+const DAYC = { hor: [new T.Color('#c6c1b0'), new T.Color('#eab47c'), new T.Color('#24304a')], zen: [new T.Color('#5a8bbd'), new T.Color('#4d6c9c'), new T.Color('#081126')], sun: [new T.Color('#fff0d4'), new T.Color('#ffae58'), new T.Color('#7a74a8')], sky: [new T.Color('#d0cab8'), new T.Color('#c0a888'), new T.Color('#263252')], gnd: [new T.Color('#8f7c62'), new T.Color('#7a5a40'), new T.Color('#1a1820')] };
 for (const k of ['hor', 'zen', 'sun']) DAYC[k].forEach(c => c.convertSRGBToLinear());
 const c3 = (arr, a, b, out) => out.copy(arr[0]).lerp(arr[1], a).lerp(arr[2], b);
 const CYCLE = 900, _hc = new T.Color(), _gc = new T.Color();
@@ -12973,7 +13435,7 @@ function applyDay(t) {
   waterMat.uniforms.deep.value.set('#173f4a').lerp(_hc.set('#06121c'), nt); waterMat.uniforms.shal.value.set('#4a807a').lerp(_hc.set('#162a34'), nt);
   const glw = (1 - nt * .6) * (.3 + .7 * ev); skyMat.uniforms.glow.value = glw; waterMat.uniforms.glow.value = glw; FOGU.fogSunCol.value.copy(SUNC).multiplyScalar(glw);
   NIGHTF = nf; cloudMat.uniforms.night.value = nt;
-  matB.emissiveIntensity = matF.emissiveIntensity = nf * .8; glassTowerMat.emissiveIntensity = nf * .9; FSIGN.mat.emissiveIntensity = .05 + nf * .6; BBS.mat.emissiveIntensity = .08 + nf * .5; matP.emissiveIntensity = .2 + nf * 1.7; if (typeof coinMat !== 'undefined') coinMat.emissiveIntensity = .7 + nf * .5;
+  PFU.pfNight.value = nf; matB.emissiveIntensity = matF.emissiveIntensity = nf * .8; glassTowerMat.emissiveIntensity = nf * .9; FSIGN.mat.emissiveIntensity = .05 + nf * .6; SHOPSIGN.mat.emissiveIntensity = .04 + nf * .55; BBS.mat.emissiveIntensity = .08 + nf * .5; matP.emissiveIntensity = .2 + nf * 1.7; if (typeof coinMat !== 'undefined') coinMat.emissiveIntensity = .7 + nf * .5;
   lampMat.emissiveIntensity = nf * 2.6; glowMat.opacity = nf * .9; for (const q of NIGHTLIT) q.m[q.p || 'emissiveIntensity'] = q.b + nf * q.k;
   R.toneMappingExposure = lerp(1.0, 1.3, nt); ROADWET.value = nt * (QHIGH ? .85 : .5);
   if ((!RZE_READY || t >= .86 || RAIN.f > .3) && Math.abs(t - envT) > .05) { envT = t; makeEnv(); }   // night and monsoon: reflections of our own sky
@@ -13158,7 +13620,7 @@ function mmRefresh() {
   if (Math.hypot(PL.x - MMC.cx, PL.z - MMC.cz) < 180 && (n === MMC.nt || time - MMC.t < 2.5)) return;
   MMC.cx = PL.x; MMC.cz = PL.z; MMC.nt = n; MMC.t = time;
   const W = MMC.cv.width, s = MMC.s, x = MMC.cv.getContext('2d'), P = (px, pz) => [W / 2 + (px - MMC.cx) * s, W / 2 + (pz - MMC.cz) * s], h = W / 2 / s;
-  drawCity(x, P, s, { font: 13 }, [MMC.cx - h, MMC.cz - h, MMC.cx + h, MMC.cz + h]);
+  drawCity(x, P, s, { font: 13 }, [MMC.cx - h, MMC.cz - h, MMC.cx + h, MMC.cz + h]); drawPOIs(x, P, s, [MMC.cx - h, MMC.cz - h, MMC.cx + h, MMC.cz + h], true);
 }
 const mapC = $('map'), mapX = mapC.getContext('2d'), MAPV = 200;
 function drawMap() {
@@ -13212,7 +13674,7 @@ function fmDraw() {
   x.setTransform(d, 0, 0, d, 0, 0);
   const P = (px, pz) => [w / 2 + (px - FM.cx) * s, h / 2 + (pz - FM.cz) * s];
   const vx0 = FM.cx - w / 2 / s - 40, vx1 = FM.cx + w / 2 / s + 40, vz0 = FM.cz - h / 2 / s - 40, vz1 = FM.cz + h / 2 / s + 40;
-  drawCity(x, P, s, { font: s > 1 ? 15 : 12 }, [vx0, vz0, vx1, vz1]); drawRoadNames(x, P, s, [vx0, vz0, vx1, vz1]); drawPlaceNames(x, P, s, [vx0, vz0, vx1, vz1]);
+  drawCity(x, P, s, { font: s > 1 ? 15 : 12 }, [vx0, vz0, vx1, vz1]); drawRoadNames(x, P, s, [vx0, vz0, vx1, vz1]); drawPlaceNames(x, P, s, [vx0, vz0, vx1, vz1]); drawPOIs(x, P, s, [vx0, vz0, vx1, vz1]);
   const dot = (px, pz, col, r, ring) => { const q = P(px, pz); x.fillStyle = col; x.beginPath(); x.arc(q[0], q[1], r, 0, 7); x.fill(); if (ring) { x.strokeStyle = '#000'; x.lineWidth = 1.5; x.stroke(); } return q; };
   for (const c of COINS) if (!c.got) dot(c.x, c.z, '#ffd24a', 4.5, true);
   lifeMapDots(dot, true); policeMapDots(dot); airMapDots(dot); airMissionDots(dot);
@@ -13560,9 +14022,9 @@ function renderFrame() {
 const QORDER = ['LOW', 'MEDIUM', 'HIGH', 'ULTRA'];
 function setQuality(level) {
   if (level === true) level = 'HIGH'; else if (level === false) level = 'LOW';
-  level = QORDER.includes(level) ? level : 'MEDIUM'; FVU.value = level === 'LOW' ? 0 : 1;
-  const was = QLVL, high = level !== 'LOW', det = high !== QHIGH;
-  QLVL = level; QHIGH = high; QDET = high; saveOpts(); LOADR = level === 'ULTRA' ? 1200 : high ? 950 : 700; OBNEAR.R = level === 'LOW' ? 220 : level === 'ULTRA' ? 720 : level === 'HIGH' ? 540 : 400; if (det) rebuildTiles();
+  level = QORDER.includes(level) ? level : 'MEDIUM'; FVU.value = PFU.pfQ.value = level === 'LOW' ? 0 : 1;
+  const was = QLVL, high = level !== 'LOW', heavy = level === 'HIGH' || level === 'ULTRA', det = high !== QHIGH || heavy !== QHEAVY;
+  QLVL = level; QHIGH = high; QDET = high; QHEAVY = heavy; saveOpts(); LOADR = level === 'ULTRA' ? 1200 : high ? 950 : 700; OBNEAR.R = level === 'LOW' ? 220 : level === 'ULTRA' ? 720 : level === 'HIGH' ? 540 : 400; if (det) rebuildTiles();
   R.setPixelRatio(pixRatio()); resize();
   cloudGeo.setDrawRange(0, (high ? NCL : NCL_LOW) * 6);
   blobMat.opacity = high ? .55 : 1;
@@ -14528,6 +14990,456 @@ function lifeMapDots(dot, full) {
   for (const f of FOOD) if (full || jdist(f.x, f.z) < 450) dot(f.x, f.z, '#ff8a3a', full ? 4 : 2.6, false);
   if (!LIFE.job) { for (const j of JOBS) if (full || jdist(j.x, j.z) < 450) dot(j.x, j.z, '#f2c230', full ? 4 : 2.6, false); }
   else if (MK.job.visible) dot(LIFE.job.tx, LIFE.job.tz, '#ffd24a', full ? 8 : 5, true);
+}
+/* =================== v5.5 street life in the galis near the player ===================
+   Built only near the player, from the streamed tiles' own streets (about 110 m on LOW, 170 m on MEDIUM, 230 m on HIGH / ULTRA) and
+   kept in 50 m cells: thela carts (fruit, sabzi, gola ganda, chana chaat, bhutta) with a vendor, some parked at the kerb and some
+   pushed slowly along it; chai khokhas with a kettle, steam and benches; small generic kiosks (snack packets only: no brands, no
+   cigarettes, no paan); plastic chairs outside the real OSM eating places; ORIGINAL procedural murals (our own canvas drawings:
+   truck-art borders, florals, peacock and parrot motifs, sea waves, kites, star lattices; no text, no copy of any real mural) on some
+   house compound walls; people standing at the carts and sitting on the benches and chairs (women always with a covered head, the
+   people sets enforce the scarf); litter and leaves, pigeons at the markets and a street dog asleep by the wall.
+   Static pieces are merged into four meshes around the player (rebuilt when a cell comes or goes), the pushed carts and the pigeons
+   are small pools. LOW keeps a short radius and a third of the density, no pigeons and no litter. */
+var GALI = null;
+const GALIC = 50;   // cell size (m): 20 x 20 cells per 1 km tile
+const SPH_LO = new T.SphereGeometry(1, 6, 4), CYL_LO = new T.CylinderGeometry(1, 1, 1, 6, 1);
+// shops per 25 m cell (OSM POIs without banks, fuel, schools, hospitals, worship, offices, parks, police): market density
+const SHOPD = (() => {
+  const g = new Map(), skip = new Set([36, 37, 41, 42, 43, 44, 46, 51, 56, 57, 60, 61, 62]), eat = new Map(), EAT = new Set([2, 24, 29, 32, 38, 39, 40, 12, 13, 52]);
+  for (let i = 0; i < POI.n; i++) { const c = POI.C[i]; if (skip.has(c)) continue; const k = Math.floor(POI.X[i] / 25) * 65536 + Math.floor(POI.Z[i] / 25); g.set(k, (g.get(k) || 0) + 1);
+    if (EAT.has(c)) { const k2 = Math.floor(POI.X[i] / GALIC) * 65536 + Math.floor(POI.Z[i] / GALIC); let a = eat.get(k2); if (!a) eat.set(k2, a = []); a.push(i); } }
+  return { g, eat };
+})();
+function shopDens(x, z, r = 2) { const gx = Math.floor(x / 25), gz = Math.floor(z / 25); let c = 0; for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) c += SHOPD.g.get((gx + i) * 65536 + gz + j) || 0; return c; }
+const mktAt = (x, z) => clamp(shopDens(x, z, 2) / 18, 0, 1);
+
+/* ---- original mural atlas (8 designs, 512 x 256 each, drawn here by our own code) ---- */
+const MURAL = (() => {
+  const W = 1024, c = mkCanvas(W, W), x = c.getContext('2d'); let sd = 7;
+  const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+  const cell = k => [(k % 2) * 512, Math.floor(k / 2) * 256];
+  const zig = (x0, y0, w, h, n, c1, c2) => { x.fillStyle = c1; x.fillRect(x0, y0, w, h); x.fillStyle = c2; const s = w / n; for (let i = 0; i < n; i++) { x.beginPath(); x.moveTo(x0 + i * s, y0 + h); x.lineTo(x0 + i * s + s / 2, y0); x.lineTo(x0 + (i + 1) * s, y0 + h); x.fill(); } };
+  const dots = (x0, y0, w, n, r, col) => { x.fillStyle = col; for (let i = 0; i < n; i++) { x.beginPath(); x.arc(x0 + (i + .5) * w / n, y0, r, 0, 7); x.fill(); } };
+  const ell = (cx, cy, rx, ry, a, col) => { x.save(); x.translate(cx, cy); x.rotate(a); x.beginPath(); x.ellipse(0, 0, rx, ry, 0, 0, 7); x.fillStyle = col; x.fill(); x.restore(); };
+  const flower = (cx, cy, r, pc, cc, n = 8) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; ell(cx + Math.cos(a) * r * .55, cy + Math.sin(a) * r * .55, r * .5, r * .24, a, pc); } x.beginPath(); x.arc(cx, cy, r * .3, 0, 7); x.fillStyle = cc; x.fill(); x.beginPath(); x.arc(cx, cy, r * .12, 0, 7); x.fillStyle = '#ffffff'; x.fill(); };
+  const leaf = (cx, cy, l, a, col) => ell(cx, cy, l, l * .35, a, col);
+  const frame = (x0, y0, c1, c2, c3) => { zig(x0, y0, 512, 22, 24, c1, c2); zig(x0, y0 + 234, 512, 22, 24, c1, c2); dots(x0, y0 + 30, 512, 32, 3.2, c3); dots(x0, y0 + 226, 512, 32, 3.2, c3); };
+  const D = [
+    (x0, y0) => {   // 0 truck-art panel: zigzag borders, mirror dots, three big rosettes with leaves on deep blue
+      x.fillStyle = '#1d3f8a'; x.fillRect(x0, y0, 512, 256); frame(x0, y0, '#c8281e', '#f2c21a', '#e8eef2');
+      for (let i = 0; i < 3; i++) { const cx = x0 + 90 + i * 166, cy = y0 + 128; for (let k = 0; k < 6; k++) leaf(cx + Math.cos(k) * 58, cy + Math.sin(k) * 44, 26, k + .6, '#2a9a3a');
+        flower(cx, cy, 52, ['#e8508a', '#f08a1a', '#e8c020'][i], '#c8281e', 10); }
+      x.strokeStyle = '#f2c21a'; x.lineWidth = 4; x.strokeRect(x0 + 8, y0 + 40, 496, 176);
+    },
+    (x0, y0) => {   // 1 peacock on teal, a fan of eye feathers, chevron borders
+      x.fillStyle = '#1f7a7a'; x.fillRect(x0, y0, 512, 256); frame(x0, y0, '#f2efe4', '#1a3a8a', '#f2c21a');
+      const cx = x0 + 250, cy = y0 + 170;
+      for (let i = 0; i < 11; i++) { const a = -Math.PI * .95 + i / 10 * Math.PI * .9, L = 118; x.strokeStyle = '#2a8a3a'; x.lineWidth = 5; x.beginPath(); x.moveTo(cx, cy); x.lineTo(cx + Math.cos(a) * L, cy + Math.sin(a) * L); x.stroke();
+        ell(cx + Math.cos(a) * L, cy + Math.sin(a) * L, 20, 14, a, '#2fae4a'); ell(cx + Math.cos(a) * L, cy + Math.sin(a) * L, 11, 8, a, '#f2c21a'); ell(cx + Math.cos(a) * L, cy + Math.sin(a) * L, 6, 4.5, a, '#1a3a9a'); }
+      ell(cx + 6, cy + 18, 34, 22, -.3, '#1a4aa8'); x.strokeStyle = '#1a4aa8'; x.lineWidth = 14; x.beginPath(); x.moveTo(cx + 24, cy + 8); x.quadraticCurveTo(cx + 44, cy - 22, cx + 30, cy - 52); x.stroke();
+      ell(cx + 30, cy - 58, 11, 10, 0, '#1a4aa8'); x.fillStyle = '#f2c21a'; x.beginPath(); x.moveTo(cx + 40, cy - 58); x.lineTo(cx + 54, cy - 55); x.lineTo(cx + 40, cy - 52); x.fill();
+      for (let k = 0; k < 3; k++) { x.strokeStyle = '#1a4aa8'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx + 28, cy - 66); x.lineTo(cx + 20 + k * 8, cy - 84); x.stroke(); ell(cx + 20 + k * 8, cy - 86, 3, 3, 0, '#f2c21a'); }
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(cx + 33, cy - 60, 2.5, 0, 7); x.fill();
+      for (const sx of [70, 440]) flower(x0 + sx, y0 + 128, 34, '#f08a1a', '#c8281e', 8);
+    },
+    (x0, y0) => {   // 2 two green parrots on a branch, on yellow, leafy border
+      x.fillStyle = '#f2c640'; x.fillRect(x0, y0, 512, 256); for (let i = 0; i < 26; i++) { leaf(x0 + i * 20 + 10, y0 + 12, 11, i % 2 ? .4 : -.4, '#2a8a3a'); leaf(x0 + i * 20 + 10, y0 + 244, 11, i % 2 ? -.4 : .4, '#2a8a3a'); }
+      x.strokeStyle = '#6a3a1a'; x.lineWidth = 12; x.beginPath(); x.moveTo(x0 + 20, y0 + 190); x.bezierCurveTo(x0 + 160, y0 + 150, x0 + 330, y0 + 215, x0 + 495, y0 + 165); x.stroke();
+      for (let i = 0; i < 9; i++) leaf(x0 + 40 + i * 52, y0 + 176 + Math.sin(i) * 14, 20, .9 + i, '#3aa84a');
+      for (const [px, fl] of [[170, 1], [350, -1]]) { const py = y0 + 118; ell(x0 + px, py, 30, 46, fl * .35, '#2aa040'); ell(x0 + px + fl * 10, py - 46, 20, 19, 0, '#2aa040');
+        x.fillStyle = '#d8281e'; x.beginPath(); x.moveTo(x0 + px + fl * 26, py - 50); x.quadraticCurveTo(x0 + px + fl * 42, py - 44, x0 + px + fl * 28, py - 34); x.fill();
+        x.fillStyle = '#ffffff'; x.beginPath(); x.arc(x0 + px + fl * 16, py - 52, 5, 0, 7); x.fill(); x.fillStyle = '#1a1a1a'; x.beginPath(); x.arc(x0 + px + fl * 17, py - 52, 2.5, 0, 7); x.fill();
+        x.fillStyle = '#1a6a2a'; x.beginPath(); x.moveTo(x0 + px - fl * 12, py + 36); x.lineTo(x0 + px - fl * 30, py + 100); x.lineTo(x0 + px - fl * 4, py + 40); x.fill(); ell(x0 + px - fl * 8, py + 4, 14, 30, fl * .3, '#1f8a34'); }
+      flower(x0 + 60, y0 + 80, 26, '#e8508a', '#f2efe4', 7); flower(x0 + 455, y0 + 75, 26, '#e8508a', '#f2efe4', 7);
+    },
+    (x0, y0) => {   // 3 abstract sea: a low sun, layered waves with foam curls
+      const g = x.createLinearGradient(0, y0, 0, y0 + 256); g.addColorStop(0, '#f2d8a0'); g.addColorStop(.35, '#8ac8d8'); g.addColorStop(1, '#0f3a6a'); x.fillStyle = g; x.fillRect(x0, y0, 512, 256);
+      x.fillStyle = '#f08a2a'; x.beginPath(); x.arc(x0 + 390, y0 + 70, 38, 0, 7); x.fill();
+      const cols = ['#2a8ab8', '#1f6aa0', '#175a8a', '#0f4a78', '#0a3a64'];
+      for (let b = 0; b < 5; b++) { const yb = y0 + 95 + b * 34; x.fillStyle = cols[b]; x.beginPath(); x.moveTo(x0, y0 + 256); for (let i = 0; i <= 64; i++) { const px = x0 + i * 8; x.lineTo(px, yb + Math.sin(i * .45 + b * 1.7) * 10); } x.lineTo(x0 + 512, y0 + 256); x.fill();
+        x.strokeStyle = '#eaf6f8'; x.lineWidth = 3; for (let i = 0; i < 6; i++) { const px = x0 + 30 + i * 88 + b * 17, py = yb - 4; x.beginPath(); x.arc(px, py, 9, Math.PI, Math.PI * 2.6); x.stroke(); } }
+    },
+    (x0, y0) => {   // 4 star lattice in crimson and indigo (a generic geometric pattern), diamond border
+      x.fillStyle = '#8a1a1e'; x.fillRect(x0, y0, 512, 256);
+      const star = (cx, cy, r, col) => { x.fillStyle = col; for (const a of [0, Math.PI / 4]) { x.save(); x.translate(cx, cy); x.rotate(a); x.fillRect(-r, -r, 2 * r, 2 * r); x.restore(); } };
+      for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { const cx = x0 + 28 + i * 57 + (j % 2) * 28, cy = y0 + 46 + j * 55; star(cx, cy, 17, '#f2efe4'); star(cx, cy, 14, '#1a2a5a'); x.fillStyle = '#c8281e'; x.beginPath(); x.arc(cx, cy, 5, 0, 7); x.fill(); }
+      x.fillStyle = '#1a2a5a'; x.fillRect(x0, y0, 512, 16); x.fillRect(x0, y0 + 240, 512, 16); for (let i = 0; i < 32; i++) { x.fillStyle = '#f2efe4'; x.save(); x.translate(x0 + 8 + i * 16, y0 + 8); x.rotate(Math.PI / 4); x.fillRect(-4, -4, 8, 8); x.restore(); x.save(); x.translate(x0 + 8 + i * 16, y0 + 248); x.rotate(Math.PI / 4); x.fillRect(-4, -4, 8, 8); x.restore(); }
+    },
+    (x0, y0) => {   // 5 florals: vines and big flowers on green
+      x.fillStyle = '#2f6a3a'; x.fillRect(x0, y0, 512, 256); frame(x0, y0, '#f2c21a', '#c8281e', '#ffffff');
+      x.strokeStyle = '#8ac04a'; x.lineWidth = 6; x.beginPath(); x.moveTo(x0, y0 + 150); for (let i = 0; i <= 8; i++) x.quadraticCurveTo(x0 + i * 64 - 32, y0 + (i % 2 ? 80 : 190), x0 + i * 64, y0 + 135); x.stroke();
+      for (let i = 0; i < 8; i++) { leaf(x0 + 30 + i * 64, y0 + 110 + (i % 2) * 50, 20, i * .8, '#8ac04a'); flower(x0 + 32 + i * 64, y0 + (i % 2 ? 90 : 175), 24 + (i % 3) * 6, ['#f2efe4', '#e8508a', '#f08a1a'][i % 3], '#f2c21a', 7); }
+    },
+    (x0, y0) => {   // 6 rainbow chevrons with round "mirror" discs (phool-patti style)
+      const C = ['#c8281e', '#f08a1a', '#f2c21a', '#2a9a3a', '#1f6ab8', '#6a2a8a', '#e8508a'];
+      for (let b = 0; b < 7; b++) { x.fillStyle = C[b]; x.beginPath(); const yb = y0 + b * 38 - 10; x.moveTo(x0, yb); for (let i = 0; i <= 16; i++) x.lineTo(x0 + i * 32, yb + (i % 2 ? 22 : 0)); x.lineTo(x0 + 512, yb + 60); for (let i = 16; i >= 0; i--) x.lineTo(x0 + i * 32, yb + 38 + (i % 2 ? 22 : 0)); x.fill(); }
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++) { const cx = x0 + 32 + i * 64, cy = y0 + 70 + j * 116; x.fillStyle = '#1a1a1a'; x.beginPath(); x.arc(cx, cy, 15, 0, 7); x.fill(); const g = x.createRadialGradient(cx - 4, cy - 4, 1, cx, cy, 12); g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#8a9aa8'); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, 11, 0, 7); x.fill(); }
+    },
+    (x0, y0) => {   // 7 kites (patang) in a pale sky, with small birds
+      const g = x.createLinearGradient(0, y0, 0, y0 + 256); g.addColorStop(0, '#bfe0ee'); g.addColorStop(1, '#f2ead0'); x.fillStyle = g; x.fillRect(x0, y0, 512, 256);
+      const K = [['#c8281e', '#f2c21a'], ['#1f6ab8', '#f2efe4'], ['#2a9a3a', '#e8508a'], ['#f08a1a', '#6a2a8a'], ['#e8508a', '#1f6ab8']];
+      for (let i = 0; i < 5; i++) { const cx = x0 + 55 + i * 100, cy = y0 + 70 + (i % 2) * 70, s = 34; x.fillStyle = K[i][0]; x.beginPath(); x.moveTo(cx, cy - s); x.lineTo(cx + s * .8, cy); x.lineTo(cx, cy + s); x.lineTo(cx - s * .8, cy); x.fill();
+        x.fillStyle = K[i][1]; x.beginPath(); x.moveTo(cx, cy - s); x.lineTo(cx + s * .8, cy); x.lineTo(cx, cy); x.fill(); x.strokeStyle = '#3a2a1a'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(cx, cy + s); x.bezierCurveTo(cx + 20, cy + s + 30, cx - 20, cy + s + 50, cx + 10, cy + s + 80); x.stroke();
+        for (let k = 0; k < 3; k++) { x.fillStyle = K[i][k % 2]; x.beginPath(); x.moveTo(cx + 3 * k, cy + s + 20 + k * 18); x.lineTo(cx + 10 + 3 * k, cy + s + 26 + k * 18); x.lineTo(cx + 3 * k, cy + s + 32 + k * 18); x.fill(); } }
+      x.strokeStyle = '#3a3a44'; x.lineWidth = 2.5; for (let i = 0; i < 7; i++) { const bx = x0 + 30 + R() * 450, by = y0 + 20 + R() * 60; x.beginPath(); x.moveTo(bx - 8, by); x.quadraticCurveTo(bx - 4, by - 5, bx, by); x.quadraticCurveTo(bx + 4, by - 5, bx + 8, by); x.stroke(); }
+    },
+  ];
+  D.forEach((f, k) => { const [x0, y0] = cell(k); x.save(); x.beginPath(); x.rect(x0, y0, 512, 256); x.clip(); f(x0, y0);
+    // weathering: dust at the foot, faded chips and a few dark streaks
+    const g = x.createLinearGradient(0, y0 + 170, 0, y0 + 256); g.addColorStop(0, 'rgba(120,100,70,0)'); g.addColorStop(1, 'rgba(120,100,70,.45)'); x.fillStyle = g; x.fillRect(x0, y0 + 170, 512, 86);
+    for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(235,228,210,' + (.15 + R() * .35) + ')'; x.beginPath(); x.arc(x0 + R() * 512, y0 + R() * 256, 1 + R() * 4, 0, 7); x.fill(); }
+    for (let i = 0; i < 8; i++) { x.fillStyle = 'rgba(40,34,26,.12)'; x.fillRect(x0 + R() * 512, y0 + R() * 60, 2 + R() * 3, 40 + R() * 120); }
+    x.restore(); });
+  const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; tx.anisotropy = 4; tx.minFilter = T.LinearMipmapLinearFilter;
+  const mat = new T.MeshLambertMaterial({ map: tx, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  const uv = k => { const [cx, cy] = cell(k % 8); return [cx / W + .002, 1 - (cy + 256) / W + .002, (cx + 512) / W - .002, 1 - cy / W - .002]; };
+  return { mat, uv, n: D.length, canvas: c };
+})();
+
+/* ---- pieces, built into a GB in a street frame F: local x = across (towards the buildings), z = along the street ---- */
+const GC = { wood: L3('#8a5a32'), woodD: L3('#5a3a20'), steel: L3('#b8bcc0'), steelD: L3('#6a6e72'), tyre: L3('#1c1c1e'), tin: L3('#9aa0a4'), white: L3('#ece9e2'), coal: L3('#2a2420') };
+const GCART = ['#2f6ab8', '#c8302a', '#2a8a4a', '#e0a020', '#1f8a8a', '#8a3a8a'].map(L3);
+const GUMB = ['#c8302a', '#1f5ab8', '#e8b020', '#2a8a4a', '#e06a1a', '#f2f0ea'].map(L3);
+function gPut(g, geo, F, a, b, y, sx, sy, sz, col, uv, ry = 0, rx = 0, rz = 0) {
+  g.add(geo, M4(F.x + F.ux * a + F.nx * b, F.y + y, F.z + F.uz * a + F.nz * b, sx, sy, sz, F.ry + ry, rx, rz), col, uv || PW);
+}
+const gBox = (g, F, a, b, y, sa, sb, sy, col, uv, ry, rx, rz) => gPut(g, BOX, F, a, b, y, sb, sy, sa, col, uv, ry, rx, rz);
+// a thela cart, centre at (a, b), long axis along the street; kind 0 fruit, 1 sabzi, 2 gola ganda, 3 chana chaat, 4 bhutta
+function galiCart(g, F, a, b, kind, h, umb, lamp) {
+  const pc = GCART[Math.floor(h * 97) % GCART.length], bedY = .78;
+  gBox(g, F, a, b, bedY, 1.9, .95, .07, GC.wood);                                                        // bed
+  for (const s of [-1, 1]) { gBox(g, F, a, b + s * .46, bedY + .09, 1.9, .05, .14, pc); gPut(g, CYL12, F, a + .2, b + s * .53, .3, .3, .05, .3, GC.tyre, PW, 0, 0, Math.PI / 2); gPut(g, CYL8, F, a + .2, b + s * .53, .3, .11, .06, .11, GC.steel, PW, 0, 0, Math.PI / 2); }
+  for (const s of [-1, 1]) gBox(g, F, a + s * .93, b, bedY + .09, .05, .95, .14, pc);
+  gBox(g, F, a + .2, b, .3, .05, 1.06, .05, GC.steelD);                                                 // axle
+  for (const s of [-1, 1]) { gBox(g, F, a + .86, b + s * .38, bedY / 2, .05, .05, bedY, GC.woodD); gBox(g, F, a - 1.2, b + s * .4, bedY + .05, .6, .04, .04, GC.woodD); }   // legs, handles
+  const top = bedY + .04, pile = (cols, n, r, y0) => { for (let i = 0; i < n; i++) { const u = (i % 4 - 1.5) * .42, v = (Math.floor(i / 4) % 3 - 1) * .26, lay = Math.floor(i / 12); gPut(g, SPH_LO, F, a + u * (1 - lay * .35), b + v * (1 - lay * .4), top + y0 + r + lay * r * 1.5, r, r * .92, r, cols[(i * 7 + Math.floor(h * 13)) % cols.length]); } };
+  if (kind === 0) {   // fruit: a mound, then oranges, apples, guavas and banana bunches
+    gBox(g, F, a, b, top + .08, 1.6, .75, .16, L3('#c87a30'));
+    pile([L3('#e8861e'), L3('#c8283a'), L3('#8ab040'), L3('#e8861e'), L3('#d84a2a')], 16, .085, .14);
+    for (let i = 0; i < 3; i++) gBox(g, F, a - .6 + i * .6, b + .3, top + .34, .32, .1, .06, L3('#e8c830'), PW, .3);
+  } else if (kind === 1) {   // sabzi: cabbages, tomatoes, onions, carrots, brinjal
+    gBox(g, F, a, b, top + .06, 1.6, .75, .12, L3('#5a7a3a'));
+    pile([L3('#5a9a3a'), L3('#d8302a'), L3('#a85a6a'), L3('#4a2a5a'), L3('#e0802a')], 14, .1, .1);
+  } else if (kind === 2) {   // gola ganda: ice block, a row of syrup bottles, steel glasses
+    gBox(g, F, a + .3, b, top + .12, .5, .4, .24, L3('#dcecf2')); gBox(g, F, a + .3, b, top + .27, .12, .12, .06, GC.steel);
+    const SY = ['#d8202a', '#2aa040', '#f08a1a', '#7a2a9a', '#e8c020', '#e84a8a'].map(L3);
+    for (let i = 0; i < 6; i++) gPut(g, CYL_LO, F, a - .75 + i * .16, b - .25, top + .14, .045, .28, .045, SY[i]);
+    for (let i = 0; i < 4; i++) gPut(g, CYL_LO, F, a - .5 + i * .14, b + .22, top + .06, .04, .11, .04, GC.steel);
+    gBox(g, F, a - .2, b, top + .45, 1.3, .06, .06, pc); for (const s of [-1, 1]) gBox(g, F, a - .2 + s * .64, b, top + .22, .04, .04, .45, pc);   // painted rail
+  } else if (kind === 3) {   // chana chaat: a big steel pot, bowls of onion and tomato, a stack of plates
+    gPut(g, CYL12, F, a + .25, b, top + .16, .3, .32, .3, GC.steel); gPut(g, CYL12, F, a + .25, b, top + .33, .28, .01, .28, L3('#c8983a'));
+    for (let i = 0; i < 3; i++) { gPut(g, CYL8, F, a - .45, b - .25 + i * .25, top + .05, .1, .09, .1, GC.steel); gPut(g, CYL8, F, a - .45, b - .25 + i * .25, top + .1, .085, .01, .085, [L3('#c84a5a'), L3('#d8302a'), L3('#4a9a3a')][i]); }
+    gPut(g, CYL8, F, a - .8, b + .2, top + .06, .11, .12, .11, GC.white);
+  } else {   // bhutta: a charcoal brazier with glowing coals, roasting cobs, a heap of green husks
+    gBox(g, F, a + .3, b, top + .09, .7, .45, .18, GC.coal); gBox(g, F, a + .3, b, top + .19, .62, .38, .02, L3('#ff7a2a'), TAIL);
+    for (let i = 0; i < 5; i++) gPut(g, CYL_LO, F, a + .3, b - .15 + i * .075, top + .24, .03, .34, .03, L3('#e0b838'), PW, 0, 0, Math.PI / 2);
+    pile([L3('#8aa84a'), L3('#a8b860'), L3('#e0c040')], 8, .09, .02);
+  }
+  if (umb) {   // a small umbrella on a pole
+    gBox(g, F, a - .1, b, 1.55, .04, .04, 1.55, GC.steelD); gPut(g, CONE8, F, a - .1, b, 2.42, 1.05, .32, 1.05, GUMB[Math.floor(h * 31) % GUMB.length]);
+  }
+  if (lamp) { gBox(g, F, a + .85, b, 1.25, .03, .03, .9, GC.steelD); gBox(g, F, a + .85, b, 1.62, .12, .12, .16, L3('#ffe0a0'), HEAD); }   // the lantern (glows at night)
+}
+// chai khokha: open-front tin kiosk against the building line; kettle and pot on a stove; benches beside it
+function galiKhokha(g, F, a, b, h) {
+  const pc = GCART[Math.floor(h * 53) % GCART.length], pd = tint(pc, .7);
+  gBox(g, F, a, b + .5, 1.05, 1.7, .06, 2.1, pd);                                                          // back
+  for (const s of [-1, 1]) gBox(g, F, a + s * .85, b, 1.05, .06, 1.0, 2.1, pc);                             // sides
+  gBox(g, F, a, b - .1, 2.16, 2.1, 1.5, .06, GC.tin, PW, 0, 0, .06);                                        // tin roof (overhangs the front)
+  gBox(g, F, a, b - .45, .5, 1.7, .08, 1.0, pc); gBox(g, F, a, b - .45, 1.02, 1.8, .3, .05, GC.woodD);      // counter front and top
+  gBox(g, F, a, b - .45, 1.95, 1.7, .08, .3, pd);                                                          // fascia (no words)
+  gBox(g, F, a - .45, b - .45, 1.1, .3, .22, .12, GC.steelD); gPut(g, SPH_LO, F, a - .45, b - .45, 1.27, .11, .1, .11, GC.steel); gPut(g, CYL_LO, F, a - .33, b - .45, 1.3, .015, .12, .015, GC.steel, PW, 0, 0, 1.1);   // stove, kettle, spout
+  gPut(g, CYL12, F, a + .05, b - .42, 1.2, .14, .22, .14, L3('#a8aaa8'));                                  // big chai pot
+  for (let i = 0; i < 5; i++) gPut(g, CYL_LO, F, a + .45 + (i % 3) * .1, b - .4 + Math.floor(i / 3) * .1, 1.08, .03, .05, .03, GC.white);   // cups
+  for (let i = 0; i < 4; i++) gPut(g, CYL8, F, a - .6 + i * .4, b + .38, 1.55, .08, .2, .08, [L3('#c8a050'), L3('#e8d8b0'), L3('#a06030'), L3('#d8c890')][i]);   // jars on the back shelf
+  gBox(g, F, a, b + .38, 1.44, 1.6, .22, .03, GC.woodD);
+  gBox(g, F, a + .6, b - .25, 1.88, .1, .1, .12, L3('#fff2c8'), HEAD);                                     // bulb
+}
+function galiBench(g, F, a, b, len) { gBox(g, F, a, b, .45, len, .34, .05, GC.wood); gBox(g, F, a, b + .16, .7, len, .04, .25, GC.woodD); for (const s of [-1, 1]) for (const t of [-1, 1]) gBox(g, F, a + s * (len / 2 - .1), b + t * .13, .22, .05, .05, .44, GC.woodD); }
+// generic kiosk: a box with rows of colourful snack packets (no words, no brands, no cigarettes)
+function galiKiosk(g, F, a, b, h) {
+  const pc = GCART[Math.floor(h * 41) % GCART.length];
+  gBox(g, F, a, b + .1, 1.0, 1.25, .8, 2.0, pc); gBox(g, F, a, b, 2.05, 1.45, 1.1, .06, GC.tin);
+  gBox(g, F, a, b - .33, 1.1, 1.05, .04, 1.1, L3('#2a2622'));
+  const PK = ['#e8c020', '#d8302a', '#2a7ad8', '#2aa040', '#f08a1a', '#e84a8a', '#f2f0ea'].map(L3);
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 6; i++) gBox(g, F, a - .42 + i * .17, b - .36, .68 + r * .25, .13, .03, .18, PK[(i * 3 + r + Math.floor(h * 7)) % PK.length]);
+  for (let i = 0; i < 5; i++) gBox(g, F, a - .5 + i * .25, b - .4, 1.82, .09, .02, .3, PK[(i + 2) % PK.length]);   // hanging strips of packets
+  gBox(g, F, a, b - .45, .62, 1.3, .18, .05, GC.woodD);
+}
+function galiChair(g, F, a, b, y, col, ry) {
+  const c = Math.cos(ry), s = Math.sin(ry), P = (u, v) => [a + u * c + v * s, b - u * s + v * c];   // rotated in the (a, b) plane
+  let p = P(0, 0); gBox(g, F, p[0], p[1], y + .44, .44, .44, .04, col, PW, -ry);
+  p = P(0, .21); gBox(g, F, p[0], p[1], y + .68, .44, .04, .44, col, PW, -ry, -.12);
+  for (const [u, v] of [[-.19, -.19], [.19, -.19], [-.19, .19], [.19, .19]]) { p = P(u, v); gBox(g, F, p[0], p[1], y + .22, .035, .035, .44, col, PW, -ry); }
+}
+function galiDog(g, F, a, b, h) {
+  const col = [L3('#b89060'), L3('#7a5a3a'), L3('#d8c8a8'), L3('#3a3430')][Math.floor(h * 4)], y = F.y;
+  gPut(g, SPH_LO, F, a, b, .16, .2, .15, .34, col); gPut(g, SPH_LO, F, a + .28, b - .12, .12, .11, .09, .13, col);   // curled body, head on the paws
+  gPut(g, SPH_LO, F, a + .36, b - .15, .1, .05, .04, .06, tint(col, .6)); for (const s of [-1, 1]) gPut(g, SPH_LO, F, a + .24, b - .12 + s * .06, .2, .03, .05, .025, tint(col, .7));
+  gPut(g, SPH_LO, F, a - .3, b + .1, .08, .14, .05, .05, col, PW, .9); gPut(g, SPH_LO, F, a + .18, b + .08, .06, .16, .05, .06, col);
+}
+const LIT = ['#8a6a3a', '#a87a3a', '#6a5a30', '#e8e6e0', '#d8d0c0', '#3a6ad8', '#d84a6a', '#5a8a3a', '#c89a4a'].map(L3);
+function galiLitter(g, x, z, y, h, n) {
+  for (let i = 0; i < n; i++) { const a = hsh(Math.round(x * 17) + i, Math.round(z * 13)), b2 = hsh(i * 7 + 3, Math.round(x * 5 + z * 3)), px = x + (a - .5) * 1.6, pz = z + (b2 - .5) * 1.6, s = .03 + a * .05, r = b2 * 6.28, c = Math.cos(r) * s, sn = Math.sin(r) * s;
+    g.quadUp([px - c, y, pz - sn], [px + sn, y, pz - c], [px + c, y, pz + sn], [px - sn, y, pz + c], () => [PW[0], PW[1]], LIT[Math.floor(hsh(i, Math.round(x + z)) * LIT.length)]); }
+}
+
+/* ---- cells ---- */
+function galiCfg() {
+  const q = QLVL, lo = q === 'LOW', me = q === 'MEDIUM';
+  Object.assign(GALI, { R: lo ? 110 : me ? 170 : 230, dens: lo ? .3 : me ? .65 : 1, pplR: lo ? 26 : me ? 42 : 60, pplMax: lo ? 10 : me ? 24 : 36, nMove: lo ? 1 : me ? 2 : 4, nPig: lo ? 0 : me ? 16 : 36, litter: lo ? 0 : me ? .4 : 1, mur: lo ? .12 : me ? .25 : .38, shadow: q === 'HIGH' || q === 'ULTRA', q });
+}
+function galiTileSegs(t) {
+  if (t.g55) return t.g55;
+  const m = new Map(), C = GALIC, put = (k, s) => { let a = m.get(k); if (!a) m.set(k, a = []); a.push(s); };
+  for (const r of t.d.R) {
+    if (!(r.k <= 14 || r.k === 18) || r.k === 1 || r.y || r.br) continue;
+    const n = r.p.length / 2, hw = r.w / 2, fp = r.k <= 5 || (r.k >= 10 && r.k <= 14);
+    for (let i = 0; i < n - 1; i++) {
+      const ax = r.p[i * 2], az = r.p[i * 2 + 1], bx = r.p[i * 2 + 2], bz = r.p[i * 2 + 3], L = Math.hypot(bx - ax, bz - az); if (L < 4) continue;
+      const s = { r, ax, az, bx, bz, L, ux: (bx - ax) / L, uz: (bz - az) / L, hw, fp, k: r.k }, e = hw + SW + 2;
+      for (let gx = Math.floor((Math.min(ax, bx) - e) / C); gx <= Math.floor((Math.max(ax, bx) + e) / C); gx++) for (let gz = Math.floor((Math.min(az, bz) - e) / C); gz <= Math.floor((Math.max(az, bz) + e) / C); gz++) put(gx * 65536 + gz, s);
+    }
+  }
+  return t.g55 = { m };
+}
+// the point is on a footpath: not inside a building, a wall, a lamp, a parked car, not on another street, not in the water or a landmark
+function galiFree(x, z, segs, self, K) {   // K: the cell's nearby poles, food places and landmark outlines
+  if (solidAt(x, z, .5) || groundBase(x, z) < SEA + .2) return false;
+  for (const p of K.ex) if (x > p.x0 && x < p.x1 && z > p.z0 && z < p.z1 && inPoly(x, z, p.fp)) return false;
+  for (const s of segs) { if (s.r === self) continue; const q = closestOnSeg(x, z, s.ax, s.az, s.bx, s.bz); if (q.d < s.hw + .6) return false; }
+  const P = K.poles; for (let i = 0; i < P.length; i += 2) { const dx = P[i] - x, dz = P[i + 1] - z; if (dx * dx + dz * dz < 1.1) return false; }
+  for (const f of K.food) if (Math.abs(f.x - x) < 5 && Math.abs(f.z - z) < 5) return false;
+  return true;
+}
+const GLOOK = (h, female, kam) => { const r = Math.random; let s = Math.floor(h * 2147483647) || 1; Math.random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; try { return randomLook(female, kam); } finally { Math.random = r; } };
+function galiGenCell(key, gx, gz, t) {
+  const g = new GB(), gm = new GB(), C = GALIC, D = GALI.dens, segs = (t.g55.m.get(key) || []), out = { g: null, gm: null, ppl: [], carts: [], khokha: [], lanes: [], flocks: [], glow: [], coll: [], murals: [], n: 0 };
+  const own = (x, z) => Math.floor(x / C) === gx && Math.floor(z / C) === gz;
+  const X0 = gx * C - 8, X1 = (gx + 1) * C + 8, Z0 = gz * C - 8, Z1 = (gz + 1) * C + 8, K = { poles: [], food: FOOD.filter(f => f.x > X0 && f.x < X1 && f.z > Z0 && f.z < Z1), ex: EXCL.filter(p => p.x1 > X0 && p.x0 < X1 && p.z1 > Z0 && p.z0 < Z1) };
+  if (t.poles) for (let i = 0; i < t.poles.length; i += 2) { const x = t.poles[i], z = t.poles[i + 1]; if (x > X0 && x < X1 && z > Z0 && z < Z1) K.poles.push(x, z); }
+  let nThela = 0;
+  let fyc = .06; const person = (x, z, h, kind, female, hv, seatY) => out.ppl.push({ x, z, y: Math.max(groundAt(x, z, 1), fyc), h, kind, look: GLOOK(hv, female, hv > .35), ph: hv * 20, seat: seatY || .45, sc: .94 + hv * .1 });
+  for (const s of segs) {
+    if (s.k === 2 && hsh(Math.round(s.ax), Math.round(s.az)) > .3) continue;   // trunk roads: rarely
+    for (const sd of [-1, 1]) {
+      const ux = s.ux * sd, uz = s.uz * sd, nx = uz, nz = -ux, ry = Math.atan2(ux, uz), ko = s.hw + .75, bo = s.hw + SW - .45, fy = s.fp ? .2 : .06; fyc = fy;
+      const smp = [];
+      for (let a = 3; a < s.L - 3; a += 1.5) {
+        const cx = s.ax + s.ux * a, cz = s.az + s.uz * a; if (!own(cx, cz)) { smp.push(null); continue; }
+        const kx = cx + nx * ko, kz = cz + nz * ko, bx = cx + nx * bo, bz = cz + nz * bo;
+        smp.push({ a, cx, cz, kx, kz, bx, bz, kc: galiFree(kx, kz, segs, s.r, K), bc: galiFree(bx, bz, segs, s.r, K) && galiFree(bx + nx * .55, bz + nz * .55, segs, s.r, K), ku: false, bu: false });
+      }
+      const ok = (i, f, w) => { for (let j = i - w; j <= i + w; j++) { const q = smp[j]; if (!q || !q[f] || q[f === 'kc' ? 'ku' : 'bu']) return false; } return true; };
+      const use = (i, f, w) => { for (let j = i - w; j <= i + w; j++) if (smp[j]) smp[j][f] = true; };
+      const mkF = (x, z, y) => ({ x, z, y, ux, uz, nx, nz, ry });
+      for (let i = 2; i < smp.length - 2; i += 4) {
+        const q = smp[i]; if (!q) continue;
+        const h = hsh(Math.round(q.cx * 3) + sd * 7, Math.round(q.cz * 3)), h2 = hsh(Math.round(q.cz * 5) - sd, Math.round(q.cx * 5) + 11), md = mktAt(q.cx, q.cz), rf = s.k <= 3 ? .6 : 1;
+        if (h < D * rf * (.03 + .17 * md) && ok(i, 'kc', 1) && nThela < 6) {   // a parked thela at the kerb, with its vendor and a customer or two
+          const kind = Math.floor(h2 * 5), y = Math.max(groundAt(q.kx, q.kz, 1), fy), F = mkF(q.kx, q.kz, y), night = h2 > .25;
+          galiCart(g, F, 0, 0, kind, h2, h2 < .6, night); use(i, 'ku', 2); nThela++;
+          out.carts.push({ x: q.kx, z: q.kz, kind }); if (night) out.glow.push([q.kx + ux * .85, q.kz + uz * .85]);
+          const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [q.kx + ux * u * 1.5 + nx * v * .55, q.kz + uz * u * 1.5 + nz * v * .55]); addColl(c, 1.1, 'gali', out.coll);
+          if (h2 > .12) person(q.kx - ux * 1.75, q.kz - uz * 1.75, ry, 'vend', false, h2);
+          const nc = Math.floor(hsh(Math.round(q.kx), Math.round(q.kz * 3)) * 3 * (.4 + md));
+          for (let k = 0; k < Math.min(2, nc); k++) { const hv = hsh(k * 13 + 5, Math.round(q.kx * 7 + q.kz)), px = q.kx + ux * (k ? .55 : -.45) - nx * .9, pz = q.kz + uz * (k ? .55 : -.45) - nz * .9; fyc = .06; person(px, pz, Math.atan2(nx, nz), hv > .7 ? 'talk' : 'stand', hv < .45, hv); fyc = fy; }
+          continue;
+        }
+        if (h > .9 - D * (.006 + .022 * md) && ok(i, 'bc', 3)) {   // chai khokha with benches on both sides
+          const y = Math.max(groundAt(q.bx, q.bz, 1), fy), F = mkF(q.bx, q.bz, y); galiKhokha(g, F, 0, 0, h2); use(i, 'bu', 3); out.khokha.push([q.bx - nx * .45 - ux * .45, y + 1.35, q.bz - nz * .45 - uz * .45]);
+          const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [q.bx + ux * u * .9 + nx * (v < 0 ? -.6 : .55), q.bz + uz * u * .9 + nz * (v < 0 ? -.6 : .55)]); addColl(c, 2.2, 'gali', out.coll);
+          person(q.bx + nx * .1, q.bz + nz * .1, Math.atan2(-nx, -nz), 'stand', false, h2);
+          for (const e of [-1, 1]) { const ba = e * 2.0, bb = .05; galiBench(g, F, ba, bb, 1.5); addColl([[-.75, -.2], [.75, -.2], [.75, .25], [-.75, .25]].map(([u, v]) => [q.bx + ux * (ba + u) + nx * (bb + v), q.bz + uz * (ba + u) + nz * (bb + v)]), .5, 'gali', out.coll);
+            const ns = Math.floor(hsh(e + 3, Math.round(q.bx * 3)) * 3); for (let k = 0; k < ns; k++) { const hv = hsh(k + e * 5, Math.round(q.bz * 11)); person(q.bx + ux * (ba - .4 + k * .8) + nx * (bb - .05), q.bz + uz * (ba - .4 + k * .8) + nz * (bb - .05), Math.atan2(-nx, -nz), hv > .5 ? 'sip' : 'sit', hv < .06, hv, .47); } }
+          out.glow.push([q.bx - nx * .4, q.bz - nz * .4]);
+          continue;
+        }
+        if (h > .5 && h < .5 + D * (.006 + .02 * md) && ok(i, 'bc', 1)) {   // generic kiosk
+          const y = Math.max(groundAt(q.bx, q.bz, 1), fy), F = mkF(q.bx, q.bz, y); galiKiosk(g, F, 0, .05, h2); use(i, 'bu', 1);
+          const c = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([u, v]) => [q.bx + ux * u * .72 + nx * (v < 0 ? -.55 : .55), q.bz + uz * u * .72 + nz * (v < 0 ? -.55 : .55)]); addColl(c, 2.1, 'gali', out.coll);
+          if (h2 > .3) person(q.bx - nx * 1.0, q.bz - nz * 1.0, Math.atan2(nx, nz), 'stand', h2 < .5, h2);
+          continue;
+        }
+        if (h > .3 && h < .3 + D * .014 && ok(i, 'bc', 1)) {   // a street dog asleep by the wall
+          const F = mkF(q.bx + nx * .2, q.bz + nz * .2, Math.max(groundAt(q.bx, q.bz, 1), fy)); galiDog(g, F, 0, 0, h2); use(i, 'bu', 0); continue;
+        }
+        if (h > .7 && h < .7 + D * .012 && ok(i, 'bc', 1)) {   // a bench with people resting
+          const F = mkF(q.bx, q.bz, Math.max(groundAt(q.bx, q.bz, 1), fy)); galiBench(g, F, 0, .1, 1.6); use(i, 'bu', 1); addColl([[-.85, -.1], [.85, -.1], [.85, .35], [-.85, .35]].map(([u, v]) => [q.bx + ux * u + nx * v, q.bz + uz * u + nz * v]), .5, 'gali', out.coll);
+          const ns = 1 + Math.floor(h2 * 2.4); for (let k = 0; k < ns; k++) { const hv = hsh(k * 3 + 1, Math.round(q.bx * 9)); person(q.bx + ux * (-.45 + k * .9) + nx * .05, q.bz + uz * (-.45 + k * .9) + nz * .05, Math.atan2(-nx, -nz), 'sit', hv < .25, hv, .47); }
+        }
+      }
+      // litter and leaves along the kerb and in the gutter
+      if (GALI.litter > 0) for (let i = 0; i < smp.length; i += 2) { const q = smp[i]; if (!q) continue; const h = hsh(Math.round(q.cx * 7) + sd, Math.round(q.cz * 7)), md = mktAt(q.cx, q.cz); if (h > GALI.litter * (.22 + .45 * md)) continue;
+        const o = h < .12 ? s.hw - .35 : s.hw + .3, x = q.cx + nx * o, z = q.cz + nz * o; galiLitter(g, x, z, (o > s.hw ? fy : .06) + .012, h, 2 + Math.floor(h * 20) % 4); }
+      // free kerb runs for the pushed carts (12 m or more)
+      let r0 = -1; for (let i = 0; i <= smp.length; i++) { const q = smp[i], f = q && q.kc && !q.ku; if (f && r0 < 0) r0 = i; if (!f && r0 >= 0) { if (i - r0 >= 9) { const A = smp[r0], B = smp[i - 1]; out.lanes.push({ x0: A.kx, z0: A.kz, ux, uz, L: B.a - A.a, y: Math.max(groundAt(A.kx, A.kz, 1), fy), nx, nz }); } r0 = -1; } }
+      // pigeons: one flock on a busy market footpath per cell
+      if (GALI.nPig && !out.flocks.length) { const md = mktAt(s.ax, s.az), q = smp[Math.floor(smp.length / 2)]; if (q && q.kc && !q.ku && md > .3 && hsh(gx, gz) < .55 * D) out.flocks.push({ x: q.kx + nx * .8, z: q.kz + nz * .8, y: Math.max(groundAt(q.kx, q.kz, 1), fy), n: 5 + Math.floor(hsh(gz, gx) * 5) }); }
+    }
+  }
+  // plastic chairs and a table outside the real OSM eating places (families and friends sitting)
+  for (const i of SHOPD.eat.get(key) || []) {
+    const px = POI.X[i], pz = POI.Z[i], h = hsh(Math.round(px * 3), Math.round(pz * 3)); if (h > .75 * D) continue;
+    let best = null, bd = 18; for (const s of segs) { const q = closestOnSeg(px, pz, s.ax, s.az, s.bx, s.bz); if (q.d < bd && q.t > .08 && q.t < .92) { bd = q.d; best = { s, q }; } } if (!best) continue;
+    const s = best.s, sd = ((px - s.ax) * s.uz - (pz - s.az) * s.ux) >= 0 ? 1 : -1, ux = s.ux, uz = s.uz, nx = uz * sd, nz = -ux * sd, bo = s.hw + SW - 1.0, x = best.q.x + nx * bo, z = best.q.z + nz * bo;
+    if (!own(x, z)) continue; let okc = true; for (const [u, v] of [[0, 0], [-1.1, -.7], [1.1, -.7], [-1.1, .7], [1.1, .7]]) if (!galiFree(x + ux * u + nx * v, z + uz * u + nz * v, segs, s.r, K)) { okc = false; break; } if (!okc) continue;
+    const y = Math.max(groundAt(x, z, 1), s.fp ? .2 : .06), F = { x, z, y, ux, uz, nx, nz, ry: Math.atan2(ux, uz) }, col = [L3('#ece9e2'), L3('#c8302a'), L3('#2a5ab8'), L3('#2a8a4a')][Math.floor(h * 40) % 4];
+    gPut(g, CYL12, F, 0, 0, .7, .36, .03, .36, col); gPut(g, CYL_LO, F, 0, 0, .35, .04, .7, .04, col); gPut(g, CYL12, F, 0, 0, .02, .22, .03, .22, col);
+    const seats = [[0, -.72, 0], [0, .72, Math.PI], [-.72, 0, Math.PI / 2], [.72, 0, -Math.PI / 2]], nch = 2 + Math.floor(h * 30) % 3;
+    for (let k = 0; k < nch; k++) { const [a, b, r] = seats[k]; galiChair(g, F, a, b, 0, col, r + Math.PI);
+      const hv = hsh(k * 17 + 2, Math.round(px * 13)); if (hv < .6) { const cx = x + ux * a + nx * b, cz = z + uz * a + nz * b, hh = Math.atan2(-(ux * a + nx * b), -(uz * a + nz * b)); out.ppl.push({ x: cx, z: cz, y, h: hh, kind: hv < .3 ? 'sip' : 'sit', look: GLOOK(hv, hv < .22, hv > .1), ph: hv * 20, seat: .45, sc: .94 + hv * .1 }); } }
+  }
+  // original murals on some house compound walls (OSM near layer and the Open Buildings near layer both record their walls)
+  for (const L of [t.mw, t.obNear && t.obNear.mw]) if (L) for (const w of L) {
+    const mx = (w[0] + w[2]) / 2, mz = (w[1] + w[3]) / 2; if (!own(mx, mz)) continue;
+    const h = hsh(Math.round(mx * 2), Math.round(mz * 2)); if (h > GALI.mur) continue;
+    const dx = w[2] - w[0], dz = w[3] - w[1], l = Math.hypot(dx, dz); if (l < 2.2) continue;
+    let sd = 1e9; for (const s of segs) sd = Math.min(sd, closestOnSeg(mx + w[4] * 2, mz + w[5] * 2, s.ax, s.az, s.bx, s.bz).d - s.hw); if (sd > 7) continue;   // only walls that face a street
+    const ux = dx / l, uz = dz / l, k = Math.max(1, Math.round(l / 3.1)), pl = l / k, o = .125, design = Math.floor(hsh(Math.round(mx), Math.round(mz) + 3) * MURAL.n);
+    for (let j = 0; j < k; j++) { const x0 = w[0] + ux * (j * pl + .08) + w[4] * o, z0 = w[1] + uz * (j * pl + .08) + w[5] * o, x1 = w[0] + ux * ((j + 1) * pl - .08) + w[4] * o, z1 = w[1] + uz * ((j + 1) * pl - .08) + w[5] * o, y0 = w[6] + .22, y1 = w[6] + 1.78, uv = MURAL.uv(design + (j % 2) * (h < .12 ? 1 : 0));
+      gm.quadToward([x0, y0, z0], [x1, y0, z1], [x1, y1, z1], [x0, y1, z0], uv, WHITE, mx + w[4] * 5, y0, mz + w[5] * 5); }
+    out.n++; out.murals.push([mx, mz, w[4], w[5], l]);
+  }
+  out.g = g.vc ? galiPack(g) : null; out.gm = gm.vc ? galiPack(gm) : null; out.n += out.carts.length + out.khokha.length;
+  return out;
+}
+function galiPack(g) { return { p: new Float32Array(g.p), n: new Float32Array(g.n), uv: new Float32Array(g.uv), c: new Float32Array(g.c), ix: new Uint32Array(g.ix), vc: g.vc }; }
+function galiMerge(list, old, mat, shadow) {
+  let vc = 0, ic = 0; for (const a of list) { vc += a.vc; ic += a.ix.length; }
+  if (old) { scene.remove(old); old.geometry.dispose(); }
+  if (!vc) return null;
+  const P = new Float32Array(vc * 3), N = new Float32Array(vc * 3), U = new Float32Array(vc * 2), Cc = new Float32Array(vc * 3), I = vc > 65535 ? new Uint32Array(ic) : new Uint16Array(ic);
+  let v = 0, i = 0; for (const a of list) { P.set(a.p, v * 3); N.set(a.n, v * 3); U.set(a.uv, v * 2); Cc.set(a.c, v * 3); for (let k = 0; k < a.ix.length; k++) I[i + k] = a.ix[k] + v; v += a.vc; i += a.ix.length; }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.BufferAttribute(P, 3)); geo.setAttribute('normal', new T.BufferAttribute(N, 3)); geo.setAttribute('uv', new T.BufferAttribute(U, 2)); geo.setAttribute('color', new T.BufferAttribute(Cc, 3)); geo.setIndex(new T.BufferAttribute(I, 1)); geo.computeBoundingSphere();
+  const m = new T.Mesh(geo, mat); m.castShadow = shadow; m.receiveShadow = true; m.name = 'gali'; scene.add(m); return m;
+}
+function galiDropCell(k) { const c = GALI.cells.get(k); if (!c) return; if (c.out) removeColl(c.out.coll); GALI.cells.delete(k); GALI.dirty = true; }
+function galiDropTile(key) { if (!GALI) return; for (const [k, c] of GALI.cells) if (c.tile === key) galiDropCell(k); }
+function galiReset() { if (!GALI) return; for (const k of [...GALI.cells.keys()]) galiDropCell(k); galiCfg(); GALI.dirty = true; }
+
+/* ---- moving thelas, pigeons, steam and lantern glow (pools) ---- */
+function galiInit() {
+  GALI = { cells: new Map(), dirty: true, t: 0, mt: 0, mesh: [null, null, null, null], mural: null, ppl: [], carts: [], khokha: [], lanes: [], flocks: [], glow: [], movers: [], pigs: [], pc: -1, pz: -1, gen: 0 };
+  galiCfg();
+  // moving carts: one merged mesh per cart (kinds vary), pushed by a walking vendor
+  for (let i = 0; i < 4; i++) { const g = new GB(), h = (i * .37 + .11) % 1; galiCart(g, { x: 0, z: 0, y: 0, ux: 0, uz: 1, nx: 1, nz: 0, ry: 0 }, 0, 0, [0, 2, 1, 4][i], h, i % 2 === 0, true);
+    const m = new T.Mesh(g.build(), matP); m.visible = false; m.castShadow = true; scene.add(m); GALI.movers.push({ m, lane: null, s: 0, dir: 1, v: .55, wait: 0, look: GLOOK(h + .3, false, true), ph: 0, kind: [0, 2, 1, 4][i] }); }
+  // pigeons: body and wings as two instanced meshes (the wings only while flying)
+  const pg = new GB(), W = [1, 1, 1], GR = L3('#8a9098'), GD2 = L3('#5a6068'), NK = L3('#4a7a6a');
+  pg.add(SPH_LO, M4(0, .11, 0, .085, .075, .15), GR, PW); pg.add(SPH_LO, M4(0, .17, .11, .05, .05, .055), GD2, PW); pg.add(SPH_LO, M4(0, .145, .08, .055, .05, .05), NK, PW);
+  pg.add(BOX, M4(0, .165, .165, .015, .012, .03), L3('#2a2a2a'), PW); pg.add(BOX, M4(0, .1, -.16, .07, .012, .11, 0, .2), GD2, PW); for (const s of [-1, 1]) pg.add(BOX, M4(s * .03, .03, .02, .012, .06, .012), L3('#c85a5a'), PW);
+  const wg = new GB(); for (const s of [-1, 1]) wg.add(BOX, M4(s * .14, .04, 0, .22, .012, .12, 0, 0, s * .35), GR, PW);
+  const pm = new T.MeshLambertMaterial({ vertexColors: true }), pm2 = new T.MeshLambertMaterial({ vertexColors: true }), pb = new T.InstancedMesh(pg.build(), pm, 40), pw = new T.InstancedMesh(wg.build(), pm2, 40);
+  for (let i = 0; i < 40; i++) pb.setColorAt(i, new T.Color().setScalar(.7 + hsh(i, 9) * .5)); pb.instanceColor.needsUpdate = true;   // before count = 0 (r128 sizes instanceColor by count)
+  for (const m of [pb, pw]) { m.count = 0; m.frustumCulled = false; m.instanceMatrix.setUsage(T.DynamicDrawUsage); scene.add(m); }
+  GALI.pb = pb; GALI.pw = pw;
+  for (let i = 0; i < 40; i++) GALI.pigs.push({ f: null, ox: 0, oz: 0, h: 0, ph: i * 1.7, y: 0, vx: 0, vy: 0, vz: 0, tx: 0, tz: 0 });
+  // kettle steam (own small sprite pool) and warm light pools under the lanterns at night
+  const sc = mkCanvas(64, 64), sx = sc.getContext('2d'), gr = sx.createRadialGradient(32, 32, 2, 32, 32, 30); gr.addColorStop(0, 'rgba(255,255,255,.8)'); gr.addColorStop(.5, 'rgba(255,255,255,.28)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 64, 64);
+  const stx = new T.CanvasTexture(sc); GALI.steam = []; for (let i = 0; i < 8; i++) { const s = new T.Sprite(new T.SpriteMaterial({ map: stx, transparent: true, depthWrite: false, opacity: 0, fog: true })); s.visible = false; scene.add(s); GALI.steam.push(s); }
+  GALI.glowMat = new T.MeshBasicMaterial({ color: '#ffb060', map: glowTex, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: 0, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -6 });
+  GALI.gl = new T.InstancedMesh(glowGeo, GALI.glowMat, 64); GALI.gl.count = 0; GALI.gl.frustumCulled = false; scene.add(GALI.gl);
+  for (const m of [MURAL.mat, pm, pm2, GALI.glowMat]) if (!m._hz) { hazeMat(m); m._hz = true; }
+}
+const _g5m = new T.Matrix4(), _g5q = new T.Quaternion(), _g5e = new T.Euler(0, 0, 0, 'YXZ'), _g5v = new T.Vector3(), _g5s = new T.Vector3(1, 1, 1), _g5pose = new Float32Array(24);
+function galiStep(dt) {
+  if (!GALI) galiInit();
+  if (GALI.q !== QLVL) galiReset();
+  const px = PL.veh ? PL.veh.x : PL.x, pz = PL.veh ? PL.veh.z : PL.z, R = GALI.R, C = GALIC, air = (PL.mode === 'air' && !(PL.air && PL.air.kind === 'boat')) || cam.position.y > 90;
+  GALI.t -= dt;
+  if (!air && (GALI.t <= 0 || GALI.want)) {
+    const t0 = performance.now(), full = GALI.t <= 0, need = new Set(); if (full) GALI.t = .3; GALI.want = false;
+    for (let gx = Math.floor((px - R) / C); gx <= Math.floor((px + R) / C); gx++) for (let gz = Math.floor((pz - R) / C); gz <= Math.floor((pz + R) / C); gz++) {
+      const cx = (gx + .5) * C, cz = (gz + .5) * C; if (Math.hypot(cx - px, cz - pz) > R + C * .7) continue;
+      const k = gx * 65536 + gz; need.add(k); const t = TILES.get(Math.floor(cx / TS) + '_' + Math.floor(cz / TS)); if (!t || t.st !== 3 || !t.d) continue;
+      let c = GALI.cells.get(k), obn = !!t.obNear;
+      if (c && (c.tok !== t.g55 || c.obn !== obn)) { galiDropCell(k); c = null; }
+      if (!c) { if (performance.now() - t0 > 2.5) { GALI.want = true; continue; } const seg = galiTileSegs(t); c = { gx, gz, tile: t.key, tok: seg, obn, out: galiGenCell(k, gx, gz, t) }; GALI.cells.set(k, c); GALI.dirty = true; GALI.gen++; }
+    }
+    if (full) for (const [k, c] of [...GALI.cells]) if (Math.hypot((c.gx + .5) * C - px, (c.gz + .5) * C - pz) > R + 160) galiDropCell(k);
+    const pcx = Math.floor(px / C), pcz = Math.floor(pz / C);
+    if (full && (GALI.dirty || pcx !== GALI.pc || pcz !== GALI.pz)) {   // merge the cells in range into four meshes around the player (frustum culling), plus the murals
+      GALI.dirty = false; GALI.pc = pcx; GALI.pz = pcz;
+      const Q = [[], [], [], []], MU = []; GALI.ppl = []; GALI.carts = []; GALI.khokha = []; GALI.lanes = []; GALI.flocks = []; GALI.glow = [];
+      for (const [k, c] of GALI.cells) { if (!need.has(k) || !c.out) continue; const o = c.out;
+        if (o.g) Q[(c.gx >= pcx ? 1 : 0) + (c.gz >= pcz ? 2 : 0)].push(o.g); if (o.gm) MU.push(o.gm);
+        for (const p of o.ppl) GALI.ppl.push(p); for (const p of o.carts) GALI.carts.push(p); for (const p of o.khokha) GALI.khokha.push(p); for (const p of o.lanes) GALI.lanes.push(p); for (const p of o.flocks) GALI.flocks.push(p); for (const p of o.glow) GALI.glow.push(p); }
+      for (let q = 0; q < 4; q++) GALI.mesh[q] = galiMerge(Q[q], GALI.mesh[q], matP, GALI.shadow);
+      GALI.mural = galiMerge(MU, GALI.mural, MURAL.mat, false);
+      for (const m of GALI.movers) if (m.lane && !GALI.lanes.includes(m.lane)) { m.lane = null; m.m.visible = false; }
+    }
+  }
+  const vis = !air; for (const m of GALI.mesh) if (m) m.visible = vis; if (GALI.mural) GALI.mural.visible = vis;
+  galiLive(dt, px, pz, vis);
+}
+function galiLive(dt, px, pz, vis) {
+  const cx = cam.position.x, cz = cam.position.z, R = GALI.R;
+  // people at the stalls, on the benches and chairs (nearest first, capped)
+  if (vis && KPD) {
+    if (!GALI.near || (GALI.nearT -= dt) <= 0) {   // the nearest people, refreshed five times a second
+      GALI.nearT = .2; const L = GALI.ppl, pr = GALI.pplR, near = GALI.near = []; for (const p of L) { const d = Math.hypot(p.x - cx, p.z - cz); if (d < pr) near.push([d, p]); }
+      near.sort((a, b) => a[0] - b[0]); if (near.length > GALI.pplMax) near.length = GALI.pplMax; }
+    for (const e of GALI.near) { const p = e[1], d = e[0] = Math.hypot(p.x - cx, p.z - cz);
+      const t = time + p.ph;
+      if (p.kind === 'sit' || p.kind === 'sip') { clipFor(d); poseAct(_g5pose, p.kind === 'sip' ? 'eat' : 'sit', t); if (p.kind === 'sit') _g5pose[PPOSE.hdY] = Math.sin(t * .3) * .25;
+        _g5e.set(0, p.h, 0); _g5q.setFromEuler(_g5e); _g5m.compose(_g5v.set(p.x, p.y - .45 + (p.seat - .47), p.z), _g5q, _g5s.set(p.sc, p.sc, p.sc)); }
+      else { clipFor(d, (p.ph * 3 | 0) % 3 === 1 ? 'fold' : 'idle'); poseLoco(_g5pose, 0, 0, 0, t); if (p.kind === 'talk' || (p.kind === 'vend' && Math.sin(t * .4) > .55)) poseAct(_g5pose, 'talk', t);
+        const bob = CLIP_USE ? CLIP_OFF[0] * p.sc : 0; _g5e.set(0, p.h + (p.kind === 'vend' ? Math.sin(t * .23) * .5 : 0), 0); _g5q.setFromEuler(_g5e); _g5m.compose(_g5v.set(p.x, p.y + bob, p.z), _g5q, _g5s.set(p.sc, p.sc, p.sc)); }
+      pplPut(p.look, _g5m, _g5pose, d + 2);
+    }
+  }
+  // pushed carts: along a free kerb run, back and forth, stopping for the player
+  const nm = vis ? GALI.nMove : 0;
+  for (let i = 0; i < GALI.movers.length; i++) {
+    const m = GALI.movers[i];
+    if (i >= nm) { if (m.m.visible) m.m.visible = false; m.lane = null; continue; }
+    if (!m.lane) { const c = GALI.lanes.filter(l => { const d = Math.hypot(l.x0 + l.ux * l.L / 2 - px, l.z0 + l.uz * l.L / 2 - pz); return d > 12 && d < R * .6 && !GALI.movers.some(o => o.lane === l); });
+      if (!c.length) { m.m.visible = false; continue; } m.lane = c[Math.floor(Math.random() * c.length)]; m.s = 2.6 + Math.random() * (m.lane.L - 5.2); m.dir = Math.random() < .5 ? 1 : -1; m.wait = 0; m.v = .45 + Math.random() * .25; }
+    const l = m.lane; if (Math.hypot(l.x0 - px, l.z0 - pz) > R + 40) { m.lane = null; m.m.visible = false; continue; }
+    const fx = l.ux * m.dir, fz = l.uz * m.dir, hx = l.x0 + l.ux * m.s + fx * 1.2, hz = l.z0 + l.uz * m.s + fz * 1.2;
+    const blocked = Math.hypot(hx - PL.x, hz - PL.z) < 1.6 || PEDS.some(p => !p.hidden && Math.abs(p.x - hx) < 1 && Math.abs(p.z - hz) < 1);
+    if (m.wait > 0) m.wait -= dt; else if (!blocked) { m.s += m.dir * m.v * dt; m.ph += m.v * dt * 2.2; }
+    if (m.s > l.L - 2.6 || m.s < 2.6) { m.s = clamp(m.s, 2.6, l.L - 2.6); m.dir = -m.dir; m.wait = 2 + Math.random() * 4; }
+    const x = l.x0 + l.ux * m.s, z = l.z0 + l.uz * m.s, h = Math.atan2(fx, fz);
+    m.m.visible = true; m.m.position.set(x, l.y, z); m.m.rotation.set(0, h, 0);
+    const vx = x - fx * 1.75, vz = z - fz * 1.75, d = Math.hypot(vx - cx, vz - cz);
+    if (KPD && d < GALI.pplR + 20) { const mv = m.wait > 0 || blocked ? 0 : m.v; clipFor(d); poseLoco(_g5pose, m.ph, mv, 0, time + i); _g5pose[PPOSE.uaLX] = _g5pose[PPOSE.uaRX] = -.75; _g5pose[PPOSE.faL] = _g5pose[PPOSE.faR] = -.55; _g5pose[PPOSE.uaLZ] = .12; _g5pose[PPOSE.uaRZ] = -.12; _g5pose[PPOSE.chX] += .12;
+      const bob = CLIP_USE ? CLIP_OFF[0] : 0; _g5e.set(0, h, 0); _g5q.setFromEuler(_g5e); _g5m.compose(_g5v.set(vx, l.y + bob, vz), _g5q, _g5s.set(1, 1, 1)); pplPut(m.look, _g5m, _g5pose, d + 2); }
+  }
+  // pigeons: peck and hop around the flock spot; fly off when the player or a car comes close, come back later
+  let np = 0; const NP = vis ? GALI.nPig : 0; GALI.pw.count = 0;
+  if (NP) {
+    const fl = GALI.flocks.filter(f => Math.hypot(f.x - cx, f.z - cz) < 90).sort((a, b) => Math.hypot(a.x - cx, a.z - cz) - Math.hypot(b.x - cx, b.z - cz));
+    let k = 0; for (const f of fl) {
+      if (f.flyT === undefined) f.flyT = -99; const pd = Math.hypot(f.x - PL.x, f.z - PL.z), veh = PL.veh && Math.abs(PL.veh.spd) > 1.5 && pd < 8;
+      if ((pd < 3.5 || veh) && time - f.flyT > 30) { f.flyT = time; if (AMB) AMB.flutter(f.x, f.z); }
+      const flying = time - f.flyT < 7, gone = time - f.flyT < 30 && !flying;
+      if (gone && pd > 14) f.flyT = -99;
+      for (let j = 0; j < f.n && k < NP; j++, k++) {
+        const b = GALI.pigs[k]; if (b.f !== f) { b.f = f; const a = hsh(j, Math.round(f.x)) * 6.28, r = .3 + hsh(Math.round(f.z), j) * 1.4; b.ox = Math.cos(a) * r; b.oz = Math.sin(a) * r; b.h = a * 3; b.tx = b.ox; b.tz = b.oz; }
+        let x, y, z, pitch = 0, fly = false;
+        if (flying) { const u = time - f.flyT, a = b.h; x = f.x + b.ox + Math.cos(a) * u * 4.5; z = f.z + b.oz + Math.sin(a) * u * 4.5; y = f.y + u * (2.2 + (j % 3) * .5) + Math.min(u, .4) * 1.5; fly = true; }
+        else if (gone) continue;
+        else { if (hsh(j, Math.floor(time * .7 + j)) < .04 * dt * 60) { b.tx = clamp(b.ox + (Math.random() - .5) * .6, -1.8, 1.8); b.tz = clamp(b.oz + (Math.random() - .5) * .6, -1.8, 1.8); }
+          const dx = b.tx - b.ox, dz = b.tz - b.oz, dd = Math.hypot(dx, dz); if (dd > .01) { const st = Math.min(dd, .35 * dt); b.ox += dx / dd * st; b.oz += dz / dd * st; b.h = Math.atan2(dx, dz); }
+          x = f.x + b.ox; z = f.z + b.oz; y = f.y + (dd > .01 ? Math.abs(Math.sin(time * 14 + j)) * .02 : 0); pitch = Math.pow(Math.max(0, Math.sin(time * 3.2 + b.ph)), 6) * .7; }
+        _g5e.set(pitch, fly ? Math.atan2(Math.cos(b.h), Math.sin(b.h)) : b.h, 0); _g5q.setFromEuler(_g5e); _g5m.compose(_g5v.set(x, y, z), _g5q, _g5s.set(1, 1, 1)); GALI.pb.setMatrixAt(np, _g5m);
+        if (fly) { _g5s.set(1, Math.sin(time * 28 + j) * 1.3, 1); _g5m.compose(_g5v.set(x, y + .12, z), _g5q, _g5s); GALI.pw.setMatrixAt(GALI.pw.count++, _g5m); _g5s.set(1, 1, 1); }
+        np++;
+      }
+      if (k >= NP) break;
+    }
+  }
+  GALI.pb.count = np; GALI.pb.instanceMatrix.needsUpdate = true; GALI.pw.instanceMatrix.needsUpdate = true;
+  // kettle steam at the nearest khokhas
+  let si = 0; if (vis) for (const k of GALI.khokha) { if (si + 4 > GALI.steam.length) break; const d = Math.hypot(k[0] - cx, k[2] - cz); if (d > 40) continue;
+    for (let j = 0; j < 4; j++) { const S = GALI.steam[si++], f = (time * .5 + j / 4) % 1; S.visible = true; S.position.set(k[0] + Math.sin(j * 2.1 + time) * .05, k[1] + f * .7, k[2] + Math.cos(j * 1.7 + time * .8) * .05); S.scale.setScalar(.12 + f * .35); S.material.opacity = .45 * (1 - f) * Math.min(1, f * 5); } }
+  for (; si < GALI.steam.length; si++) GALI.steam[si].visible = false;
+  // warm light pools under lanterns and khokha bulbs at night
+  let gi = 0; if (vis && NIGHTF > .05) for (const p of GALI.glow) { if (gi >= 64) break; if (Math.abs(p[0] - cx) > 120 || Math.abs(p[1] - cz) > 120) continue; _g5m.compose(_g5v.set(p[0], groundAt(p[0], p[1], 1) + .25, p[1]), _g5q.set(0, 0, 0, 1), _g5s.set(5, 1, 5)); GALI.gl.setMatrixAt(gi++, _g5m); _g5s.set(1, 1, 1); }
+  GALI.gl.count = gi; GALI.gl.instanceMatrix.needsUpdate = true; GALI.glowMat.opacity = NIGHTF * .75;
 }
 /* =================== police (cartoon, non-violent) ===================
    Hitting a person with a vehicle (never a punch) starts it: a whistle, the "POLICE PEECHE HAI" meter and one or two
@@ -15791,10 +16703,10 @@ function airStep(dt, ix, iy) {
     if (c.ground && Math.abs(iy) > .25 && !dn) c.thr = Math.min(1, c.thr + dt * .8);   // v5.2: joystick up or down on the runway also opens the throttle
     const stall = 27;
     // controls: roll and pitch with auto-level
-    c.roll += (ix * (c.ground ? 0 : 1.0) - c.roll) * Math.min(1, dt * 2.2);
+    c.roll += (-ix * (c.ground ? 0 : 1.0) - c.roll) * Math.min(1, dt * 2.2);   // v5.4: stick right = right wing down (5.2/5.3 banked and turned the wrong way)
     if (c.ground) { if (c.V > 30 && iy > .2) c.pitch += iy * .9 * dt; else if (c.V > 38 && c.thr > .5) c.pitch += .12 * dt; c.pitch += (Math.max(0, c.pitch) * .96 - c.pitch); c.pitch = clamp(c.pitch, 0, .25); if (c.V < 30) c.pitch *= Math.exp(-dt * 3); }
     else { c.pitch += iy * .75 * dt; if (Math.abs(iy) < .1) c.pitch += (.004 - c.pitch) * Math.min(1, dt * .6); c.pitch = clamp(c.pitch, -.55, .6); if (c.V < stall) c.pitch -= (stall - c.V) * .025 * dt; }
-    const yawRate = c.ground ? ix * .45 * Math.min(1, c.V / 8) : 9.81 * Math.tan(c.roll) / Math.max(c.V, 22);
+    const yawRate = c.ground ? -ix * .45 * Math.min(1, c.V / 8) : 9.81 * Math.tan(c.roll) / Math.max(c.V, 22);   // yaw falls = turn right on screen
     c.yaw += yawRate * dt;
     let acc = c.thr * 13 - .0026 * c.V * c.V - 9.81 * Math.sin(c.pitch) * .55;
     if (c.ground) acc -= (c.thr < .05 ? 4.5 : .35) * Math.sign(c.V);
@@ -15809,11 +16721,11 @@ function airStep(dt, ix, iy) {
     const lift = c.thr > .75, wantVy = !lift ? -2 : up || go ? 6 : dn ? -4.5 : 0;
     c.vy += (wantVy - c.vy) * Math.min(1, dt * 2);
     const fwd = c.ground ? 0 : iy * 42, side = 0;
-    c.yaw -= -ix * (c.ground ? 0 : 1.2) * dt;
+    c.yaw -= ix * (c.ground ? 0 : 1.2) * dt;   // v5.4: stick right = turn right
     const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), cur = c.vx * fx + c.vz * fz, lat = c.vx * fz - c.vz * fx;
     const nf = cur + (fwd - cur) * Math.min(1, dt * .9), nl = lat * Math.exp(-dt * 2.5);
     c.vx = fx * nf + fz * nl; c.vz = fz * nf - fx * nl;
-    c.pitch += (-(fwd - cur) * .012 - nf * .004 - c.pitch) * Math.min(1, dt * 3); c.roll += (ix * .3 * Math.min(1, Math.abs(nf) / 10 + .3) - c.roll) * Math.min(1, dt * 3);
+    c.pitch += (-(fwd - cur) * .012 - nf * .004 - c.pitch) * Math.min(1, dt * 3); c.roll += (-ix * .3 * Math.min(1, Math.abs(nf) / 10 + .3) - c.roll) * Math.min(1, dt * 3);
     if (c.ground) { c.pitch = c.roll = 0; }
   }
   const px = c.x, pz = c.z, py = c.y;
@@ -16182,7 +17094,7 @@ function boatStep(c, dt, ix, iy) {
   if (up) c.thr = Math.min(1, c.thr + dt * 1.2); if (dn) c.thr = Math.max(-.35, c.thr - dt * .8);
   if (!up && !dn && Math.abs(iy) > .3) c.thr = clamp(c.thr + iy * dt * .8, -.35, 1);   // v5.2: joystick forward / back is throttle too
   const fwd = c.vx * Math.sin(c.yaw) + c.vz * Math.cos(c.yaw);
-  c.yaw -= ix * dt * (.25 + Math.min(1, Math.abs(fwd) / 6) * .7) * Math.sign(fwd || 1) * -1 * bt.turn;
+  c.yaw -= ix * dt * (.25 + Math.min(1, Math.abs(fwd) / 6) * .7) * Math.sign(fwd || 1) * bt.turn;   // v5.4: stick right = bow to the right (was reversed)
   let acc = c.thr * bt.acc - bt.drag * fwd * Math.abs(fwd); const nf = fwd + acc * dt;
   const fx = Math.sin(c.yaw), fz = Math.cos(c.yaw), lat = (c.vx * fz - c.vz * fx) * Math.exp(-dt * 1.8);
   c.vx = fx * nf + fz * lat; c.vz = fz * nf - fx * lat;
@@ -16204,7 +17116,7 @@ function boatStep(c, dt, ix, iy) {
   else { c.x = nx; c.z = nz; }
   c.V = Math.abs(nf); c.ground = true;
   // waves: bob, pitch and roll; the bow lifts with speed
-  c.y = SEA + .05 + Math.sin(time * 1.7 + c.x * .05) * .12; c.pitch = Math.sin(time * 1.3) * .03 + Math.min(.09, hs * .006); c.roll = Math.sin(time * 1.1 + 1) * .05 + ix * Math.min(.12, hs * .01);
+  c.y = SEA + .05 + Math.sin(time * 1.7 + c.x * .05) * .12; c.pitch = Math.sin(time * 1.3) * .03 + Math.min(.09, hs * .006); c.roll = Math.sin(time * 1.1 + 1) * .05 - ix * Math.min(.12, hs * .01);   // v5.4: leans into the turn
   // wake
   WAKE.t -= dt; if (hs > 1.5 && WAKE.t <= 0) { WAKE.t = .12; const w = WAKE.list[WAKE.i++ % WAKE.list.length]; w.m.position.set(c.x - fx * bt.hl, SEA + .1, c.z - fz * bt.hl); w.a = 1; w.s = 1.6 + hs * .08; w.m.visible = true; }
   AIR.ahead[0] = c.vx * 4; AIR.ahead[1] = c.vz * 4;
@@ -17147,7 +18059,7 @@ function step(dt) {
   _ev.set(0, 0, 0); _qv.setFromEuler(_ev); _sv.set(1, 1, 1);
   if (PL.mode === 'foot') { _mv.compose(_pv.set(PL.x, groundAt(PL.x, PL.z, PL.y + .2) + .06, PL.z), _qv, _sv); blobs.setMatrixAt(BLOBN - 1, _mv); } else blobs.setMatrixAt(BLOBN - 1, ZERO);
   blobs.instanceMatrix.needsUpdate = true;
-  writePlayer(dt); pplActors(); lifeRender(dt); gunRender(); shopRender(); noteRender(); linerStep(dt); airRender(dt); boatRender(dt); airMissionRender();
+  writePlayer(dt); pplActors(); lifeRender(dt); galiStep(dt); gunRender(); shopRender(); noteRender(); linerStep(dt); airRender(dt); boatRender(dt); airMissionRender();
   for (const c of CAMELS) {
     c.s += c.dir * .9 * dt; if (c.s > c.x1) c.dir = -1; if (c.s < c.x0) c.dir = 1;
     const bp = beachPt(c.s, .55), b2 = beachPt(c.s + c.dir, .55); c.x = bp[0]; c.z = bp[1]; c.ph += dt * 3.2;
@@ -17170,7 +18082,8 @@ function step(dt) {
   if (state === 'play') { hud(dt); if (frameNo % 2 === 0) drawMap(); bubbles(dt); }
   pplEnd();
   engineUpdate();
-  if (AC && waveG) { const dz = coastDist(); waveG.gain.setTargetAtTime(soundOn ? clamp(1 - dz / 160, 0, 1) * (.05 + .04 * Math.max(0, wash)) : 0, AC.currentTime, .2); ambG.gain.setTargetAtTime(soundOn ? .05 : 0, AC.currentTime, .3); }
+  if (AC && waveG) { const dz = coastDist(); waveG.gain.setTargetAtTime(soundOn ? clamp(1 - dz / 160, 0, 1) * (.02 + .03 * Math.max(0, wash)) : 0, AC.currentTime, .2); ambG.gain.setTargetAtTime(soundOn ? .02 : 0, AC.currentTime, .3); }   // v5.5: quieter, the street ambience below carries the place
+  ambStep(dt);
 }
 let msStream = 0, coastT = 0, coastD = 999;
 function coastDist() { if (time - coastT > .5) { coastT = time; const c = coastNear(cam.position.x, cam.position.z, 300); coastD = c ? c.d : 999; } return coastD; }
