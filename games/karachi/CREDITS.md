@@ -17,9 +17,19 @@ shop fronts, signs, effects, sound and music made in the page) is our own work.
   `index.html` with its licence header (SMAA on HIGH).
 - ez-tree v1.1.0 by Daniel Greenheck (https://github.com/dgreenheck/ez-tree), MIT licence, generator code inlined in
   `index.html` (its image files are not used).
+- meshoptimizer 1.3 by Arseny Kapoulkine (https://github.com/zeux/meshoptimizer), MIT licence: `vendor/meshopt_decoder.js`
+  (runtime decoder, licence in `vendor/licenses/LICENSE-meshoptimizer.txt`). The vehicle models in `kdata/rz/v_*.js` were
+  compressed offline with its `gltfpack` tool (v5.3).
 
 ## 3D models
 - People: MakeHuman base mesh, CC0 1.0 (our own clothes, GPU skinning) in `kdata/people.js`.
+- People's motion clips (v5.3): Quaternius **Universal Animation Library** and **Universal Animation Library 2**
+  (Standard versions), CC0 1.0 (the licence file in each zip says "CC0 1.0 Universal (CC0 1.0) Public Domain Dedication";
+  downloaded from the author's own uploads on OpenGameArt: https://opengameart.org/content/universal-animation-library and
+  https://opengameart.org/content/universal-animation-library-2; author site https://quaternius.com). 19 clips (idle, folded
+  arms, phone call, talking, walk, jog, sprint, sit, sit and talk, drive, guard, jab, cross, hit reaction, fall, get up, swim,
+  carry, drink) were retargeted offline onto our MakeHuman rig and stored as angle tracks in `kdata/anim.js`; no Quaternius
+  mesh is shipped.
 - Airliner shell "Baaz": 3D aircraft model by amvlab (https://github.com/amvlab/aircraft-models), CC BY 4.0, modified
   (renamed, repainted, re-oriented and scaled); licence in `vendor/licenses/amvlab-aircraft-models-CC-BY-4.0.txt`.
 - Cars, bikes, rickshaws, buses, boats, the Do Talwar and Teen Talwar monuments and all other landmarks: our own models
@@ -39,6 +49,8 @@ Resized and repacked into `kdata/rz/` (plaster and shutter in greyscale):
 - rusty_corrugated_iron "Rusty Corrugated Iron" by Charlotte Baglioni
 - HDRIs: abandoned_tank_farm_03 (day) by Sergej Majboroda, cedar_bridge_sunset_2 (dusk) by Dario Barresi,
   cobblestone_street_night (night) by Greg Zaal and Jenelle van Heerden
+
+Version 5.3 added no new textures: the rooftop clutter (stair rooms, dishes, solar panels, washing lines) is our own geometry.
 
 Version 5.0 added no new third-party files: the new shop fronts, night windows, sky palette, monument lights and greenery
 are drawn in code.
