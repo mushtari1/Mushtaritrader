@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#140a2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="description" content="Mushtari Games: 13 original casual games in one app. Pinball, sliding puzzle, Klondike solitaire, 3D roller ball, colour splitter, fruit slicing, kitchen cooking, Ludo, block puzzle, Rung (Court Piece), marble shooter, word search and a 3D runner.">
+<meta name="description" content="Mushtari Games: 14 original casual games in one app. Pinball, sliding puzzle, Klondike solitaire, 3D roller ball, colour splitter, fruit slicing, kitchen cooking, Ludo, block puzzle, Rung (Court Piece), marble shooter, word search, a 3D runner and Super Mushtari, a 2D run-and-jump game.">
 <title>Mushtari Games</title>
 <link rel="icon" href="icon-192.png">
 <style>
@@ -109,11 +109,11 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;background:none}
   <canvas id="mbg"></canvas>
   <div id="mwrap">
     <a class="upd hide" id="upd"></a>
-    <div class="logo"><div class="l1">MUSHTARI</div><div class="l2">GAMES</div><div class="l3">13 khel, ek app</div></div>
+    <div class="logo"><div class="l1">MUSHTARI</div><div class="l2">GAMES</div><div class="l3">14 khel, ek app · v1.8</div></div>
     <div class="tog"><button id="tsnd"></button><button id="tmus"></button><button id="tgfx"></button></div>
     <div class="vol" id="mvol"></div>
     <div id="grid"></div>
-    <a class="dl" id="dl" href="https://mushtaritrader.com/games/all/Mushtari-Games.apk?v=10">Download APK (Android App)</a>
+    <a class="dl" id="dl" href="https://mushtaritrader.com/games/all/Mushtari-Games.apk?v=11">Download APK (Android App)</a>
     <div class="site">mushtaritrader.com</div>
     <div class="foot">Koi ads nahi. Koi purchase nahi. Bas khel!</div>
     <button class="ucheck hide" id="ucheck">Update check karein</button><div class="umsg" id="umsg"></div>
@@ -409,9 +409,19 @@ $('pn').addEventListener('click', e => {
   else if (cur && cur.onPanel) cur.onPanel(a);
 });
 function pause() {
-  if (state !== 'game' || paused) return; paused = true; state = 'paused';
+  if (state !== 'game' || paused) return;
+  if (cur && cur.onPause) { cur.onPause(); return; } // Super Mushtari pauses itself (inside its iframe)
+  paused = true; state = 'paused';
   showPanel(`<div class="pt">Ruko!</div><div class="ps">Game paused</div><div class="row2">${sndBtn()}${musBtn()}</div><div class="vol" style="margin:10px 0 0">${volHtml()}</div><button class="bt go" data-a="resume">Jaari rakho</button><button class="bt" data-a="restart">Naya khel</button><button class="bt" data-a="how">Kaise khelein?</button><button class="bt" data-a="home">Home</button>`);
 }
+// Android back button (MainActivity -> BackResult): true = the page used it; false = on the menu, so the app closes.
+// In a game: first back pauses, the next one goes to the menu. A game with onBack (Super Mushtari) decides itself.
+window.__hubBack = () => {
+  if (state === 'menu') { if (!$('ov').classList.contains('hide')) { hidePanel(); return true; } return false; }
+  if (cur && cur.onBack) return cur.onBack();
+  if (state === 'game') { pause(); return true; }
+  goMenu(); return true;
+};
 $('hpause').onclick = () => { AU.init(); SFX.tap(); pause(); };
 $('hback').onclick = () => { SFX.tap(); if (cur && cur.back && cur.back()) return; goMenu(); };
 $('tsnd').onclick = () => { AU.init(); AU.setSound(!AU.sound); refreshTog(); SFX.tap(); };
@@ -577,6 +587,7 @@ function drawIcon(c, S, fg) {
 <script src="js/moti.js"></script>
 <script src="js/lafz.js"></script>
 <script src="js/daud.js"></script>
+<script src="js/super.js"></script>
 <script>
 resize(); readInsets(); refreshTog();
 (() => { const sp = $('splash'); if (QS.get('test') || QS.get('icon')) { sp.remove(); return; } setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 500); }, 1250); })();
