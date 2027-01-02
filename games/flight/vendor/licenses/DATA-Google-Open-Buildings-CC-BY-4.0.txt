@@ -1,0 +1,6 @@
+Google Open Buildings v3 (https://sites.research.google/open-buildings/)
+Building footprints in kdata/b/ and in the baked ground texture kdata/ground.js.
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/
+(the dataset is also offered under ODbL v1.0). Modified: footprints were simplified to oriented boxes / small polygons,
+clipped to 1 km tiles and filtered where OpenStreetMap already has a building.
+Credit shown in the game: "Google Open Buildings (CC BY 4.0)".

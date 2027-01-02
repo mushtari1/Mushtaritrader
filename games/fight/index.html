@@ -274,7 +274,7 @@ body.fighter #thr .tv{color:#ffd36b}
 </div>
 <div id="fhang" class="hide">
   <div id="upd" class="hide"><div id="upd-t">NAYA UPDATE AAYA HAI</div><small>Download ke baad file par tap karein &rarr; Install (Update). Aap ka data mehfooz rahega.</small></div>
-  <div id="hgSet" class="hide"><button class="x" id="hgSetX" type="button" aria-label="Band karein">&times;</button><h3>SETTINGS</h3><div id="hgSetB"></div><p style="margin:8px 0 0;font-size:13px;opacity:.75">Mushtari Jet Fighter v2.0 &middot; sikke sirf mission jeet kar milte hain.</p></div>
+  <div id="hgSet" class="hide"><button class="x" id="hgSetX" type="button" aria-label="Band karein">&times;</button><h3>SETTINGS</h3><div id="hgSetB"></div><p style="margin:8px 0 0;font-size:13px;opacity:.75">Mushtari Jet Fighter v2.3 &middot; sikke sirf mission jeet kar milte hain.<br>Naqsha: &copy; OpenStreetMap contributors (ODbL) &middot; Imaratein: Google Open Buildings (CC BY 4.0) &middot; three.js (MIT) &middot; FastNoiseLite (MIT) &middot; postprocessing SMAA (zlib)</p></div>
 
   <div id="hgTop"><button class="hbtn" id="hgBack" type="button">&#9881; Settings</button><h2>HANGAR<small>MUSHTARI JET FIGHTER &middot; مشتری جیٹ فائٹر</small></h2><div class="coin"><i></i><span id="hgCoins">0</span></div></div>
   <div id="hgStat"><div id="hgName">SHAHEEN</div><div id="hgCls"></div><div id="hgBars"></div><div id="hgRow"><button class="hbtn" id="hgPaint" type="button">Rang: Grey</button></div><div id="hgNote">Sikke sirf mission jeet kar milte hain.</div></div>
@@ -305,7 +305,7 @@ body.fighter #thr .tv{color:#ffd36b}
 <div class="panel" id="start">
   <div class="card">
 
-    <div class="kicker">Mushtari Games &middot; v2.2</div>
+    <div class="kicker">Mushtari Games &middot; v2.3</div>
     <h1>MUSHTARI<span>FLIGHT SIMULATOR</span></h1>
     <p>Jinnah Airport se uraan: poora Karachi aur sara Pakistan, Lahore se Skardu tak. Naqshe se manzil chuno, AUTO se pohncho, khud utaro.</p>
     <div class="sec">JAHAZ CHUNEIN</div>
@@ -318,8 +318,8 @@ body.fighter #thr .tv{color:#ffd36b}
     <div class="sec">MISSION CHUNEIN</div>
     <div class="mis" id="mis"></div>
     <div class="keys"><div>Joystick: nose upar/neeche, ghumao</div><div>Daayein slider: throttle</div><div class="kb">Computer: W/S pitch, A/D roll, Q/E rudder, Shift/Ctrl ya +/- throttle, G gear, F flaps, B brake, C camera, M naqsha, Z autopilot, T waqt tez, P pause</div><div>Chhota naqsha dabao: poora Karachi ka naqsha</div></div>
-    <div><a class="dl" id="dl" href="https://mushtaritrader.com/games/fight/Mushtari-Fight.apk?v=6">Android App download karein (APK)</a></div>
-    <p style="font-size:12px;opacity:.6;margin:8px 0 0">Naqsha: &copy; OpenStreetMap contributors (ODbL) &middot; zameen ki unchai: SRTM (Mapzen/Tilezen terrain tiles) &middot; sahil: Natural Earth (public domain)<br>Graphics: three.js r128 (MIT) &middot; FastNoiseLite (MIT, Jordan Peck) &middot; baaki sab original, code se bana</p>
+    <div><a class="dl" id="dl" href="https://mushtaritrader.com/games/fight/Mushtari-Fight.apk?v=7">Android App download karein (APK)</a></div>
+    <p style="font-size:12px;opacity:.6;margin:8px 0 0">Naqsha: &copy; OpenStreetMap contributors (ODbL) &middot; zameen ki unchai: SRTM (Mapzen/Tilezen terrain tiles) &middot; sahil: Natural Earth (public domain) &middot; Imaratein: OpenStreetMap (ODbL) + Google Open Buildings (CC BY 4.0) &middot; <br>Graphics: three.js r128 (MIT) &middot; postprocessing SMAA (zlib) &middot; FastNoiseLite (MIT, Jordan Peck) &middot; baaki sab original, code se bana</p>
   </div>
 </div>
 <div class="panel hide" id="res">
@@ -343,7 +343,7 @@ body.fighter #thr .tv{color:#ffd36b}
 </div>
 <div class="hide" id="mapP">
   <canvas id="fm"></canvas>
-  <div id="fmTop">PAKISTAN KA NAQSHA<small>&copy; OpenStreetMap contributors (ODbL) &middot; Natural Earth &middot; SRTM</small></div>
+  <div id="fmTop">PAKISTAN KA NAQSHA<small>&copy; OpenStreetMap contributors (ODbL) &middot; Google Open Buildings (CC BY 4.0) &middot; Natural Earth &middot; SRTM</small></div>
   <div id="fmZ"><button id="fmIn" type="button" aria-label="Zoom in">+</button><button id="fmOut" type="button" aria-label="Zoom out">&minus;</button><button id="fmMe" type="button" aria-label="Jahaz par">&#9673;</button></div>
   <div id="fmBar"><select id="fmList" aria-label="Mashhoor jagah"></select><span id="fmD"></span><button class="go hide" id="fmAP" type="button">AUTO &#9992;</button><button class="go alt hide" id="fmClr" type="button">Manzil hatao</button><button class="go" id="fmX" type="button">Wapas uraan (M)</button></div>
 </div>
@@ -355,22 +355,24 @@ body.fighter #thr .tv{color:#ffd36b}
     <p style="font-size:14px;opacity:.8">Tilt: phone jhuka kar jahaz chalao. Pitch Ulta: joystick upar = nose neeche (pilot style).</p>
   </div>
 </div>
-<script src="three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>window.THREE||document.write('<script src="three.min.js"><\/script>')</script>
 <script src="vendor/FastNoiseLite.js"></script>
+<script src="vendor/postprocessing-smaa.js"></script>
 <script>
 // Karachi map data (© OpenStreetMap contributors, ODbL; heights: open SRTM-derived terrain tiles). Plain script files so it also runs from file:// in the app.
-window.KDEM = d => window.__KDEM = d; window.KMAP = d => window.__KMAP = d; window.KBLK = d => window.__KBLK = d; window.KLAB = d => window.__KLAB = d; window.KTRE = d => window.__KTRE = d; window.KPK = d => window.__KPK = d;
+window.KDEM = d => window.__KDEM = d; window.KMAP = d => window.__KMAP = d; window.KBLK = d => window.__KBLK = d; window.KLAB = d => window.__KLAB = d; window.KTRE = d => window.__KTRE = d; window.KPK = d => window.__KPK = d; window.KGND = d => window.__KGND = d; window.KOBI = d => window.__KOBI = d;
 function KBOOT(main) {
   const M = window.__KMAP, el = document.getElementById('load');
   if (!M || !window.__KDEM || !window.__KBLK || !window.__KPK) { el.textContent = 'Karachi / Pakistan ka map (kdata) nahi mila.'; return; }
   const jobs = [], P = window.__KPK;
   for (const f of ['dem', 'tex', 'msk']) jobs.push(new Promise((ok, bad) => { const im = new Image(); im.onload = () => { P[f + 'Img'] = im; delete P[f]; ok(); }; im.onerror = bad; im.src = P[f]; }));
   for (const k of ['fine', 'coarse']) for (const f of ['day', 'night', 'mask']) jobs.push(new Promise((ok, bad) => { const im = new Image(); im.onload = () => { M[k][f + 'Img'] = im; ok(); }; im.onerror = bad; im.src = M[k][f]; }));
+  if (window.__KGND) jobs.push(new Promise(ok => { const im = new Image(); im.onload = () => { M.fine.gndImg = im; delete window.__KGND; ok(); }; im.onerror = () => ok(); im.src = window.__KGND; }));   // v2.4 baked aerial ground
   Promise.all(jobs).then(() => { for (const k of ['fine', 'coarse']) for (const f of ['day', 'night', 'mask']) delete M[k][f]; main(); }, () => { el.textContent = 'Map load nahi hua.'; });
 }
 </script>
-<script src="/games/shared/kdata/dem.js"></script><script src="/games/shared/kdata/maptex.js"></script><script src="/games/shared/kdata/blocks.js"></script><script src="/games/shared/kdata/labels.js"></script><script src="/games/shared/kdata/trees.js"></script><script src="/games/shared/kdata/pk.js"></script>
+<script src="kdata/dem.js"></script><script src="kdata/maptex.js"></script><script src="kdata/blocks.js"></script><script src="kdata/labels.js"></script><script src="kdata/trees.js"></script><script src="kdata/pk.js"></script><script src="kdata/ground.js"></script><script src="kdata/obidx.js"></script>
 <script>
 function MAIN() {
 const $ = id => document.getElementById(id);
@@ -592,6 +594,8 @@ function makePost(R, THREE_) {
     let bw = P.w / (o.bloomDiv || 2), bh = P.h / (o.bloomDiv || 2);
     for (let i = 0; i < P.levels; i++) { P.bl.push(P.makeRT(bw, bh, false)); P.bu.push(P.makeRT(bw, bh, false)); bw /= 2; bh /= 2; }
     comp.uniforms.uRes.value.set(P.w, P.h);
+    if (P.rtOut) { P.rtOut.dispose(); P.rtOut = null; }
+    if (o.smaa && P.smaaFx) { P.rtOut = new T_.WebGLRenderTarget(P.w, P.h, { type: T_.UnsignedByteType, format: T_.RGBAFormat, minFilter: T_.LinearFilter, magFilter: T_.LinearFilter, depthBuffer: false, stencilBuffer: false }); P.smaaFx.setSize(P.w, P.h); }
   };
   // render: scene -> HDR target -> bloom chain -> composite to the screen
   P.render = (scene, cam) => {
@@ -603,7 +607,8 @@ function makePost(R, THREE_) {
     let low = P.bl[n - 1];
     for (let i = n - 2; i >= 0; i--) { up.uniforms.tSrc.value = P.bl[i].texture; up.uniforms.tLow.value = low.texture; up.uniforms.uTexel.value.set(1 / low.width, 1 / low.height); pass(up, P.bu[i]); low = P.bu[i]; }
     comp.uniforms.tScene.value = P.rt.texture; comp.uniforms.tBloom.value = low.texture;
-    pass(comp, null);
+    if (P.rtOut && P.smaaFx) { pass(comp, P.rtOut); P.smaaFx.render(R, P.rtOut, null, 0); }   // v2.4: SMAA as the last step
+    else pass(comp, null);
   };
   return P;
 }
@@ -662,14 +667,22 @@ return mix(c,fogColor+fogSunCol*pow(max(dot(dh,fogSunDir),0.),6.),f);}
 const FOGU = patchFogChunk(T);
 const POST = makePost(R, T);
 if (POST.enabled) R.toneMapping = T.NoToneMapping;   // ACES + grade happen in the composite pass
+// v2.4: SMAA anti-aliasing (MEDIUM and HIGH) from pmndrs postprocessing v6.25.0 (zlib licence, vendor/postprocessing-smaa.js)
+if (POST.enabled && window.POSTPROCESSING && POSTPROCESSING.SMAAEffect) try {
+  const PP = POSTPROCESSING, si = new Image(), ai = new Image(); let n = 0;
+  si.onload = ai.onload = () => { if (++n < 2) return; try { const fx = new PP.SMAAEffect(si, ai, PP.SMAAPreset.HIGH, PP.EdgeDetectionMode.COLOR), ep = new PP.EffectPass(new T.PerspectiveCamera(), fx); ep.renderToScreen = true; ep.encodeOutput = false; ep.initialize(R, false, T.UnsignedByteType); POST.smaaFx = ep; setTimeout(() => { try { setupGfx(); } catch (e) { } }, 0); } catch (e) { console.warn('smaa', e); } };
+  si.src = PP.SMAAEffect.searchImageDataURL; ai.src = PP.SMAAEffect.areaImageDataURL;
+} catch (e) { console.warn('smaa', e); }
 // graphics quality: HIGH (reflections, MSAA, 5 bloom levels, 2048 soft shadows) or LOW (mid-range phones)
-const QS = { high: { scale: 1, msaa: true, levels: 5, bloomDiv: 2, refl: .42, shadow: 2048, det: 256, cloud2: true }, low: { scale: .8, msaa: false, levels: 3, bloomDiv: 4, refl: 0, shadow: 1024, det: 128, cloud2: false } };
-let GFX = (() => { const q = new URLSearchParams(location.search).get('gfx'); if (q === 'low' || q === 'high') return q; try { const g = (JSON.parse(localStorage.getItem('mushtariFlightSettings')) || {}).gfx; if (g === 'low' || g === 'high') return g; } catch (e) {} return (Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 900 || (navigator.hardwareConcurrency || 8) <= 4) ? 'low' : 'high'; })();
+const QS = { high: { scale: 1, msaa: true, smaa: true, levels: 5, bloomDiv: 2, refl: .42, shadow: 2048, det: 256, cloud2: true, pr: 2.5 }, med: { scale: .9, msaa: false, smaa: true, levels: 4, bloomDiv: 3, refl: 0, shadow: 1024, det: 256, cloud2: false, pr: 2 }, low: { scale: .8, msaa: false, smaa: false, levels: 3, bloomDiv: 4, refl: 0, shadow: 1024, det: 128, cloud2: false, pr: 2 } };
+const GFXOK = q => q === 'low' || q === 'med' || q === 'high', GFXN = { high: 'HIGH', med: 'MEDIUM', low: 'LOW' };
+let GFX = (() => { const q = new URLSearchParams(location.search).get('gfx'); if (GFXOK(q)) return q; try { const g = (JSON.parse(localStorage.getItem('mushtariFlightSettings')) || {}).gfx; if (GFXOK(g)) return g; } catch (e) {} return (Math.min(screen.width, screen.height) * (devicePixelRatio || 1) < 900 || (navigator.hardwareConcurrency || 8) <= 4) ? 'low' : (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 'med' : 'high'; })();
+if (QS[GFX].pr > 2) { PR = Math.min(devicePixelRatio || 1, QS[GFX].pr); R.setPixelRatio(PR); }   // v2.4: sharper picture on HIGH
 const DET = makeDetailTex(T, QS[GFX].det, 7);
 const scene = new T.Scene();
 const cam = new T.PerspectiveCamera(60, 1, 1, 42000); cam.layers.enable(1);   // layer 1: city detail the water reflection skips
 scene.add(cam);
-const MAXANI = Math.min(8, R.capabilities.getMaxAnisotropy());
+const MAXANI = Math.min(GFX === 'high' ? 16 : GFX === 'med' ? 8 : 4, R.capabilities.getMaxAnisotropy());   // v2.4: 16x anisotropic filtering on HIGH
 const HOR = col('#b9d3ea'), ZEN = col('#2f6fc4'), SUNC = col('#fff1d6'), SUN = new V3(-.35, .75, .45).normalize();
 scene.fog = new T.FogExp2(HOR.clone(), .00008);
 const OUT = '\ngl_FragColor=vec4(c,1.);\n#include <tonemapping_fragment>\n#include <encodings_fragment>\n}';
@@ -830,7 +843,12 @@ const um = u => TA * (.28 * u + .72 * u * u * u);
 function uinv(s) { let u = clamp(s, -1, 1); for (let i = 0; i < 10; i++) u -= (.72 * u * u * u + .28 * u - s) / (2.16 * u * u + .28); return u; }
 const HG = new Float32Array((TN + 1) * (TN + 1));
 const mapT = (img, srgb = true, mip = true) => { const t = new T.Texture(img); t.flipY = false; if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = MAXANI; if (!mip) { t.generateMipmaps = false; t.minFilter = T.LinearFilter; } t.needsUpdate = true; return t; };
-const MAPTX = { fd: mapT(KM.fine.dayImg), cd: mapT(KM.coarse.dayImg), fn: mapT(KM.fine.nightImg), cn: mapT(KM.coarse.nightImg), fm: mapT(KM.fine.maskImg, false), cm: mapT(KM.coarse.maskImg, false) };
+// v2.4: the fine Karachi ground is an aerial-style bake (kdata/ground.js, 4096 px): OSM roads and rail at their real widths,
+// every OSM and Google Open Buildings footprint as a roof with contact shadow, dusty ground with noise. LOW uses it at 2048 px.
+const GNDTX = (() => { const im = KM.fine.gndImg; if (!im) return null; const mx = Math.min(GFX === 'low' ? 2048 : 4096, R.capabilities.maxTextureSize); let src = im;
+  if (im.width > mx) { const c = document.createElement('canvas'); c.width = c.height = mx; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, mx, mx); src = c; }
+  return mapT(src); })();
+const MAPTX = { fd: GNDTX || mapT(KM.fine.dayImg), cd: mapT(KM.coarse.dayImg), fn: mapT(KM.fine.nightImg), cn: mapT(KM.coarse.nightImg), fm: mapT(KM.fine.maskImg, false), cm: mapT(KM.coarse.maskImg, false) };
 const box4 = B => new T.Vector4(B.x0, B.z0, 1 / (B.x1 - B.x0), 1 / (B.z1 - B.z0));
 const GEOU = { uApc: { value: new T.Vector2(...APC) }, uApd: { value: new T.Vector2(...APD) }, uApn: { value: new T.Vector2(...APN) }, uFB: { value: box4(KM.fine) }, uCB: { value: box4(KM.coarse) }, uPKB: { value: box4(PKB) } };
 // GLSL: world xz -> geo xz, and the fine/coarse blend factor
@@ -867,7 +885,7 @@ const terr = (() => {
   { vec3 dc=mc;
     dc=mix(dc,vec3(.36,.29,.2)*(.75+.5*dB),hill*.55);                                                        // rocky brown hills (Kirthar, Orangi, Manghopir)
     dc=mix(dc,dc*vec3(1.1,1.03,.86),smoothstep(.5,.75,dB)*.35);
-    diffuseColor.rgb=dc*.8*(.86+.28*dA)*(.88+.24*dB)*(.9+.2*dC); }
+    diffuseColor.rgb=dc*mix(.8,.66,fw)*(.86+.28*dA)*(.88+.24*dB)*(.9+.2*dC); diffuseColor.rgb*=1.-.24*fw*(1.-smoothstep(1400.,3800.,length(vWP-cameraPosition))); }   // v2.4: streets and yards darker than the roofs near the plane
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.3,.26,.21)*(.55+.7*rk),smoothstep(.16,.42,slope)*.7);
   diffuseColor.rgb*=1.-.18*smoothstep(.05,.3,slope)*(1.-rk);
   { float dd=length(vWP-cameraPosition), f=1.-smoothstep(120.,1100.,dd); float hf=texture2D(uDet,vWP.xz/3.7).r*.55+texture2D(uDet,vWP.xz/1.35).b*.45; diffuseColor.rgb*=mix(1.,.74+.52*hf,f); }`)
@@ -1059,7 +1077,7 @@ function pkInside(lv, i, j) {   // whole node inside the Karachi square?
   const sz = (PKROOT >> lv) * PKST, x0 = PKB.x0 + i * sz, z0 = PKB.z0 + j * sz;
   return inKSq(wX(x0, z0), wZ(x0, z0)) && inKSq(wX(x0 + sz, z0), wZ(x0 + sz, z0)) && inKSq(wX(x0, z0 + sz), wZ(x0, z0 + sz)) && inKSq(wX(x0 + sz, z0 + sz), wZ(x0 + sz, z0 + sz));
 }
-const PKQ = { high: { k: 1.9, bud: 8 }, low: { k: 1.45, bud: 5 } };
+const PKQ = { high: { k: 1.9, bud: 8 }, med: { k: 1.7, bud: 6 }, low: { k: 1.45, bud: 5 } };
 function pkUpdate(force) {
   pkFrame++;
   const cp = cam.position, cgx = gX(cp.x, cp.z), cgz = gZ(cp.x, cp.z), ch = Math.max(0, cp.y - 300), LK = PKQ[GFX].k, req = [], show = [];
@@ -1341,19 +1359,20 @@ const signTex = canvasTex(512, 256, x => {
 });
 const FMAT = {};
 function facadeMat(key, map, lit, cool, glass) {
-  const U = { uR: { value: new T.Vector4(...FAC_RECT[key]) }, uLit: { value: lit }, uWinI: { value: 0 }, uCool: { value: cool }, uVar: { value: glass ? .1 : .3 } };
+  const U = { uR: { value: new T.Vector4(...FAC_RECT[key]) }, uLit: { value: lit }, uWinI: { value: 0 }, uCool: { value: cool }, uVar: { value: glass ? .1 : .3 }, uDk: { value: glass ? 0 : key === 'sh' ? .15 : .42 } };
   const m = glass ? new T.MeshStandardMaterial({ map, vertexColors: true, metalness: .62, roughness: .14, envMapIntensity: 1.3 }) : new T.MeshLambertMaterial({ map, vertexColors: true });
   m.extensions = { derivatives: true };
   m.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vWY;').replace('#include <fog_vertex>', '#include <fog_vertex>\nvWY=(modelMatrix*vec4(transformed,1.)).y;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uR;uniform float uLit,uWinI,uCool,uVar;varying float vWY;float gWin,gH1,gH2,gFw;')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec4 uR;uniform float uLit,uWinI,uCool,uVar,uDk;varying float vWY;float gWin,gH1,gH2,gFw;')
       .replace('#include <map_fragment>', `#include <map_fragment>
   { vec2 cu=vUv*4.; vec2 ci=floor(cu),cf=fract(cu);
     gH1=fract(sin(dot(ci,vec2(12.9898,78.233)))*43758.5453); gH2=fract(gH1*31.71+.17);
     gWin=step(uR.x,cf.x)*step(cf.x,uR.y)*step(uR.z,cf.y)*step(cf.y,uR.w);
     vec2 fw2=fwidth(cu); gFw=clamp((max(fw2.x,fw2.y)-.7)*.8,0.,1.);              // fade per-window detail once a cell is about a pixel
     diffuseColor.rgb*=mix(1.+(gH2-.5)*uVar*gWin,1.,gFw);
+    diffuseColor.rgb*=mix(1.-uDk*gWin,1.-uDk*(uR.y-uR.x)*(uR.w-uR.z),gFw);   // v2.4: darker window glass
     diffuseColor.rgb*=.6+.4*smoothstep(${FLAT.toFixed(1)},${(FLAT + 9).toFixed(1)},vWY); }`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
   { float on=step(gH1,uLit)*gWin, avg=uLit*(uR.y-uR.x)*(uR.w-uR.z);
@@ -1409,11 +1428,11 @@ function roofPoly(g, P, y, k, uvs = 14) {
 }
 const FAC = { pl: { bay: 3.4, fl: 3.1, sv: [.84, .97] }, br: { bay: 3.4, fl: 3.1, sv: [.84, .97] }, co: { bay: 3, fl: 3.6, sv: [.84, .97] }, gl: { bay: 1.6, fl: 4, sv: [.03, .15] }, sh: { bay: 4.2, fl: 4.4, sv: [.94, .99] }, bk: { bay: 3.4, fl: 3.1, sv: [.84, .97] } };
 const TINT = {
-  pl: ['#f3ead8', '#ebe2cf', '#f4e4c8', '#e9d9c9', '#f1dcd0', '#e4e6e0', '#dfe6ea', '#f0e6b8', '#e6d2b0', '#d9cbb9', '#f6f2ea', '#e8d7c3', '#d8e2d6', '#efd9c2', '#e9e4da'].map(col),
+  pl: ['#e8e0cf', '#d9d0bd', '#e6d6b8', '#d4c6b4', '#e3cfc2', '#cfd1cb', '#c9d0d4', '#e0d29c', '#d2bd98', '#bfb3a2', '#ece8df', '#d6c5ae', '#c3cdc0', '#dcc6ac', '#b9b6ae', '#a9a7a2', '#d8d2c6', '#c7b59a'].map(col),   // v2.4: Karachi plaster, weathered
   br: ['#ffffff', '#efe6de', '#f6e9dc', '#e3d6cc'].map(col), co: ['#f2f0ea', '#e2e0da', '#d6d3cc', '#ebe4d6', '#cfd3d6', '#e0d6c6'].map(col),
   gl: ['#8fb3d6', '#7fa7b5', '#9fb7c4', '#7c96b8', '#b09e86', '#8fa39a', '#b9c3cc', '#6f87a3', '#8aa6c9'].map(col), sh: [col('#ffffff')]
 };
-const ROOFC = ['#d8d4cc', '#c9c4ba', '#e6e3dc', '#b8b2a6', '#c7a991', '#a9a59c', '#d9cdb8', '#cfc6b6'].map(col);
+const ROOFC = ['#c9c5bd', '#b5b0a6', '#d9d6cf', '#a39d92', '#b89b84', '#94918a', '#c8bca7', '#bdb4a4', '#7f7d79', '#e2e0da'].map(col);
 const KT2 = { tankB: col('#262829'), tankW: col('#d9d9d2'), tankBl: col('#3b5f8a'), ac: col('#c9ccca'), steel: col('#b5babd'), green: col('#62804a'), dark: col('#3a3f45'), yel: col('#e8b923'), pad: col('#55595e'), dome: col('#f2efe8'), domeG: col('#6fb8a6'), white: col('#f4f1ea') };
 const hash2 = (x, z) => { let h = (Math.imul(Math.round(x * 7) | 0, 374761393) + Math.imul(Math.round(z * 7) | 0, 668265263)) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const OBL = [];   // red obstruction lights on tall roofs (dusk / night only)
@@ -1465,6 +1484,97 @@ const BLOCKS = [];
   for (const c of CH.values()) { const m = toMeshG(c.g, blockMat, c.tk); scene.add(m); BLOCKS.push(m); }
 }
 function pick2(a, r) { return a[Math.floor(r * a.length) % a.length]; }
+
+/* ---------- v2.4: real Karachi buildings where OSM has none: Google Open Buildings v3 footprints (CC BY 4.0 and ODbL), the same
+   kdata/b/<tile>.js files as Mushtari Karachi (oriented boxes with the floor count, small polygons turned into boxes here).
+   Drawn with GPU instancing, one draw per 1 km tile, with the same facade atlas and night windows as the OSM buildings;
+   black / white / blue water tanks on the near roofs. LOD by graphics level: LOW near ring only, MEDIUM a wider near ring,
+   HIGH also the middle ring (bigger footprints); the baked aerial ground shows every roof further out. ---------- */
+const OBIDX = new Set(String(window.__KOBI || '').split(',').filter(Boolean)); delete window.__KOBI;
+const OBQ = { high: { a2: 0, a1: 14, t1: 2500, tank: 1100 }, med: { a2: 12, a1: 1e9, t1: 0, tank: 0 }, low: { a2: 24, a1: 1e9, t1: 0, tank: 0 } };
+FAC_RECT.ob = FAC_RECT.pl; FAC.ob = FAC.pl;
+const obMat = facadeMat('ob', plTex, .34, .2);
+{ const prev = obMat.onBeforeCompile; obMat.onBeforeCompile = sh => { prev(sh);
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float wAx;varying float vRf;')
+    .replace('#include <uv_vertex>', `#include <uv_vertex>
+  { vec3 isc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz)); vec2 io=instanceMatrix[3].xz;
+    float ih=fract(sin(dot(floor(io*.37),vec2(12.9898,78.233)))*43758.5453);
+    vRf=step(1.5,wAx); vUv=vec2(uv.x*(wAx<.5?isc.x:isc.z)/3.4+floor(ih*16.),(uv.y*isc.y-.8)/3.1+floor(fract(ih*7.13)*4.))/4.; }`)
+    .replace('vWY=(modelMatrix*vec4(transformed,1.)).y;', 'vWY=(modelMatrix*instanceMatrix*vec4(transformed,1.)).y;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vRf;')
+    .replace('#include <emissivemap_fragment>', 'if(vRf>.5){diffuseColor.rgb=vColor*vec3(.8,.79,.76);gWin=0.;}\n#include <emissivemap_fragment>');
+}; }
+const OBG = (() => {   // unit box: 4 walls + flat roof (10 triangles), y 0..1
+  const P = [], N = [], U = [], C = [], A = [], I = []; let v = 0;
+  const W = [[[-.5, .5], [.5, .5], [0, 0, 1], 0], [[.5, -.5], [-.5, -.5], [0, 0, -1], 0], [[.5, .5], [.5, -.5], [1, 0, 0], 1], [[-.5, -.5], [-.5, .5], [-1, 0, 0], 1]];
+  for (const [a, b, n, ax] of W) { for (const [p, y, u] of [[a, 0, 0], [b, 0, 1], [b, 1, 1], [a, 1, 0]]) { P.push(p[0], y, p[1]); N.push(...n); U.push(u, y); const k = y ? 1 : .8; C.push(k, k, k); A.push(ax); } I.push(v, v + 1, v + 2, v, v + 2, v + 3); v += 4; }
+  for (const p of [[-.5, .5], [.5, .5], [.5, -.5], [-.5, -.5]]) { P.push(p[0], 1, p[1]); N.push(0, 1, 0); U.push(p[0] + .5, p[1] + .5); C.push(1, 1, 1); A.push(2); }
+  I.push(v, v + 1, v + 2, v, v + 2, v + 3);
+  return { P, N, U, C, A, I };
+})();
+const obGeo = (cx, cy, cz) => { const g = new T.BufferGeometry(), o = OBG;
+  g.setAttribute('position', new T.Float32BufferAttribute(o.P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(o.N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(o.U, 2));
+  g.setAttribute('color', new T.Float32BufferAttribute(o.C, 3)); g.setAttribute('wAx', new T.Float32BufferAttribute(o.A, 1)); g.setIndex(o.I);
+  g.boundingSphere = new T.Sphere(new V3(cx, cy, cz), 780); g.boundingBox = new T.Box3(new V3(cx - 760, cy - 200, cz - 760), new V3(cx + 760, cy + 200, cz + 760)); return g; };
+const tankGeo = (() => { const g = new T.CylinderGeometry(.75, .75, 1.3, 7); g.translate(0, .65, 0); const n = g.attributes.position.count; g.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(n * 3).fill(1), 3)); g.userData.shared = true; return g; })();
+const tankMat = new T.MeshLambertMaterial({ vertexColors: true });
+const OBT = ['#e6ddca', '#d8cfbc', '#cfc9bd', '#c1bdb4', '#e2d5bd', '#d9c9b5', '#cdd3cf', '#d9cba3', '#bfb7a8', '#ece7dc', '#b3b0aa', '#d7c0b0', '#c8d0c0', '#a8a49c', '#dcd2c0'].map(col);
+function obMRR(p) {   // minimum-area rectangle of a small polygon (geo): [cx, cz, w, l, angle]
+  const n = p.length / 2; let best = null;
+  for (let i = 0; i < n; i++) {
+    const j = (i + 1) % n, ex = p[j * 2] - p[i * 2], ez = p[j * 2 + 1] - p[i * 2 + 1], L = Math.hypot(ex, ez); if (L < .2) continue;
+    const ux = ex / L, uz = ez / L; let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (let k = 0; k < n; k++) { const x = p[k * 2], z = p[k * 2 + 1], a = x * ux + z * uz, b = -x * uz + z * ux; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+    const ar = (a1 - a0) * (b1 - b0); if (!best || ar < best[0]) best = [ar, ux, uz, a0, a1, b0, b1];
+  }
+  if (!best) return null;
+  const [, ux, uz, a0, a1, b0, b1] = best, ca = (a0 + a1) / 2, cb = (b0 + b1) / 2;
+  return [ux * ca - uz * cb, uz * ca + ux * cb, a1 - a0, b1 - b0, Math.atan2(uz, ux)];
+}
+function parseOB(name, b64) {   // -> game frame: x, z, w (along the local x axis), l, rotation about y, height
+  const [ix, iz] = name.split('_').map(Number), ox = ix * TS, oz = iz * TS, u = b64u8(b64); let p = 0;
+  const v = () => { let r = 0, m = 1, c; do { c = u[p++]; r += (c & 127) * m; m *= 128; } while (c & 128); return r; }, si = () => { const a = v(); return a % 2 ? -(a + 1) / 2 : a / 2; };
+  const out = []; const add = (gx, gz, w, l, ga, fl, shed) => {
+    const ux = Math.cos(ga), uz = Math.sin(ga), wx = ux * APN[0] + uz * APN[1], wz = -(ux * APD[0] + uz * APD[1]);
+    const x = wX(gx, gz), z = wZ(gx, gz), r = hash2(x, z), h = shed ? 4.6 + r * 3 : Math.max(1, fl) * 3.1 + .45 + (r - .5) * .5;
+    out.push(x, z, w, l, Math.atan2(-wz, wx), h);
+  };
+  const nb = v(); let X = 0, Z = 0;
+  for (let i = 0; i < nb; i++) { X += si(); Z += si(); const w = v() * .5, l = v() * .5, a = u[p++] / 180 * Math.PI / 2, m = u[p++]; add(ox + X * .5, oz + Z * .5, w, l, a, m & 15, m >> 7); }
+  const np = v();
+  for (let i = 0; i < np; i++) { const m = u[p++], k = v(), q = new Float32Array(k * 2); let PX = 0, PZ = 0; for (let j = 0; j < k; j++) { PX += si(); PZ += si(); q[j * 2] = ox + PX * .25; q[j * 2 + 1] = oz + PZ * .25; } const b = obMRR(q); if (b) add(b[0], b[1], b[2], b[3], b[4], m & 15, 0); }
+  return new Float32Array(out);
+}
+window.KB = function (name, b64) { const t = TILES.get(name); if (!t) return; t.obP = false; try { t.ob = parseOB(name, b64); } catch (e) { t.ob = null; } };
+function* buildOB(t, tier, boxes) {
+  const O = t.ob, Q = OBQ[GFX] || OBQ.low, minA = tier === 2 ? Q.a2 : Q.a1, n = O.length / 6;
+  const cgx = (t.ix + .5) * TS, cgz = (t.iz + .5) * TS, cx = wX(cgx, cgz), cz = wZ(cgx, cgz);
+  const im = new T.InstancedMesh(obGeo(cx, meshH(cx, cz), cz), obMat, n), m4 = new T.Matrix4(), q = new T.Quaternion(), sc = new V3(), pp = new V3(), cc = new T.Color();
+  const tk = [], tankOn = tier === 2 && Q.tank && t.dist < Q.tank; let k = 0;
+  for (let i = 0; i < n; i++) {
+    if ((i & 511) === 511) yield;
+    const o = i * 6, x = O[o], z = O[o + 1], w = O[o + 2], l = O[o + 3], a = O[o + 4], h = O[o + 5];
+    if (w * l < minA || w < 1.5 || l < 1.5 || aptExcl(x, z) || EXCL.some(e => Math.hypot(x - e[0], z - e[1]) < e[2])) continue;
+    const base = meshH(x, z), r = hash2(z, x);
+    pp.set(x, base - .8, z); q.setFromAxisAngle(UPV, a); sc.set(w, h + .8, l); m4.compose(pp, q, sc); im.setMatrixAt(k, m4);
+    cc.copy(OBT[(r * OBT.length) | 0]).multiplyScalar(.88 + hash2(x, z) * .16); im.setColorAt(k, cc); k++;
+    const ca = Math.abs(Math.cos(a)), sa = Math.abs(Math.sin(a)), hx = (ca * w + sa * l) / 2, hz = (sa * w + ca * l) / 2;
+    boxes.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz, top: base + h + .3 });
+    if (tankOn && r < .5 && w > 4.5 && l > 4.5) tk.push(x + Math.cos(a) * w * .28 + Math.sin(a) * l * .25, base + h, z - Math.sin(a) * w * .28 + Math.cos(a) * l * .25, r);
+  }
+  // a tile with no box left after the filters draws nothing (three r128 would reuse the instanceColor program of the other tiles
+  // for a mesh whose instanceColor is still null, and crash)
+  if (!k) return [];
+  im.count = k; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.layers.set(1); im.matrixAutoUpdate = false;
+  const out = [im]; cityStat.tris += k * 10;
+  if (tk.length) {
+    const nt = tk.length / 4, tm = new T.InstancedMesh(tankGeo, tankMat, nt), K3 = [KT2.tankB, KT2.tankW, KT2.tankBl];
+    for (let j = 0; j < nt; j++) { pp.set(tk[j * 4], tk[j * 4 + 1], tk[j * 4 + 2]); q.identity(); sc.setScalar(.9 + tk[j * 4 + 3]); m4.compose(pp, q, sc); tm.setMatrixAt(j, m4); tm.setColorAt(j, K3[(tk[j * 4 + 3] * 7 | 0) % 3]); }
+    tm.instanceMatrix.needsUpdate = true; if (tm.instanceColor) tm.instanceColor.needsUpdate = true; tm.layers.set(1); tm.matrixAutoUpdate = false;
+    tm.frustumCulled = false; out.push(tm);
+  }
+  return out;
+}
 // ---- streamed tiles ----
 const TILES = new Map(); let tilesLoading = 0;
 function parseTile(name, b64) {
@@ -1487,7 +1597,8 @@ function requestTile(key) {
   TILES.set(key, t);
   if (!TEXIST.has(key)) { t.st = 2; t.d = { ix, iz, ox: ix * TS, oz: iz * TS, B: [] }; return t; }
   t.st = 1; tilesLoading++;
-  const s = document.createElement('script'); s.src = '/games/shared/kdata/t/' + key + '.js'; s.async = true;
+  if (OBIDX.has(key)) { t.obP = true; const s2 = document.createElement('script'); s2.src = 'kdata/b/' + key + '.js'; s2.async = true; s2.onerror = () => { t.obP = false; }; s2.onload = () => s2.remove(); document.head.appendChild(s2); }
+  const s = document.createElement('script'); s.src = 'kdata/t/' + key + '.js'; s.async = true;
   s.onerror = () => { t.st = 9; tilesLoading = Math.max(0, tilesLoading - 1); }; s.onload = () => s.remove();
   document.head.appendChild(s);
   return t;
@@ -1570,14 +1681,15 @@ function* buildTile(t, tier) {
   if (G.rf.p.length) meshes.push(toMeshG(G.rf, roofMat));
   if (G.det.p.length) meshes.push(toMeshG(G.det, detMat));
   if (trees) meshes.push(trees);
+  if (t.ob && (tier === 2 || (OBQ[GFX] && OBQ[GFX].t1 && t.dist < OBQ[GFX].t1))) { const ob = yield* buildOB(t, tier, boxes); meshes.push(...ob); }
   for (const m of meshes) cityStat.tris += (m.geometry.index ? m.geometry.index.count / 3 : 0) * (m.isInstancedMesh ? 0 : 1);
   return { meshes, boxes, top };
 }
 const OBL_T = [];   // (unused per tile: tall roofs get their red light from the far-block towers)
 const UPV = new V3(0, 1, 0);
-function disposeMeshes(list) { for (const m of list) { scene.remove(m); m.geometry !== treeGeo && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose && m.dispose(); } }
+function disposeMeshes(list) { for (const m of list) { scene.remove(m); m.geometry !== treeGeo && !m.geometry.userData.shared && m.geometry.dispose(); if (m.isInstancedMesh) m.dispose && m.dispose(); } }
 function setTileVis(t, on) { const i = (t.iz - TIZ0) * TNX + (t.ix - TIX0); if (i >= 0 && i < TVIS.length && TVIS[i] !== (on ? 255 : 0)) { TVIS[i] = on ? 255 : 0; tvisTex.needsUpdate = true; } }
-const CITYQ = { high: { r2: 1500, r1: 3800, budget: 6 }, low: { r2: 900, r1: 2400, budget: 4 } };
+const CITYQ = { high: { r2: 1500, r1: 3800, budget: 7 }, med: { r2: 1050, r1: 2800, budget: 5 }, low: { r2: 900, r1: 2400, budget: 4 } };
 let buildJob = null, cityTick = 0;
 function cityUpdate(px, pz, agl) {
   OBL_T.length = 0;
@@ -1600,7 +1712,7 @@ function cityUpdate(px, pz, agl) {
   const t0 = performance.now(), budget = Q.budget;
   while (performance.now() - t0 < budget) {
     if (!buildJob) {
-      let best = null; for (const t of TILES.values()) if (t.st === 2 && t.want && t.want !== t.tier && (!best || t.dist < best.dist)) best = t;
+      let best = null; for (const t of TILES.values()) if (t.st === 2 && !t.obP && t.want && t.want !== t.tier && (!best || t.dist < best.dist)) best = t;
       if (!best) break; buildJob = { t: best, tier: best.want, it: buildTile(best, best.want) };
     }
     const r = buildJob.it.next();
@@ -2273,7 +2385,7 @@ function buildPlayer(kind, lod) {
   return { kind, lod, root, body, wings, surf: m.surf, legs: m.legs, props: m.props, nav, strobe, land, beams, logo, exh: m.exh, eye: m.eye, tris };
 }
 function getModel(kind) {
-  const lod = GFX === 'high' ? 'high' : 'low', key = kind + ':' + lod;
+  const lod = GFX !== 'low' ? 'high' : 'low', key = kind + ':' + lod;
   if (!MODELS[key]) MODELS[key] = buildPlayer(kind, lod);
   PLANES[kind].eye = MODELS[key].eye;
   return MODELS[key];
@@ -2484,6 +2596,34 @@ const LMKL = [];  // night lights of the landmarks (warm points)
   strip('Do Darya', 67.0705, 24.7926, 240, 'dd', 6000);
   strip('Sea View', 67.0437, 24.7905, 900, 'sv', 8000);
   strip('Clifton Beach', 67.0250, 24.7975, 700, 'sv', 6000);
+
+  // --- v2.4 Do Talwar (Clifton): two tall white slab towers with a curved, sword-like outer edge, in a pool on a round island
+  {
+    const g = new T.Group(), w = stone('#f1f0ea', '#ffffff'), pk = stone('#c98c88', '#f0b0a8'), pool = new T.MeshStandardMaterial({ color: col('#3fa6b0'), roughness: .15, metalness: .1 }), gr = stone('#6f7f4e');
+    g.add(MESH(new T.CylinderGeometry(34, 34, .6, 32), gr, 0, .3, 0)); g.add(MESH(new T.CylinderGeometry(15.5, 15.5, .6, 8), w, 0, .6, 0)); g.add(MESH(new T.CylinderGeometry(11.5, 12, 1.2, 8), pk, 0, 1.2, 0)); g.add(MESH(new T.CylinderGeometry(11, 11, .3, 8), pool, 0, 1.75, 0));
+    for (const s of [-1, 1]) {
+      const sh = new T.Shape(); sh.moveTo(0, 0); sh.lineTo(3.6, 0); sh.quadraticCurveTo(1.6, 6, 1.5, 19.5); sh.lineTo(-.2, 20.5); sh.lineTo(-.4, 2); sh.lineTo(0, 0);
+      const b = new T.ExtrudeGeometry(sh, { depth: 1.1, bevelEnabled: false }); b.translate(0, 0, -.55); if (s < 0) { b.scale(-1, 1, 1); b.computeVertexNormals(); }
+      g.add(MESH(b, w, s * 1.6, 1.6, 0));
+    }
+    const [dx, dz] = place(g, 67.0341, 24.8210); LMK.push({ n: 'Do Talwar', x: dx, z: dz, r: 3000, h: 24 }); EXCL.push([dx, dz, 36]);
+    LMKL.push([dx, meshH(dx, dz) + 3, dz, '#ffffff']); obst.push({ x0: dx - 5, x1: dx + 5, z0: dz - 5, z1: dz + 5, top: meshH(dx, dz) + 23 });
+  }
+  // --- v2.4 the port (generic, no names or logos): blue gantry cranes on the quay and stacked containers behind them
+  {
+    const c = coastAt(66.9775, 24.8335), tx = c.nz, tz = -c.nx, g = new T.Group(), blue = stone('#1f5aa8'), dk = stone('#2a2e34');
+    const CC = ['#c8302a', '#1f5aa8', '#2e8a4a', '#e8a020', '#8a8e94', '#d8d4cc', '#7a2a6a', '#e86a20', '#2a7a8a'].map(h => stone(h));
+    g.position.set(c.x, 0, c.z); g.rotation.y = -Math.atan2(tx, -tz); A.add(g);   // local -z along the quay, +x towards the water
+    for (let k = 0; k < 6; k++) {
+      const zz = -150 + k * 60, y0 = GROUND;
+      for (const a of [-8, 8]) for (const b of [-16, 4]) g.add(MESH(new T.BoxGeometry(1.5, 34, 1.5), blue, b, y0 + 17, zz + a));
+      g.add(MESH(new T.BoxGeometry(70, 3, 18), blue, 14, y0 + 35, zz)); g.add(MESH(new T.BoxGeometry(8, 5, 8), dk, 2, y0 + 39, zz));
+      g.add(MESH(new T.BoxGeometry(1.2, 14, 1.2), blue, -12, y0 + 43, zz));
+    }
+    for (let i = 0; i < 160; i++) { const r1 = hash2(i * 3.1, 7.7), r2 = hash2(9.3, i * 1.7), row = i % 8, col2 = (i / 8) | 0, hgt = 1 + ((r1 * 3) | 0);
+      g.add(MESH(new T.BoxGeometry(6, 2.6 * hgt, 12.2), CC[(r2 * CC.length) | 0], -34 - row * 7, GROUND + 1.3 * hgt, -170 + col2 * 17)); }
+    LMK.push({ n: 'Karachi Port', x: c.x, z: c.z, r: 7000, h: 40 });
+  }
   A.updateMatrixWorld(true);
   for (const L of LMKL) if (L[4]) { const v = new V3(L[5], L[1], L[2]).applyMatrix4(L[4].matrixWorld); L[0] = v.x; L[1] = v.y; L[2] = v.z; }
   const bk = bake(A); bk.traverse(o => { if (o.isMesh) o.layers.set(1); }); scene.add(bk);
@@ -3333,14 +3473,14 @@ function pkMission(tstr, takeoffSteps) {
 /* ---------- time of day ---------- */
 // filmic grade per time of day: exposure factor, white balance, saturation, contrast, shadow / highlight tint, bloom, bloom threshold
 const GRADE = {
-  day: { e: 1.05, wb: [1, 1, 1], sat: .94, con: 1.06, sh: [.97, 1, 1.04], hi: [1.03, 1.01, .97], bl: .1, thr: 2.2 },
+  day: { e: 1.04, wb: [1, 1, .99], sat: 1.03, con: 1.12, sh: [.97, 1, 1.04], hi: [1.03, 1.01, .97], bl: .1, thr: 2.2 },
   dusk: { e: 1, wb: [1.03, .99, .96], sat: .96, con: 1.05, sh: [.95, .97, 1.06], hi: [1.05, 1, .93], bl: .16, thr: 1.6 },
   night: { e: 1.1, wb: [.97, 1, 1.06], sat: .9, con: 1.04, sh: [.94, .98, 1.08], hi: [1.04, 1, .95], bl: .22, thr: 1.1 },
 };
 const TOD = {
-  day: { zen: '#2f6fc4', hor: '#b9d3ea', sunc: '#fff1d6', sun: [-.35, .75, .45], sunI: 2.6, hs: '#bcd4ff', hg: '#5a5540', hi: 1.1, fogD: .000033, exp: .82, lights: .25, win: 0, deep: '#0d3a55', stars: 0, cloud: '#ffffff', disc: 1, nav: .35 },
-  dusk: { zen: '#26305a', hor: '#f0a06a', sunc: '#ffae6a', sun: [-.95, .085, .2], sunI: 2.4, hs: '#9a86b2', hg: '#3a2c22', hi: 1.3, fogD: .000038, exp: .95, lights: .85, win: .5, deep: '#152a40', stars: .12, cloud: '#ffc4a0', disc: 1, nav: .8 },
-  night: { zen: '#03060f', hor: '#16203a', sunc: '#a9bde6', sun: [.3, .55, -.45], sunI: 2.2, hs: '#4f5f8f', hg: '#121418', hi: 1.6, fogD: .00004, exp: 1.2, lights: 1.4, win: 1, deep: '#060c16', stars: 1, cloud: '#4c566e', disc: .4, nav: 1 },
+  day: { zen: '#2f6fc4', hor: '#b9d3ea', sunc: '#fff1d6', sun: [-.35, .75, .45], sunI: 2.8, hs: '#bcd4ff', hg: '#5a5540', hi: .8, fogD: .000014, exp: .82, lights: .25, win: 0, deep: '#0d3a55', stars: 0, cloud: '#ffffff', disc: 1, nav: .35 },
+  dusk: { zen: '#26305a', hor: '#f0a06a', sunc: '#ffae6a', sun: [-.95, .085, .2], sunI: 2.4, hs: '#9a86b2', hg: '#3a2c22', hi: 1.3, fogD: .00002, exp: .95, lights: .85, win: .5, deep: '#152a40', stars: .12, cloud: '#ffc4a0', disc: 1, nav: .8 },
+  night: { zen: '#03060f', hor: '#16203a', sunc: '#a9bde6', sun: [.3, .55, -.45], sunI: 2.2, hs: '#4f5f8f', hg: '#121418', hi: 1.6, fogD: .000028, exp: 1.2, lights: 1.4, win: 1, deep: '#060c16', stars: 1, cloud: '#4c566e', disc: .4, nav: 1 },
 };
 let TD = TOD.day;
 // v1.5: sun (or moon) position from the time of day, lights and haze from the sky model
@@ -3525,7 +3665,7 @@ $('tTilt').addEventListener('click', async () => {
   $('tTilt').textContent = 'Tilt: ' + (tiltOn ? 'On' : 'Off');
 });
 $('tInv').textContent = 'Pitch: ' + (invertPitch ? 'Ulta' : 'Seedha');
-for (const id of ['tGfx', 'mGfx']) $(id).addEventListener('click', () => setGfx(GFX === 'high' ? 'low' : 'high'));
+for (const id of ['tGfx', 'mGfx']) $(id).addEventListener('click', () => setGfx(GFX === 'low' ? 'med' : GFX === 'med' ? 'high' : 'low'));
 $('tInv').addEventListener('click', () => { invertPitch = !invertPitch; $('tInv').textContent = 'Pitch: ' + (invertPitch ? 'Ulta' : 'Seedha'); saveSet(); });
 const sndTxt = () => { $('tSnd').textContent = 'Awaaz: ' + (sndOn ? 'On' : 'Off'); $('tMus').textContent = 'Music: ' + (musicOn ? 'On' : 'Off'); };
 sndTxt();
@@ -4136,7 +4276,7 @@ function step(dt) {
   // adaptive resolution
   if (state === 'fly') {
     fpsT += dt; fpsN++;
-    if (fpsT > 2.5) { fpsVal = fpsN / fpsT; fpsReset(); if (fpsVal < 22 && GFX === 'high' && !window.__noAuto) setGfx('low', true); else if (fpsVal < 42 && PR > 1.5) { PR = 1.5; R.setPixelRatio(PR); resize(); } else if (fpsVal < 34 && PR > 1) { PR = 1; R.setPixelRatio(PR); resize(); } else if (fpsVal < 26 && R.shadowMap.enabled) { R.shadowMap.enabled = false; } }
+    if (fpsT > 2.5) { fpsVal = fpsN / fpsT; fpsReset(); if (fpsVal < 22 && GFX === 'high' && !window.__noAuto) setGfx('med', true); else if (fpsVal < 19 && GFX === 'med' && !window.__noAuto) setGfx('low', true); else if (fpsVal < 42 && PR > 1.5) { PR = 1.5; R.setPixelRatio(PR); resize(); } else if (fpsVal < 34 && PR > 1) { PR = 1; R.setPixelRatio(PR); resize(); } else if (fpsVal < 26 && R.shadowMap.enabled) { R.shadowMap.enabled = false; } }
   }
 }
 function resize() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); layoutPanel(); applyProj(); setupGfx(); }
@@ -4146,15 +4286,15 @@ const SMIR = new T.Matrix4().makeScale(1, -1, 1), waterClip = [new T.Plane(new V
 let rtRefl = null;
 function setupGfx() {
   const q = QS[GFX], b = R.getDrawingBufferSize(new T.Vector2());
-  POST.setup(b.x, b.y, { scale: q.scale, msaa: q.msaa, levels: q.levels, bloomDiv: q.bloomDiv });
+  POST.setup(b.x, b.y, { scale: q.scale, msaa: q.msaa, smaa: q.smaa, levels: q.levels, bloomDiv: q.bloomDiv });
   if (rtRefl) { rtRefl.dispose(); rtRefl = null; }
   if (POST.enabled && q.refl) rtRefl = POST.makeRT(POST.w * q.refl, POST.h * q.refl, true);
   waterMat.uniforms.uRefl.value = rtRefl ? rtRefl.texture : null; waterMat.uniforms.uReflOn.value = rtRefl ? 1 : 0;
   waterMat.uniforms.uRes.value.set(POST.enabled ? POST.w : b.x, POST.enabled ? POST.h : b.y);
   const sm = q.shadow; if (sunL.shadow.mapSize.x !== sm) { sunL.shadow.mapSize.set(sm, sm); if (sunL.shadow.map) { sunL.shadow.map.dispose(); sunL.shadow.map = null; } }
-  for (const s of document.querySelectorAll('.gfxT')) s.textContent = 'Graphics: ' + (GFX === 'high' ? 'HIGH' : 'LOW');
+  for (const s of document.querySelectorAll('.gfxT')) s.textContent = 'Graphics: ' + GFXN[GFX];
 }
-function setGfx(q, auto) { GFX = q; setupGfx(); if (typeof CLD !== 'undefined') CLD.setLow(q !== 'high'); if (FMODE) fgGfx(); else if (MD && MD.lod !== (q === 'high' ? 'high' : 'low')) { const v = MD.root.visible; usePlane(planeKind); MD.root.visible = v || state !== 'menu'; } try { saveSet(); } catch (e) {} if (auto) flash('Graphics: LOW (tez chalne ke liye)'); }
+function setGfx(q, auto) { GFX = q; { const pr = Math.min(devicePixelRatio || 1, QS[q].pr); if (pr !== PR) { PR = pr; R.setPixelRatio(PR); resize(); } else setupGfx(); } if (typeof CLD !== 'undefined') CLD.setLow(q !== 'high'); if (FMODE) fgGfx(); else if (MD && MD.lod !== (q !== 'low' ? 'high' : 'low')) { const v = MD.root.visible; usePlane(planeKind); MD.root.visible = v || state !== 'menu'; } try { saveSet(); } catch (e) {} if (auto) flash('Graphics: ' + GFXN[q] + ' (tez chalne ke liye)'); }
 function renderFrame() {
   if (state === 'hangar') { POST.uniforms.uTime.value = time; POST.uniforms.uHaze.value.w = 0; POST.uniforms.uHaze2.value.w = 0; POST.uniforms.uFlash.value = 0; POST.render(HGR.S, HGR.cam); return; }
   skyMat.uniforms.uT.value = time;
@@ -4514,7 +4654,7 @@ function makeFighter(kind, scheme, lod) {
     fighter: true, D, swing, stabs, misM, gear: legs, flames, wingTip, mats, flameM, coreM };
 }
 function fModel(kind, scheme, lod) {
-  lod = lod || (GFX === 'high' ? 'high' : 'low'); scheme = scheme || 'grey';
+  lod = lod || (GFX !== 'low' ? 'high' : 'low'); scheme = scheme || 'grey';
   const key = kind + ':' + scheme + ':' + lod;
   if (!FMODS[key]) FMODS[key] = makeFighter(kind, scheme, lod);
   return FMODS[key];
@@ -4623,7 +4763,7 @@ const HGR = (() => {
 })();
 
 /* ---------- fighter effects: instanced billboard puffs (smoke / fire), tracers, missiles, flares, debris, vapour ribbons ---------- */
-const FQ = { high: { smoke: 2200, fire: 1400, rib: 40 }, low: { smoke: 1100, fire: 700, rib: 28 } };
+const FQ = { high: { smoke: 2200, fire: 1400, rib: 40 }, med: { smoke: 1600, fire: 1000, rib: 34 }, low: { smoke: 1100, fire: 700, rib: 28 } };
 const puffTexF = (soft) => canvasTex(128, 128, (x, w, h) => {
   const im = x.createImageData(w, h), D = DET.image.data, N = DET.image.width;
   for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) {
@@ -6085,7 +6225,5 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start();
 }
 KBOOT(MAIN);
 </script>
-<script src="/gate-config.js" defer></script>
-<script src="/gate.js" defer></script>
 </body>
 </html>
