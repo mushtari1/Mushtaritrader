@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Mushtari Karachi</title>
-<meta name="claude:search" content="Mushtari Karachi is an original 3D open-world city game in the browser, set on Karachi's real road map (roads, coast and place names from OpenStreetMap, © OpenStreetMap contributors, ODbL), with a full-screen city map, realistic generic cars (sedans, a long luxury sedan, taxis, hatchbacks, a jeep, a pickup, a sports car, vans, rickshaws, buses) and friendly 3D cartoon people. The player walks along a seafront with a sandy beach, palm trees, food stalls and camels, through a dense grid of apartment blocks with balconies, water tanks and colourful signboards, a market with awnings, glass towers, a park, a stadium ground, a mosque, a big roundabout with a monument and a flyover. The player can take any car, rickshaw, motorbike or bus from its driver, who jumps out and runs away shouting, then drive with arcade physics, drift, honk and bump into things. There are light fist fights with punches and kicks where people fall down and get up dizzy, AI traffic that stops at traffic lights, friendly 3D cartoon pedestrians in shalwar kameez, waistcoats, topis, jeans and dupatta, a mini-map with area names like Sea View, Clifton Block 5, Saddar Market and Teen Talwar Chowk, gold Mushtari coins to collect, a bike parcel delivery and a rickshaw race, a story mode with six missions about Faraz, who arrives at the port to work for his uncle's transport company (cutscenes with letterbox bars and Roman Urdu subtitles, a timed delivery, a bike chase, a rickshaw race, an escape from a rival gang and a final fist fight on the beach), realistic graphics with a gradient sky and sun, drifting clouds, haze, a wave-shader sea with sun glitter and foam, soft sun shadows, glossy cars with turning wheels and glowing lights, bloom and film-like colour grading with a HIGH/LOW quality switch, day and evening lighting with street lights, original music made in the page, and touch controls with a joystick and buttons.">
+<meta name="claude:search" content="Mushtari Karachi is an original 3D open-world city game in the browser, set on Karachi's real road map (roads, coast and place names from OpenStreetMap, © OpenStreetMap contributors, ODbL), with a full-screen city map, realistic generic cars (sedans, a long luxury sedan, taxis, hatchbacks, a jeep, a pickup, a sports car, vans, rickshaws, buses) and friendly 3D cartoon people. The player walks along a seafront with a sandy beach, palm trees, food stalls and camels, through a dense grid of apartment blocks with balconies, water tanks and colourful signboards, a market with awnings, glass towers, a park, a stadium ground, a mosque, a big roundabout with a monument and a flyover. The player can take any car, rickshaw, motorbike or bus from its driver, who jumps out and runs away shouting, then drive with arcade physics, drift, honk and bump into things. There are light fist fights with punches and kicks where people fall down and get up dizzy, AI traffic that stops at traffic lights, friendly 3D cartoon pedestrians in shalwar kameez, waistcoats, topis, jeans and dupatta, a mini-map with area names like Sea View, Clifton Block 5, Saddar Market and Teen Talwar Chowk, gold Mushtari coins to collect, a bike parcel delivery and a rickshaw race, a story mode with six missions about Faraz, who arrives at the port to work for his uncle's transport company (cutscenes with letterbox bars and Roman Urdu subtitles, a timed delivery, a bike chase, a rickshaw race, an escape from a rival gang and a final fist fight on the beach), realistic graphics with a gradient sky and sun, drifting clouds, haze, a wave-shader sea with sun glitter and foam, soft sun shadows, glossy cars with turning wheels and glowing lights, bloom and film-like colour grading with a HIGH/LOW quality switch, day and evening lighting with street lights, epic background music, and touch controls with a joystick and buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -282,7 +282,7 @@ body.fly .pad.fly{display:grid}.pad.fly{grid-template-columns:70px 70px;grid-tem
 <div class="panel" id="start">
   <div class="card">
     <div id="updBox" hidden style="margin:0 0 10px"><a id="updBtn" href="#" style="display:block;background:linear-gradient(#f2cf5b,#d4a72c);color:#2a1f00;font-weight:800;padding:10px 12px;border-radius:10px;text-decoration:none;text-align:center;letter-spacing:.3px"></a><div id="updNotes" style="font-size:12px;opacity:.9;margin-top:6px;text-align:center"></div><div style="font-size:12px;opacity:.85;margin-top:5px;text-align:center">Download ke baad file par tap karein → Install (Update). Aap ka data mehfooz rahega.</div></div>
-    <div class="kicker">Mushtari Games · v5.5</div>
+    <div class="kicker">Mushtari Games · v5.6</div>
     <h1>MUSHTARI KARACHI</h1>
     <p>Karachi jaisa shehar ghoomo: Sea View ka samandar, Saddar ki market, Teen Talwar Chowk aur flyover. Kisi bhi gaari, rickshaw, bike ya bus ke paas ja kar <b>GAARI</b> dabao aur chala lo. Ladai sirf mukkon se, koi zakhmi nahi hota, log chakkar kha kar bhaag jaate hain!</p>
     <div class="keys"><div>Joystick: chalo / steering</div><div>PUNCH, KICK, JUMP</div><div>GAARI: baitho / utro</div><div>GAS, BRAKE, HAND brake, HORN</div><div>Daayein taraf ungli ghuma kar camera</div><div class="pc">Computer: WASD/Arrows, Space, J, K, F, Shift, H</div></div>
@@ -13164,7 +13164,7 @@ function audioInit() {
     AC = new (window.AudioContext || window.webkitAudioContext)();
     master = AC.createGain(); master.gain.value = .9; master.connect(AC.destination);
     sfxG = AC.createGain(); sfxG.gain.value = soundOn ? 1 : 0; sfxG.connect(master);
-    musG = AC.createGain(); musG.gain.value = .16; musG.connect(master);
+    musG = AC.createGain(); musG.gain.value = 0; musG.connect(master);   // v5.6: the epic track's level is set by musGain()
     const len = AC.sampleRate * 2; noiseBuf = AC.createBuffer(1, len, AC.sampleRate); const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
     const brown = AC.createBuffer(1, len, AC.sampleRate), bd = brown.getChannelData(0); let last = 0;
@@ -13360,48 +13360,53 @@ function ambStep(dt) {
   const k = (inAir ? .15 : 1) * up;
   AMB.set({ tr: tr * k * (boat ? .3 : 1), mk: mk * k * (boat ? .2 : 1), gen: mk * (.35 + .65 * nt) * gcell * k, sea: Math.max(sea, boat ? .8 : 0) * (inAir ? .3 : 1), nt: nt * k, res: (1 - tr) * (1 - sea) * k, pan: sp, cart: Math.min(1, carts * .3) * k, khokha: kh * k }, t);
   AMB.out.gain.setTargetAtTime(state === 'play' ? 1.3 * ambVol * (PL.veh ? .55 : 1) : 0, t, .6);   // quieter under the engine
+  const aL = state === 'play' ? ambVol * (PL.veh ? .55 : 1) * Math.max(tr * k * (boat ? .3 : 1), mk * k * (boat ? .2 : 1), sea * .6) : 0;
+  MUS.duck = 1 - .3 * clamp(aL, 0, 1); musGain(1);   // v5.6: the music dips a little (to about -3 dB) under loud gali ka shor
   if (state === 'play') AMB.tick(t, ambWhere);
 }
-/* original light background music: a desi-flavoured loop in D (dholak-like drums, drone, flute-like tune) */
-const BPM = 96, S16 = 60 / BPM / 4;
-const ROOT = [50, 55, 57, 55];
-const MEL = [78, -1, 81, -1, 83, 81, 78, -1, 76, -1, 78, -1, 74, -1, -1, -1,
-  74, -1, 76, 78, -1, 79, -1, 78, 76, -1, 74, -1, 71, -1, -1, -1,
-  76, -1, 78, -1, 81, -1, 83, -1, 81, 78, 76, -1, 78, -1, -1, -1,
-  79, 78, 76, -1, 74, -1, 76, -1, 74, -1, -1, -1, -1, -1, 69, 71];
-const DHA = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0], NA = [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0];
-let mTimer = null, mStep = 0, mNext = 0;
-const mf = m => 440 * Math.pow(2, (m - 69) / 12);
-function mNote(step, t) {
-  const bar = Math.floor(step / 16) % 4, i = step % 16, r = ROOT[bar];
-  const env = (g, a, d, v) => { g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + a + d); };
-  const nz = (type, f, d, v) => { const s = AC.createBufferSource(), fl = AC.createBiquadFilter(), g2 = AC.createGain(); s.buffer = noiseBuf; fl.type = type; fl.frequency.value = f; s.connect(fl).connect(g2).connect(musG); env(g2, .001, d, v); s.start(t, Math.random()); s.stop(t + d + .05); };
-  if (DHA[i]) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(55, t + .2); o.connect(g).connect(musG); env(g, .003, .3, .8); o.start(t); o.stop(t + .4); }
-  if (NA[i]) { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(520, t); o.frequency.exponentialRampToValueAtTime(380, t + .08); o.connect(g).connect(musG); env(g, .002, .12, .3); o.start(t); o.stop(t + .2); nz('bandpass', 2600, .05, .25); }
-  if (i % 2 === 1 && Math.random() < .5) nz('highpass', 6000, .03, .08);
-  const bass = (m, len, v) => { const o = AC.createOscillator(), g = AC.createGain(), fl = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = mf(m); fl.type = 'lowpass'; fl.frequency.value = 420; o.connect(fl).connect(g).connect(musG); env(g, .01, len, v); o.start(t); o.stop(t + len + .05); };
-  if (i === 0 || i === 8) bass(r - 12, S16 * 6, .25);
-  if (i === 12) bass(r - 5, S16 * 3, .18);
-  if (i === 0) for (const k of [0, 7]) { const o = AC.createOscillator(), g = AC.createGain(), fl = AC.createBiquadFilter(); o.type = 'sawtooth'; o.frequency.value = mf(50 + k); fl.type = 'lowpass'; fl.frequency.value = 600; o.connect(fl).connect(g).connect(musG); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.05, t + .3); g.gain.linearRampToValueAtTime(.0001, t + S16 * 16); o.start(t); o.stop(t + S16 * 16 + .05); }
-  const m = MEL[step % 64];
-  if (m > 0) {
-    const o = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), vib = AC.createOscillator(), vg = AC.createGain();
-    o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = mf(m); o2.frequency.value = mf(m) * 2;
-    vib.frequency.value = 5.5; vg.gain.value = mf(m) * .012; vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
-    const g2 = AC.createGain(); g2.gain.value = .12; o2.connect(g2).connect(g); o.connect(g).connect(musG);
-    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.22, t + .04); g.gain.exponentialRampToValueAtTime(.0001, t + S16 * 3.2);
-    o.start(t); o2.start(t); vib.start(t); const end = t + S16 * 3.4; o.stop(end); o2.stop(end); vib.stop(end);
-  }
+/* v5.6 background music: our own epic track (auto/assets/music/epic.mp3, made with ElevenLabs for our videos; the old synth
+   loop is gone). It is levelled, its tail is faded and it sits in kdata/rz/m_epic.js as a data URL, so it also loads from
+   file:// in the app. A new copy starts every MUS_P s, so the faded tail of one overlaps the soft intro of the next (a smooth
+   join with no gap). Loaded and started only after the first tap; ducked a little under loud gali ka shor; AWAAZ off mutes it. */
+const MUS = { buf: null, loading: false, failed: false, on: false, b0: 0, next: 0, pos: 0, srcs: [], timer: null, duck: 1 };
+const MUS_P = 91.2, MUS_VOL = .42;   // loop period (the file is 95.5 s: its last 4.3 s overlap the next copy) and level
+function musLevel() { return musicOn && soundOn ? MUS_VOL * MUS.duck : 0; }
+function musGain(tc) { if (AC && musG) musG.gain.setTargetAtTime(musLevel(), AC.currentTime, tc || .25); }
+function musLoad() {
+  if (!AC || MUS.buf || MUS.loading || MUS.failed) return; MUS.loading = true;
+  const fail = e => { MUS.loading = false; MUS.failed = true; console.warn('music not loaded', e && e.message); };
+  rzScript('m_epic').then(ok => {
+    const u = ok && rzTake('music/epic.mp3'); if (!u) return fail();
+    const d = b64u8(u.slice(u.indexOf(',') + 1));
+    const p = AC.decodeAudioData(d.buffer, b => { MUS.buf = b; MUS.loading = false; if (MUS.on) musSched(true); }, fail);
+    if (p && p.catch) p.catch(() => {});
+  });
 }
-function musicTick() { if (!AC) return; while (mNext < AC.currentTime + .15) { mNote(mStep, mNext); mNext += S16; mStep++; } }
-function musicStart() { if (!AC || mTimer || !musicOn) return; mNext = AC.currentTime + .08; mTimer = setInterval(musicTick, 30); }
-function musicStop() { clearInterval(mTimer); mTimer = null; }
+function musPlay(when, off) {
+  const s = AC.createBufferSource(); s.buffer = MUS.buf; s.connect(musG); s.start(when, off);
+  s.onended = () => { const i = MUS.srcs.indexOf(s); if (i >= 0) MUS.srcs.splice(i, 1); }; MUS.srcs.push(s);
+}
+function musSched(first) {
+  if (!AC || !MUS.buf || !MUS.on) return; const now = AC.currentTime;
+  if (first) { const t = now + .05; MUS.b0 = t - MUS.pos; musPlay(t, MUS.pos); MUS.next = MUS.b0 + MUS_P; }   // carry on where it stopped
+  while (MUS.next < now + 3) { musPlay(Math.max(MUS.next, now), 0); MUS.next += MUS_P; }
+}
+function musicStart() {
+  if (!AC || !musicOn || MUS.on) return; MUS.on = true;
+  musG.gain.cancelScheduledValues(AC.currentTime); musG.gain.setValueAtTime(0, AC.currentTime); musGain(.5);
+  musLoad(); musSched(true); MUS.timer = setInterval(() => musSched(false), 500);
+}
+function musicStop() {
+  if (!MUS.on) return; MUS.on = false; clearInterval(MUS.timer); MUS.timer = null; if (!AC) return;
+  const now = AC.currentTime; if (MUS.srcs.length) MUS.pos = ((now - MUS.b0) % MUS_P + MUS_P) % MUS_P;
+  musG.gain.setTargetAtTime(0, now, .12); for (const s of MUS.srcs.slice()) { try { s.stop(now + .6); } catch (e) {} }
+}
 document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else AC.resume(); });
 const RAIN = { on: false, f: 0, last: -1 };   // monsoon toggle (f eases 0..1)
 var RZBOOT = false, RZE_READY = false;   // realism pack started / HDRI light loaded (vars: read before the pack module runs)
 function saveOpts() { try { localStorage.setItem(OPTKEY, JSON.stringify({ music: musicOn, sound: soundOn, amb: ambVol, q: QLVL.toLowerCase(), qv: 2 })); } catch (e) {} }
 function setMusic(on) { musicOn = on; saveOpts(); if (on) { audioInit(); if (state === 'play') musicStart(); } else musicStop(); syncToggles(); }
-function setSound(on) { soundOn = on; saveOpts(); if (sfxG) sfxG.gain.value = on ? 1 : 0; syncToggles(); }
+function setSound(on) { soundOn = on; saveOpts(); if (sfxG) sfxG.gain.value = on ? 1 : 0; musGain(.1); syncToggles(); }   // v5.6: AWAAZ off mutes the music too
 function syncToggles() {
   $('mMusic').textContent = 'Music: ' + (musicOn ? 'On' : 'Off'); $('mSound').textContent = 'Awaaz: ' + (soundOn ? 'On' : 'Off'); $('mAmb').textContent = 'Gali ka shor: ' + (ambVol > 0 ? Math.round(ambVol * 100) + '%' : 'Band');
   $('tMusic').classList.toggle('off', !musicOn); $('tSound').classList.toggle('off', !soundOn);
