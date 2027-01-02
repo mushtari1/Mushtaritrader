@@ -122,10 +122,20 @@ h1{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:4px 0 6px;color:#f3d77
       location.href='intent://mushtaritrader.com/games/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://mushtaritrader.com/games/')+';end';return;
     }
     if(!/Android/i.test(ua)){show(g.n,'<p>Yeh app <b>Android phone</b> ke liye hai. Is page ko Android phone ke Chrome mein khol kar Install dabayein.</p><p>Abhi yahin khelna hai to <b>Website par khelein</b> dabayein.</p>',web);return;}
-    var a=document.createElement('a');a.href=g.apk;a.setAttribute('download',g.f);document.body.appendChild(a);a.click();a.remove();
-    show(g.n,'<p><b>Download shuru ho gayi.</b> Ab:</p><p>1️⃣ Upar notification ya <b>Downloads</b> mein <b>'+g.f+'</b> par tap karein<br>2️⃣ "Install unknown apps" aaye to <b>Allow from this source</b> on karein, wapas aayein<br>3️⃣ <b>Install</b>, phir <b>Open</b> ✅</p><p style="color:#9ca3af;font-size:13px">Play Protect warning aaye to More details → Install anyway.</p>',web);
+    var fn=g.v?g.f.replace('.apk','-'+g.v.n+'.apk'):g.f,url=g.apk+(g.v?'?v='+g.v.c:'?t='+Date.now());g.f=fn;
+    var a=document.createElement('a');a.href=url;a.setAttribute('download',fn);document.body.appendChild(a);a.click();a.remove();
+    show(g.n,'<p><b>Download shuru ho gayi.</b> Ab:</p><p>1️⃣ Upar notification ya <b>Downloads</b> mein <b>'+g.f+'</b> par tap karein<br>2️⃣ "Install unknown apps" aaye to <b>Allow from this source</b> on karein, wapas aayein<br>3️⃣ <b>Install</b> (game pehle se hai to <b>Update</b>), phir <b>Open</b> ✅</p><p style="color:#fbbf24;font-size:13px">Agar Install ki jagah seedha <b>Open</b> aaye to wo purani file hai: Downloads mein <b>'+g.f+'</b> (naya version) wali file par tap karein.</p><p style="color:#9ca3af;font-size:13px">Play Protect warning aaye to More details → Install anyway.</p>',web);
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-g]'),function(b){b.onclick=function(){getGameApp(b.getAttribute('data-g'))}});
+  /* every game's latest version from its version.json: the button shows it, and the APK link carries it (?v=<versionCode>)
+     so the phone always downloads the NEW file, never an old cached copy that only offers "Open" */
+  Object.keys(G).forEach(function(k){
+    if(!window.fetch)return;
+    fetch('/games/'+k+'/version.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
+      if(!v||!v.versionCode)return;G[k].v={c:v.versionCode,n:v.versionName||String(v.versionCode)};
+      var b=document.querySelector('[data-g="'+k+'"]');if(b)b.innerHTML='⬇ Install / Update <b>v'+G[k].v.n+'</b>';
+    }).catch(function(){});
+  });
 })();
 </script>
 <script src="/gate-config.js" defer></script>
